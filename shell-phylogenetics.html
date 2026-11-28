@@ -77,10 +77,7 @@
   })();
   </script>
   <p><a href="https://www.ncbi.nlm.nih.gov/projects/treeview/?url=https://zirzowlab.org/data/shell-coi-starter.nwk&amp;renderer=rect&amp;appname=ZirzowShellCOI" target="_blank" rel="noopener noreferrer">Open this tree at NCBI (new tab)</a> · <a href="/data/shell-coi-starter.nwk" download>Download Newick</a> · <a href="/data/shell-coi-alignment.fa" download>Download aligned FASTA</a></p>
-  <details>
-    <summary>How the starter tree was built</summary>
-    <p>The eight COI records below were pairwise aligned to MK308494.1 in both orientations, retaining the better orientation and the 657 reference positions with an unambiguous nucleotide in every specimen. The unrooted neighbor-joining tree uses the fraction of differing nucleotides at those aligned positions. Branch lengths are in differences per site. This teaching example uses one locus and includes no branch-support estimates.</p>
-  </details>
+  <p><a href="#methods">Read the analysis methods</a> · <a href="#how-to-cite">How to cite</a></p>
 </section>
 <section class="az-wrap" aria-labelledby="starter-sequences">
   <h2 id="starter-sequences">GenBank accessions to try</h2>
@@ -102,14 +99,20 @@
     </table>
   </div>
 </section>
-<section class="az-wrap" aria-labelledby="view-tree">
-  <h2 id="view-tree">From accession numbers to a tree</h2>
-  <ol>
-    <li>Open the GenBank records and download their sequences in FASTA format.</li>
-    <li>Align the sequences. Check that they overlap in COI and trim to the shared region before inferring a tree.</li>
-    <li>Export the inferred tree as Newick and upload it in the NCBI Tree Viewer application. Tree Viewer displays a completed tree. The accessions supply sequences for the earlier steps.</li>
-  </ol>
-  <p>Try this question with the starter set. Do the two <i>Chicoreus brevifrons</i> specimens group together? This small COI exercise illustrates how to read a tree. Broader sampling and additional evidence are needed to evaluate deeper relationships.</p>
+<section class="az-wrap" aria-labelledby="methods">
+  <h2 id="methods">Methods</h2>
+  <p><strong>Sequence retrieval and alignment.</strong> The application retrieves FASTA records from NCBI for 3–12 unique GenBank nucleotide accessions. User-selected records must be labeled as mitochondrial cytochrome c oxidase subunit I (COI) and contain 200–2,000 nucleotides. The browser globally aligns each sequence to the first submitted sequence in both orientations and retains the higher-scoring alignment (match +2, mismatch −1, gap −3 per nucleotide). Insertions relative to the reference are omitted. Only reference positions with an unambiguous nucleotide (A, C, G, or T) in every sequence are retained. Analysis requires at least 200 retained positions.</p>
+  <p><strong>Starter dataset.</strong> The eight example accessions use a precomputed alignment with MK308494.1 as the reference. The reference-guided procedure used global pairwise alignments in Biopython (match +2, mismatch −1, gap opening −8, gap extension −1), evaluated both orientations, and retained 657 unambiguous positions shared by all eight records. The aligned FASTA and Newick files are available above.</p>
+  <p><strong>Tree inference and display.</strong> Pairwise distances were calculated as the fraction of retained positions at which two sequences differed (uncorrected <i>p</i>-distance). The application applies neighbor joining (Saitou and Nei, 1987) to infer an unrooted tree. Circular and rectangular layouts display the same inferred relationships. Negative branch lengths are drawn at zero in the browser plots and preserved in the Newick export. The embedded NCBI Tree Viewer displays the precomputed starter tree and can also open a completed Newick file.</p>
+  <p><strong>Interpretation.</strong> The tree describes relationships among the sampled COI sequences. No branch-support estimates are calculated. Inference about species relationships requires additional evidence, including broader taxon sampling and independent loci. The order of submitted accessions can affect which alignment positions are retained because the first sequence defines the reference.</p>
+</section>
+<section class="az-wrap" aria-labelledby="how-to-cite">
+  <h2 id="how-to-cite">How to cite</h2>
+  <blockquote>
+    <p>Zirzow, A. C. (n.d.). <cite>Shell Phylogenetics</cite> [Web application]. Zirzow Lab. Retrieved [Month Day, Year], from <a href="https://zirzowlab.org/shell-phylogenetics.html">https://zirzowlab.org/shell-phylogenetics.html</a></p>
+  </blockquote>
+  <p>For reproducibility, report the GenBank accession numbers with version suffixes, the reference accession, and the number of retained alignment positions. Archive the aligned FASTA and Newick exports with your analysis. Cite the sequence authors’ publications when available and acknowledge <a href="https://www.ncbi.nlm.nih.gov/tools/treeviewer/">NCBI Tree Viewer</a> if you used it to visualize the tree.</p>
+  <p>Saitou, N., &amp; Nei, M. (1987). The neighbor-joining method: A new method for reconstructing phylogenetic trees. <cite>Molecular Biology and Evolution, 4</cite>(4), 406–425. <a href="https://doi.org/10.1093/oxfordjournals.molbev.a040454">https://doi.org/10.1093/oxfordjournals.molbev.a040454</a></p>
   <p><a href="/shell-dendrograms.html">Compare with the 3D shell shape dendrogram tool</a></p>
 </section>
 </main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
