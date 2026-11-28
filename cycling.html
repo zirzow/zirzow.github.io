@@ -23,6 +23,7 @@
     <h3>St. Anthony’s Triathlon</h3>
     <p data-race-date><time datetime="2027-04-24">April 24–25, 2027</time> · St. Petersburg, Florida</p>
     
+    <p class="az-note">I may earn a referral credit.</p>
     <a target="_blank" rel="noopener noreferrer" class="az-button" href="https://runsignup.com/Race/FL/SAINTPETERSBURG/StAnthonys?raceRefCode=kte5EyS3" aria-label="Register for St. Anthony’s Triathlon">Race registration</a>
   </div>
 </article>
@@ -32,10 +33,11 @@
     <h3>South Seas Captiva Island Triathlon</h3>
     <p data-race-date><time datetime="2027-09-26">September 26, 2027</time> · Captiva Island, Florida</p>
     <p><a href="#source-2">Race directions</a></p>
+    <p class="az-note">I may earn a referral credit.</p>
     <a target="_blank" rel="noopener noreferrer" class="az-button" href="https://runsignup.com/Race/FL/CaptivaIsland/CaptivaIslandTriathlon?raceRefCode=vBosJwH6" aria-label="Register for South Seas Captiva Island Triathlon">Race registration</a>
   </div>
 </article>
-</div><p class="az-note" id="race-referral-note">Referral disclosure: I may receive up to $20 back after five friends register for St. Anthony’s or three friends register for Captiva through my links. Event dates and terms are subject to the organizers’ updates.</p><p class="az-note">Maps show the general event area. Coastlines from Natural Earth.</p></section><section class="az-wrap" id="past-races" aria-labelledby="past-races-title">
+</div></section><section class="az-wrap" id="past-races" aria-labelledby="past-races-title">
   <h2 id="past-races-title">Recently past events</h2>
   <ul id="past-race-list">
     <li data-race-end="2026-11-14"><strong>Mullets &amp; Mustaches Run</strong> · <time datetime="2026-11-14T13:00:00Z">November 14, 2026</time> · 5K · 13499 S Cleveland Ave, Fort Myers, FL 33907</li>
@@ -76,7 +78,6 @@
     past.replaceChildren(...history);
     document.getElementById('past-races').hidden = !history.length;
     document.getElementById('no-upcoming-races').hidden = Boolean(upcomingRaces.length);
-    document.getElementById('race-referral-note').hidden = !upcomingRaces.length;
   }
   updateRaceLists();
   window.addEventListener('pageshow', updateRaceLists);
