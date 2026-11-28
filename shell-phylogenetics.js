@@ -61,10 +61,20 @@ function alignRecords(records) {
   return records.map((record, i) => ({...record, seq: sites.map(site => mapped[i][site]).join('')}));
 }
 
-function neighborJoining(records) {
+function neighborJoining(records, weights) {
   let nodes = records.map(({id}) => ({label: id, length: 0}));
-  let d = records.map(a => records.map(b =>
-    [...a.seq].reduce((count, base, i) => count + Number(base !== b.seq[i]), 0) / a.seq.length));
+  const sites = records[0].seq.length;
+  let d = records.map(() => new Array(records.length).fill(0));
+  for (let i = 0; i < records.length; i++) {
+    for (let k = i + 1; k < records.length; k++) {
+      const a = records[i].seq, b = records[k].seq;
+      let mismatches = 0;
+      for (let site = 0; site < sites; site++) {
+        if (a[site] !== b[site]) mismatches += weights ? weights[site] : 1;
+      }
+      d[i][k] = d[k][i] = mismatches / sites;
+    }
+  }
   while (nodes.length > 2) {
     const n = nodes.length;
     const sums = d.map(row => row.reduce((a, b) => a + b, 0));
@@ -116,6 +126,133 @@ function tipLabels() {
   return names;
 }
 
+const statsToggle = document.getElementById('tree-statistics');
+const statsSummary = document.getElementById('tree-statistics-summary');
+const bootstrapReplicates = 200;
+
+function internalSplits(tree, records) {
+  const bits = new Map(records.map(({id}, i) => [id, 1 << i]));
+  const all = (1 << records.length) - 1;
+  const splits = new Map();
+  function visit(node) {
+    if (!node.children) return bits.get(node.label);
+    const mask = node.children.reduce((combined, child) => combined | visit(child), 0);
+    const other = all ^ mask;
+    if ((mask & (mask - 1)) && (other & (other - 1))) {
+      splits.set(Math.min(mask, other), node);
+    }
+    return mask;
+  }
+  visit(tree);
+  return splits;
+}
+
+async function bootstrapSupport(tree, records) {
+  const original = internalSplits(tree, records);
+  const counts = new Map([...original.keys()].map(split => [split, 0]));
+  if (!counts.size) return new Map();
+  const sites = records[0].seq.length;
+  const weights = new Uint16Array(sites);
+  let seed = 1701;
+  for (let replicate = 0; replicate < bootstrapReplicates; replicate++) {
+    weights.fill(0);
+    for (let i = 0; i < sites; i++) {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      weights[Math.floor(seed / 4294967296 * sites)]++;
+    }
+    const splits = internalSplits(neighborJoining(records, weights), records);
+    for (const split of counts.keys()) {
+      if (splits.has(split)) counts.set(split, counts.get(split) + 1);
+    }
+    if (replicate % 10 === 9) await new Promise(resolve => setTimeout(resolve, 0));
+  }
+  return new Map([...original].map(([split, node]) => [node, counts.get(split)]));
+}
+
+function likelihoodFit(tree, records) {
+  const bases = 'ACGT';
+  const sequences = new Map(records.map(({id, seq}) => [id, seq]));
+  const nodes = [];
+  function index(node) {
+    const children = node.children?.map(index);
+    return nodes.push({children, seq: sequences.get(node.label), length: Math.max(0, node.length)}) - 1;
+  }
+  const root = index(tree);
+  const partial = new Float64Array(nodes.length * 4);
+  function score(scale) {
+    const decay = nodes.map(node => Math.exp(-4 * Math.max(1e-8, node.length * scale) / 3));
+    let total = 0;
+    for (let site = 0; site < records[0].seq.length; site++) {
+      for (const [i, node] of nodes.entries()) {
+        if (!node.children) {
+          const observed = bases.indexOf(node.seq[site]);
+          for (let base = 0; base < 4; base++) partial[i * 4 + base] = Number(base === observed);
+          continue;
+        }
+        partial.fill(1, i * 4, i * 4 + 4);
+        for (const child of node.children) {
+          const offset = child * 4;
+          const average = (partial[offset] + partial[offset + 1] +
+            partial[offset + 2] + partial[offset + 3]) / 4;
+          for (let base = 0; base < 4; base++) {
+            partial[i * 4 + base] *= average * (1 - decay[child]) + decay[child] * partial[offset + base];
+          }
+        }
+      }
+      const offset = root * 4;
+      total += Math.log((partial[offset] + partial[offset + 1] +
+        partial[offset + 2] + partial[offset + 3]) / 4);
+    }
+    return total;
+  }
+  // Restrict the fit to one multiplier of the nonnegative NJ branch lengths.
+  let low = 0, high = 32;
+  const ratio = (Math.sqrt(5) - 1) / 2;
+  let a = high - ratio * (high - low), b = low + ratio * (high - low);
+  let left = score(a), right = score(b);
+  for (let i = 0; i < 35; i++) {
+    if (left < right) {
+      low = a; a = b; left = right;
+      b = low + ratio * (high - low); right = score(b);
+    } else {
+      high = b; b = a; right = left;
+      a = high - ratio * (high - low); left = score(a);
+    }
+  }
+  const candidates = [[0, score(0)], [1, score(1)], [32, score(32)], [a, left], [b, right]];
+  return candidates.reduce((best, candidate) => candidate[1] > best[1] ? candidate : best);
+}
+
+async function updateTreeStatistics() {
+  if (!statsToggle || !result) return;
+  const current = result;
+  statsSummary.hidden = !statsToggle.checked;
+  drawTree(current.tree);
+  if (!statsToggle.checked) return;
+  statsSummary.textContent = 'Calculating alignment statistics…';
+  current.statsJob ??= (async () => {
+    const support = await bootstrapSupport(current.tree, current.records);
+    const fit = likelihoodFit(current.tree, current.records);
+    current.statistics = {support, fit};
+  })();
+  try {
+    await current.statsJob;
+    if (result !== current || !statsToggle.checked) return;
+    const {support, fit: [scale, logL]} = current.statistics;
+    statsSummary.textContent = (support.size
+      ? 'Bootstrap support uses ' + bootstrapReplicates + ' resampled alignments. '
+      : 'This tree has no internal split with at least two specimens on each side. ') +
+      (Number.isFinite(logL)
+        ? 'JC69 log likelihood with a fitted branch-length scale = ' + logL.toFixed(2) +
+          ' (scale ' + scale.toFixed(3) + ', fixed neighbor-joining topology).'
+        : 'JC69 likelihood could not be fitted.');
+    drawTree(current.tree);
+  } catch {
+    current.statsJob = null;
+    if (result === current && statsToggle.checked) statsSummary.textContent = 'Statistics could not be calculated. Toggle them off and on to retry.';
+  }
+}
+
 function drawTree(root) {
   const labels = tipLabels();
   const svg = document.getElementById('built-tree-graphic');
@@ -161,7 +298,18 @@ function drawTree(root) {
         fill: 'none', stroke: '#276576', 'stroke-width': 2});
       } else if (!circular) line(point(first, radius), point(last, radius));
       for (const child of node.children) {
-        line(point(child.index, radius), point(child.index, scale(child.depth)));
+        const from = point(child.index, radius), to = point(child.index, scale(child.depth));
+        line(from, to);
+        if (statsToggle?.checked) {
+          const support = result.statistics?.support.get(child);
+          const label = svgNode('text', {
+            x: (from[0] + to[0]) / 2 + 3, y: (from[1] + to[1]) / 2 - 5,
+            fill: '#153449', 'font-size': 11, 'font-family': 'system-ui',
+            stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke'
+          });
+          label.textContent = child.length.toFixed(3) +
+            (support === undefined ? '' : ' · ' + (100 * support / bootstrapReplicates).toFixed(1) + '%');
+        }
         walk(child);
       }
     } else {
@@ -215,6 +363,7 @@ function showCommonNameFields(treeResult) {
 function showTree(records) {
   result = {
     tree: neighborJoining(records),
+    records,
     sites: records[0].seq.length,
     names: new Map(records.map(({id, header}) => [id, exampleNames.get(id) || {
       scientific: header.match(/^\S+\s+([A-Z][a-z-]+\s+(?:[a-z-]+\b|sp\.))/)?.[1] || '',
@@ -224,6 +373,7 @@ function showTree(records) {
   showCommonNameFields(result);
   drawTree(result.tree);
   output.hidden = false;
+  if (statsToggle?.checked) void updateTreeStatistics();
   status.textContent = 'Tree ready · ' + records.length + ' accessions · ' + result.sites + ' shared COI positions.';
 }
 
@@ -302,6 +452,7 @@ async function build(useExamples) {
   }
 }
 
+statsToggle?.addEventListener('change', updateTreeStatistics);
 form.addEventListener('submit', event => {event.preventDefault(); build(false);});
 examples.addEventListener('click', () => {
   accessions.value = exampleIds.join('\n');
