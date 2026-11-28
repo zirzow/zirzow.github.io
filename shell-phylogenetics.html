@@ -137,12 +137,17 @@
       </select>
       <button type="button" class="az-button secondary" id="download-built-tree">Download this tree (Newick)</button>
     </div>
+    <details>
+      <summary>Edit common names (optional)</summary>
+      <p>Enter a name beside any accession to use it on the tree. Clear the field to restore the available default. Edits apply to this page session.</p>
+      <div id="tree-common-name-fields"></div>
+    </details>
     <div class="shell-plot"><svg id="built-tree-graphic" role="img" aria-label="COI tree with selectable tip labels"></svg></div>
     <p>When a common name is unavailable, the tree shows the scientific name or accession number. Newick exports use accession numbers.</p>
     <p>Custom records are aligned to the first accession, using the better strand orientation and keeping only positions with an unambiguous base in every sequence. The example set uses a precomputed starter alignment. Branch lengths use the fraction of differing bases. The center or left junction is a drawing origin. Negative estimated lengths are shown as zero in the graphic. To inspect your tree in NCBI Tree Viewer, download the Newick file and use the viewer’s Upload control.</p>
   </section>
 </section>
-<script defer src="/shell-phylogenetics.js?v=2"></script>
+<script defer src="/shell-phylogenetics.js?v=3"></script>
 <section class="az-wrap" aria-labelledby="starter-sequences">
   <h2 id="starter-sequences">GenBank accessions to try</h2>
   <p>These records contain partial mitochondrial cytochrome c oxidase subunit I (COI) sequences. The set includes five muricid gastropod records and three bivalve records. Two of the gastropod records are from separate specimens of the same identified species.</p>
