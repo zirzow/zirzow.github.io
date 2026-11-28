@@ -17,8 +17,19 @@
 </div>
 <section class="az-wrap">
   <h1>Phylogenetics</h1>
-  <p class="az-lead">Compare DNA sequences from marine mollusks, then explore the resulting tree in NCBI Tree Viewer.</p>
-  <a class="az-button" href="https://www.ncbi.nlm.nih.gov/tools/treeviewer/" target="_blank" rel="noopener noreferrer">Open NCBI Tree Viewer (new tab)</a>
+  <p class="az-lead">Explore an example DNA tree from eight marine mollusk specimens.</p>
+</section>
+<section class="az-wrap" aria-labelledby="embedded-tree-title">
+  <h2 id="embedded-tree-title">Explore the starter COI tree</h2>
+  <div id="shell-coi-tree" class="TreeViewerApp" aria-label="Interactive NCBI viewer for the starter COI tree" style="width:100%;height:clamp(430px,65vh,650px);background:#fff;color:#153449">
+    <a href="?embedded=true&amp;url=https%3A%2F%2Fzirzowlab.org%2Fdata%2Fshell-coi-starter.nwk&amp;renderer=rect&amp;appname=ZirzowShellCOI">Open the starter COI tree</a>
+  </div>
+  <script defer src="https://www.ncbi.nlm.nih.gov/projects/treeview/js/treeviewer.js"></script>
+  <p><a href="https://www.ncbi.nlm.nih.gov/projects/treeview/?url=https%3A%2F%2Fzirzowlab.org%2Fdata%2Fshell-coi-starter.nwk&amp;renderer=rect&amp;appname=ZirzowShellCOI" target="_blank" rel="noopener noreferrer">Open this tree at NCBI (new tab)</a> · <a href="/data/shell-coi-starter.nwk" download>Download Newick</a> · <a href="/data/shell-coi-alignment.fa" download>Download aligned FASTA</a></p>
+  <details>
+    <summary>How the starter tree was built</summary>
+    <p>The eight COI records below were pairwise aligned to MK308494.1 in both orientations, retaining the better orientation and the 657 reference positions with an unambiguous nucleotide in every specimen. The unrooted neighbor-joining tree uses the fraction of differing nucleotides at those aligned positions. Branch lengths are in differences per site. This teaching example uses one locus and includes no branch-support estimates.</p>
+  </details>
 </section>
 <section class="az-wrap" aria-labelledby="starter-sequences">
   <h2 id="starter-sequences">GenBank accessions to try</h2>
