@@ -6,12 +6,97 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 
-async function load(f){if(!f)throw Error('Select both mesh files.');if(f.size>100*1024*1024)throw Error('File exceeds 100 MB. Simplify a copy of the mesh first.');let ext=f.name.split('.').pop().toLowerCase(),g;
-if(ext==='ply')g=new PLYLoader().parse(await f.arrayBuffer());
-else if(ext==='stl')g=new STLLoader().parse(await f.arrayBuffer());
-else {let root;if(ext==='obj')root=new OBJLoader().parse(await f.text());else if(ext==='glb')root=(await new GLTFLoader().parseAsync(await f.arrayBuffer(),'')).scene;else throw Error('Supported formats: OBJ, PLY, STL, GLB.');root.updateMatrixWorld(true);let data=[];root.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,ix=o.geometry.index;for(let i=0;i<(ix?ix.count:p.count);i++){let v=V().fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(o.matrixWorld);data.push(v.x,v.y,v.z);}});g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data,3));}
-if(ext==='ply'&&!g.index)throw Error('PLY must contain indexed triangle faces, not just points.');if(!g.attributes.position||g.attributes.position.count<3)throw Error('Empty mesh.');if(g.index)g=g.toNonIndexed();const p=g.attributes.position;if(p.count%3||p.count>1500000)throw Error('Mesh must contain triangles and no more than 500,000 faces.');for(const n of p.array)if(!Number.isFinite(n))throw Error('Invalid vertex coordinates.');return g;}
-function sample(g,n){const p=g.attributes.position,areas=[],tris=[];let total=0;for(let i=0;i<p.count;i+=3){const a=V().fromBufferAttribute(p,i),b=V().fromBufferAttribute(p,i+1),c=V().fromBufferAttribute(p,i+2);total+=b.clone().sub(a).cross(c.clone().sub(a)).length()/2;areas.push(total);tris.push([a,b,c]);}if(!(total>0))throw Error('Mesh has zero surface area.');let out=[];for(let i=0;i<n;i++){let t=total*(i+.5)/n,lo=0,hi=areas.length-1;while(lo<hi){let m=(lo+hi)>>1;if(areas[m]<t)lo=m+1;else hi=m;}let [a,b,c]=tris[lo],u=Math.sqrt(((i+1)*.61803398875)%1),v=((i+1)*.41421356237)%1;out.push(a.clone().multiplyScalar(1-u).addScaledVector(b,u*(1-v)).addScaledVector(c,u*v));}return out;}
+async function load(file, {maxFaces = 500000, maxMiB = 100} = {}) {
+  if (!file) throw Error('Select a mesh file.');
+  if (file.size > maxMiB * 1024 * 1024) throw Error('File exceeds ' + maxMiB + ' MB.');
+  const extension = file.name.split('.').pop().toLowerCase();
+  function validateCount(count) {
+    if (count < 3 || count % 3) throw Error('The mesh must contain triangle faces.');
+    if (count / 3 > maxFaces) {
+      throw Error('The mesh has ' + (count / 3).toLocaleString() + ' triangles. The limit is ' +
+        maxFaces.toLocaleString() + '. Try a simplified copy.');
+    }
+  }
+
+  let geometry;
+  if (extension === 'ply' || extension === 'stl') {
+    const buffer = await file.arrayBuffer();
+    geometry = extension === 'ply' ? new PLYLoader().parse(buffer) : new STLLoader().parse(buffer);
+    if (extension === 'ply' && !geometry.index) throw Error('PLY must contain triangle faces, not just points.');
+    validateCount(geometry.index?.count ?? geometry.attributes.position?.count ?? 0);
+    if (geometry.index) geometry = geometry.toNonIndexed();
+  } else {
+    let root;
+    if (extension === 'obj') root = new OBJLoader().parse(await file.text());
+    else if (extension === 'glb') root = (await new GLTFLoader().parseAsync(await file.arrayBuffer(), '')).scene;
+    else throw Error('Supported formats: OBJ, PLY, STL, GLB.');
+    root.updateMatrixWorld(true);
+    const meshes = [];
+    let count = 0;
+    root.traverse(mesh => {
+      if (!mesh.isMesh || !mesh.geometry.attributes.position) return;
+      meshes.push(mesh);
+      count += mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count;
+    });
+    validateCount(count);
+    geometry = new T.BufferGeometry();
+    const [single] = meshes;
+    if (meshes.length === 1 && !single.geometry.index && single.matrixWorld.equals(new T.Matrix4())) {
+      geometry.setAttribute('position', single.geometry.attributes.position);
+    } else {
+      const vertices = new Float32Array(count * 3);
+      const vertex = V();
+      let offset = 0;
+      for (const mesh of meshes) {
+        const position = mesh.geometry.attributes.position;
+        const index = mesh.geometry.index;
+        for (let i = 0; i < (index?.count ?? position.count); i++) {
+          vertex.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(mesh.matrixWorld);
+          vertex.toArray(vertices, offset);
+          offset += 3;
+        }
+      }
+      geometry.setAttribute('position', new T.BufferAttribute(vertices, 3));
+    }
+  }
+  for (const coordinate of geometry.attributes.position.array) {
+    if (!Number.isFinite(coordinate)) throw Error('Invalid vertex coordinates.');
+  }
+  return geometry;
+}
+
+function sample(geometry, count) {
+  const position = geometry.attributes.position;
+  const areas = new Float64Array(position.count / 3);
+  const a = V(), b = V(), c = V();
+  let total = 0;
+  for (let face = 0; face < areas.length; face++) {
+    const index = face * 3;
+    a.fromBufferAttribute(position, index);
+    b.fromBufferAttribute(position, index + 1).sub(a);
+    c.fromBufferAttribute(position, index + 2).sub(a);
+    total += b.cross(c).length() / 2;
+    areas[face] = total;
+  }
+  if (!(total > 0) || !Number.isFinite(total)) throw Error('Mesh surface area is invalid.');
+  const points = [];
+  for (let i = 0; i < count; i++) {
+    const target = total * (i + .5) / count;
+    let lo = 0, hi = areas.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (areas[mid] < target) lo = mid + 1;
+      else hi = mid;
+    }
+    const index = lo * 3;
+    const u = Math.sqrt(((i + 1) * .61803398875) % 1);
+    const v = ((i + 1) * .41421356237) % 1;
+    points.push(V().fromBufferAttribute(position, index).multiplyScalar(1 - u)
+      .addScaledVector(b.fromBufferAttribute(position, index + 1), u * (1 - v))
+      .addScaledVector(c.fromBufferAttribute(position, index + 2), u * v));
+  }
+  return points;
+}
 function center(p){return p.reduce((a,b)=>a.add(b),V()).multiplyScalar(1/p.length);}
 function rmsRadius(p,c){return Math.sqrt(p.reduce((s,v)=>s+v.distanceToSquared(c),0)/p.length);}
 

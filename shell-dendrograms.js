@@ -1,5 +1,5 @@
 import {MeshBVH} from 'three-mesh-bvh';
-import {load, sample, pause, shellShape, axialWidths, shellPlot, appendMeasurementRow, downloadJSON} from './shell-mesh-shared.js';
+import {load, sample, pause, shellShape, axialWidths, shellPlot, appendMeasurementRow, downloadJSON} from './shell-mesh-shared.js?v=dense-mesh-1';
 
 const $ = id => document.getElementById(id);
 
@@ -98,6 +98,7 @@ function renderCluster(result) {
 
 clusterFiles.addEventListener('change', () => {
   clusterReport = null;
+  $('clusterFileIssues').replaceChildren();
   $('clusterResult').hidden = true;
   const count = clusterFiles.files.length;
   clusterStatus.textContent = count > 8 ? 'Select up to eight files.' : count ? count + ' files selected.' : '';
@@ -108,18 +109,20 @@ clusterRun.addEventListener('click', async () => {
   const files = [...clusterFiles.files];
   if (busy || files.length < 2 || files.length > 8) return;
   clusterReport = null;
+  $('clusterFileIssues').replaceChildren();
   $('clusterResult').hidden = true;
   busy = true;
   updateControls();
-  let filename = '';
   try {
     const specimens = [];
+    const skippedFiles = [];
     for (const [index, file] of files.entries()) {
-      filename = file.name;
+      const filename = file.name;
       clusterStatus.textContent = 'Measuring ' + (index + 1) + ' of ' + files.length + ' · ' + filename;
       await pause();
-      const geometry = await load(file);
+      let geometry;
       try {
+        geometry = await load(file, {maxFaces: 1500000, maxMiB: 150});
         const shape = shellShape(sample(geometry, 5000), new MeshBVH(geometry), true);
         if (!(shape.axialSpan > 0)) throw Error('Mesh has no measurable axial span.');
         const widest = Math.max(...axialWidths(shape.projection).map(section => section.width ?? 0));
@@ -127,23 +130,29 @@ clusterRun.addEventListener('click', async () => {
           shape.transverseRms / shape.axialSpan, shape.planeDepth / shape.axialSpan,
           widest / shape.axialSpan, shape.reflectionError
         ]});
+      } catch (error) {
+        skippedFiles.push({filename, reason: error.message});
+        const issue = document.createElement('li');
+        issue.textContent = filename + ' · ' + error.message;
+        $('clusterFileIssues').append(issue);
       } finally {
-        geometry.dispose();
+        geometry?.dispose();
       }
     }
+    if (specimens.length < 2) throw Error('At least two readable meshes are needed.');
     clusterReport = {
       method: 'Average-linkage hierarchical clustering with Euclidean feature distances',
       featureOrder: ['transverseRmsToAxialSpan', 'mirrorPlaneDepthToAxialSpan',
         'widestSampledSectionToAxialSpan', 'normalizedMirrorMismatch'],
-      specimens,
+      specimens, skippedFiles,
       ...shapeDendrogram(specimens.map(specimen => specimen.features))
     };
     renderCluster(clusterReport);
     $('clusterResult').hidden = false;
     $('clusterHeading').focus();
-    clusterStatus.textContent = 'Similarity tree complete.';
+    clusterStatus.textContent = 'Similarity tree complete · ' + specimens.length + ' of ' + files.length + ' files used.';
   } catch (error) {
-    clusterStatus.textContent = 'Could not build the tree' + (filename ? ' · ' + filename : '') + '. ' + error.message;
+    clusterStatus.textContent = 'Could not build the tree. ' + error.message;
   } finally {
     busy = false;
     updateControls();
