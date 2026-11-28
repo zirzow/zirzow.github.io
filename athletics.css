@@ -54,3 +54,10 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
   .cause-hero-description{font-size:15px;line-height:1.55;margin-bottom:12px}
   .cause-hero-actions .az-button{min-height:44px}
 }
+
+#upcoming-race-list .race-location-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+#upcoming-race-list .race-location-map { display: block; width: 100%; height: auto; border-radius: 0; }
+.race-location-copy { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
+.race-location-copy h3 { margin-top: 0; }
+.race-location-copy > p { margin: 0 0 .6rem; }
+.race-location-copy > .az-button { align-self: flex-start; margin-top: auto; }
