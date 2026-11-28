@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshBVH} from 'three-mesh-bvh';
 import {V, load, sample, center, rmsRadius, pause, closest, shellShape, axialRange, axialWidths, shellPlot, appendMeasurementRow, downloadJSON} from './shell-mesh-shared.js';
 const $=id=>document.getElementById(id), status=$('meshStatus'), run=$('meshRun'), exp=$('meshExport');
+const meshLimits = {maxFaces: 1500000, maxMiB: 150};
 let report = null, renderer, scene, camera, controls, group, viewBounds;
 const viewMode = $('meshViewMode');
 function init() {
@@ -715,7 +716,7 @@ async function runSpecimen(slot) {
     message.textContent = 'Measuring specimen ' + slot + '…';
     await pause();
     const file = await readSelection(selected[slot]);
-    geometry = await load(file);
+    geometry = await load(file, meshLimits);
     measureSpecimen(slot, file, geometry, new MeshBVH(geometry));
     $('specimenHeading' + slot).focus();
   } catch (error) {
@@ -830,11 +831,11 @@ async function runAnalysis() {
     status.textContent = 'Reading specimen A…';
     await pause();
     const fa = await readSelection(selected.A);
-    const a = await load(fa);
+    const a = await load(fa, meshLimits);
     status.textContent = 'Reading specimen B…';
     await pause();
     const fb = await readSelection(selected.B);
-    const b = await load(fb);
+    const b = await load(fb, meshLimits);
     const mode = scale.value;
     const meshA = specimenRecord('A').mmPerMeshUnit;
     const meshB = specimenRecord('B').mmPerMeshUnit;
