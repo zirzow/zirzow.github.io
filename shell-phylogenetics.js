@@ -1,0 +1,213 @@
+const form = document.getElementById('accession-form');
+const accessions = document.getElementById('tree-accessions');
+const examples = document.getElementById('load-coi-examples');
+const status = document.getElementById('tree-build-status');
+const output = document.getElementById('built-tree');
+const layout = document.getElementById('tree-layout');
+const exampleIds = [...document.querySelectorAll('#starter-sequences + p + div tbody a')]
+  .map(link => link.textContent.trim());
+const idsPattern = /^[A-Z]{1,6}_?\d{4,}(?:\.\d+)?$/;
+let result;
+
+function parseFasta(text) {
+  return text.trim().split(/^>/m).filter(Boolean).map(record => {
+    const [header, ...lines] = record.trim().split(/\r?\n/);
+    return {id: header.split(/\s+/)[0], header, seq: lines.join('').replace(/\s/g, '').toUpperCase()};
+  });
+}
+
+function referenceAlignment(reference, sequence) {
+  const width = sequence.length + 1;
+  const steps = new Uint8Array((reference.length + 1) * width);
+  let previous = new Int32Array(width);
+  let current = new Int32Array(width);
+  for (let j = 1; j < width; j++) previous[j] = -3 * j;
+  for (let i = 1; i <= reference.length; i++) {
+    current[0] = -3 * i;
+    for (let j = 1; j < width; j++) {
+      const diagonal = previous[j - 1] + (reference[i - 1] === sequence[j - 1] ? 2 : -1);
+      const up = previous[j] - 3;
+      const left = current[j - 1] - 3;
+      current[j] = Math.max(diagonal, up, left);
+      steps[i * width + j] = current[j] === diagonal ? 0 : current[j] === up ? 1 : 2;
+    }
+    [previous, current] = [current, previous];
+  }
+  const sites = Array(reference.length).fill('-');
+  for (let i = reference.length, j = sequence.length; i > 0 && j > 0;) {
+    const step = steps[i * width + j];
+    if (!step) sites[--i] = sequence[--j];
+    else if (step === 1) i--;
+    else j--;
+  }
+  return {score: previous[sequence.length], sites};
+}
+
+function alignRecords(records) {
+  const reference = records[0].seq;
+  const mapped = records.map(({seq}) => {
+    const forward = referenceAlignment(reference, seq);
+    const reverse = referenceAlignment(reference, [...seq].reverse().map(n =>
+      ({A: 'T', C: 'G', G: 'C', T: 'A'})[n] ?? 'N').join(''));
+    return (forward.score >= reverse.score ? forward : reverse).sites;
+  });
+  const sites = [...reference].flatMap((_, i) => mapped.every(row => /^[ACGT]$/.test(row[i])) ? [i] : []);
+  if (sites.length < 200) throw Error('These accessions share fewer than 200 usable aligned positions. Try overlapping COI barcode records.');
+  return records.map((record, i) => ({...record, seq: sites.map(site => mapped[i][site]).join('')}));
+}
+
+function neighborJoining(records) {
+  let nodes = records.map(({id}) => ({label: id, length: 0}));
+  let d = records.map(a => records.map(b =>
+    [...a.seq].reduce((count, base, i) => count + Number(base !== b.seq[i]), 0) / a.seq.length));
+  while (nodes.length > 2) {
+    const n = nodes.length;
+    const sums = d.map(row => row.reduce((a, b) => a + b, 0));
+    let best = Infinity, a = 0, b = 1;
+    for (let i = 0; i < n - 1; i++) for (let j = i + 1; j < n; j++) {
+      const score = (n - 2) * d[i][j] - sums[i] - sums[j];
+      if (score < best) { best = score; a = i; b = j; }
+    }
+    const distance = d[a][b];
+    nodes[a].length = (distance + (sums[a] - sums[b]) / (n - 2)) / 2;
+    nodes[b].length = distance - nodes[a].length;
+    const keep = nodes.flatMap((_, i) => i === a || i === b ? [] : [i]);
+    const merged = keep.map(i => (d[a][i] + d[b][i] - distance) / 2);
+    nodes = [...keep.map(i => nodes[i]), {children: [nodes[a], nodes[b]], length: 0}];
+    d = [...keep.map((i, k) => [...keep.map(j => d[i][j]), merged[k]]), [...merged, 0]];
+  }
+  nodes.forEach(node => { node.length = d[0][1] / 2; });
+  return {children: nodes, length: 0};
+}
+
+function writeNewick(node) {
+  const name = node.children ? '(' + node.children.map(writeNewick).join(',') + ')' : node.label;
+  return name + ':' + node.length.toFixed(8);
+}
+
+function drawTree(root) {
+  const svg = document.getElementById('built-tree-graphic');
+  svg.replaceChildren();
+  const circular = layout.value === 'circular';
+  let count = 0, maxDepth = 0;
+  const assign = (node, depth = 0) => {
+    node.depth = depth;
+    maxDepth = Math.max(maxDepth, depth);
+    if (node.children) {
+      node.children.forEach(child => assign(child, depth + Math.max(0, child.length)));
+      node.first = node.children[0].first;
+      node.last = node.children.at(-1).last;
+    } else node.first = node.last = count++;
+    node.index = (node.first + node.last) / 2;
+  };
+  assign(root);
+  const height = circular ? 490 : Math.max(160, 60 + 32 * count);
+  svg.setAttribute('viewBox', '0 0 740 ' + height);
+  const svgNode = (tag, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    svg.append(el);
+    return el;
+  };
+  const angle = index => -.5 * Math.PI + index * 2 * Math.PI / count;
+  const point = (index, depth) => circular
+    ? [370 + depth * Math.cos(angle(index)), 245 + depth * Math.sin(angle(index))]
+    : [28 + depth, 30 + 32 * index];
+  const scale = depth => depth / (maxDepth || 1) * (circular ? 165 : 510);
+  const line = ([x1, y1], [x2, y2]) => svgNode('line', {x1, y1, x2, y2, stroke: '#276576', 'stroke-width': 2});
+  const walk = node => {
+    const radius = scale(node.depth);
+    if (node.children) {
+      const indexes = node.children.map(child => child.index);
+      const first = indexes[0], last = indexes.at(-1);
+      if (circular && radius > 0) {
+        const start = point(first, radius), end = point(last, radius);
+        svgNode('path', {d: 'M' + start.join(' ') + ' A' + radius + ' ' + radius + ' 0 ' +
+          (angle(last) - angle(first) > Math.PI ? '1' : '0') + ' 1 ' + end.join(' '),
+        fill: 'none', stroke: '#276576', 'stroke-width': 2});
+      } else if (!circular) line(point(first, radius), point(last, radius));
+      for (const child of node.children) {
+        line(point(child.index, radius), point(child.index, scale(child.depth)));
+        walk(child);
+      }
+    } else {
+      const tip = point(node.index, radius);
+      svgNode('circle', {cx: tip[0], cy: tip[1], r: 3, fill: '#276576'});
+      const label = point(node.index, radius + (circular ? 12 : 9));
+      svgNode('text', {x: label[0], y: label[1] + 4, fill: '#153449', 'font-size': 14,
+        'font-family': 'system-ui', 'text-anchor': circular && Math.cos(angle(node.index)) < -.01 ? 'end' : 'start'
+      }).textContent = node.label;
+    }
+  };
+  walk(root);
+}
+
+function showTree(records) {
+  result = {tree: neighborJoining(records), sites: records[0].seq.length};
+  drawTree(result.tree);
+  output.hidden = false;
+  status.textContent = 'Tree ready · ' + records.length + ' accessions · ' + result.sites + ' shared COI positions.';
+}
+
+async function build(useExamples) {
+  const buttons = [...form.querySelectorAll('button')];
+  buttons.forEach(button => { button.disabled = true; });
+  output.hidden = true;
+  result = undefined;
+  status.textContent = 'Loading sequences…';
+  try {
+    if (useExamples) {
+      const response = await fetch('/data/shell-coi-alignment.fa');
+      if (!response.ok) throw Error('The example alignment could not load.');
+      const records = parseFasta(await response.text()).map(record => ({
+        ...record, id: record.id.split('_').at(-1)
+      }));
+      if (records.length !== 8 || records.some(record => !/^[ACGT]+$/.test(record.seq) || record.seq.length !== records[0].seq.length)) {
+        throw Error('The example alignment is incomplete.');
+      }
+      showTree(records);
+    } else {
+      const ids = [...new Set(accessions.value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
+      if (ids.length < 3 || ids.length > 12 || ids.some(id => !idsPattern.test(id))) {
+        throw Error('Enter 3–12 different GenBank nucleotide accession numbers.');
+      }
+      const query = new URLSearchParams({id: ids.join(','), db: 'nuccore', report: 'fasta', retmode: 'text'});
+      const response = await fetch('https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?' + query,
+        {signal: AbortSignal.timeout(20000)});
+      if (!response.ok) throw Error('NCBI could not retrieve these accessions.');
+      const records = parseFasta(await response.text());
+      const byId = new Map(records.map(record => [record.id, record]));
+      const ordered = ids.map(id => byId.get(id) || (!id.includes('.') && records.find(record => record.id.startsWith(id + '.'))));
+      if (ordered.some(record => !record)) throw Error('One or more accessions were not returned. Check the identifiers and version numbers.');
+      if (new Set(ordered.map(record => record.id)).size !== ids.length) throw Error('Choose different GenBank records rather than duplicate versions of the same record.');
+      if (ordered.some(record => !/(?:\bCOI\b|\bCO1\b|\bCOX1\b|cytochrome (?:c )?oxidase subunit (?:I|1)\b)/i.test(record.header) ||
+          record.seq.length < 200 || record.seq.length > 2000 || !/^[ACGTRYSWKMBDHVN]+$/.test(record.seq))) {
+        throw Error('Use partial COI nucleotide records 200–2,000 bases long. Whole genomes and other genes are outside this exercise.');
+      }
+      status.textContent = 'Aligning COI records and building the tree…';
+      await new Promise(resolve => setTimeout(resolve, 0));
+      showTree(alignRecords(ordered));
+    }
+  } catch (error) {
+    status.textContent = error.name === 'TimeoutError' || error instanceof TypeError
+      ? 'The sequence service could not be reached. Try again or use the example set.' : error.message;
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
+
+form.addEventListener('submit', event => {event.preventDefault(); build(false);});
+examples.addEventListener('click', () => {
+  accessions.value = exampleIds.join('\n');
+  build(true);
+});
+layout.addEventListener('change', () => { if (result) drawTree(result.tree); });
+document.getElementById('download-built-tree').addEventListener('click', () => {
+  if (!result) return;
+  const url = URL.createObjectURL(new Blob([writeNewick(result.tree) + ';\n'], {type: 'text/plain'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'shell-coi-tree.nwk';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});

@@ -19,6 +19,30 @@
   <h1>Phylogenetics</h1>
   <p class="az-lead">Explore an example DNA tree from eight marine mollusk specimens.</p>
 </section>
+<section class="az-wrap" aria-labelledby="tree-start">
+  <h2 id="tree-start">Choose your COI accessions</h2>
+  <form class="az-card" id="accession-form">
+    <label for="tree-accessions">Enter 3–12 GenBank accession numbers</label>
+    <p>Use partial mitochondrial COI records. Separate accessions with spaces, commas, or line breaks.</p>
+    <textarea id="tree-accessions" rows="4" maxlength="500" style="display:block;width:100%;box-sizing:border-box" placeholder="MK308494.1"></textarea>
+    <div class="shell-actions">
+      <button class="az-button" type="submit">Build tree from my accessions</button>
+      <button class="az-button secondary" type="button" id="load-coi-examples">Load eight example accessions</button>
+    </div>
+  </form>
+  <p id="tree-build-status" role="status"></p>
+  <section id="built-tree" hidden aria-labelledby="built-tree-title">
+    <h3 id="built-tree-title">COI neighbor-joining tree</h3>
+    <div class="shell-actions">
+      <label for="tree-layout">Layout</label>
+      <select id="tree-layout"><option value="circular">Circular</option><option value="rectangular">Rectangular</option></select>
+      <button type="button" class="az-button secondary" id="download-built-tree">Download this tree (Newick)</button>
+    </div>
+    <div class="shell-plot"><svg id="built-tree-graphic" role="img" aria-label="COI tree with accession labels"></svg></div>
+    <p>Custom records are aligned to the first accession, using the better strand orientation and keeping only positions with an unambiguous base in every sequence. The example set uses the published starter alignment below. Branch lengths use the fraction of differing bases. The center or left junction is a drawing origin. Negative estimated lengths are shown as zero in the graphic. To inspect your tree in NCBI Tree Viewer, download the Newick file and use the viewer’s Upload control.</p>
+  </section>
+</section>
+<script defer src="/shell-phylogenetics.js?v=1"></script>
 <section class="az-wrap" aria-labelledby="embedded-tree-title">
   <h2 id="embedded-tree-title">Explore the starter COI tree</h2>
   <details id="shell-coi-preview" style="margin-bottom:1rem">
