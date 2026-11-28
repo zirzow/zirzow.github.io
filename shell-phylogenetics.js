@@ -4,8 +4,13 @@ const examples = document.getElementById('load-coi-examples');
 const status = document.getElementById('tree-build-status');
 const output = document.getElementById('built-tree');
 const layout = document.getElementById('tree-layout');
-const exampleIds = [...document.querySelectorAll('#starter-sequences + p + div tbody a')]
-  .map(link => link.textContent.trim());
+const labelMode = document.getElementById('tree-label-mode');
+const exampleNames = new Map([...document.querySelectorAll('#starter-sequences + p + div tbody tr')]
+  .map(row => [row.querySelector('a').textContent.trim(), {
+    scientific: row.querySelector('th').textContent.trim(),
+    common: row.dataset.commonName || ''
+  }]));
+const exampleIds = [...exampleNames.keys()];
 const idsPattern = /^[A-Z]{1,6}_?\d{4,}(?:\.\d+)?$/;
 let result;
 
@@ -85,7 +90,25 @@ function writeNewick(node) {
   return name + ':' + node.length.toFixed(8);
 }
 
+function tipLabels() {
+  const names = new Map([...result.names].map(([id, {scientific, common}]) => {
+    let name = id;
+    if (labelMode.value === 'scientific') name = scientific || id;
+    if (labelMode.value === 'common') name = common || scientific || id;
+    if (labelMode.value === 'both') name = common && scientific
+      ? scientific + ' (' + common + ')' : scientific || common || id;
+    return [id, name];
+  }));
+  const counts = new Map();
+  for (const name of names.values()) counts.set(name, (counts.get(name) || 0) + 1);
+  for (const [id, name] of names) {
+    if (counts.get(name) > 1) names.set(id, name + ' · ' + id);
+  }
+  return names;
+}
+
 function drawTree(root) {
+  const labels = tipLabels();
   const svg = document.getElementById('built-tree-graphic');
   svg.replaceChildren();
   const circular = layout.value === 'circular';
@@ -102,7 +125,9 @@ function drawTree(root) {
   };
   assign(root);
   const height = circular ? 490 : Math.max(160, 60 + 32 * count);
-  svg.setAttribute('viewBox', '0 0 740 ' + height);
+  const labelWidth = Math.max(110, ...[...labels.values()].map(name => name.length * 8)) + 16;
+  const width = circular ? Math.max(740, 360 + 2 * labelWidth) : Math.max(740, 550 + labelWidth);
+  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
   const svgNode = (tag, attrs) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
@@ -111,7 +136,7 @@ function drawTree(root) {
   };
   const angle = index => -.5 * Math.PI + index * 2 * Math.PI / count;
   const point = (index, depth) => circular
-    ? [370 + depth * Math.cos(angle(index)), 245 + depth * Math.sin(angle(index))]
+    ? [width / 2 + depth * Math.cos(angle(index)), 245 + depth * Math.sin(angle(index))]
     : [28 + depth, 30 + 32 * index];
   const scale = depth => depth / (maxDepth || 1) * (circular ? 165 : 510);
   const line = ([x1, y1], [x2, y2]) => svgNode('line', {x1, y1, x2, y2, stroke: '#276576', 'stroke-width': 2});
@@ -136,17 +161,49 @@ function drawTree(root) {
       const label = point(node.index, radius + (circular ? 12 : 9));
       svgNode('text', {x: label[0], y: label[1] + 4, fill: '#153449', 'font-size': 14,
         'font-family': 'system-ui', 'text-anchor': circular && Math.cos(angle(node.index)) < -.01 ? 'end' : 'start'
-      }).textContent = node.label;
+      }).textContent = labels.get(node.label) || node.label;
     }
   };
   walk(root);
 }
 
 function showTree(records) {
-  result = {tree: neighborJoining(records), sites: records[0].seq.length};
+  result = {
+    tree: neighborJoining(records),
+    sites: records[0].seq.length,
+    names: new Map(records.map(({id, header}) => [id, exampleNames.get(id) || {
+      scientific: header.match(/^\S+\s+([A-Z][a-z-]+\s+(?:[a-z-]+\b|sp\.))/)?.[1] || '',
+      common: ''
+    }]))
+  };
   drawTree(result.tree);
   output.hidden = false;
   status.textContent = 'Tree ready · ' + records.length + ' accessions · ' + result.sites + ' shared COI positions.';
+}
+
+async function addRecordNames(treeResult) {
+  try {
+    const query = new URLSearchParams({
+      id: [...treeResult.names.keys()].join(','), db: 'nuccore', report: 'genbank', retmode: 'text'
+    });
+    const response = await fetch('https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?' + query,
+      {signal: AbortSignal.timeout(10000)});
+    if (!response.ok || result !== treeResult) return;
+    const records = (await response.text()).split(/^\/\/\s*$/m);
+    if (result !== treeResult) return;
+    for (const record of records) {
+      const id = record.match(/^VERSION\s+(\S+)/m)?.[1];
+      const scientific = record.match(/^  ORGANISM[ \t]+([^\r\n]+)/m)?.[1].trim();
+      if (!treeResult.names.has(id) || !scientific) continue;
+      const source = record.match(/^SOURCE[ \t]+([^\r\n]+)/m)?.[1].trim();
+      const common = source?.startsWith(scientific + ' (') && source.endsWith(')')
+        ? source.slice(scientific.length + 2, -1) : '';
+      treeResult.names.set(id, {scientific, common: common || treeResult.names.get(id).common});
+    }
+    if (labelMode.value !== 'accession') drawTree(treeResult.tree);
+  } catch {
+    // The fallback labels stay available if NCBI metadata cannot be retrieved.
+  }
 }
 
 async function build(useExamples) {
@@ -166,6 +223,7 @@ async function build(useExamples) {
         throw Error('The example alignment is incomplete.');
       }
       showTree(records);
+      void addRecordNames(result);
     } else {
       const ids = [...new Set(accessions.value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
       if (ids.length < 3 || ids.length > 12 || ids.some(id => !idsPattern.test(id))) {
@@ -187,6 +245,7 @@ async function build(useExamples) {
       status.textContent = 'Aligning COI records and building the tree…';
       await new Promise(resolve => setTimeout(resolve, 0));
       showTree(alignRecords(ordered));
+      void addRecordNames(result);
     }
   } catch (error) {
     status.textContent = error.name === 'TimeoutError' || error instanceof TypeError
@@ -201,7 +260,9 @@ examples.addEventListener('click', () => {
   accessions.value = exampleIds.join('\n');
   build(true);
 });
-layout.addEventListener('change', () => { if (result) drawTree(result.tree); });
+for (const control of [layout, labelMode]) {
+  control.addEventListener('change', () => { if (result) drawTree(result.tree); });
+}
 document.getElementById('download-built-tree').addEventListener('click', () => {
   if (!result) return;
   const url = URL.createObjectURL(new Blob([writeNewick(result.tree) + ';\n'], {type: 'text/plain'}));
