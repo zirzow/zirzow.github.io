@@ -57,3 +57,19 @@
 @media (max-width: 600px) {
   .shell-lab-menu .wq-nav-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.shell-tool-card { padding: 0; overflow: hidden; }
+.shell-tool-card-copy { padding: clamp(1rem, 2.2vw, 1.65rem); }
+.shell-tool-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.35 / 1;
+  object-fit: cover;
+  background: #142334;
+}
+.shell-tool-card-image.is-diagram {
+  object-fit: contain;
+  padding: .6rem;
+  box-sizing: border-box;
+  background: #fff;
+}
