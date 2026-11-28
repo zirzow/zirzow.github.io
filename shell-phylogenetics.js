@@ -10,7 +10,8 @@ const exampleNames = new Map([...document.querySelectorAll('#starter-sequences +
     scientific: row.querySelector('th').textContent.trim(),
     common: row.dataset.commonName || ''
   }]));
-const exampleIds = [...exampleNames.keys()];
+const exampleIds = [...document.querySelectorAll('#starter-sequences + p + div tbody tr:not([data-extra-example]) a')]
+  .map(link => link.textContent.trim());
 const idsPattern = /^[A-Z]{1,6}_?\d{4,}(?:\.\d+)?$/;
 let result;
 
@@ -131,15 +132,15 @@ const statsSummary = document.getElementById('tree-statistics-summary');
 const bootstrapReplicates = 200;
 
 function internalSplits(tree, records) {
-  const bits = new Map(records.map(({id}, i) => [id, 1 << i]));
-  const all = (1 << records.length) - 1;
+  const bits = new Map(records.map(({id}, i) => [id, 1n << BigInt(i)]));
+  const all = (1n << BigInt(records.length)) - 1n;
   const splits = new Map();
   function visit(node) {
     if (!node.children) return bits.get(node.label);
-    const mask = node.children.reduce((combined, child) => combined | visit(child), 0);
+    const mask = node.children.reduce((combined, child) => combined | visit(child), 0n);
     const other = all ^ mask;
-    if ((mask & (mask - 1)) && (other & (other - 1))) {
-      splits.set(Math.min(mask, other), node);
+    if ((mask & (mask - 1n)) && (other & (other - 1n))) {
+      splits.set(mask < other ? mask : other, node);
     }
     return mask;
   }
@@ -198,6 +199,11 @@ function likelihoodFit(tree, records) {
             partial[i * 4 + base] *= average * (1 - decay[child]) + decay[child] * partial[offset + base];
           }
         }
+        const offset = i * 4;
+        const maximum = Math.max(partial[offset], partial[offset + 1], partial[offset + 2], partial[offset + 3]);
+        if (maximum === 0) return -Infinity;
+        total += Math.log(maximum);
+        for (let base = 0; base < 4; base++) partial[offset + base] /= maximum;
       }
       const offset = root * 4;
       total += Math.log((partial[offset] + partial[offset + 1] +
@@ -372,6 +378,7 @@ function showTree(records) {
       common: ''
     }]))
   };
+  if (records.length > 12) layout.value = 'rectangular';
   showCommonNameFields(result);
   drawTree(result.tree);
   output.hidden = false;
@@ -379,15 +386,26 @@ function showTree(records) {
   status.textContent = 'Tree ready · ' + records.length + ' accessions · ' + result.sites + ' shared COI positions.';
 }
 
-async function addRecordNames(treeResult) {
-  try {
+async function fetchRecords(ids, report, timeout) {
+  const batchSize = 50;
+  const batches = [];
+  for (let offset = 0; offset < ids.length; offset += batchSize) {
+    if (offset) await new Promise(resolve => setTimeout(resolve, 350));
     const query = new URLSearchParams({
-      id: [...treeResult.names.keys()].join(','), db: 'nuccore', report: 'genbank', retmode: 'text'
+      id: ids.slice(offset, offset + batchSize).join(','), db: 'nuccore', report, retmode: 'text'
     });
     const response = await fetch('https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?' + query,
-      {signal: AbortSignal.timeout(10000)});
-    if (!response.ok || result !== treeResult) return;
-    const records = (await response.text()).split(/^\/\/\s*$/m);
+      {signal: AbortSignal.timeout(timeout)});
+    if (!response.ok) throw Error('NCBI could not retrieve these accessions.');
+    batches.push(await response.text());
+  }
+  return batches.join('\n');
+}
+
+async function addRecordNames(treeResult) {
+  try {
+    const records = (await fetchRecords([...treeResult.names.keys()], 'genbank', 10000))
+      .split(/^\/\/\s*$/m);
     if (result !== treeResult) return;
     for (const record of records) {
       const id = record.match(/^VERSION\s+(\S+)/m)?.[1];
@@ -425,14 +443,10 @@ async function build(useExamples) {
       void addRecordNames(result);
     } else {
       const ids = [...new Set(accessions.value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
-      if (ids.length < 3 || ids.length > 12 || ids.some(id => !idsPattern.test(id))) {
-        throw Error('Enter 3–12 different GenBank nucleotide accession numbers.');
+      if (ids.length < 3 || ids.some(id => !idsPattern.test(id))) {
+        throw Error('Enter at least 3 different GenBank nucleotide accession numbers.');
       }
-      const query = new URLSearchParams({id: ids.join(','), db: 'nuccore', report: 'fasta', retmode: 'text'});
-      const response = await fetch('https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?' + query,
-        {signal: AbortSignal.timeout(20000)});
-      if (!response.ok) throw Error('NCBI could not retrieve these accessions.');
-      const records = parseFasta(await response.text());
+      const records = parseFasta(await fetchRecords(ids, 'fasta', 20000));
       const byId = new Map(records.map(record => [record.id, record]));
       const ordered = ids.map(id => byId.get(id) || (!id.includes('.') && records.find(record => record.id.startsWith(id + '.'))));
       if (ordered.some(record => !record)) throw Error('One or more accessions were not returned. Check the identifiers and version numbers.');
