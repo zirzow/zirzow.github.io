@@ -114,9 +114,9 @@
   <form class="az-card" id="accession-form">
     <p><strong>This tool accepts only mitochondrial COI fragments.</strong> You can use records from mollusks or other organisms with mitochondrial COI, such as insects, fish, and birds. Choose records that cover the same part of COI and are 200–2,000 DNA letters long. Other mitochondrial genes, nuclear genes, and whole genomes are outside this activity.</p>
     <p>GenBank is a public DNA database. An <strong>accession number</strong>, such as <code>MK308494.1</code>, is the ID of a sequence record. The page uses those IDs to look up the DNA for you. For a first try, click <strong>Load eight example accessions</strong> below.</p>
-    <label for="tree-accessions">Enter 3–12 different GenBank accession numbers</label>
-    <p id="tree-accession-help">Separate accession numbers with spaces, commas, or line breaks.</p>
-    <textarea id="tree-accessions" aria-describedby="tree-accession-help" rows="4" maxlength="500" style="display:block;width:100%;box-sizing:border-box" placeholder="MK308494.1"></textarea>
+    <label for="tree-accessions">Enter at least 3 different GenBank accession numbers</label>
+    <p id="tree-accession-help">Separate accession numbers with spaces, commas, or line breaks. Large sets may take longer to load and analyze in your browser.</p>
+    <textarea id="tree-accessions" aria-describedby="tree-accession-help" rows="4" style="display:block;width:100%;box-sizing:border-box" placeholder="MK308494.1"></textarea>
     <div class="shell-actions">
       <button class="az-button" type="submit">Build tree from my accessions</button>
       <button class="az-button secondary" type="button" id="load-coi-examples">Load eight example accessions</button>
@@ -150,13 +150,13 @@
     <p>Custom records are aligned to the first accession, using the better strand orientation and keeping only positions with an unambiguous base in every sequence. The example set uses a precomputed starter alignment. Branch lengths use the fraction of differing bases. The center or left junction is a drawing origin. Negative estimated lengths are shown as zero in the graphic. To inspect your tree in NCBI Tree Viewer, download the Newick file and use the viewer’s Upload control.</p>
   </section>
 </section>
-<script defer src="/shell-phylogenetics.js?v=5"></script>
+<script defer src="/shell-phylogenetics.js?v=6"></script>
 <section class="az-wrap" aria-labelledby="starter-sequences">
   <h2 id="starter-sequences">GenBank accessions to try</h2>
-  <p>These records contain partial mitochondrial cytochrome c oxidase subunit I (COI) sequences. The set includes five muricid gastropod records and three bivalve records. Two of the gastropod records are from separate specimens of the same identified species.</p>
+  <p>These records contain partial mitochondrial cytochrome c oxidase subunit I (COI) sequences. The eight starter accessions include five muricid gastropod records and three bivalve records. Two of the gastropod records are from separate specimens of the same identified species. The two horse conch accessions are listed below for custom trees.</p>
   <div class="shell-table-wrap">
     <table class="shell-measurements">
-      <caption>Starter COI sequence set</caption>
+      <caption>Eight starter accessions and additional COI examples</caption>
       <thead><tr><th scope="col">Species</th><th scope="col">GenBank accession</th><th scope="col">Specimen or role</th></tr></thead>
       <tbody>
         <tr><th scope="row"><i>Chicoreus brevifrons</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MK308494.1">MK308494.1</a></td><td>Muricid gastropod · voucher MNHN-IM-2013-73167</td></tr>
@@ -167,13 +167,15 @@
         <tr data-common-name="Spiny oyster"><th scope="row"><i>Spondylus ictericus</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012205.1">MH012205.1</a></td><td>Spiny oyster · bivalve comparison</td></tr>
         <tr><th scope="row"><i>Chama macerophylla</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012206.1">MH012206.1</a></td><td>Bivalve · isolate AMNH-2F</td></tr>
         <tr><th scope="row"><i>Limaria pellucida</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012207.1">MH012207.1</a></td><td>Bivalve · isolate AMNH-3F</td></tr>
+        <tr data-extra-example data-common-name="Florida horse conch"><th scope="row"><i>Triplofusus giganteus</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/KT754003.1">KT754003.1</a></td><td>Florida horse conch · 658 bp · voucher MCZ:Mala:382636</td></tr>
+        <tr data-extra-example data-common-name="Florida horse conch"><th scope="row"><i>Triplofusus giganteus</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/AF373885.1">AF373885.1</a></td><td>Florida horse conch · 591 bp · deposited as <i>Pleuroploca gigantea</i></td></tr>
       </tbody>
     </table>
   </div>
 </section>
 <section class="az-wrap" aria-labelledby="methods">
   <h2 id="methods">Methods</h2>
-  <p><strong>Sequence retrieval and alignment.</strong> The application retrieves FASTA records from NCBI for 3–12 unique GenBank nucleotide accessions. User-selected records must be labeled as mitochondrial cytochrome c oxidase subunit I (COI) and contain 200–2,000 nucleotides. The browser globally aligns each sequence to the first submitted sequence in both orientations and retains the higher-scoring alignment (match +2, mismatch −1, gap −3 per nucleotide). Insertions relative to the reference are omitted. Only reference positions with an unambiguous nucleotide (A, C, G, or T) in every sequence are retained. Analysis requires at least 200 retained positions.</p>
+  <p><strong>Sequence retrieval and alignment.</strong> The application retrieves FASTA records from NCBI for at least 3 unique GenBank nucleotide accessions. User-selected records must be labeled as mitochondrial cytochrome c oxidase subunit I (COI) and contain 200–2,000 nucleotides. The browser globally aligns each sequence to the first submitted sequence in both orientations and retains the higher-scoring alignment (match +2, mismatch −1, gap −3 per nucleotide). Insertions relative to the reference are omitted. Only reference positions with an unambiguous nucleotide (A, C, G, or T) in every sequence are retained. Analysis requires at least 200 retained positions.</p>
   <p><strong>Starter dataset.</strong> The eight example accessions use a precomputed alignment with MK308494.1 as the reference. The reference-guided procedure used global pairwise alignments in Biopython (match +2, mismatch −1, gap opening −8, gap extension −1), evaluated both orientations, and retained 657 unambiguous positions shared by all eight records. Download the <a href="/data/shell-coi-alignment.fa" download>starter alignment (FASTA)</a> or <a href="/data/shell-coi-starter.nwk" download>starter tree (Newick)</a>.</p>
   <p><strong>Tree inference and display.</strong> Pairwise distances were calculated as the fraction of retained positions at which two sequences differed (uncorrected <i>p</i>-distance). The application applies neighbor joining (Saitou and Nei, 1987) to infer an unrooted tree. Circular and rectangular layouts display the same inferred relationships. Negative branch lengths are drawn at zero in the browser plots and preserved in the Newick export.</p>
   <p id="tree-statistics-methods"><strong>Branch lengths and bootstrap support.</strong> The optional statistics display shows neighbor-joining branch lengths in differences per aligned site, with negative estimates displayed numerically and drawn at zero. Where the drawing origin splits a branch, the two displayed lengths sum to the original estimate. The tool uses 200 bootstrap replicates with a fixed random seed (1701). For each replicate it randomly draws the same number of alignment columns with replacement, then rebuilds the neighbor-joining tree. Internal branch support is the percentage of replicate trees that split the specimens into the same two groups. Terminal branches have no support percentage because each individual specimen is always present. Support is omitted when all aligned sequences are identical. Ties in neighbor joining are resolved deterministically and can affect support. <a href="https://doi.org/10.1111/j.1558-5646.1985.tb00420.x">Felsenstein (1985)</a></p>
