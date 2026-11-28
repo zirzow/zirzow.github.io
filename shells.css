@@ -60,8 +60,9 @@
 
 .shell-tool-card { padding: 0; overflow: hidden; }
 .shell-tool-card-copy { padding: clamp(1rem, 2.2vw, 1.65rem); }
-.shell-tool-card-image {
+.shell-tool-card .shell-tool-card-image {
   display: block;
+  border-radius: 0;
   width: 100%;
   aspect-ratio: 2.35 / 1;
   object-fit: cover;
