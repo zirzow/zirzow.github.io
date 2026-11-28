@@ -1,4 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Shell Analysis | Amanda Zirzow</title><meta name="description" content="Analyze a single 3D shell mesh or compare two specimens with surface alignment and landmarks."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/water-observatory.css?v=1"><link rel="stylesheet" href="/shells.css?v=phylogenetics-1"><script defer src="/site.js?v=lab-navigation-1"></script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/src/index.js"}}</script><script type="module" src="/shell-mesh-analysis.js?v=lab-navigation-1"></script></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Shell Analysis | Amanda Zirzow</title><meta name="description" content="Analyze a single 3D shell mesh or compare two specimens with surface alignment and landmarks."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/water-observatory.css?v=1"><link rel="stylesheet" href="/shells.css?v=phylogenetics-1"><script defer src="/site.js?v=lab-navigation-1"></script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/src/index.js"}}</script><script type="module" src="/shell-mesh-analysis.js?v=lab-navigation-1"></script><style>
+.morph-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(20rem, 36vw, 32rem);
+  overflow: hidden;
+  background: #0a1824;
+  color: #fff;
+}
+.morph-banner__photo, .morph-banner__rain, .morph-banner::before {
+  position: absolute;
+  inset: 0;
+}
+.morph-banner__photo { z-index: -3; width: 100%; height: 100%; object-fit: cover; }
+.morph-banner::before {
+  content: "";
+  z-index: -2;
+  background: linear-gradient(0deg, #061320 0%, #061320b8 36%, #06132026 80%);
+}
+.morph-banner__rain {
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 42%, transparent 89%);
+}
+.morph-banner__strand {
+  position: absolute;
+  top: 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font: 700 clamp(.75rem, 1.6vw, 1.15rem)/1 monospace;
+  letter-spacing: .25em;
+  color: #caffd9;
+  text-shadow: 0 0 .55rem #137d4c, 0 0 .2rem #002719;
+  opacity: .72;
+  animation: morph-dna-fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  animation-play-state: paused;
+}
+.morph-banner[data-rain-visible] .morph-banner__strand { animation-play-state: running; }
+[data-az-motion-paused] .morph-banner[data-rain-visible] .morph-banner__strand { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .morph-banner[data-rain-visible] .morph-banner__strand { animation-play-state: paused; }
+}
+@keyframes morph-dna-fall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(var(--fall-distance)); }
+}
+.morph-banner__copy { width: 100%; box-sizing: border-box; padding-block: 2rem 3rem; }
+.morph-banner__copy .az-lead { color: #e4f5ff; margin-bottom: 0; }
+.morph-banner__photo { object-position: 75% center; }
+.morph-banner__strand {
+  writing-mode: horizontal-tb;
+  white-space: pre;
+  font: 600 clamp(.57rem, 1vw, .8rem)/1.65 monospace;
+  letter-spacing: 0;
+  color: #94ffc5;
+  opacity: .65;
+}
+.morph-banner__rain { mask-image: linear-gradient(180deg, #000 35%, transparent 84%); }
+.morph-banner__copy h1 { color: #fff; }
+.morph-banner__copy a { color: #b8e8ff; }
+@media (max-width: 600px) {
+  .morph-banner__strand:nth-child(even) { display: none; }
+}
+</style></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
 <div class="water-observatory shell-lab-menu">
   <nav class="az-water-nav" aria-label="Shell Research Lab">
     <div class="wq-nav-inner">
@@ -15,10 +82,49 @@
     </div>
   </nav>
 </div>
-<section class="az-wrap">
-  <h1>Shell Morphometrics</h1>
-  <p><a href="#external-references">Model credits</a></p>
+<section class="morph-banner" aria-labelledby="morph-title">
+  <img class="morph-banner__photo" src="/images/shell-morphometrics-banner.webp" alt="" fetchpriority="high">
+  <div class="morph-banner__rain" aria-hidden="true"></div>
+  <div class="az-wrap morph-banner__copy">
+    <h1 id="morph-title">Shell Morphometrics</h1>
+    <p class="az-lead"><a href="#external-references">Model credits</a></p>
+  </div>
 </section>
+<script>
+(() => {
+  const banner = document.querySelector('.morph-banner');
+  const rain = banner.querySelector('.morph-banner__rain');
+  // Illustrative OBJ records for a triangle mesh.
+  const records = [
+    'v -0.62 0.18 0.41', 'v 0.35 -0.88 0.72', 'v 0.79 0.42 -0.10',
+    'v -0.21 0.97 0.33', 'vn 0.06 0.98 0.18', 'vn 0.28 0.13 0.95',
+    'f 1//1 2//1 3//1', 'f 1//2 3//2 4//2'
+  ];
+
+  for (let index = 0; index < 8; index++) {
+    const strand = document.createElement('span');
+    strand.className = 'morph-banner__strand';
+    strand.textContent = Array.from({length: 8 + index % 6},
+      (_, row) => records[(index * 3 + row) % records.length]).join('\n');
+    strand.style.left = (3 + index * 12.3) + '%';
+    strand.style.setProperty('--duration', (7 + index % 5) + 's');
+    strand.style.setProperty('--delay', -(1.8 + (index * 3.7) % 6) + 's');
+    rain.append(strand);
+  }
+
+  const sizeRain = () => rain.style.setProperty('--fall-distance', rain.clientHeight + 'px');
+  sizeRain();
+  new ResizeObserver(sizeRain).observe(rain);
+  new IntersectionObserver(([entry]) => {
+    banner.toggleAttribute('data-rain-visible', entry.isIntersecting && !document.hidden);
+  }).observe(banner);
+  document.addEventListener('visibilitychange', () => {
+    const bounds = banner.getBoundingClientRect();
+    banner.toggleAttribute('data-rain-visible',
+      !document.hidden && bounds.bottom > 0 && bounds.top < window.innerHeight);
+  });
+})();
+</script>
 <section class="az-wrap shell-compare" id="mesh-lab">
   <div id="sample-comparison"></div>
   <details class="az-card">
