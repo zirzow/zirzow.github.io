@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 295" role="img" aria-label="Rectangular tree with eight labeled COI accessions">
+<rect width="740" height="295" fill="white"/>
+<text x="102.53" y="35" font-family="system-ui" font-size="14" fill="#153449">Muricopsis sp. MK216536.1</text>
+<text x="93.86" y="66" font-family="system-ui" font-size="14" fill="#153449">Chicoreus brevifrons MK308494.1</text>
+<text x="93.48" y="97" font-family="system-ui" font-size="14" fill="#153449">Chicoreus brevifrons MK308447.1</text>
+<path d="M85.07 61.00L85.86 61.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M85.07 92.00L85.48 92.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M85.07 61.00L85.07 92.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M33.49 30.00L94.53 30.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M33.49 76.50L85.07 76.50" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M33.49 30.00L33.49 76.50" fill="none" stroke="#276576" stroke-width="2"/>
+<text x="98.88" y="128" font-family="system-ui" font-size="14" fill="#153449">Pygmaepterys sp. MK216521.1</text>
+<text x="103.83" y="159" font-family="system-ui" font-size="14" fill="#153449">Muricopsis sp. MK216520.1</text>
+<path d="M51.58 123.00L90.88 123.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M51.58 154.00L95.83 154.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M51.58 123.00L51.58 154.00" fill="none" stroke="#276576" stroke-width="2"/>
+<text x="279.71" y="190" font-family="system-ui" font-size="14" fill="#153449">Chama macerophylla MH012206.1</text>
+<text x="302.28" y="221" font-family="system-ui" font-size="14" fill="#153449">Limaria pellucida MH012207.1</text>
+<text x="316.00" y="252" font-family="system-ui" font-size="14" fill="#153449">Spondylus ictericus MH012205.1</text>
+<path d="M146.74 216.00L294.28 216.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M146.74 247.00L308.00 247.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M146.74 216.00L146.74 247.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M120.22 185.00L271.71 185.00" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M120.22 231.50L146.74 231.50" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M120.22 185.00L120.22 231.50" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M28.00 53.25L33.49 53.25" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M28.00 138.50L51.58 138.50" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M28.00 208.25L120.22 208.25" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M28.00 53.25L28.00 208.25" fill="none" stroke="#276576" stroke-width="2"/>
+<path d="M28.00 266.00L67.78 266.00" fill="none" stroke="#276576" stroke-width="2"/>
+<text x="28" y="286" font-family="system-ui" font-size="13" fill="#153449">0.05 differences per site</text></svg>

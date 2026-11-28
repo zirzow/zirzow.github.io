@@ -21,10 +21,37 @@
 </section>
 <section class="az-wrap" aria-labelledby="embedded-tree-title">
   <h2 id="embedded-tree-title">Explore the starter COI tree</h2>
+  <details id="shell-coi-preview" style="margin-bottom:1rem">
+    <summary>View the static tree</summary>
+    <img src="/data/shell-coi-starter.svg" width="740" height="295" style="display:block;width:100%;height:auto" alt="COI tree for five muricid gastropods and three bivalves. The two Chicoreus brevifrons specimens share a branch.">
+  </details>
+  <p id="shell-coi-status" role="status">Loading the interactive NCBI viewer…</p>
   <div id="shell-coi-tree" class="TreeViewerApp" aria-label="Interactive NCBI viewer for the starter COI tree" style="width:100%;height:clamp(430px,65vh,650px);background:#fff;color:#153449">
     <a href="?embedded=true&amp;url=https://zirzowlab.org/data/shell-coi-starter.nwk&amp;renderer=rect&amp;appname=ZirzowShellCOI" aria-hidden="true"></a>
   </div>
   <script defer src="https://www.ncbi.nlm.nih.gov/projects/treeview/js/treeviewer.js"></script>
+  <script>
+  (() => {
+    const status = document.getElementById('shell-coi-status');
+    const started = Date.now();
+    const timer = setInterval(() => {
+      let ready = false;
+      try {
+        ready = Boolean(window.TreeView?.findAppByDivId('shell-coi-tree')?.getVisibleNodes()?.length);
+      } catch {
+        // The viewer may initialize before its layout is available.
+      }
+      if (ready) {
+        clearInterval(timer);
+        status.textContent = '';
+      } else if (Date.now() - started >= 12000 && !document.getElementById('shell-coi-preview').open) {
+        document.getElementById('shell-coi-preview').open = true;
+        status.textContent = 'The NCBI viewer is taking longer than expected. The static tree is available above.';
+      }
+      if (Date.now() - started >= 60000) clearInterval(timer);
+    }, 500);
+  })();
+  </script>
   <p><a href="https://www.ncbi.nlm.nih.gov/projects/treeview/?url=https://zirzowlab.org/data/shell-coi-starter.nwk&amp;renderer=rect&amp;appname=ZirzowShellCOI" target="_blank" rel="noopener noreferrer">Open this tree at NCBI (new tab)</a> · <a href="/data/shell-coi-starter.nwk" download>Download Newick</a> · <a href="/data/shell-coi-alignment.fa" download>Download aligned FASTA</a></p>
   <details>
     <summary>How the starter tree was built</summary>
