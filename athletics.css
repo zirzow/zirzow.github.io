@@ -20,15 +20,15 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
 
 /* Three equal-height community cards with aligned actions and consistent visuals. */
 .community-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px}
-.community-grid .az-card{display:flex;flex-direction:column;min-width:0;padding:16px}
+.community-grid .az-card{display:flex;flex-direction:column;min-width:0;padding:16px;overflow:hidden}
 .community-grid .az-card>.az-kicker,.community-grid .az-card>h3,.community-grid .az-card>p:not(.az-kicker){margin-left:10px;margin-right:10px}
 .community-grid .az-card>.az-kicker{margin-top:0;margin-bottom:10px}
 .community-grid .az-card>h3{font-size:clamp(20px,2vw,25px);margin-bottom:10px}
 .community-grid .az-card>p:not(.az-kicker){font-size:15px;line-height:1.65;margin-top:0;margin-bottom:18px}
 .community-grid .az-card>.az-button{align-self:flex-start;margin: auto 10px 8px;font-size:14px;max-width:calc(100% - 20px);white-space:normal;box-sizing:border-box}
-.community-visual{margin:0 0 16px;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:var(--az-soft);min-width:0}
-.community-visual img{width:100%;height:100%;max-width:none;object-fit:contain;display:block;border-radius:0}
-.strava-visual{display:flex;flex-direction:column;background:#fff;color:#172331;padding:10px;gap:5px;box-sizing:border-box;border:1px solid #dce1e7;font:500 12px/1.25 system-ui,sans-serif}
+.community-visual{margin:-16px -16px 16px;aspect-ratio:4/3;overflow:hidden;border-radius:0;background:var(--az-soft);min-width:0}
+.community-visual img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:0}
+.strava-visual{display:flex;flex-direction:column;background:#fff;color:#172331;padding:10px;gap:5px;box-sizing:border-box;border:0;font:500 12px/1.25 system-ui,sans-serif}
 .strava-brand{display:flex;gap:5px;align-items:center;color:#c43b00;font-weight:900;letter-spacing:.06em}
 .strava-brand small{margin-left:auto;color:#475569;font-size:10px;font-weight:500;letter-spacing:0}
 .strava-ride{font-weight:750;font-size:12px}
