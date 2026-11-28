@@ -253,4 +253,4 @@ function downloadJSON(data, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export {V, load, sample, center, rmsRadius, pause, closest, shellShape, axialRange, axialWidths, shellPlot, appendMeasurementRow, downloadJSON};
+export {V, load, sample, center, rmsRadius, pause, closest, shellShape, axialRange, axialWidths, svgElement, shellPlot, appendMeasurementRow, downloadJSON};

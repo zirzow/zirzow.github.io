@@ -1,5 +1,5 @@
 import {MeshBVH} from 'three-mesh-bvh';
-import {load, sample, pause, shellShape, axialWidths, shellPlot, appendMeasurementRow, downloadJSON} from './shell-mesh-shared.js?v=dense-mesh-1';
+import {load, sample, pause, shellShape, axialWidths, svgElement, shellPlot, appendMeasurementRow, downloadJSON} from './shell-mesh-shared.js?v=specimen-thumbnails-1';
 
 const $ = id => document.getElementById(id);
 
@@ -47,11 +47,44 @@ function shapeDendrogram(features) {
   return {distances, tree: active[0]};
 }
 
-function renderCluster(result) {
+function specimenThumbnail(projection) {
+  const axial = projection.map(point => point[0]);
+  const transverse = projection.map(point => point[1]);
+  const axialMin = Math.min(...axial), axialMax = Math.max(...axial);
+  const transverseMin = Math.min(...transverse), transverseMax = Math.max(...transverse);
+  const scale = 44 / Math.max(axialMax - axialMin, transverseMax - transverseMin);
+  const centerX = (transverseMin + transverseMax) / 2;
+  const centerY = (axialMin + axialMax) / 2;
+  const back = [], front = [];
+  for (const [along, across, depth] of projection) {
+    const x = (28 + (across - centerX) * scale).toFixed(1);
+    const y = (28 - (along - centerY) * scale).toFixed(1);
+    (depth < 0 ? back : front).push('M' + x + ' ' + y + 'h.1');
+  }
+  return [back.join(''), front.join('')];
+}
+
+function appendTipThumbnail(plot, thumbnail, y, name) {
+  const group = svgElement('g', {
+    class: 'cluster-tip-thumbnail', transform: 'translate(425 ' + (y - 28) + ')'
+  });
+  group.append(svgElement('title', {}, name + ' · side projection'));
+  group.append(svgElement('rect', {width: 56, height: 56, rx: 7, fill: '#142334'}));
+  for (const [index, d] of thumbnail.entries()) {
+    group.append(svgElement('path', {
+      d, fill: 'none', stroke: index ? '#a4e8f7' : '#56879e', 'stroke-width': .85, 'stroke-linecap': 'round'
+    }));
+  }
+  plot.append(group);
+}
+
+function renderCluster(result, thumbnails) {
   const {specimens, distances, tree} = result;
-  const baseline = 28 + specimens.length * 31;
+  const rowHeight = 69;
+  const baseline = 15 + specimens.length * rowHeight;
   const chart = shellPlot($('clusterPlot'), baseline + 60, 'Shell shape similarity dendrogram',
-    'Branches connect shells at average-linkage merge distances. The tables list exact pairwise distances and specimen measurements.');
+    'Branches connect shells at average-linkage merge distances. Each tip displays a side projection of the scan. The tables list exact distances and measurements.');
+  const plot = $('clusterPlot').querySelector('svg');
   const maximum = tree.distance || 1;
   const x = distance => 413 - 365 * distance / maximum;
   const names = specimens.map(specimen => specimen.id);
@@ -65,10 +98,11 @@ function renderCluster(result) {
     const position = x(node.distance);
     if (!node.children) {
       const index = node.leaves[0];
-      const y = 29 + tree.leaves.indexOf(index) * 31;
+      const y = 49 + tree.leaves.indexOf(index) * rowHeight;
       const {id, name} = specimens[index];
       const label = name.length > 32 ? name.slice(0, 29) + '…' : name;
-      chart.text(426, y + 5, id + ' · ' + label);
+      appendTipThumbnail(plot, thumbnails[index], y, name);
+      chart.text(491, y + 5, id + ' · ' + label);
       return {position, y};
     }
     const [a, b] = node.children.map(branch);
@@ -169,6 +203,7 @@ clusterRun.addEventListener('click', async () => {
   updateControls();
   try {
     const specimens = [];
+    const thumbnails = [];
     const skippedFiles = [];
     for (const [index, {file, name}] of files.entries()) {
       const filename = file.name;
@@ -180,6 +215,7 @@ clusterRun.addEventListener('click', async () => {
         const shape = shellShape(sample(geometry, 5000), new MeshBVH(geometry), true);
         if (!(shape.axialSpan > 0)) throw Error('Mesh has no measurable axial span.');
         const widest = Math.max(...axialWidths(shape.projection).map(section => section.width ?? 0));
+        thumbnails.push(specimenThumbnail(shape.projection));
         specimens.push({id: 'S' + (index + 1), filename, name, features: [
           shape.transverseRms / shape.axialSpan, shape.planeDepth / shape.axialSpan,
           widest / shape.axialSpan, shape.reflectionError
@@ -201,7 +237,7 @@ clusterRun.addEventListener('click', async () => {
       specimens, skippedFiles,
       ...shapeDendrogram(specimens.map(specimen => specimen.features))
     };
-    renderCluster(clusterReport);
+    renderCluster(clusterReport, thumbnails);
     $('clusterResult').hidden = false;
     $('clusterHeading').focus();
     clusterStatus.textContent = 'Similarity tree complete · ' + specimens.length + ' of ' + files.length + ' files used.';
