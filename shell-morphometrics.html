@@ -104,11 +104,11 @@
   for (let index = 0; index < 8; index++) {
     const strand = document.createElement('span');
     strand.className = 'morph-banner__strand';
-    strand.textContent = Array.from({length: 8 + index % 6},
+    strand.textContent = Array.from({length: 40 + index % 9},
       (_, row) => records[(index * 3 + row) % records.length]).join('\n');
     strand.style.left = (3 + index * 12.3) + '%';
-    strand.style.setProperty('--duration', (7 + index % 5) + 's');
-    strand.style.setProperty('--delay', -(1.8 + (index * 3.7) % 6) + 's');
+    strand.style.setProperty('--duration', (19 + index % 5 * 2) + 's');
+    strand.style.setProperty('--delay', -(5 + (index * 4.1) % 15) + 's');
     rain.append(strand);
   }
 
