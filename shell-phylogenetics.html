@@ -1,4 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shell Phylogenetics | Amanda Zirzow</title><meta name="description" content="GenBank sequence examples and NCBI Tree Viewer for shell phylogenetics."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/water-observatory.css?v=1"><link rel="stylesheet" href="/shells.css?v=phylogenetics-1"><script defer src="/site.js?v=lab-navigation-1"></script></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shell Phylogenetics | Amanda Zirzow</title><meta name="description" content="GenBank sequence examples and NCBI Tree Viewer for shell phylogenetics."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/water-observatory.css?v=1"><link rel="stylesheet" href="/shells.css?v=phylogenetics-1"><script defer src="/site.js?v=lab-navigation-1"></script><style>
+.phylo-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(20rem, 36vw, 32rem);
+  overflow: hidden;
+  background: #0a1824;
+  color: #fff;
+}
+.phylo-banner__photo, .phylo-banner__rain, .phylo-banner::before {
+  position: absolute;
+  inset: 0;
+}
+.phylo-banner__photo { z-index: -3; width: 100%; height: 100%; object-fit: cover; }
+.phylo-banner::before {
+  content: "";
+  z-index: -2;
+  background: linear-gradient(0deg, #061320 0%, #061320b8 36%, #06132026 80%);
+}
+.phylo-banner__rain {
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 42%, transparent 89%);
+}
+.phylo-banner__strand {
+  position: absolute;
+  top: 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font: 700 clamp(.75rem, 1.6vw, 1.15rem)/1 monospace;
+  letter-spacing: .25em;
+  color: #caffd9;
+  text-shadow: 0 0 .55rem #137d4c, 0 0 .2rem #002719;
+  opacity: .72;
+  animation: phylo-dna-fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  animation-play-state: paused;
+}
+.phylo-banner[data-rain-visible] .phylo-banner__strand { animation-play-state: running; }
+[data-az-motion-paused] .phylo-banner[data-rain-visible] .phylo-banner__strand { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .phylo-banner[data-rain-visible] .phylo-banner__strand { animation-play-state: paused; }
+}
+@keyframes phylo-dna-fall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(var(--fall-distance)); }
+}
+.phylo-banner__copy { width: 100%; box-sizing: border-box; padding-block: 2rem 3rem; }
+.phylo-banner__copy .az-lead { color: #e4f5ff; margin-bottom: 0; }
+</style></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
 <div class="water-observatory shell-lab-menu">
   <nav class="az-water-nav" aria-label="Shell Research Lab">
     <div class="wq-nav-inner">
@@ -15,10 +67,46 @@
     </div>
   </nav>
 </div>
-<section class="az-wrap">
-  <h1>Phylogenetics</h1>
-  <p class="az-lead">Explore an example DNA tree from eight marine mollusk specimens.</p>
+<section class="phylo-banner" aria-labelledby="phylo-title">
+  <img class="phylo-banner__photo" src="/images/shell-phylogenetics-banner.webp"
+    srcset="/images/shell-phylogenetics-banner-small.webp 760w, /images/shell-phylogenetics-banner.webp 1680w"
+    sizes="100vw" alt="" fetchpriority="high">
+  <div class="phylo-banner__rain" aria-hidden="true"></div>
+  <div class="az-wrap phylo-banner__copy">
+    <h1 id="phylo-title">Shell Phylogenetics</h1>
+    <p class="az-lead">Explore an example DNA tree from eight marine mollusk specimens.</p>
+  </div>
 </section>
+<script>
+(() => {
+  const banner = document.querySelector('.phylo-banner');
+  const rain = banner.querySelector('.phylo-banner__rain');
+  const bases = 'ATCG';
+
+  for (let index = 0; index < 16; index++) {
+    const strand = document.createElement('span');
+    strand.className = 'phylo-banner__strand';
+    strand.textContent = Array.from({length: 8 + index % 6},
+      () => bases[Math.floor(Math.random() * bases.length)]).join('');
+    strand.style.left = (3 + index * 6.2) + '%';
+    strand.style.setProperty('--duration', (7 + index % 5) + 's');
+    strand.style.setProperty('--delay', -(1.8 + (index * 3.7) % 6) + 's');
+    rain.append(strand);
+  }
+
+  const sizeRain = () => rain.style.setProperty('--fall-distance', rain.clientHeight + 'px');
+  sizeRain();
+  new ResizeObserver(sizeRain).observe(rain);
+  new IntersectionObserver(([entry]) => {
+    banner.toggleAttribute('data-rain-visible', entry.isIntersecting && !document.hidden);
+  }).observe(banner);
+  document.addEventListener('visibilitychange', () => {
+    const bounds = banner.getBoundingClientRect();
+    banner.toggleAttribute('data-rain-visible',
+      !document.hidden && bounds.bottom > 0 && bounds.top < window.innerHeight);
+  });
+})();
+</script>
 <section class="az-wrap" aria-labelledby="tree-start">
   <h2 id="tree-start">Choose your COI accessions</h2>
   <form class="az-card" id="accession-form">
