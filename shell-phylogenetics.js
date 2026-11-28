@@ -90,19 +90,28 @@ function writeNewick(node) {
   return name + ':' + node.length.toFixed(8);
 }
 
+const commonNameFields = document.getElementById('tree-common-name-fields');
+const customCommonNames = new Map();
+
 function tipLabels() {
   const names = new Map([...result.names].map(([id, {scientific, common}]) => {
+    common = customCommonNames.get(id) || common;
     let name = id;
+    let taxon = '';
     if (labelMode.value === 'scientific') name = scientific || id;
     if (labelMode.value === 'common') name = common || scientific || id;
     if (labelMode.value === 'both') name = common && scientific
       ? scientific + ' (' + common + ')' : scientific || common || id;
-    return [id, name];
+    if (scientific && (labelMode.value === 'scientific' || labelMode.value === 'both' ||
+        (labelMode.value === 'common' && !common))) {
+      taxon = scientific.match(/^[A-Z][a-z-]+(?:\s+(?!(?:sp|spp|cf|aff|nr)\.?(?:\s|$))[a-z][a-z-]*)?/)?.[0] || '';
+    }
+    return [id, {name, taxon}];
   }));
   const counts = new Map();
-  for (const name of names.values()) counts.set(name, (counts.get(name) || 0) + 1);
-  for (const [id, name] of names) {
-    if (counts.get(name) > 1) names.set(id, name + ' · ' + id);
+  for (const {name} of names.values()) counts.set(name, (counts.get(name) || 0) + 1);
+  for (const [id, label] of names) {
+    if (counts.get(label.name) > 1) label.name += ' · ' + id;
   }
   return names;
 }
@@ -125,7 +134,7 @@ function drawTree(root) {
   };
   assign(root);
   const height = circular ? 490 : Math.max(160, 60 + 32 * count);
-  const labelWidth = Math.max(110, ...[...labels.values()].map(name => name.length * 8)) + 16;
+  const labelWidth = Math.max(110, ...[...labels.values()].map(({name}) => name.length * 8)) + 16;
   const width = circular ? Math.max(740, 360 + 2 * labelWidth) : Math.max(740, 550 + labelWidth);
   svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
   const svgNode = (tag, attrs) => {
@@ -159,12 +168,48 @@ function drawTree(root) {
       const tip = point(node.index, radius);
       svgNode('circle', {cx: tip[0], cy: tip[1], r: 3, fill: '#276576'});
       const label = point(node.index, radius + (circular ? 12 : 9));
-      svgNode('text', {x: label[0], y: label[1] + 4, fill: '#153449', 'font-size': 14,
+      const text = svgNode('text', {x: label[0], y: label[1] + 4, fill: '#153449', 'font-size': 14,
         'font-family': 'system-ui', 'text-anchor': circular && Math.cos(angle(node.index)) < -.01 ? 'end' : 'start'
-      }).textContent = labels.get(node.label) || node.label;
+      });
+      const {name, taxon} = labels.get(node.label);
+      if (taxon) {
+        const scientific = document.createElementNS(text.namespaceURI, 'tspan');
+        scientific.setAttribute('font-style', 'italic');
+        scientific.textContent = taxon;
+        text.append(scientific, name.slice(taxon.length));
+      } else {
+        text.textContent = name;
+      }
     }
   };
   walk(root);
+}
+
+function showCommonNameFields(treeResult) {
+  if (!commonNameFields) return;
+  commonNameFields.replaceChildren();
+  for (const [id, {scientific}] of treeResult.names) {
+    const row = document.createElement('label');
+    row.style.display = 'block';
+    row.textContent = scientific ? scientific + ' · ' + id : id;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 64;
+    input.value = customCommonNames.get(id) || '';
+    input.placeholder = 'Custom common name';
+    row.append(' ', input);
+    commonNameFields.append(row);
+    input.addEventListener('input', () => {
+      const value = input.value.trim();
+      if (value) {
+        customCommonNames.set(id, value);
+        if (!['common', 'both'].includes(labelMode.value)) labelMode.value = 'both';
+      } else {
+        customCommonNames.delete(id);
+      }
+      drawTree(treeResult.tree);
+    });
+  }
 }
 
 function showTree(records) {
@@ -176,6 +221,7 @@ function showTree(records) {
       common: ''
     }]))
   };
+  showCommonNameFields(result);
   drawTree(result.tree);
   output.hidden = false;
   status.textContent = 'Tree ready · ' + records.length + ' accessions · ' + result.sites + ' shared COI positions.';
@@ -200,6 +246,7 @@ async function addRecordNames(treeResult) {
         ? source.slice(scientific.length + 2, -1) : '';
       treeResult.names.set(id, {scientific, common: common || treeResult.names.get(id).common});
     }
+    if (!commonNameFields?.contains(document.activeElement)) showCommonNameFields(treeResult);
     if (labelMode.value !== 'accession') drawTree(treeResult.tree);
   } catch {
     // The fallback labels stay available if NCBI metadata cannot be retrieved.
