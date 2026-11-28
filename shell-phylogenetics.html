@@ -128,13 +128,21 @@
     <div class="shell-actions">
       <label for="tree-layout">Layout</label>
       <select id="tree-layout"><option value="circular">Circular</option><option value="rectangular">Rectangular</option></select>
+      <label for="tree-label-mode">Tip labels</label>
+      <select id="tree-label-mode">
+        <option value="accession">Accession numbers</option>
+        <option value="scientific">Scientific names</option>
+        <option value="common">Common names</option>
+        <option value="both">Scientific and common names</option>
+      </select>
       <button type="button" class="az-button secondary" id="download-built-tree">Download this tree (Newick)</button>
     </div>
-    <div class="shell-plot"><svg id="built-tree-graphic" role="img" aria-label="COI tree with accession labels"></svg></div>
+    <div class="shell-plot"><svg id="built-tree-graphic" role="img" aria-label="COI tree with selectable tip labels"></svg></div>
+    <p>When a common name is unavailable, the tree shows the scientific name or accession number. Newick exports use accession numbers.</p>
     <p>Custom records are aligned to the first accession, using the better strand orientation and keeping only positions with an unambiguous base in every sequence. The example set uses the published starter alignment below. Branch lengths use the fraction of differing bases. The center or left junction is a drawing origin. Negative estimated lengths are shown as zero in the graphic. To inspect your tree in NCBI Tree Viewer, download the Newick file and use the viewer’s Upload control.</p>
   </section>
 </section>
-<script defer src="/shell-phylogenetics.js?v=1"></script>
+<script defer src="/shell-phylogenetics.js?v=2"></script>
 <section class="az-wrap" aria-labelledby="embedded-tree-title">
   <h2 id="embedded-tree-title">Explore the starter COI tree</h2>
   <details id="shell-coi-preview" style="margin-bottom:1rem">
@@ -184,7 +192,7 @@
         <tr><th scope="row"><i>Muricopsis</i> sp.</th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MK216520.1">MK216520.1</a></td><td>Muricid gastropod · voucher MNHN-IM-2013-72549</td></tr>
         <tr><th scope="row"><i>Muricopsis</i> sp.</th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MK216536.1">MK216536.1</a></td><td>Muricid gastropod · voucher MNHN-IM-2013-72648</td></tr>
         <tr><th scope="row"><i>Pygmaepterys</i> sp.</th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MK216521.1">MK216521.1</a></td><td>Muricid gastropod · voucher MNHN-IM-2013-72239</td></tr>
-        <tr><th scope="row"><i>Spondylus ictericus</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012205.1">MH012205.1</a></td><td>Spiny oyster · bivalve comparison</td></tr>
+        <tr data-common-name="Spiny oyster"><th scope="row"><i>Spondylus ictericus</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012205.1">MH012205.1</a></td><td>Spiny oyster · bivalve comparison</td></tr>
         <tr><th scope="row"><i>Chama macerophylla</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012206.1">MH012206.1</a></td><td>Bivalve · isolate AMNH-2F</td></tr>
         <tr><th scope="row"><i>Limaria pellucida</i></th><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/MH012207.1">MH012207.1</a></td><td>Bivalve · isolate AMNH-3F</td></tr>
       </tbody>
