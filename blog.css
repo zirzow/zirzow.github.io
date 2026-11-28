@@ -20,16 +20,16 @@
 .az-footer-contact .journal-signup input:not([type=checkbox]),.az-footer-contact .journal-signup textarea{font:400 13px/1.4 system-ui,sans-serif;min-height:38px;padding:8px 10px;border:0;border-radius:6px;background:var(--az-soft);color:var(--az-ink);box-sizing:border-box}
 .az-footer-contact .journal-signup input::placeholder{color:var(--az-muted);opacity:1}
 .az-footer-contact .journal-signup form>button{grid-column:2;grid-row:1;min-height:38px;height:38px;font-size:12px;white-space:nowrap;padding:8px 13px;margin:0;border:0;border-radius:6px}
-.az-footer-contact .journal-signup form>details{grid-column:1/-1;grid-row:3;border:0;padding:0;margin:0}
+.az-footer-contact .journal-signup form>details{grid-column:1/-1;order:1;border:0;padding:0;margin:0}
 .az-footer-contact .journal-signup summary{font-size:12px;font-weight:600;min-height:0;padding:5px 0;color:var(--az-accent)}
-.az-footer-contact .journal-signup form>.check{grid-column:1/-1;grid-row:2;font-size:11.5px;line-height:1.4;gap:7px;margin:4px 0;color:var(--az-muted)}
-.az-footer-contact .journal-signup input[type=checkbox]{width:16px;height:16px;accent-color:var(--az-accent);margin:1px 0 0}
+.az-footer-contact .journal-signup form>.check{grid-column:1/-1;font-size:11.5px;line-height:1.4;gap:7px;margin:4px 0;color:var(--az-muted)}
+.az-footer-contact .journal-signup input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;accent-color:var(--az-accent);margin:1px 0 0}
 .az-footer-contact .journal-signup .optional-grid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
 .az-footer-contact .journal-signup .optional-grid label,.az-footer-contact .journal-signup details p,.az-footer-contact .journal-signup fieldset{font-size:12px}
 .az-footer-contact .journal-signup details .check{font-size:12px;margin:5px 0}
-.az-footer-contact .journal-signup .notice{grid-column:1/-1;font-size:11px;line-height:1.4;margin:0;color:var(--az-muted)}
+.az-footer-contact .journal-signup .notice{grid-column:1/-1;order:2;font-size:11px;line-height:1.4;margin:0;color:var(--az-muted)}
 .az-footer-contact .journal-signup [data-newsletter-status]{display:none}
 .az-footer-contact .journal-signup form:has(button:disabled) [data-newsletter-status]{display:block}
 .az-footer-contact .journal-signup .trap{position:absolute;left:-10000px}
 @media(max-width:680px){.az-footer-compact .az-wrap.az-footer-inner{grid-template-columns:1fr;gap:22px;padding:22px 18px}.az-footer-contact .journal-signup .optional-grid{grid-template-columns:1fr}}
-@media(max-width:340px){.az-footer-contact .journal-signup form{grid-template-columns:1fr}.az-footer-contact .journal-signup form>button{grid-column:1;grid-row:2;width:100%}.az-footer-contact .journal-signup form>.check{grid-row:3}.az-footer-contact .journal-signup form>details{grid-row:4}}
+@media(max-width:340px){.az-footer-contact .journal-signup form{grid-template-columns:1fr}.az-footer-contact .journal-signup form>button{grid-column:1;grid-row:2;width:100%}}
