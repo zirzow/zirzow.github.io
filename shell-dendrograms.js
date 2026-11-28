@@ -4,14 +4,17 @@ import {load, sample, pause, shellShape, axialWidths, shellPlot, appendMeasureme
 const $ = id => document.getElementById(id);
 
 const clusterFiles = $('clusterFiles');
+const clusterSingleFile = $('clusterSingleFile');
+const queue = [];
 const clusterRun = $('clusterRun');
 const clusterStatus = $('clusterStatus');
 let clusterReport = null;
 let busy = false;
 
 function updateControls() {
-  clusterFiles.disabled = busy;
-  clusterRun.disabled = busy || clusterFiles.files.length < 2 || clusterFiles.files.length > 8;
+  clusterFiles.disabled = clusterSingleFile.disabled = busy || queue.length === 8;
+  $('clusterQueue').disabled = busy;
+  clusterRun.disabled = busy || queue.length < 2;
 }
 
 function shapeDendrogram(features) {
@@ -63,8 +66,8 @@ function renderCluster(result) {
     if (!node.children) {
       const index = node.leaves[0];
       const y = 29 + tree.leaves.indexOf(index) * 31;
-      const {id, filename} = specimens[index];
-      const label = filename.length > 32 ? filename.slice(0, 29) + '…' : filename;
+      const {id, name} = specimens[index];
+      const label = name.length > 32 ? name.slice(0, 29) + '…' : name;
       chart.text(426, y + 5, id + ' · ' + label);
       return {position, y};
     }
@@ -91,34 +94,85 @@ function renderCluster(result) {
   featuresBody.replaceChildren();
   for (const [index, specimen] of specimens.entries()) {
     appendMeasurementRow(distanceBody, specimen.id, distances[index].map(value => value.toPrecision(4)));
-    appendMeasurementRow(featuresBody, specimen.id + ' · ' + specimen.filename,
+    appendMeasurementRow(featuresBody, specimen.id + ' · ' + specimen.name,
       specimen.features.map(value => value.toPrecision(5)));
   }
 }
 
-clusterFiles.addEventListener('change', () => {
+function clearClusterResult() {
   clusterReport = null;
   $('clusterFileIssues').replaceChildren();
   $('clusterResult').hidden = true;
-  const count = clusterFiles.files.length;
-  clusterStatus.textContent = count > 8 ? 'Select up to eight files.' : count ? count + ' files selected.' : '';
+}
+
+function renderQueue() {
+  const list = $('clusterQueueList');
+  list.replaceChildren();
+  for (const [index, entry] of queue.entries()) {
+    const row = document.createElement('li');
+    const controls = document.createElement('div');
+    controls.className = 'shell-actions';
+    const label = document.createElement('label');
+    label.textContent = 'Model name for ' + entry.file.name + ' ';
+    const name = document.createElement('input');
+    name.type = 'text';
+    name.maxLength = 100;
+    name.value = entry.name;
+    name.placeholder = 'Optional';
+    name.addEventListener('input', () => {
+      entry.name = name.value;
+      clearClusterResult();
+      clusterStatus.textContent = queue.length + ' scans selected.';
+    });
+    label.append(name);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'az-button secondary';
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', 'Remove ' + entry.file.name + ' from position ' + (index + 1));
+    remove.addEventListener('click', () => {
+      queue.splice(index, 1);
+      clearClusterResult();
+      renderQueue();
+      (list.children[index]?.querySelector('button') ||
+        list.lastElementChild?.querySelector('button') || clusterSingleFile).focus();
+    });
+    controls.append(label, remove);
+    row.append(controls);
+    list.append(row);
+  }
+  $('clusterQueue').hidden = !queue.length;
+  clusterStatus.textContent = queue.length ? queue.length + ' scans selected.' : '';
   updateControls();
-});
+}
+
+for (const picker of [clusterFiles, clusterSingleFile]) {
+  picker.addEventListener('change', () => {
+    const additions = [...picker.files];
+    picker.value = '';
+    if (!additions.length) return;
+    if (queue.length + additions.length > 8) {
+      clusterStatus.textContent = 'The list holds up to eight scans. Select fewer files or remove a scan first.';
+      return;
+    }
+    queue.push(...additions.map(file => ({file, name: ''})));
+    clearClusterResult();
+    renderQueue();
+  });
+}
 
 clusterRun.addEventListener('click', async () => {
-  const files = [...clusterFiles.files];
-  if (busy || files.length < 2 || files.length > 8) return;
-  clusterReport = null;
-  $('clusterFileIssues').replaceChildren();
-  $('clusterResult').hidden = true;
+  if (busy || queue.length < 2) return;
+  const files = queue.map(({file, name}) => ({file, name: name.trim() || file.name}));
+  clearClusterResult();
   busy = true;
   updateControls();
   try {
     const specimens = [];
     const skippedFiles = [];
-    for (const [index, file] of files.entries()) {
+    for (const [index, {file, name}] of files.entries()) {
       const filename = file.name;
-      clusterStatus.textContent = 'Measuring ' + (index + 1) + ' of ' + files.length + ' · ' + filename;
+      clusterStatus.textContent = 'Measuring ' + (index + 1) + ' of ' + files.length + ' · ' + name;
       await pause();
       let geometry;
       try {
@@ -126,12 +180,12 @@ clusterRun.addEventListener('click', async () => {
         const shape = shellShape(sample(geometry, 5000), new MeshBVH(geometry), true);
         if (!(shape.axialSpan > 0)) throw Error('Mesh has no measurable axial span.');
         const widest = Math.max(...axialWidths(shape.projection).map(section => section.width ?? 0));
-        specimens.push({id: 'S' + (index + 1), filename, features: [
+        specimens.push({id: 'S' + (index + 1), filename, name, features: [
           shape.transverseRms / shape.axialSpan, shape.planeDepth / shape.axialSpan,
           widest / shape.axialSpan, shape.reflectionError
         ]});
       } catch (error) {
-        skippedFiles.push({filename, reason: error.message});
+        skippedFiles.push({filename, name, reason: error.message});
         const issue = document.createElement('li');
         issue.textContent = filename + ' · ' + error.message;
         $('clusterFileIssues').append(issue);
