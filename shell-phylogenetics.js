@@ -150,7 +150,7 @@ function internalSplits(tree, records) {
 async function bootstrapSupport(tree, records) {
   const original = internalSplits(tree, records);
   const counts = new Map([...original.keys()].map(split => [split, 0]));
-  if (!counts.size) return new Map();
+  if (!counts.size || records.every(record => record.seq === records[0].seq)) return new Map();
   const sites = records[0].seq.length;
   const weights = new Uint16Array(sites);
   let seed = 1701;
@@ -241,7 +241,9 @@ async function updateTreeStatistics() {
     const {support, fit: [scale, logL]} = current.statistics;
     statsSummary.textContent = (support.size
       ? 'Bootstrap support uses ' + bootstrapReplicates + ' resampled alignments. '
-      : 'This tree has no internal split with at least two specimens on each side. ') +
+      : current.records.every(record => record.seq === current.records[0].seq)
+        ? 'The aligned sequences are identical, so bootstrap support is omitted. '
+        : 'This tree has no internal split with at least two specimens on each side. ') +
       (Number.isFinite(logL)
         ? 'JC69 log likelihood with a fitted branch-length scale = ' + logL.toFixed(2) +
           ' (scale ' + scale.toFixed(3) + ', fixed neighbor-joining topology).'
