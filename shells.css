@@ -52,3 +52,8 @@
 .shell-scientific-figure figcaption { margin-top: .5rem; font-size: .92rem; }
 .shell-plot { overflow-x: auto; }
 .shell-plot svg { display: block; width: 100%; min-width: 32rem; background: #fff; border-radius: .5rem; }
+
+.shell-lab-menu { padding-block: 1rem; }
+.shell-lab-nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.shell-lab-nav a { padding: .35rem .15rem; }
+.shell-lab-nav [aria-current="page"] { font-weight: 700; text-decoration-thickness: .16em; }
