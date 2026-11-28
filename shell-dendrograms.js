@@ -78,6 +78,26 @@ function appendTipThumbnail(plot, thumbnail, y, name) {
   plot.append(group);
 }
 
+function assessShellShape({type, reflectionError, elongation}) {
+  if (type === 'bivalve' || type === 'gastropod') return type + '-like';
+  if ((reflectionError > .045 && reflectionError < .10) ||
+      (elongation >= 1.25 && elongation < 1.45)) return 'intermediate';
+  return 'neither profile matched';
+}
+
+function renderShapeAssessment(specimens) {
+  const body = $('clusterAssessmentRows');
+  body.replaceChildren();
+  for (const {id, name, assessment} of specimens) {
+    appendMeasurementRow(body, id + ' · ' + name, [
+      assessment.estimate,
+      assessment.mirrorMismatch.toPrecision(4),
+      assessment.elongation.toPrecision(4)
+    ]);
+  }
+  $('clusterAssessment').hidden = !specimens.length;
+}
+
 function renderCluster(result, thumbnails) {
   const {specimens, distances, tree} = result;
   const rowHeight = 69;
@@ -136,6 +156,7 @@ function renderCluster(result, thumbnails) {
 function clearClusterResult() {
   clusterReport = null;
   $('clusterFileIssues').replaceChildren();
+  $('clusterAssessment').hidden = true;
   $('clusterResult').hidden = true;
 }
 
@@ -207,7 +228,7 @@ clusterRun.addEventListener('click', async () => {
     const skippedFiles = [];
     for (const [index, {file, name}] of files.entries()) {
       const filename = file.name;
-      clusterStatus.textContent = 'Measuring ' + (index + 1) + ' of ' + files.length + ' · ' + name;
+      clusterStatus.textContent = 'Assessing ' + (index + 1) + ' of ' + files.length + ' · ' + name;
       await pause();
       let geometry;
       try {
@@ -216,7 +237,10 @@ clusterRun.addEventListener('click', async () => {
         if (!(shape.axialSpan > 0)) throw Error('Mesh has no measurable axial span.');
         const widest = Math.max(...axialWidths(shape.projection).map(section => section.width ?? 0));
         thumbnails.push(specimenThumbnail(shape.projection));
-        specimens.push({id: 'S' + (index + 1), filename, name, features: [
+        const assessment = {
+          estimate: assessShellShape(shape), mirrorMismatch: shape.reflectionError, elongation: shape.elongation
+        };
+        specimens.push({id: 'S' + (index + 1), filename, name, assessment, features: [
           shape.transverseRms / shape.axialSpan, shape.planeDepth / shape.axialSpan,
           widest / shape.axialSpan, shape.reflectionError
         ]});
@@ -229,7 +253,11 @@ clusterRun.addEventListener('click', async () => {
         geometry?.dispose();
       }
     }
+    renderShapeAssessment(specimens);
+    if (specimens.length) $('clusterAssessmentHeading').focus();
     if (specimens.length < 2) throw Error('At least two readable meshes are needed.');
+    clusterStatus.textContent = 'Building the similarity tree…';
+    await pause();
     clusterReport = {
       method: 'Average-linkage hierarchical clustering with Euclidean feature distances',
       featureOrder: ['transverseRmsToAxialSpan', 'mirrorPlaneDepthToAxialSpan',
@@ -239,7 +267,6 @@ clusterRun.addEventListener('click', async () => {
     };
     renderCluster(clusterReport, thumbnails);
     $('clusterResult').hidden = false;
-    $('clusterHeading').focus();
     clusterStatus.textContent = 'Similarity tree complete · ' + specimens.length + ' of ' + files.length + ' files used.';
   } catch (error) {
     clusterStatus.textContent = 'Could not build the tree. ' + error.message;
