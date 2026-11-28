@@ -1,0 +1,46 @@
+{
+  "enabled": false,
+  "shopUrl": "https://gift.zirzowlab.org/",
+  "highlights": [
+    {
+      "start": "01-01",
+      "end": "01-07",
+      "icon": "✨",
+      "label": "New year",
+      "title": "Start the year with curiosity",
+      "description": "Make time for a new trail, a creative project, or a closer look at the world around you."
+    },
+    {
+      "start": "04-18",
+      "end": "04-25",
+      "icon": "🌎",
+      "label": "Earth Day",
+      "title": "Look closer at the place you call home",
+      "description": "Notice the wildlife, waterways, and small details that make your own patch of Earth worth exploring."
+    },
+    {
+      "start": "06-04",
+      "end": "06-11",
+      "icon": "🐚",
+      "label": "World Oceans Day",
+      "title": "Take a closer look at the coast",
+      "description": "From the shape of a shell to the health of our waters, there’s plenty to discover at the shoreline."
+    },
+    {
+      "start": "10-23",
+      "end": "10-31",
+      "icon": "🌙",
+      "label": "Autumn field notes",
+      "title": "See what comes out after dark",
+      "description": "Shorter days bring a different cast of creatures and new colors to the places we know."
+    },
+    {
+      "start": "12-01",
+      "end": "12-31",
+      "icon": "❄️",
+      "label": "Winter holidays",
+      "title": "Share a little wonder",
+      "description": "Celebrate the season with the people who make you curious, creative, and glad to get outside."
+    }
+  ]
+}
