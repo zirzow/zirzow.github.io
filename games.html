@@ -77,6 +77,61 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 @media (max-width: 700px) {
   .gg-ship-overlay { inset-block-start: .8rem; z-index: 0; opacity: .8; scale: .75; transform-origin: top left; }
 }
+.gg-ship-overlay { height: 5.8rem; overflow: hidden; }
+.gg-ship-flight {
+  position: absolute;
+  inset: 2.4rem 0 0;
+  animation: ggShipFly 7s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.gg-alien-lane {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.6rem;
+}
+.gg-alien-pack {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  display: flex;
+  gap: .8rem;
+  animation: ggAliensScroll 8s linear infinite;
+  animation-delay: -4s;
+  animation-play-state: paused;
+}
+.gg-alien-pack + .gg-alien-pack { animation-delay: 0s; }
+.gg-alien {
+  position: relative;
+  width: 1.5rem;
+  height: 1.1rem;
+  background: #bfff77;
+  clip-path: polygon(12% 0, 25% 0, 25% 22%, 75% 22%, 75% 0, 88% 0, 88% 36%, 100% 36%, 100% 100%, 76% 100%, 76% 78%, 24% 78%, 24% 100%, 0 100%, 0 36%, 12% 36%);
+}
+.gg-alien:nth-child(even) { background: #c7a0ff; }
+.gg-alien::before, .gg-alien::after {
+  content: "";
+  position: absolute;
+  top: 44%;
+  left: 23%;
+  width: 15%;
+  height: 20%;
+  background: #081827;
+}
+.gg-alien::after { left: 62%; }
+.gg-ship-overlay[data-visible] :is(.gg-ship-flight, .gg-alien-pack) { animation-play-state: running; }
+@keyframes ggShipFly {
+  0% { transform: translate(0, .25rem); }
+  45% { transform: translate(20%, -.65rem); }
+  100% { transform: translate(42%, .12rem); }
+}
+@keyframes ggAliensScroll {
+  from { left: 100%; transform: translateX(0); }
+  to { left: 0; transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-alien-pack { left: 38%; }
+  .gg-alien-pack + .gg-alien-pack { display: none; }
+}
 @keyframes ggIntroReveal {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
@@ -95,8 +150,14 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
     <img class="gg-intro-image" src="/images/games/learning-arcade-transmitted.webp" alt="" width="1600" height="535" fetchpriority="high" decoding="async">
   </picture>
   <div class="gg-ship-overlay" aria-hidden="true">
-    <span class="gg-ship-sprite"></span>
-    <span class="gg-ship-bolt"></span><span class="gg-ship-bolt"></span>
+    <div class="gg-alien-lane">
+      <div class="gg-alien-pack"><span class="gg-alien"></span><span class="gg-alien"></span><span class="gg-alien"></span></div>
+      <div class="gg-alien-pack"><span class="gg-alien"></span><span class="gg-alien"></span><span class="gg-alien"></span></div>
+    </div>
+    <div class="gg-ship-flight">
+      <span class="gg-ship-sprite"></span>
+      <span class="gg-ship-bolt"></span><span class="gg-ship-bolt"></span>
+    </div>
   </div>
   <div class="az-wrap gg-intro-copy">
     <p class="az-kicker">The learning arcade</p>
