@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=chapter-games-1"></script>
+<script defer src="/biology-i-vocab.js?v=chapter-games-2"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -238,6 +238,8 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 .vocab-game-grid button:hover { background: #264d64; box-shadow: 0 0 8px var(--game-accent); }
 .vocab-game-grid button:disabled { opacity: .5; cursor: default; }
 #vocab-game-target { font-weight: 700; overflow-wrap: anywhere; }
+#vocab-maze-toggle { border: 0; background: transparent; color: var(--az-accent); font: inherit; font-weight: 650; padding: .45rem .25rem; cursor: pointer; }
+#vocab-maze-toggle:hover { text-decoration: underline; }
 </style>
 </head>
 <body class="az-site">
@@ -280,7 +282,7 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 <div class="vocab-question">
 <div class="vocab-question-header">
   <p id="vocab-progress"></p>
-  <button type="button" class="az-button secondary" id="vocab-maze-toggle" aria-controls="vocab-cheese-run" aria-expanded="false" hidden>Show mini-game</button>
+  <button type="button" id="vocab-maze-toggle" aria-controls="vocab-cheese-run" aria-expanded="false" hidden>Show game</button>
 </div>
 <h2 id="vocab-prompt" tabindex="-1"></h2>
 <p id="vocab-feedback" role="status" aria-atomic="true"></p>
