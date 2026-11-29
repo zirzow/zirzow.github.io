@@ -1182,6 +1182,7 @@ function start(kind, terms, continueMaze = false) {
     if (maze && kind === 'quiz' && !continueMaze) {
       ratX = ratY = moves = 0;
       won = false;
+      for (const tile of $('vocab-maze-tiles').children) tile.classList.remove('is-visited');
       drawMaze('Answer correctly to earn your first move.');
     }
   }
@@ -1209,6 +1210,8 @@ function drawMaze(message, celebrate = false) {
   runner.style.setProperty('--rat-x', ratX * 100 + '%');
   runner.style.setProperty('--rat-y', ratY * 100 + '%');
   maze.toggleAttribute('data-won', won);
+  maze.toggleAttribute('data-move-ready', moves > 0 && !won);
+  $('vocab-maze-tiles').children[ratY * mazeLayout[0].length + ratX]?.classList.add('is-visited');
   $('vocab-rat-score').textContent = won ? 'Maze complete' : moves + (moves === 1 ? ' move ready' : ' moves ready');
   const reward = $('vocab-rat-reward');
   reward.textContent = message;
@@ -1217,6 +1220,12 @@ function drawMaze(message, celebrate = false) {
     reward.animate?.([{transform: 'scale(.94)', opacity: .5}, {transform: 'scale(1.04)'}, {transform: 'scale(1)', opacity: 1}],
       {duration: 420, easing: 'ease-out'});
   }
+}
+
+function animateMazePiece(element, frames, duration) {
+  if (cheeseRun.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.hasAttribute('data-az-motion-paused')) return;
+  element?.animate?.(frames, {duration, easing: 'ease-out'});
 }
 
 function moveRat(direction) {
@@ -1229,11 +1238,23 @@ function moveRat(direction) {
   const x = ratX + dx, y = ratY + dy;
   if (mazeLayout[y]?.[x] !== '.') {
     drawMaze('Wall ahead. Try another direction.');
+    animateMazePiece($('vocab-rat-runner').firstElementChild, [
+      {transform: 'translate(0, 0)'},
+      {transform: 'translate(' + dx * 5 + 'px, ' + dy * 5 + 'px)'},
+      {transform: 'translate(0, 0)'}
+    ], 190);
     return;
   }
   ratX = x;
   ratY = y;
   moves--;
+  const sprite = $('vocab-rat-runner').firstElementChild;
+  if (dx && sprite) sprite.toggleAttribute('data-face-left', dx < 0);
+  animateMazePiece(sprite, [
+    {transform: 'translateY(0) rotate(0deg)'},
+    {transform: 'translateY(-9px) rotate(-9deg)'},
+    {transform: 'translateY(0) rotate(0deg)'}
+  ], 280);
   won = x === 4 && y === 4;
   drawMaze(won ? 'Cheese unlocked! 🧀' : 'Moved ' + direction + ' to row ' + (y + 1) + ', column ' + (x + 1) + '.', won);
 }
@@ -1262,6 +1283,9 @@ function updateCheeseRun(correct) {
   }
   moves++;
   streak++;
+  animateMazePiece($('vocab-rat-score'), [
+    {transform: 'scale(1)'}, {transform: 'scale(1.08)'}, {transform: 'scale(1)'}
+  ], 380);
   drawMaze(streak > 1 ? '+1 move · ' + streak + ' correct in a row!' : '+1 move earned!', true);
 }
 
