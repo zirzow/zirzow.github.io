@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microbiology Vocab | Zirzow Lab</title>
+<meta name="description" content="Review microbiology vocabulary with chapter flashcards and untimed practice quizzes.">
+<link rel="stylesheet" href="/site.css?v=20261126-navhover">
+<script defer src="/site.js?v=lab-navigation-1"></script>
+<script defer src="/microbiology-vocab-data.js?v=1"></script>
+<script defer src="/biology-i-vocab.js?v=shared-decks-1"></script>
+<style>
+.vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
+.vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
+.vocab-chapters input { flex: none; margin-top: .35rem; }
+.vocab-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
+.vocab-options { display: grid; gap: .55rem; align-items: start; margin-block: 1rem; }
+.vocab-options button { text-align: left; white-space: normal; }
+.vocab-options button[data-result="correct"] { border: 2px solid #31845a; }
+.vocab-options button[data-result="incorrect"] { border: 2px solid #cc5367; }
+.vocab-options button[data-result] { opacity: 1; }
+#vocab-feedback[data-outcome] {
+  white-space: pre-line;
+  padding: .8rem 1rem;
+  border-inline-start: 4px solid #31845a;
+  background: var(--az-soft);
+}
+#vocab-feedback[data-outcome="incorrect"] { border-color: #cc5367; }
+.vocab-flip {
+  display: block;
+  width: min(100%, 38rem);
+  margin-block: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.2rem;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  perspective: 1000px;
+}
+.vocab-flip[hidden] { display: none; }
+.vocab-flip:focus-visible { outline: 3px solid var(--az-accent); outline-offset: 5px; }
+.vocab-flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .55s ease;
+}
+.vocab-flip[data-flipped="true"] .vocab-flip-inner { transform: rotateY(180deg); }
+.vocab-face {
+  grid-area: 1 / 1;
+  display: grid;
+  place-content: center;
+  gap: .9rem;
+  box-sizing: border-box;
+  min-height: clamp(13rem, 36vw, 18rem);
+  padding: clamp(1.1rem, 5vw, 2.5rem);
+  border: 1px solid var(--az-edge);
+  border-radius: 1.2rem;
+  background: var(--az-soft);
+  color: var(--az-ink);
+  box-shadow: 0 .55rem 1.25rem #0002;
+  backface-visibility: hidden;
+  overflow-wrap: anywhere;
+}
+.vocab-face-back { transform: rotateY(180deg); background: var(--az-card); }
+.vocab-face-label { color: var(--az-muted); font-size: .85rem; }
+#vocab-card-term { font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 750; line-height: 1.15; }
+#vocab-card-definition { font-size: clamp(1rem, 2.7vw, 1.25rem); }
+.vocab-face-hint { color: var(--az-muted); font-size: .8rem; }
+html[data-az-motion-paused] .vocab-flip-inner { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .vocab-flip-inner { transition: none; }
+}
+.vocab-cert-entry { margin-top: 1rem; }
+.vocab-cert-entry label, .vocab-cert-entry input { display: block; }
+.vocab-cert-entry input { margin-top: .4rem; width: min(100%, 24rem); padding: .6rem; color: var(--az-ink); background: var(--az-card); border: 1px solid var(--az-edge); border-radius: .45rem; }
+.vocab-cert-entry p { font-size: .9rem; color: var(--az-muted); }
+.vocab-certificate {
+  margin-block: 1.5rem; padding: clamp(1.35rem,5vw,3.8rem); text-align: center;
+  border: 5px double #886039; outline: 1px solid #c5a779; outline-offset: -12px;
+  border-radius: .35rem; background: #fffaf0; color: #24374b;
+}
+.vocab-certificate::before { content: "✦"; display: block; color: #886039; font: 2.25rem/1 Georgia,serif; }
+.vocab-certificate :is(.az-kicker,a) { color: #6e4928; }
+.vocab-certificate h2 { color: #24374b; font: 700 clamp(1.7rem,4vw,3rem)/1.1 Georgia,serif; }
+.vocab-cert-recipient { margin: .75rem 0; color: #623756; font: italic 700 clamp(1.4rem,4vw,2.55rem)/1.2 Georgia,serif; overflow-wrap: anywhere; }
+.vocab-certificate dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-inline: auto; max-width: 30rem; }
+.vocab-certificate dl > div:nth-child(-n+2) { padding: .4rem; border-block: 1px solid #c5a779; }
+.vocab-certificate dl > div:nth-child(n+3) { grid-column: 1/-1; }
+.vocab-certificate dt { font-weight: 700; }
+.vocab-certificate dd { margin: 0; overflow-wrap: anywhere; }
+.vocab-certificate dl > div:nth-child(-n+2) dd { font: 700 1.8rem/1.3 Georgia,serif; }
+@media print {
+  body:has(#vocab-certificate:not([hidden])) > :not(main),
+  body:has(#vocab-certificate:not([hidden])) #main-content > section > :not(#vocab-certificate) { display: none !important; }
+  body:has(#vocab-certificate:not([hidden])) #main-content > section { padding: 0; }
+  #vocab-certificate { break-inside: avoid; background: #fff; color: #111; border-color: #25445b; }
+  #vocab-certificate :is(h2,.az-kicker,a) { color: #25445b; }
+}
+
+.vocab-hero {
+  position: relative; isolation: isolate; display: grid; align-items: end;
+  min-height: clamp(19rem, 29vw, 26rem); overflow: hidden; background: #220f24;
+}
+.vocab-hero > img, .vocab-hero::before, .vocab-hero-suits { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vocab-hero > img { object-fit: cover; object-position: 78% center; z-index: -3; }
+.vocab-hero::before { content: ""; background: linear-gradient(90deg,#180f24ee,#211128bd 50%,#21112825); z-index: -2; }
+.vocab-hero-suits { z-index: -1; overflow: hidden; pointer-events: none; container-type: size; }
+.vocab-hero-suits span {
+  position: absolute; bottom: 0; left: var(--x); color: #ffafce;
+  font: 700 clamp(2rem,5vw,4.5rem)/1 Georgia,serif;
+  opacity: .13; text-shadow: 0 0 .12em currentColor;
+  animation: vocabSuitDrift var(--duration, 7s) linear var(--delay) infinite;
+}
+.vocab-hero-suits span:nth-child(1) { --x: 8%; --delay: -2s; }
+.vocab-hero-suits span:nth-child(2) { --x: 29%; --delay: -6s; }
+.vocab-hero-suits span:nth-child(3) { --x: 65%; --delay: -4s; }
+.vocab-hero-suits span:nth-child(4) { --x: 91%; --delay: -7s; }
+.vocab-hero-suits span:nth-child(5) { --x: 19%; --delay: -4s; --duration: 9s; }
+.vocab-hero-suits span:nth-child(6) { --x: 49%; --delay: -1s; --duration: 8s; }
+.vocab-hero-suits span:nth-child(7) { --x: 76%; --delay: -5s; --duration: 9s; }
+.vocab-hero-suits span:nth-child(8) { --x: 85%; --delay: -3s; --duration: 8s; }
+@keyframes vocabSuitDrift {
+  0% { opacity: 0; transform: translateY(100%) rotate(-15deg); }
+  15%, 82% { opacity: .23; }
+  100% { opacity: 0; transform: translateY(calc(-100cqh - 100%)) rotate(20deg); }
+}
+.vocab-hero-copy { width: 100%; box-sizing: border-box; padding-block: 2rem 2.75rem; }
+.vocab-hero-copy h1 { color: #fff; max-width: none; animation: vocabTitleReveal .75s ease-out backwards; }
+.vocab-hero-copy .az-lead { color: #fce7f2; max-width: 52ch; margin-bottom: 0; }
+.vocab-hero-copy a { color: #ffc6df; }
+@keyframes vocabTitleReveal { from { opacity: 0; transform: translateY(22px); } }
+html[data-az-motion-paused] .vocab-hero :is(h1,.vocab-hero-suits span) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vocab-hero :is(h1,.vocab-hero-suits span) { animation: none; } }
+@media (max-width: 650px) {
+  .vocab-hero::before { background: linear-gradient(0deg,#180f24fa,#211128b8 60%,#21112842); }
+}
+@media print { .vocab-hero { display: none; } }
+.vocab-actions .vocab-print { display: inline-flex; align-items: center; gap: .55rem; min-height: 50px; padding-inline: 1.15rem; font-size: 1.05em; }
+.vocab-print-icon { position: relative; flex: none; width: 1.05em; height: .65em; border: 1.5px solid currentColor; border-radius: .16em; }
+.vocab-print-icon::before, .vocab-print-icon::after { content: ""; position: absolute; inset-inline: .18em; height: .32em; border: 1.5px solid currentColor; }
+.vocab-print-icon::before { bottom: 100%; border-bottom: 0; }
+.vocab-print-icon::after { top: 50%; background: var(--az-card); }
+.vocab-print:hover .vocab-print-icon::after { background: transparent; }
+
+.vocab-ready { margin-top: 1rem; padding: 1rem; border: 1px solid var(--az-edge); border-radius: .75rem; }
+#vocab-study[data-maze]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+.vocab-question { min-width: 0; align-self: start; }
+.vocab-cheese-run { min-width: 0; padding: 1.1rem; border: 1px solid var(--az-edge); border-radius: 1rem; background: var(--az-soft); }
+.vocab-cheese-run h3 { margin-bottom: .4rem; }
+.vocab-cheese-run p { margin-block: .5rem; }
+.vocab-maze-opt-in { display: block; margin-top: 1rem; }
+.vocab-maze {
+  position: relative; aspect-ratio: 1; margin-block: .9rem; overflow: hidden;
+  border: 3px solid #3c8591; border-radius: .85rem; background: #0b2636;
+  box-shadow: 0 6px 16px #061b3455;
+}
+.vocab-maze-tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5,1fr); grid-template-rows: repeat(5,1fr); }
+.vocab-maze-tiles span { border: 1px solid #94e4e92b; background: radial-gradient(circle, #256071, #183c4c); }
+.vocab-maze-tiles .is-wall { background: repeating-linear-gradient(135deg,#151f37 0 7px,#293451 7px 14px); box-shadow: inset 0 0 0 2px #48627b; }
+.vocab-maze-tiles .is-goal { background: radial-gradient(circle, #af7e29, #473a34); }
+.vocab-rat-runner, .vocab-cheese {
+  position: absolute; inset: 0 auto auto 0; display: grid; place-items: center;
+  width: 20%; height: 20%; font-size: clamp(1.25rem,3vw,2.3rem); line-height: 1;
+}
+.vocab-rat-runner { z-index: 1; transform: translate(var(--rat-x,0%),var(--rat-y,0%)); transition: transform .28s ease-out; filter: drop-shadow(0 0 6px #a3ffff); }
+.vocab-rat-runner > span { scale: -1 1; }
+.vocab-cheese { left: 80%; top: 80%; filter: drop-shadow(0 0 7px #ffb63d); }
+.vocab-maze[data-won] { border-color: #e8b74c; box-shadow: 0 0 18px #e8b74c77; }
+.vocab-maze[data-won] .vocab-cheese { opacity: .35; }
+.vocab-maze[data-won]::after {
+  content: "✦  ✧  ✦"; position: absolute; inset: 12% 0 auto; text-align: center;
+  color: #ffe19a; font-size: 2rem; text-shadow: 0 0 10px #e8b74c;
+  pointer-events: none; animation: vocabCheeseSparkle .7s ease-out 3 alternate;
+}
+@keyframes vocabCheeseSparkle { from { opacity: .4; transform: translateY(.3rem) scale(.85); } to { opacity: 1; transform: translateY(-.25rem) scale(1.1); } }
+html[data-az-motion-paused] .vocab-maze[data-won]::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vocab-maze[data-won]::after { animation: none; } }
+.vocab-maze-controls { display: grid; justify-content: center; grid-template-columns: repeat(3, 44px); gap: .3rem; }
+.vocab-maze-controls button { min-height: 44px; border: 1px solid var(--az-edge); border-radius: .5rem; background: var(--az-card); color: var(--az-ink); font-size: 1.25rem; cursor: pointer; }
+.vocab-maze-controls button:first-child { grid-column: 2; }
+.vocab-maze-controls button:nth-child(2) { grid-column: 1; }
+.vocab-maze-hint { margin-top: .65rem; }
+.vocab-rat-reward { min-height: 1.6em; color: var(--az-accent); font-weight: 750; }
+html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
+@media (prefers-reduced-motion: reduce) { .vocab-rat-runner { transition: none; } }
+@media (min-width: 761px) {
+  #vocab-study[data-maze]:not([hidden]) { padding: 0; gap: 0; overflow: hidden; }
+  #vocab-study[data-maze] .vocab-question { padding: clamp(1.25rem, 2.5vw, 2rem); }
+  #vocab-study[data-maze] .vocab-cheese-run { border: 0; border-inline-start: 1px solid var(--az-edge); border-radius: 0; }
+}
+@media (max-width: 760px) {
+  #vocab-study[data-maze]:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  .vocab-cheese-run { grid-row: 1; }
+}
+.vocab-question-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.vocab-question-header > p:empty, #vocab-maze-toggle[hidden] { display: none; }
+.vocab-options { position: relative; }
+.vocab-confetti { position: absolute; left: 50%; z-index: 1; pointer-events: none; }
+.vocab-confetti > span {
+  position: absolute; width: 12px; height: 8px; border-radius: 2px;
+  animation: vocabConfettiBurst 1.2s ease-out var(--confetti-delay, 0ms) both;
+}
+.vocab-confetti > span:nth-child(odd) { border-radius: 50%; }
+@keyframes vocabConfettiBurst {
+  from { opacity: 0; transform: translate(0,0) rotate(0); }
+  8% { opacity: 1; }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--confetti-x),var(--confetti-y)) rotate(230deg); }
+}
+html[data-az-motion-paused] .vocab-confetti { display: none; }
+@media (prefers-reduced-motion: reduce) { .vocab-confetti { display: none; } }
+.vocab-maze-tiles .is-visited:not(.is-goal) {
+  background: radial-gradient(circle, #49a4ad 0 3px, transparent 5px), radial-gradient(circle, #256071, #183c4c);
+}
+.vocab-rat-runner > span[data-face-left] { scale: 1 1; }
+.vocab-maze:not([data-won]) .vocab-cheese { animation: vocabCheeseBeacon 2.6s ease-in-out infinite; }
+.vocab-maze[data-move-ready] + .vocab-maze-controls button { animation: vocabMoveReady 1.9s ease-in-out infinite; }
+@keyframes vocabCheeseBeacon {
+  50% { transform: translateY(-4px) scale(1.1); filter: drop-shadow(0 0 11px #ffd886); }
+}
+@keyframes vocabMoveReady { 50% { box-shadow: 0 0 9px var(--az-accent); } }
+#vocab-rat-score { transform-origin: left center; }
+html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-controls button) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-controls button) { animation: none !important; }
+}
+
+.vocab-cheese-run { --game-accent: #46b7c9; }
+#vocab-game-picker select { max-width: 100%; margin-block: .35rem; }
+.vocab-cheese-run .vocab-maze { border-color: var(--game-accent); }
+.vocab-game-grid {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem;
+  padding: .55rem; border: 2px solid var(--game-accent); border-radius: .85rem;
+  background: radial-gradient(ellipse at center,#1b3e57,#0b192a 80%);
+}
+.vocab-game-grid button {
+  min-height: 3.25rem; aspect-ratio: 1.2; border: 1px solid var(--game-accent);
+  border-radius: .6rem; background: #142e44; color: #fff; font: inherit; cursor: pointer;
+  display: grid; place-content: center; gap: .2rem; padding: .2rem;
+}
+.vocab-game-grid button span { font-size: clamp(1.05rem,2.5vw,2rem); line-height: 1; }
+.vocab-game-grid button small { font-size: .7rem; overflow-wrap: anywhere; }
+.vocab-game-grid button:hover { background: #264d64; box-shadow: 0 0 8px var(--game-accent); }
+.vocab-game-grid button:disabled { opacity: .5; cursor: default; }
+#vocab-game-target { font-weight: 700; overflow-wrap: anywhere; }
+#vocab-maze-toggle { border: 0; background: transparent; color: var(--az-accent); font: inherit; font-weight: 650; padding: .45rem .25rem; cursor: pointer; }
+#vocab-maze-toggle:hover { text-decoration: underline; }
+
+.vocab-card-corner { display: none; }
+#vocab-study[data-card-table] {
+  color: #f2fff8; background: radial-gradient(ellipse at top, #235d53, #102e2d 77%);
+  border-color: #498777;
+}
+#vocab-study[data-card-table] :is(h2,#vocab-progress,#vocab-card-tally) { color: #f2fff8; }
+#vocab-study[data-card-table] .vocab-flip {
+  margin-inline: auto;
+  filter: drop-shadow(0 .7rem 1.2rem #0005);
+}
+#vocab-study[data-card-table] .vocab-face {
+  position: relative; border: 4px double #b98b62;
+  background: #fff9e9; color: #301b28; box-shadow: none; padding-inline: clamp(1.6rem,7vw,4rem);
+}
+#vocab-study[data-card-table] .vocab-face-back { background: #f9e9e3; }
+#vocab-study[data-card-table] :is(.vocab-face-label,.vocab-face-hint) { color: #744557; }
+#vocab-study[data-card-table] .vocab-card-corner {
+  display: block; position: absolute; inset: .6rem auto auto .65rem;
+  color: #a12e53; font: 700 1.1rem/1 Georgia,serif;
+}
+#vocab-study[data-card-table] .vocab-card-corner-end { inset: auto .65rem .6rem auto; transform: rotate(180deg); }
+#vocab-study[data-card-table] #vocab-actions { justify-content: center; }
+#vocab-card-view { margin-inline-start: .35rem; }
+#vocab-study[data-card-table] #vocab-actions .az-button {
+  color: #f2fff8 !important; border-color: #84b9a9; background: #163c37;
+}
+#vocab-study[data-card-table] #vocab-actions .az-button:not(:disabled):hover { background: #255c50; }
+#vocab-study[data-card-table] #vocab-actions .az-button:disabled { color: #c3dbd3 !important; border-color: #64877e; background: #254440; opacity: 1; cursor: default; }
+.vocab-hand { border-top: 1px solid #84b9a9; margin-top: 1.5rem; padding-top: 1rem; }
+#vocab-study[data-card-table] .vocab-hand h3 { color: #f2fff8; }
+.vocab-hand-cards { display: flex; flex-wrap: wrap; gap: .65rem; }
+.vocab-hand-card {
+  position: relative; min-height: 6rem; min-width: min(7rem,100%); max-width: 12rem;
+  padding: 1.5rem .8rem .7rem; border: 3px double #b98b62; border-radius: .6rem;
+  background: #fff9e9; color: #301b28; font: 700 .95rem/1.2 Georgia,serif;
+  cursor: pointer; overflow-wrap: anywhere; box-shadow: 0 .25rem .6rem #0004;
+}
+.vocab-hand-card::before { content: "♥" / ""; position: absolute; top: .3rem; left: .4rem; color: #a12e53; }
+.vocab-hand-card:hover { background: #fce8d8; }
+#vocab-hand-dialog { width: min(38rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 1.25rem; border: 1px solid var(--az-edge); border-radius: 1rem; color: var(--az-ink); background: var(--az-card); }
+#vocab-hand-dialog::backdrop { background: #061714aa; }
+#vocab-hand-dialog form { text-align: center; }
+#vocab-hand-term { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.vocab-table-help { display: none; }
+#vocab-study[data-card-table] .vocab-table-help { display: block; max-width: 65ch; color: #f2fff8; }
+
+.vocab-hero { background: #081e1a radial-gradient(ellipse at 75% 45%, #274a34, #081e1a 70%); }
+.vocab-hero > img { inset-inline: auto 0; width: min(55%, 62rem); object-position: center 52%; }
+.vocab-hero::before { background: linear-gradient(90deg,#081e1a 43%,#081e1a7a 68%,#081e1a18); }
+.vocab-hero-suits span,.vocab-hero-copy a { color: #e3c3ff; }
+.vocab-hero-copy .az-lead { color: #e7f7df; }
+@media (max-width: 650px) {
+  .vocab-hero > img { width: 100%; }
+  .vocab-hero::before { background: linear-gradient(0deg,#081e1afa,#081e1ab8 58%,#081e1a36); }
+}
+</style>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="/games.html" aria-current="true">Games</a></nav></div></header>
+<main id="main-content">
+<section class="vocab-hero" aria-labelledby="vocab-title">
+  <img src="/images/games/vocab-microbiology.webp?v=2" width="360" height="360" alt="" fetchpriority="high">
+  <div class="vocab-hero-suits" aria-hidden="true"><span>♥︎</span><span>♣︎</span><span>♦︎</span><span>♠︎</span><span>♦︎</span><span>♥︎</span><span>♠︎</span><span>♣︎</span></div>
+  <div class="az-wrap vocab-hero-copy">
+    <p><a href="/games.html">Back to Games</a></p>
+    <h1 id="vocab-title">Microbiology Vocab</h1>
+    <p class="az-lead">Explore microbial cells, growth, genetics, immunity, and more. Review one chapter or mix several for practice.</p>
+  </div>
+</section>
+<section class="az-wrap">
+<div class="az-card">
+<fieldset><legend>Choose one or more chapters</legend><div class="vocab-chapters" id="vocab-chapters"></div></fieldset>
+<div class="vocab-actions">
+<button class="az-button secondary" type="button" id="vocab-all">Select all</button>
+<button class="az-button secondary" type="button" id="vocab-clear">Clear selection</button>
+</div>
+<div class="vocab-actions">
+<button class="az-button" type="button" data-vocab-mode="cards">Review flashcards</button>
+<button class="az-button" type="button" data-vocab-mode="quiz">Start practice quiz</button>
+</div>
+<p id="vocab-selection" role="status"></p>
+<label class="vocab-maze-opt-in"><input id="vocab-maze-opt-in" type="checkbox" checked> Play a chapter mini-game during the quiz</label>
+<form id="vocab-quiz-ready" class="vocab-ready" hidden>
+<div class="vocab-cert-entry">
+  <label for="vocab-student-name">Name <span>(optional, for certificate)</span></label>
+  <input id="vocab-student-name" type="text" maxlength="100" autocomplete="off" aria-describedby="vocab-student-help">
+  <p id="vocab-student-help">The quiz uses your name on this certificate only. It stays in this page unless you print or save the certificate.</p>
+</div>
+
+<div class="vocab-actions"><button class="az-button" type="submit">Begin quiz</button><button class="az-button secondary" id="vocab-quiz-cancel" type="button">Cancel</button></div>
+</form>
+</div>
+<section class="az-card" id="vocab-study" hidden aria-labelledby="vocab-prompt">
+<div class="vocab-question">
+<div class="vocab-question-header">
+  <p id="vocab-progress"></p>
+  <label id="vocab-card-view-label" hidden>View
+    <select id="vocab-card-view">
+      <option value="table">Card table</option>
+      <option value="classic">Traditional flashcards</option>
+    </select>
+  </label>
+  <button type="button" id="vocab-maze-toggle" aria-controls="vocab-cheese-run" aria-expanded="false" hidden>Show game</button>
+</div>
+<h2 id="vocab-prompt" tabindex="-1"></h2>
+<p id="vocab-feedback" role="status" aria-atomic="true"></p>
+<p class="vocab-table-help">Flip each card to check the definition. Choose <strong>Know it</strong>, <strong>Practice again</strong>, or <strong>Next card</strong>. Use <strong>Keep in hand</strong> to save terms for the <strong>Hand Challenge</strong> at the end of the round.</p>
+<p id="vocab-card-tally" aria-live="polite" hidden></p>
+<button class="vocab-flip" id="vocab-flip" type="button" hidden>
+  <span class="vocab-flip-inner" aria-hidden="true">
+    <span class="vocab-face">
+      <span class="vocab-card-corner">A<br>♣</span>
+      <span class="vocab-face-label">Term</span>
+      <span class="vocab-card-corner vocab-card-corner-end">A<br>♣</span>
+      <span id="vocab-card-term"></span>
+      <span class="vocab-face-hint">Flip for definition</span>
+    </span>
+    <span class="vocab-face vocab-face-back">
+      <span class="vocab-card-corner">A<br>♣</span>
+      <span class="vocab-face-label">Definition</span>
+      <span class="vocab-card-corner vocab-card-corner-end">A<br>♣</span>
+      <span id="vocab-card-definition"></span>
+      <span class="vocab-face-hint">Flip back to term</span>
+    </span>
+  </span>
+</button>
+<div class="vocab-options" id="vocab-options"></div>
+<div class="vocab-actions" id="vocab-actions"></div>
+<section id="vocab-hand" class="vocab-hand" aria-labelledby="vocab-hand-title" hidden>
+  <h3 id="vocab-hand-title">Your hand</h3>
+  <div id="vocab-hand-cards" class="vocab-hand-cards"></div>
+</section>
+<dialog id="vocab-hand-dialog" aria-labelledby="vocab-hand-dialog-title">
+  <h3 id="vocab-hand-dialog-title">Card from your hand</h3>
+  <button type="button" class="vocab-flip" id="vocab-hand-flip" autofocus>
+    <span class="vocab-flip-inner" aria-hidden="true">
+      <span class="vocab-face"><span class="vocab-face-label">Term</span><strong id="vocab-hand-term"></strong><span class="vocab-face-hint">Flip for definition</span></span>
+      <span class="vocab-face vocab-face-back"><span class="vocab-face-label">Definition</span><span id="vocab-hand-definition"></span><span class="vocab-face-hint">Flip back to term</span></span>
+    </span>
+  </button>
+  <form method="dialog"><button class="az-button secondary">Put back</button></form>
+</dialog>
+</div>
+<aside id="vocab-cheese-run" class="vocab-cheese-run" hidden aria-labelledby="vocab-cheese-title">
+  <h3 id="vocab-cheese-title">Cheese Run</h3>
+  <label id="vocab-game-picker" hidden>Chapter game <select id="vocab-game-select"></select></label>
+  <p id="vocab-game-rule"></p>
+  <div id="vocab-navigation-game">
+  <div class="vocab-maze" id="vocab-maze" tabindex="0" role="region" aria-label="Maze. Use the arrow keys to move.">
+    <div class="vocab-maze-tiles" id="vocab-maze-tiles" aria-hidden="true"></div>
+    <span id="vocab-rat-runner" class="vocab-rat-runner" aria-hidden="true"><span>🐀</span></span>
+    <span class="vocab-cheese" aria-hidden="true">🧀</span>
+  </div>
+  <div class="vocab-maze-controls" role="group" aria-label="Maze directions">
+    <button type="button" data-maze-direction="up" aria-label="Move up">↑</button>
+    <button type="button" data-maze-direction="left" aria-label="Move left">←</button>
+    <button type="button" data-maze-direction="down" aria-label="Move down">↓</button>
+    <button type="button" data-maze-direction="right" aria-label="Move right">→</button>
+  </div>
+  <button type="button" class="az-button secondary vocab-maze-hint" id="vocab-maze-hint">Take a hinted step</button>
+  </div>
+  <div id="vocab-tile-game" hidden>
+    <p id="vocab-game-target"></p>
+    <div id="vocab-game-grid" class="vocab-game-grid" role="group" aria-label="Game pieces"></div>
+  </div>
+  <p id="vocab-rat-score"></p>
+  <p id="vocab-rat-reward" class="vocab-rat-reward" role="status" aria-atomic="true"></p>
+</aside>
+</section>
+<section class="vocab-certificate" id="vocab-certificate" hidden aria-labelledby="vocab-certificate-title">
+  <p class="az-kicker">Zirzow Lab · Microbiology Vocab</p>
+  <h2 id="vocab-certificate-title">Practice Quiz Certificate</h2>
+  <p id="vocab-cert-recipient" class="vocab-cert-recipient" hidden></p>
+  <p>Completed a microbiology vocabulary practice quiz.</p>
+  <dl>
+    <div><dt>Correct</dt><dd id="vocab-cert-correct"></dd></div>
+    <div><dt>Incorrect</dt><dd id="vocab-cert-incorrect"></dd></div>
+    <div><dt>Completed</dt><dd><time id="vocab-cert-time"></time></dd></div>
+    <div><dt>Study tool</dt><dd><a id="vocab-cert-url"></a></dd></div>
+  </dl>
+</section>
+<p>Chapters 12–21 and 37–40 follow the course schedule. Chapter 36 is available as supplemental review.</p>
+<p>No account or timer is required.</p>
+<noscript><p>Enable JavaScript to use the flashcards and practice quiz.</p></noscript>
+</section>
+</main>
+<div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/">Home</a></div></footer></div>
+</body></html>
