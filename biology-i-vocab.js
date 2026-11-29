@@ -1119,6 +1119,7 @@ const certificate = $('vocab-certificate');
 const quizReady = $('vocab-quiz-ready');
 const cheeseRun = $('vocab-cheese-run');
 const maze = $('vocab-maze');
+const mazeToggle = $('vocab-maze-toggle');
 const mazeLayout = ['.....', '.##.#', '...#.', '.#...', '.....'];
 const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
 let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
@@ -1176,9 +1177,9 @@ function start(kind, terms, continueMaze = false) {
   study.dataset.mode = kind;
   if (cheeseRun) {
     const playing = kind === 'quiz' && Boolean(maze && $('vocab-maze-opt-in').checked);
-    cheeseRun.hidden = !playing;
-    study.toggleAttribute('data-maze', playing);
-    if (playing && !continueMaze) {
+    setMazeVisibility(playing);
+    if (mazeToggle) mazeToggle.hidden = kind !== 'quiz';
+    if (maze && kind === 'quiz' && !continueMaze) {
       ratX = ratY = moves = 0;
       won = false;
       drawMaze('Answer correctly to earn your first move.');
@@ -1187,6 +1188,21 @@ function start(kind, terms, continueMaze = false) {
   study.hidden = false;
   render();
 }
+
+function setMazeVisibility(visible) {
+  cheeseRun.hidden = !visible;
+  study.toggleAttribute('data-maze', visible);
+  if (mazeToggle) {
+    mazeToggle.textContent = visible ? 'Hide Cheese Run' : 'Show Cheese Run';
+    mazeToggle.setAttribute('aria-expanded', String(visible));
+  }
+}
+
+mazeToggle?.addEventListener('click', () => {
+  const show = cheeseRun.hidden;
+  $('vocab-maze-opt-in').checked = show;
+  setMazeVisibility(show);
+});
 
 function drawMaze(message, celebrate = false) {
   const runner = $('vocab-rat-runner');
@@ -1238,7 +1254,7 @@ function hintedDirection() {
 }
 
 function updateCheeseRun(correct) {
-  if (!maze || cheeseRun.hidden || won) return;
+  if (!maze || won) return;
   if (!correct) {
     streak = 0;
     drawMaze('Earn your next move on the next question.');
