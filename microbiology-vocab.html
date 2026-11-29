@@ -7,8 +7,8 @@
 <meta name="description" content="Review microbiology vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/microbiology-vocab-data.js?v=1"></script>
-<script defer src="/biology-i-vocab.js?v=shared-decks-1"></script>
+<script defer src="/microbiology-vocab-data.js?v=2"></script>
+<script defer src="/biology-i-vocab.js?v=micro-clues-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -302,6 +302,29 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
   .vocab-hero > img { width: 100%; }
   .vocab-hero::before { background: linear-gradient(0deg,#081e1afa,#081e1ab8 58%,#081e1a36); }
 }
+.vocab-game-grid { position: relative; overflow: visible; background: radial-gradient(ellipse at top, #343461, #101626); gap: .5rem; }
+.vocab-game-grid button {
+  background: linear-gradient(145deg, #253d58, #141b32);
+  transition: transform .2s, background .2s, box-shadow .2s;
+  min-height: 6.5rem;
+}
+.vocab-game-grid button small { font-size: .78rem; }
+.vocab-game-grid button span { color: var(--game-accent); }
+.vocab-game-grid button:is(:hover,:focus-visible):not(.is-collected) { transform: translateY(-3px); }
+.vocab-game-grid button.is-collected { background: #163f3b; border-color: #92edcc; cursor: default; }
+.vocab-game-grid button.is-collected span { font-size: 0; }
+.vocab-game-grid button.is-collected span::after { content: "✓"; color: #b1f6db; font-size: 1.5rem; }
+#vocab-game-target {
+  padding: .7rem .85rem; border-inline-start: 4px solid #9873ce; border-radius: .5rem;
+  background: var(--az-card); color: var(--az-ink);
+}
+#vocab-game-progress { width: 100%; height: .75rem; margin-block-start: .75rem; accent-color: #a377de; }
+@media (prefers-reduced-motion: reduce) {
+  .vocab-game-grid button { transition: none; }
+  .vocab-game-grid button:is(:hover,:focus-visible):not(.is-collected) { transform: none; }
+}
+html[data-az-motion-paused] .vocab-game-grid button { transition: none; }
+html[data-az-motion-paused] .vocab-game-grid button:is(:hover,:focus-visible):not(.is-collected) { transform: none; }
 </style>
 </head>
 <body class="az-site">
@@ -410,9 +433,10 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
   <button type="button" class="az-button secondary vocab-maze-hint" id="vocab-maze-hint">Take a hinted step</button>
   </div>
   <div id="vocab-tile-game" hidden>
-    <p id="vocab-game-target"></p>
+    <p id="vocab-game-target" aria-live="polite" aria-atomic="true"></p>
     <div id="vocab-game-grid" class="vocab-game-grid" role="group" aria-label="Game pieces"></div>
   </div>
+  <progress id="vocab-game-progress" aria-label="Matches collected" max="6" value="0"></progress>
   <p id="vocab-rat-score"></p>
   <p id="vocab-rat-reward" class="vocab-rat-reward" role="status" aria-atomic="true"></p>
 </aside>
