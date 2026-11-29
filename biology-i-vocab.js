@@ -1118,7 +1118,10 @@ const flipCard = $('vocab-flip');
 const certificate = $('vocab-certificate');
 const quizReady = $('vocab-quiz-ready');
 const cheeseRun = $('vocab-cheese-run');
-let streak = 0;
+const maze = $('vocab-maze');
+const mazeLayout = ['.....', '.##.#', '...#.', '.#...', '.....'];
+const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
+let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
 let mode, deck, index, missed, certificateName;
 
 const checks = chapters.map(({title}, i) => {
@@ -1160,7 +1163,7 @@ function button(container, label, action) {
   return element;
 }
 
-function start(kind, terms) {
+function start(kind, terms, continueMaze = false) {
   if (!terms.length) return;
   certificateName = $('vocab-student-name')?.value.trim() || '';
   if (quizReady) quizReady.hidden = true;
@@ -1172,36 +1175,78 @@ function start(kind, terms) {
   if (certificate) certificate.hidden = true;
   study.dataset.mode = kind;
   if (cheeseRun) {
-    cheeseRun.hidden = kind !== 'quiz';
-    if (kind === 'quiz') updateCheeseRun();
+    const playing = kind === 'quiz' && Boolean(maze && $('vocab-maze-opt-in').checked);
+    cheeseRun.hidden = !playing;
+    study.toggleAttribute('data-maze', playing);
+    if (playing && !continueMaze) {
+      ratX = ratY = moves = 0;
+      won = false;
+      drawMaze('Answer correctly to earn your first move.');
+    }
   }
   study.hidden = false;
   render();
 }
 
-function updateCheeseRun(correct) {
-  if (!cheeseRun) return;
-  const count = correct === undefined ? 0 : index + 1 - missed.length;
+function drawMaze(message, celebrate = false) {
   const runner = $('vocab-rat-runner');
-  const meter = $('vocab-rat-meter');
+  runner.style.setProperty('--rat-x', ratX * 100 + '%');
+  runner.style.setProperty('--rat-y', ratY * 100 + '%');
+  maze.toggleAttribute('data-won', won);
+  $('vocab-rat-score').textContent = won ? 'Maze complete' : moves + (moves === 1 ? ' move ready' : ' moves ready');
   const reward = $('vocab-rat-reward');
-  runner.style.setProperty('--rat-progress', 100 * count / deck.length + '%');
-  meter.max = deck.length;
-  meter.value = count;
-  $('vocab-rat-score').textContent = count + ' of ' + deck.length + ' correct';
-  if (correct === undefined) {
-    reward.textContent = '';
+  reward.textContent = message;
+  if (celebrate && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !document.documentElement.hasAttribute('data-az-motion-paused')) {
+    reward.animate?.([{transform: 'scale(.94)', opacity: .5}, {transform: 'scale(1.04)'}, {transform: 'scale(1)', opacity: 1}],
+      {duration: 420, easing: 'ease-out'});
+  }
+}
+
+function moveRat(direction) {
+  if (cheeseRun.hidden || won) return;
+  if (!moves) {
+    drawMaze('Earn a move by answering a quiz question correctly.');
     return;
   }
-  streak = correct ? streak + 1 : 0;
-  reward.textContent = count === deck.length ? 'Cheese unlocked! 🧀'
-    : correct ? (streak > 1 ? '+1 step · ' + streak + ' in a row!' : '+1 step!')
-    : 'Next question, next chance.';
-  if (correct && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !document.documentElement.hasAttribute('data-az-motion-paused')) {
-    reward.animate?.([{transform: 'translateY(5px)', opacity: .5}, {transform: 'translateY(0)', opacity: 1}],
-      {duration: 350, easing: 'ease-out'});
+  const [dx, dy] = directions[direction];
+  const x = ratX + dx, y = ratY + dy;
+  if (mazeLayout[y]?.[x] !== '.') {
+    drawMaze('Wall ahead. Try another direction.');
+    return;
   }
+  ratX = x;
+  ratY = y;
+  moves--;
+  won = x === 4 && y === 4;
+  drawMaze(won ? 'Cheese unlocked! 🧀' : 'Moved ' + direction + ' to row ' + (y + 1) + ', column ' + (x + 1) + '.', won);
+}
+
+function hintedDirection() {
+  const queue = [[ratX, ratY, '']];
+  const seen = new Set([ratX + ',' + ratY]);
+  for (const [x, y, first] of queue) {
+    if (x === 4 && y === 4) return first;
+    for (const [direction, [dx, dy]] of Object.entries(directions)) {
+      const nx = x + dx, ny = y + dy;
+      const key = nx + ',' + ny;
+      if (mazeLayout[ny]?.[nx] !== '.' || seen.has(key)) continue;
+      seen.add(key);
+      queue.push([nx, ny, first || direction]);
+    }
+  }
+}
+
+function updateCheeseRun(correct) {
+  if (!maze || cheeseRun.hidden || won) return;
+  if (!correct) {
+    streak = 0;
+    drawMaze('Earn your next move on the next question.');
+    return;
+  }
+  moves++;
+  streak++;
+  drawMaze(streak > 1 ? '+1 move · ' + streak + ' correct in a row!' : '+1 move earned!', true);
 }
 
 function showCertificate() {
@@ -1243,7 +1288,7 @@ function render() {
       ? (deck.length - missed.length) + ' of ' + deck.length + ' correct'
       : 'Flashcard review complete';
     if (mode === 'quiz' && certificate) showCertificate();
-    if (missed.length) button(actions, 'Retry missed terms', () => start('quiz', missed));
+    if (missed.length) button(actions, 'Retry missed terms', () => start('quiz', missed, true));
     button(actions, 'Start a new round', () => start(mode, selectedTerms()));
     prompt.focus();
     return;
@@ -1316,6 +1361,28 @@ $('vocab-clear').addEventListener('click', () => {
   checks.forEach(input => { input.checked = false; });
   updateSelection();
 });
+if (maze) {
+  const tiles = $('vocab-maze-tiles');
+  mazeLayout.forEach((row, y) => [...row].forEach((cell, x) => {
+    const tile = document.createElement('span');
+    if (cell === '#') tile.className = 'is-wall';
+    if (x === 4 && y === 4) tile.className = 'is-goal';
+    tiles.append(tile);
+  }));
+  for (const control of document.querySelectorAll('[data-maze-direction]')) {
+    control.addEventListener('click', () => moveRat(control.dataset.mazeDirection));
+  }
+  maze.addEventListener('keydown', event => {
+    const direction = event.key.startsWith('Arrow') && event.key.slice(5).toLowerCase();
+    if (!Object.hasOwn(directions, direction)) return;
+    event.preventDefault();
+    moveRat(direction);
+  });
+  $('vocab-maze-hint').addEventListener('click', () => {
+    const direction = hintedDirection();
+    if (direction) moveRat(direction);
+  });
+}
 const quizStart = document.querySelector('[data-vocab-mode="quiz"]');
 if (quizReady) {
   quizReady.addEventListener('submit', event => {
