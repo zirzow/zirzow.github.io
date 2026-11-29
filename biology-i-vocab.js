@@ -1188,7 +1188,12 @@ function showCertificate() {
   link.href = location.origin + location.pathname;
   link.textContent = link.href;
   certificate.hidden = false;
-  button(actions, 'Print certificate', () => window.print());
+  const printButton = button(actions, 'Print certificate', () => window.print());
+  printButton.classList.add('vocab-print');
+  const icon = document.createElement('span');
+  icon.className = 'vocab-print-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  printButton.prepend(icon);
 }
 
 function render() {
