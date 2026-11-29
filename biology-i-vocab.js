@@ -1265,6 +1265,29 @@ function updateCheeseRun(correct) {
   drawMaze(streak > 1 ? '+1 move · ' + streak + ' correct in a row!' : '+1 move earned!', true);
 }
 
+function celebrateCorrectAnswer(choice) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.hasAttribute('data-az-motion-paused')) return;
+  const burst = document.createElement('span');
+  burst.className = 'vocab-confetti';
+  burst.setAttribute('aria-hidden', 'true');
+  const box = options.getBoundingClientRect();
+  const answer = choice.getBoundingClientRect();
+  burst.style.top = answer.top - box.top + answer.height / 2 + 'px';
+  const colors = ['#ffbc52', '#ff709f', '#68dced', '#a58bff', '#80d89a'];
+  for (let i = 0; i < 20; i++) {
+    const piece = document.createElement('span');
+    const angle = i * Math.PI / 10;
+    const distance = 34 + (i % 4) * 11;
+    piece.style.setProperty('--confetti-x', Math.cos(angle) * distance + 'px');
+    piece.style.setProperty('--confetti-y', Math.sin(angle) * distance + 'px');
+    piece.style.backgroundColor = colors[i % colors.length];
+    burst.append(piece);
+  }
+  options.append(burst);
+  setTimeout(() => burst.remove(), 700);
+}
+
 function showCertificate() {
   const recipient = $('vocab-cert-recipient');
   if (recipient) {
@@ -1361,6 +1384,7 @@ function render() {
         if (!correct && selectedDefinition) explanation.push('Compare with ' + name + ': ' + selectedDefinition);
         feedback.dataset.outcome = correct ? 'correct' : 'incorrect';
         feedback.textContent = explanation.join('\n');
+        if (correct) celebrateCorrectAnswer(options.children[correctIndex]);
         button(actions, index + 1 === deck.length ? 'See results' : 'Next question', next).focus();
       });
     });
