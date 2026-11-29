@@ -1116,6 +1116,9 @@ const options = $('vocab-options');
 const actions = $('vocab-actions');
 const flipCard = $('vocab-flip');
 const certificate = $('vocab-certificate');
+const quizReady = $('vocab-quiz-ready');
+const cheeseRun = $('vocab-cheese-run');
+let streak = 0;
 let mode, deck, index, missed, certificateName;
 
 const checks = chapters.map(({title}, i) => {
@@ -1160,13 +1163,45 @@ function button(container, label, action) {
 function start(kind, terms) {
   if (!terms.length) return;
   certificateName = $('vocab-student-name')?.value.trim() || '';
+  if (quizReady) quizReady.hidden = true;
   mode = kind;
+  streak = 0;
   deck = shuffle(terms);
   index = 0;
   missed = [];
   if (certificate) certificate.hidden = true;
+  study.dataset.mode = kind;
+  if (cheeseRun) {
+    cheeseRun.hidden = kind !== 'quiz';
+    if (kind === 'quiz') updateCheeseRun();
+  }
   study.hidden = false;
   render();
+}
+
+function updateCheeseRun(correct) {
+  if (!cheeseRun) return;
+  const count = correct === undefined ? 0 : index + 1 - missed.length;
+  const runner = $('vocab-rat-runner');
+  const meter = $('vocab-rat-meter');
+  const reward = $('vocab-rat-reward');
+  runner.style.setProperty('--rat-progress', 100 * count / deck.length + '%');
+  meter.max = deck.length;
+  meter.value = count;
+  $('vocab-rat-score').textContent = count + ' of ' + deck.length + ' correct';
+  if (correct === undefined) {
+    reward.textContent = '';
+    return;
+  }
+  streak = correct ? streak + 1 : 0;
+  reward.textContent = count === deck.length ? 'Cheese unlocked! 🧀'
+    : correct ? (streak > 1 ? '+1 step · ' + streak + ' in a row!' : '+1 step!')
+    : 'Next question, next chance.';
+  if (correct && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !document.documentElement.hasAttribute('data-az-motion-paused')) {
+    reward.animate?.([{transform: 'translateY(5px)', opacity: .5}, {transform: 'translateY(0)', opacity: 1}],
+      {duration: 350, easing: 'ease-out'});
+  }
 }
 
 function showCertificate() {
@@ -1247,6 +1282,7 @@ function render() {
         answered = true;
         const correct = i === correctIndex;
         if (!correct) missed.push(deck[index]);
+        updateCheeseRun(correct);
         for (const choice of options.children) choice.disabled = true;
         for (const [choiceIndex, choice] of Array.from(options.children).entries()) {
           if (choiceIndex === correctIndex) {
@@ -1280,7 +1316,30 @@ $('vocab-clear').addEventListener('click', () => {
   checks.forEach(input => { input.checked = false; });
   updateSelection();
 });
+const quizStart = document.querySelector('[data-vocab-mode="quiz"]');
+if (quizReady) {
+  quizReady.addEventListener('submit', event => {
+    event.preventDefault();
+    const terms = selectedTerms();
+    if (terms.length) start('quiz', terms);
+    else {
+      quizReady.hidden = true;
+      checks[0].focus();
+    }
+  });
+  $('vocab-quiz-cancel').addEventListener('click', () => {
+    quizReady.hidden = true;
+    (quizStart.disabled ? checks[0] : quizStart).focus();
+  });
+}
 for (const control of document.querySelectorAll('[data-vocab-mode]')) {
-  control.addEventListener('click', () => start(control.dataset.vocabMode, selectedTerms()));
+  control.addEventListener('click', () => {
+    if (control.dataset.vocabMode === 'quiz' && quizReady) {
+      quizReady.hidden = false;
+      $('vocab-student-name').focus();
+      return;
+    }
+    start(control.dataset.vocabMode, selectedTerms());
+  });
 }
 updateSelection();
