@@ -1120,7 +1120,10 @@ const quizReady = $('vocab-quiz-ready');
 const cheeseRun = $('vocab-cheese-run');
 const maze = $('vocab-maze');
 const mazeToggle = $('vocab-maze-toggle');
-const mazeLayout = ['.....', '.##.#', '...#.', '.#...', '.....'];
+const chapterGames = [["Cheese Run","maze","🐀","🧀","#46b7c9",[".....",".##.#","...#.",".#...","....."],"Guide the lab rat to the cheese."],["Bond Builder","pattern","⚛️","","#a99cff",null,"Replay the bond symbols from left to right.",[["⚛️","Atom"],["➕","Positive"],["➖","Negative"],["💧","Water"],["🔗","Bond"],["⚡","Charge"]],[0,4,1,2,3,4]],["Organelle Express","hunt","🚚","","#6ddaa2",null,"Find the matching cargo for each cell delivery.",[["🟣","Nucleus"],["⚙️","Ribosome"],["📦","Vesicle"],["🟢","Chloroplast"],["🔋","Mitochondrion"],["💧","Vacuole"]],[1,2,4,0,3,5]],["ATP Dash","maze","🤖","⚡","#ffc476",["...#.","##.#.","...#.","#.##.","....."],"Guide the robot to its charge station."],["Photon Catch","hunt","🌱","","#b4ea75",null,"Select the light signal shown above the grid.",[["🟦","Blue"],["🟥","Red"],["🟩","Green"],["🟨","Yellow"],["🟪","Violet"],["🟧","Orange"]],[0,1,4,0,1,4]],["Respiration Relay","maze","🐝","🔋","#ff9e84",[".....",".###.","...#.","##.#.","....."],"Guide the bee to the energy station."],["Base Pair Code","pattern","🧬","","#73def1",null,"Build the complementary DNA strand. Use A–T and C–G.",[["A","Adenine"],["C","Cytosine"],["G","Guanine"],["T","Thymine"]],[3,2,1,0,2,3]],["Cell Cycle Shuffle","pattern","🦎","","#ef9edd",null,"Play the events in order, starting with DNA copying in interphase.",[["🧬","Copy DNA"],["🧶","Condense"],["📏","Line up"],["↔️","Separate"],["⭕","Reform nuclei"],["✂️","Divide cytoplasm"]],[0,1,2,3,4,5]],["Meiosis Match","hunt","🦋","","#c6a3ff",null,"Find the matching token for each event or cell type.",[["🔁","Crossing over"],["1️⃣","Meiosis I"],["2️⃣","Meiosis II"],["🌱","Gamete"],["🤝","Fertilization"],["🥚","Zygote"]],[0,1,2,3,4,5]],["Inheritance Trail","maze","🐞","🏁","#f9a3a6",["..#..","#.#.#","....#",".##..","....."],"Guide the ladybug to the finish."]];
+let game = chapterGames[0], mazeLayout = game[5], tileProgress = 0;
+const gameSelect = $('vocab-game-select');
+const gameProgress = new Map();
 const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
 let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
 let mode, deck, index, missed, certificateName;
@@ -1179,11 +1182,19 @@ function start(kind, terms, continueMaze = false) {
     const playing = kind === 'quiz' && Boolean(maze && $('vocab-maze-opt-in').checked);
     setMazeVisibility(playing);
     if (mazeToggle) mazeToggle.hidden = kind !== 'quiz';
-    if (maze && kind === 'quiz' && !continueMaze) {
-      ratX = ratY = moves = 0;
-      won = false;
-      for (const tile of $('vocab-maze-tiles').children) tile.classList.remove('is-visited');
-      drawMaze('Answer correctly to earn your first move.');
+    if (gameSelect && kind === 'quiz' && !continueMaze) {
+      const ids = chapters.flatMap(({terms: chapterTerms}, i) =>
+        chapterTerms.some(term => terms.includes(term)) ? [i] : []);
+      gameSelect.replaceChildren(...ids.map(id => {
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = 'Chapter ' + (id + 1) + ' · ' + chapterGames[id][0];
+        return option;
+      }));
+      $('vocab-game-picker').hidden = ids.length < 2;
+      moves = 0;
+      gameProgress.clear();
+      resetChapterGame(ids[0]);
     }
   }
   study.hidden = false;
@@ -1194,7 +1205,7 @@ function setMazeVisibility(visible) {
   cheeseRun.hidden = !visible;
   study.toggleAttribute('data-maze', visible);
   if (mazeToggle) {
-    mazeToggle.textContent = visible ? 'Hide Cheese Run' : 'Show Cheese Run';
+    mazeToggle.textContent = visible ? 'Hide mini-game' : 'Show mini-game';
     mazeToggle.setAttribute('aria-expanded', String(visible));
   }
 }
@@ -1205,7 +1216,86 @@ mazeToggle?.addEventListener('click', () => {
   setMazeVisibility(show);
 });
 
+function resetChapterGame(id) {
+  game = chapterGames[id];
+  mazeLayout = game[5];
+  const savedGame = gameProgress.get(id);
+  ({ratX, ratY, tileProgress, won} = savedGame || {ratX: 0, ratY: 0, tileProgress: 0, won: false});
+  const [title, type, avatar, goal, accent, , rule] = game;
+  $('vocab-cheese-title').textContent = title;
+  $('vocab-game-rule').textContent = avatar + ' ' + rule + ' Each correct quiz answer earns one move.';
+  cheeseRun.style.setProperty('--game-accent', accent);
+  $('vocab-navigation-game').hidden = type !== 'maze';
+  $('vocab-tile-game').hidden = type === 'maze';
+  if (type === 'maze') {
+    $('vocab-rat-runner').firstElementChild.textContent = avatar;
+    maze.querySelector('.vocab-cheese').textContent = goal;
+    const tiles = $('vocab-maze-tiles');
+    tiles.replaceChildren();
+    mazeLayout.forEach((row, y) => [...row].forEach((cell, x) => {
+      const tile = document.createElement('span');
+      if (cell === '#') tile.className = 'is-wall';
+      if (x === 4 && y === 4) tile.className = 'is-goal';
+      if (savedGame?.visited.has(y * 5 + x)) tile.classList.add('is-visited');
+      tiles.append(tile);
+    }));
+  } else {
+    const grid = $('vocab-game-grid');
+    grid.replaceChildren();
+    for (const [i, [symbol, name]] of game[7].entries()) {
+      const choice = document.createElement('button');
+      choice.type = 'button';
+      const icon = document.createElement('span');
+      icon.textContent = symbol;
+      icon.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('small');
+      label.textContent = name;
+      choice.append(icon, label);
+      choice.addEventListener('click', () => playTile(i, choice));
+      grid.append(choice);
+    }
+  }
+  drawMaze(won ? 'Challenge complete!' : moves ? 'Choose a move to play.' : 'Answer correctly to earn your first move.');
+}
+
+function drawTileGame(message, celebrate) {
+  const sequence = game[8], pieces = game[7];
+  const target = $('vocab-game-target');
+  if (won) target.textContent = 'Challenge complete!';
+  else if (game[0] === 'Base Pair Code') target.textContent = 'Template: A G C T C A · Next base to pair: ' + 'AGCTCA'[tileProgress];
+  else if (game[0] === 'Cell Cycle Shuffle') target.textContent = 'Event ' + (tileProgress + 1) + ' of ' + sequence.length;
+  else if (game[1] === 'pattern') target.textContent = 'Pattern: ' + sequence.map(i => pieces[i][0]).join('  ') + ' · Step ' + (tileProgress + 1);
+  else target.textContent = 'Find: ' + pieces[sequence[tileProgress]][1];
+  $('vocab-rat-score').textContent = tileProgress + '/' + sequence.length + ' completed · ' + moves + ' moves ready';
+  const reward = $('vocab-rat-reward');
+  reward.textContent = message;
+  if (celebrate) animateMazePiece(reward, [{transform:'scale(.94)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], 400);
+}
+
+function playTile(index, choice) {
+  if (won || cheeseRun.hidden) return;
+  if (!moves) { drawMaze('Earn a move by answering a quiz question correctly.'); return; }
+  if (index !== game[8][tileProgress]) {
+    drawMaze('Try a different piece.');
+    animateMazePiece(choice, [{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}], 220);
+    return;
+  }
+  moves--;
+  tileProgress++;
+  won = tileProgress === game[8].length;
+  animateMazePiece(choice, [{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], 360);
+  drawMaze(won ? 'Challenge complete! ✦' : 'Nice match! Keep going.', true);
+}
+
+gameSelect?.addEventListener('change', () => {
+  const visited = new Set([...$('vocab-maze-tiles').children].flatMap((tile, i) =>
+    tile.classList.contains('is-visited') ? [i] : []));
+  gameProgress.set(chapterGames.indexOf(game), {ratX, ratY, tileProgress, won, visited});
+  resetChapterGame(Number(gameSelect.value));
+});
+
 function drawMaze(message, celebrate = false) {
+  if (game[1] !== 'maze') { drawTileGame(message, celebrate); return; }
   const runner = $('vocab-rat-runner');
   runner.style.setProperty('--rat-x', ratX * 100 + '%');
   runner.style.setProperty('--rat-y', ratY * 100 + '%');
@@ -1256,7 +1346,7 @@ function moveRat(direction) {
     {transform: 'translateY(0) rotate(0deg)'}
   ], 280);
   won = x === 4 && y === 4;
-  drawMaze(won ? 'Cheese unlocked! 🧀' : 'Moved ' + direction + ' to row ' + (y + 1) + ', column ' + (x + 1) + '.', won);
+  drawMaze(won ? 'Goal reached! ' + game[3] : 'Moved ' + direction + ' to row ' + (y + 1) + ', column ' + (x + 1) + '.', won);
 }
 
 function hintedDirection() {
@@ -1275,7 +1365,8 @@ function hintedDirection() {
 }
 
 function updateCheeseRun(correct) {
-  if (!maze || won) return;
+  if (!maze || !gameSelect) return;
+  if (won) { if (correct) moves++; return; }
   if (!correct) {
     streak = 0;
     drawMaze('Earn your next move on the next question.');
@@ -1428,13 +1519,6 @@ $('vocab-clear').addEventListener('click', () => {
   updateSelection();
 });
 if (maze) {
-  const tiles = $('vocab-maze-tiles');
-  mazeLayout.forEach((row, y) => [...row].forEach((cell, x) => {
-    const tile = document.createElement('span');
-    if (cell === '#') tile.className = 'is-wall';
-    if (x === 4 && y === 4) tile.className = 'is-goal';
-    tiles.append(tile);
-  }));
   for (const control of document.querySelectorAll('[data-maze-direction]')) {
     control.addEventListener('click', () => moveRat(control.dataset.mazeDirection));
   }
