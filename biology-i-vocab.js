@@ -464,51 +464,6 @@ const chapters = [
         "A diagram tracking a trait through a family."
       ]
     ]
-  },
-  {
-    "title": "DNA Technology",
-    "terms": [
-      [
-        "PCR",
-        "A technique that makes many copies of a targeted DNA region."
-      ],
-      [
-        "Gel electrophoresis",
-        "A technique that moves charged molecules through a gel to separate them."
-      ],
-      [
-        "DNA sequencing",
-        "Determining the order of nucleotides in DNA."
-      ],
-      [
-        "Restriction enzyme",
-        "An enzyme that cuts DNA at or near a specific recognition sequence."
-      ],
-      [
-        "Plasmid",
-        "A DNA molecule that replicates separately from the main chromosome, commonly found in bacteria."
-      ],
-      [
-        "Recombinant DNA",
-        "DNA that contains segments joined from different sources."
-      ],
-      [
-        "DNA profiling",
-        "Comparing variable DNA markers to assess whether samples could come from the same source or related sources."
-      ],
-      [
-        "Short tandem repeat",
-        "A short DNA sequence repeated consecutively, with repeat counts that can differ among individuals."
-      ],
-      [
-        "Genomics",
-        "The study of entire genomes and how their parts are organized and function."
-      ],
-      [
-        "Bioinformatics",
-        "Using computational tools to store, compare, and interpret biological data."
-      ]
-    ]
   }
 ];
 const $ = id => document.getElementById(id);
