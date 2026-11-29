@@ -1205,7 +1205,7 @@ function setMazeVisibility(visible) {
   cheeseRun.hidden = !visible;
   study.toggleAttribute('data-maze', visible);
   if (mazeToggle) {
-    mazeToggle.textContent = visible ? 'Hide mini-game' : 'Show mini-game';
+    mazeToggle.textContent = visible ? 'Hide game' : 'Show game';
     mazeToggle.setAttribute('aria-expanded', String(visible));
   }
 }
