@@ -9,8 +9,9 @@
   background: #081827;
   color: #eff7ff;
 }
-.gg-intro-image, .gg-intro::before { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gg-intro-image { z-index: -2; object-fit: cover; object-position: 72% center; }
+.gg-intro-art, .gg-intro::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gg-intro-art { z-index: -2; }
+.gg-intro-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 .gg-intro::before {
   content: "";
   z-index: -1;
@@ -31,13 +32,18 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 700px) {
-  .gg-intro { min-height: 29rem; }
-  .gg-intro-image { object-position: 78% center; }
-  .gg-intro::before { background: linear-gradient(0deg, #081827 3%, #081827dc 45%, #08182722 100%); }
+  .gg-intro { min-height: 0; }
+  .gg-intro-art { position: static; height: min(92vw, 24rem); }
+  .gg-intro-image { object-fit: contain; object-position: center; }
+  .gg-intro::before { display: none; }
+  .gg-intro-copy.az-wrap { padding-top: 1rem; }
   .gg-intro h1 { font-size: clamp(2.65rem, 9vw, 4rem); }
 }
 .gg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.gg-tile{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--az-edge);border-radius:24px;background:var(--az-card);box-shadow:0 12px 32px #0002;transition:transform .2s,border-color .2s}.gg-tile:hover,.gg-tile:focus-within{transform:translateY(-3px);border-color:var(--az-accent)}.gg-feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}.gg-cover{position:relative;isolation:isolate;overflow:hidden;min-height:220px;display:grid;place-items:center;background:#10243c;color:#eff7ff}.gg-cover svg{width:100%;height:auto;max-height:235px;display:block}.gg-photo{display:grid;grid-template-columns:1.25fr .75fr;min-height:340px;gap:3px;background:#081827}.gg-main-photo{position:relative;min-width:0;overflow:hidden}.gg-main-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.gg-photo-side{display:grid;grid-template-rows:1fr 1fr;gap:3px;min-height:0}.gg-photo-side figure{position:relative;margin:0;min-height:0;overflow:hidden}.gg-photo-side img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;background:#081827}.gg-photo-side figcaption,.gg-photo-tag{position:absolute;left:10px;bottom:10px;background:#081827e8;color:#eff7ff;font-size:12px;font-weight:750;padding:5px 9px;border-radius:8px}.gg-scan-line{position:absolute;left:0;right:0;height:2px;background:#ffdf72;box-shadow:0 0 12px #ffdf72;top:15%;animation:ggGalleryScan 6s ease-in-out infinite alternate;pointer-events:none}.gg-body{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,32px);flex:1}.gg-body h3{font-size:clamp(25px,3vw,35px)}.gg-body p{color:var(--az-muted);margin-top:0}.gg-body .az-kicker{color:var(--az-accent);margin-bottom:10px}.gg-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}.gg-tags span{padding:5px 10px;border:1px solid var(--az-edge);border-radius:999px;color:var(--az-muted);font-size:13px}.gg-body .az-button{margin-top:auto}.gg-visual-label{position:absolute;top:14px;left:16px;color:#eaf6ff;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.gg-cover .gg-float{animation:ggGalleryFloat 4s ease-in-out infinite}.gg-cover .gg-flow{stroke-dasharray:7 10;animation:ggGalleryFlow 12s linear infinite}.gg-cover .gg-pulse{animation:ggGalleryPulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.gg-gen1{background:radial-gradient(ellipse at center,#254e78,#0a1832)}.gg-gen2{background:radial-gradient(ellipse at center,#43366e,#14172e)}.gg-nix{background:radial-gradient(ellipse at center,#314b60,#0c1928)}.gg-tide{background:radial-gradient(ellipse at center,#176c84,#09243d)}@keyframes ggGalleryFloat{50%{transform:translateY(-7px)}}@keyframes ggGalleryFlow{to{stroke-dashoffset:-170}}@keyframes ggGalleryPulse{50%{opacity:.55;transform:scale(.94)}}@keyframes ggGalleryScan{to{top:85%}}html[data-az-motion-paused] .gg-gallery *,html[data-az-motion-paused] .gg-gallery *:before,html[data-az-motion-paused] .gg-gallery *:after{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){.gg-gallery *,.gg-gallery *:before,.gg-gallery *:after{animation:none!important;transition:none!important}}@media(max-width:760px){.gg-grid,.gg-feature{grid-template-columns:1fr}.gg-photo{min-height:250px}.gg-tile:hover{transform:none}}</style></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html" aria-current="page">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content" class="gg-gallery"><section class="gg-intro" aria-labelledby="games-hero-title">
-  <img class="gg-intro-image" src="/images/games/learning-arcade-banner.webp" alt="" width="1600" height="533" fetchpriority="high" decoding="async">
+  <picture class="gg-intro-art">
+    <source media="(max-width: 700px)" srcset="/images/games/learning-arcade-transmitted-mobile.webp" width="651" height="725">
+    <img class="gg-intro-image" src="/images/games/learning-arcade-transmitted.webp" alt="" width="1600" height="535" fetchpriority="high" decoding="async">
+  </picture>
   <div class="az-wrap gg-intro-copy">
     <p class="az-kicker">The learning arcade</p>
     <h1 id="games-hero-title">Play. Discover. Repeat.</h1>
