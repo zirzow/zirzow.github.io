@@ -518,6 +518,7 @@ const prompt = $('vocab-prompt');
 const feedback = $('vocab-feedback');
 const options = $('vocab-options');
 const actions = $('vocab-actions');
+const flipCard = $('vocab-flip');
 let mode, deck, index, missed;
 
 const checks = chapters.map(({title}, i) => {
@@ -571,6 +572,7 @@ function start(kind, terms) {
 
 function render() {
   feedback.textContent = '';
+  if (flipCard) flipCard.hidden = true;
   options.replaceChildren();
   actions.replaceChildren();
   if (index === deck.length) {
@@ -585,17 +587,26 @@ function render() {
   }
   const [term, definition] = deck[index];
   $('vocab-progress').textContent = (mode === 'quiz' ? 'Question ' : 'Card ') + (index + 1) + ' of ' + deck.length;
-  prompt.textContent = mode === 'quiz' ? definition : term;
+  prompt.textContent = mode === 'quiz' ? definition : flipCard ? 'Flashcard review' : term;
   const next = () => { index++; render(); };
-  if (mode === 'cards') {
-    const reveal = button(actions, 'Reveal definition', () => {
-      const showing = reveal.getAttribute('aria-expanded') !== 'true';
-      feedback.textContent = showing ? definition : '';
-      reveal.textContent = showing ? 'Hide definition' : 'Reveal definition';
-      reveal.setAttribute('aria-expanded', String(showing));
-    });
-    reveal.setAttribute('aria-expanded', 'false');
-    reveal.setAttribute('aria-controls', 'vocab-feedback');
+  if (mode === 'cards' && flipCard) {
+    $('vocab-card-term').textContent = term;
+    $('vocab-card-definition').textContent = definition;
+    flipCard.dataset.flipped = 'false';
+    flipCard.setAttribute('aria-label', term + '. Flip for definition.');
+    flipCard.onclick = () => {
+      const flipped = flipCard.dataset.flipped !== 'true';
+      flipCard.dataset.flipped = String(flipped);
+      flipCard.setAttribute('aria-label', flipped
+        ? definition + ' Flip back to term.'
+        : term + '. Flip for definition.');
+    };
+    flipCard.hidden = false;
+    button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
+    flipCard.focus();
+    return;
+  } else if (mode === 'cards') {
+    button(actions, 'Reveal definition', () => { feedback.textContent = definition; });
     button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
   } else {
     const chapter = chapters.find(item => item.terms.some(([name]) => name === term));
