@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=bigger-confetti-1"></script>
+<script defer src="/biology-i-vocab.js?v=chapter-games-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -219,6 +219,25 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 @media (prefers-reduced-motion: reduce) {
   .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-controls button) { animation: none !important; }
 }
+
+.vocab-cheese-run { --game-accent: #46b7c9; }
+#vocab-game-picker select { max-width: 100%; margin-block: .35rem; }
+.vocab-cheese-run .vocab-maze { border-color: var(--game-accent); }
+.vocab-game-grid {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem;
+  padding: .55rem; border: 2px solid var(--game-accent); border-radius: .85rem;
+  background: radial-gradient(ellipse at center,#1b3e57,#0b192a 80%);
+}
+.vocab-game-grid button {
+  min-height: 3.25rem; aspect-ratio: 1.2; border: 1px solid var(--game-accent);
+  border-radius: .6rem; background: #142e44; color: #fff; font: inherit; cursor: pointer;
+  display: grid; place-content: center; gap: .2rem; padding: .2rem;
+}
+.vocab-game-grid button span { font-size: clamp(1.05rem,2.5vw,2rem); line-height: 1; }
+.vocab-game-grid button small { font-size: .7rem; overflow-wrap: anywhere; }
+.vocab-game-grid button:hover { background: #264d64; box-shadow: 0 0 8px var(--game-accent); }
+.vocab-game-grid button:disabled { opacity: .5; cursor: default; }
+#vocab-game-target { font-weight: 700; overflow-wrap: anywhere; }
 </style>
 </head>
 <body class="az-site">
@@ -246,7 +265,7 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 <button class="az-button" type="button" data-vocab-mode="quiz">Start practice quiz</button>
 </div>
 <p id="vocab-selection" role="status"></p>
-<label class="vocab-maze-opt-in"><input id="vocab-maze-opt-in" type="checkbox" checked> Play the Cheese Run maze during the quiz</label>
+<label class="vocab-maze-opt-in"><input id="vocab-maze-opt-in" type="checkbox" checked> Play a chapter mini-game during the quiz</label>
 <form id="vocab-quiz-ready" class="vocab-ready" hidden>
 <div class="vocab-cert-entry">
   <label for="vocab-student-name">Name <span>(optional, for certificate)</span></label>
@@ -261,7 +280,7 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 <div class="vocab-question">
 <div class="vocab-question-header">
   <p id="vocab-progress"></p>
-  <button type="button" class="az-button secondary" id="vocab-maze-toggle" aria-controls="vocab-cheese-run" aria-expanded="false" hidden>Show Cheese Run</button>
+  <button type="button" class="az-button secondary" id="vocab-maze-toggle" aria-controls="vocab-cheese-run" aria-expanded="false" hidden>Show mini-game</button>
 </div>
 <h2 id="vocab-prompt" tabindex="-1"></h2>
 <p id="vocab-feedback" role="status" aria-atomic="true"></p>
@@ -284,7 +303,9 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 </div>
 <aside id="vocab-cheese-run" class="vocab-cheese-run" hidden aria-labelledby="vocab-cheese-title">
   <h3 id="vocab-cheese-title">Cheese Run</h3>
-  <p>Earn a move with each correct answer. Guide the rat through the maze to reach the cheese.</p>
+  <label id="vocab-game-picker" hidden>Chapter game <select id="vocab-game-select"></select></label>
+  <p id="vocab-game-rule"></p>
+  <div id="vocab-navigation-game">
   <div class="vocab-maze" id="vocab-maze" tabindex="0" role="region" aria-label="Maze. Use the arrow keys to move.">
     <div class="vocab-maze-tiles" id="vocab-maze-tiles" aria-hidden="true"></div>
     <span id="vocab-rat-runner" class="vocab-rat-runner" aria-hidden="true"><span>🐀</span></span>
@@ -297,6 +318,11 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
     <button type="button" data-maze-direction="right" aria-label="Move right">→</button>
   </div>
   <button type="button" class="az-button secondary vocab-maze-hint" id="vocab-maze-hint">Take a hinted step</button>
+  </div>
+  <div id="vocab-tile-game" hidden>
+    <p id="vocab-game-target"></p>
+    <div id="vocab-game-grid" class="vocab-game-grid" role="group" aria-label="Game pieces"></div>
+  </div>
   <p id="vocab-rat-score"></p>
   <p id="vocab-rat-reward" class="vocab-rat-reward" role="status" aria-atomic="true"></p>
 </aside>
