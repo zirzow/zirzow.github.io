@@ -1385,9 +1385,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🔬",
       "",
-      "#d8bdff",
+      "#79ebcd",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1421,6 +1421,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "A cellular organism in the domain whose members typically have peptidoglycan in their walls.",
+        "A cellular organism without a nucleus whose lineage has distinctive membrane lipids and lacks peptidoglycan.",
+        "An informal name for a mostly single-celled eukaryote that typically obtains food from organic matter.",
+        "A eukaryote such as a yeast or mold that absorbs nutrients and has walls commonly containing chitin.",
+        "An infectious agent with a DNA or RNA genome enclosed in a protein coat that depends on cells for replication.",
+        "A small, circular infectious RNA that lacks a protein coat and affects plants."
       ]
     ],
     [
@@ -1428,9 +1436,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "⚛️",
       "",
-      "#d8bdff",
+      "#ffbb84",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1464,6 +1472,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "A chemical bond formed when atoms share electrons.",
+        "An attraction between groups with opposite full electrical charges.",
+        "An attraction involving a partially positive hydrogen attached to an electronegative atom.",
+        "The tendency of nonpolar surfaces to cluster together in an aqueous environment.",
+        "A class of molecules that includes sugars and polymers made from sugar units.",
+        "A molecule made of one or more amino acid chains folded into functional structures."
       ]
     ],
     [
@@ -1471,9 +1487,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🔎",
       "",
-      "#d8bdff",
+      "#a9caff",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1507,6 +1523,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "The ability to distinguish two nearby points as separate.",
+        "The ratio of an image's apparent size to the actual size of the object.",
+        "A difference in brightness or color that makes a feature stand out from its surroundings.",
+        "A staining method that distinguishes groups of cells or structures by how they retain different dyes.",
+        "An organized outer layer closely associated with the surface of some microbial cells.",
+        "A short surface appendage often used by bacteria to adhere to surfaces."
       ]
     ],
     [
@@ -1514,9 +1538,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "📈",
       "",
-      "#d8bdff",
+      "#b5ec8b",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1550,6 +1574,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "The period when cells adjust to a new environment before the population begins rapid growth.",
+        "The period when the population doubles at roughly regular intervals under steady conditions.",
+        "The period when viable cell count levels off as new cells and losses roughly balance.",
+        "The period when the number of viable cells declines.",
+        "The time required for a population to double under specified conditions.",
+        "An estimate of one viable cell or cell cluster capable of giving rise to a visible colony."
       ]
     ],
     [
@@ -1557,9 +1589,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🧼",
       "",
-      "#d8bdff",
+      "#8fe6fa",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1593,6 +1625,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "Elimination of all forms of viable microbial life, including bacterial endospores.",
+        "Treatment of an inanimate surface to inactivate many harmful microbes, with variable effectiveness against spores.",
+        "Application of an antimicrobial treatment to living tissue to reduce microorganisms.",
+        "Reduction of microbial counts to levels considered acceptable for a given public health purpose.",
+        "Controlled heat treatment that reduces pathogens and spoilage organisms in foods or drinks.",
+        "Physical removal of particles from a fluid or air by passing it through a barrier."
       ]
     ],
     [
@@ -1600,9 +1640,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "⚡",
       "",
-      "#d8bdff",
+      "#ffd470",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1636,6 +1676,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "Breakdown of molecules through reactions that can supply energy or building blocks.",
+        "Synthesis of larger cellular molecules, typically requiring energy input.",
+        "Loss of electrons by a molecule or atom.",
+        "Gain of electrons by a molecule or atom.",
+        "Direct transfer of a phosphate group from a metabolic intermediate to ADP.",
+        "ATP production driven by an ion gradient generated by respiratory electron transport."
       ]
     ],
     [
@@ -1643,9 +1691,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🧬",
       "",
-      "#d8bdff",
+      "#d9b3ff",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1679,6 +1727,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "Copying DNA so that each resulting double helix contains one original strand and one new strand.",
+        "Making an RNA strand using DNA as the template.",
+        "Building a polypeptide by reading codons in messenger RNA.",
+        "A three-nucleotide sequence in messenger RNA that specifies an amino acid or stop signal.",
+        "A three-nucleotide sequence in transfer RNA that pairs with a messenger RNA codon.",
+        "A DNA region where transcription machinery assembles to start making RNA."
       ]
     ],
     [
@@ -1686,9 +1742,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🔗",
       "",
-      "#d8bdff",
+      "#f6b4df",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1722,6 +1778,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "Acquisition of extracellular DNA by a recipient cell.",
+        "Transfer of bacterial DNA from one bacterium to another by a bacteriophage.",
+        "DNA transfer between cells through direct contact and a cellular transfer system.",
+        "Passing genetic information from a cell to its descendants.",
+        "A DNA molecule that can replicate independently of the main chromosome.",
+        "A DNA element that can change its position within or between DNA molecules."
       ]
     ],
     [
@@ -1729,9 +1793,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🧪",
       "",
-      "#d8bdff",
+      "#79ebcd",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1765,6 +1829,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "A method that makes many copies of a selected DNA region by repeated rounds of DNA synthesis.",
+        "A method that separates molecules by their movement through a gel in an electric field.",
+        "Determination of the order of nucleotides in a DNA molecule.",
+        "Pairing of complementary nucleic acid strands to detect or compare sequences.",
+        "An enzyme that recognizes particular DNA sequences and cuts DNA.",
+        "An enzyme that seals breaks in the sugar-phosphate backbone of DNA."
       ]
     ],
     [
@@ -1772,9 +1844,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🌿",
       "",
-      "#d8bdff",
+      "#ffbb84",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1808,6 +1880,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "The broad taxonomic rank that contains Bacteria, Archaea, and Eukarya.",
+        "The taxonomic rank whose name appears first in a two-part species name.",
+        "The discipline of naming and classifying organisms.",
+        "The inferred evolutionary history and relationships of organisms or lineages.",
+        "An ancestor and all lineages descended from it.",
+        "A small-subunit ribosomal marker frequently compared to infer relationships among bacteria and archaea."
       ]
     ],
     [
@@ -1815,9 +1895,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🔷",
       "",
-      "#d8bdff",
+      "#a9caff",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1851,6 +1931,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "A complete viral particle that can transmit the viral genome between cells.",
+        "The protein coat that packages a viral genome.",
+        "A lipid-containing outer layer that surrounds the capsid in some viruses.",
+        "A virus whose host is a bacterium.",
+        "A phage life cycle that produces progeny and ends with rupture of the bacterium.",
+        "A state in which a temperate phage genome is maintained in a bacterium and passed to its descendants."
       ]
     ],
     [
@@ -1858,9 +1946,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🛡️",
       "",
-      "#d8bdff",
+      "#b5ec8b",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1894,6 +1982,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "Rapid defenses that recognize broadly shared molecular features or signs of cellular damage.",
+        "A structure, such as intact skin, that blocks entry into tissues.",
+        "Cellular engulfment of a particle into a membrane-bound compartment.",
+        "A group of proteins that can tag targets, promote inflammation, or damage some microbial membranes.",
+        "Coating a target with molecules that make it easier for phagocytes to recognize and engulf.",
+        "A local response to injury or infection involving changes in blood flow, vascular permeability, and immune cell recruitment."
       ]
     ],
     [
@@ -1901,9 +1997,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🎯",
       "",
-      "#d8bdff",
+      "#8fe6fa",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1937,6 +2033,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "A substance that can be specifically recognized by an antibody or an adaptive immune receptor.",
+        "The particular part of an antigen recognized by a specific immune receptor or antibody.",
+        "A differentiated B cell that secretes large amounts of antibody.",
+        "A lymphocyte that coordinates immune responses by signaling to other cells.",
+        "A lymphocyte that can kill host cells displaying a recognized antigen on MHC class I.",
+        "A long-lived lymphocyte that can respond more quickly after re-exposure to a recognized antigen."
       ]
     ],
     [
@@ -1944,9 +2048,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🤝",
       "",
-      "#d8bdff",
+      "#ffd470",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -1980,6 +2084,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "Establishment and growth of microorganisms at a body site, which can occur without illness.",
+        "Establishment of an infectious agent in a host, which may occur with or without symptoms.",
+        "Host dysfunction or damage resulting from an infectious agent or the response to it.",
+        "An association in which both partners benefit.",
+        "An association in which one partner benefits with no clear effect on the other.",
+        "A microbe that tends to cause disease when host defenses are weakened or when it reaches an unusual body site."
       ]
     ],
     [
@@ -1987,9 +2099,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "🗺️",
       "",
-      "#d8bdff",
+      "#d9b3ff",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -2023,6 +2135,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "A measure of new cases arising in an at-risk population during a specified interval.",
+        "The proportion of a population that has a condition at a particular time or over a specified period.",
+        "The usual or expected presence of a disease in a population or region.",
+        "Occurrence of disease above the level expected for a population, place, and time.",
+        "An epidemic that spreads across many countries or continents.",
+        "A habitat or host population in which an infectious agent normally persists."
       ]
     ],
     [
@@ -2030,9 +2150,9 @@ globalThis.biologyVocabDeck = {
       "hunt",
       "💊",
       "",
-      "#d8bdff",
+      "#f6b4df",
       null,
-      "Find the term shown above. Each correct quiz answer earns one move.",
+      "Read the clue and tap the matching card.",
       [
         [
           "◆",
@@ -2066,6 +2186,14 @@ globalThis.biologyVocabDeck = {
         1,
         5,
         3
+      ],
+      [
+        "The ability of a treatment to harm the target microbe more than the host.",
+        "Activity against a wide range of microbial groups.",
+        "Activity against a limited range of microbial groups.",
+        "The lowest tested drug concentration that prevents visible growth under standardized conditions.",
+        "The lowest tested drug concentration that kills a specified high proportion of the starting bacterial population.",
+        "A resistance mechanism in which a microbe chemically destroys or modifies the drug."
       ]
     ]
   ]
