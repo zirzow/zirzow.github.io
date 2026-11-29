@@ -1116,7 +1116,7 @@ const options = $('vocab-options');
 const actions = $('vocab-actions');
 const flipCard = $('vocab-flip');
 const certificate = $('vocab-certificate');
-let mode, deck, index, missed;
+let mode, deck, index, missed, certificateName;
 
 const checks = chapters.map(({title}, i) => {
   const label = document.createElement('label');
@@ -1159,6 +1159,7 @@ function button(container, label, action) {
 
 function start(kind, terms) {
   if (!terms.length) return;
+  certificateName = $('vocab-student-name')?.value.trim() || '';
   mode = kind;
   deck = shuffle(terms);
   index = 0;
@@ -1169,6 +1170,11 @@ function start(kind, terms) {
 }
 
 function showCertificate() {
+  const recipient = $('vocab-cert-recipient');
+  if (recipient) {
+    recipient.textContent = certificateName;
+    recipient.hidden = !certificateName;
+  }
   const finished = new Date();
   const link = $('vocab-cert-url');
   const time = $('vocab-cert-time');
