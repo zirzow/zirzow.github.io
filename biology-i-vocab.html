@@ -284,6 +284,8 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 #vocab-hand-dialog::backdrop { background: #061714aa; }
 #vocab-hand-dialog form { text-align: center; }
 #vocab-hand-term { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.vocab-table-help { display: none; }
+#vocab-study[data-card-table] .vocab-table-help { display: block; max-width: 65ch; color: #f2fff8; }
 </style>
 </head>
 <body class="az-site">
@@ -336,6 +338,7 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 </div>
 <h2 id="vocab-prompt" tabindex="-1"></h2>
 <p id="vocab-feedback" role="status" aria-atomic="true"></p>
+<p class="vocab-table-help">Flip each card to check the definition. Choose <strong>Know it</strong>, <strong>Practice again</strong>, or <strong>Next card</strong>. Use <strong>Keep in hand</strong> to save terms for the <strong>Hand Challenge</strong> at the end of the round.</p>
 <p id="vocab-card-tally" aria-live="polite" hidden></p>
 <button class="vocab-flip" id="vocab-flip" type="button" hidden>
   <span class="vocab-flip-inner" aria-hidden="true">
