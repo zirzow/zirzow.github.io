@@ -1251,6 +1251,7 @@ function resetChapterGame(id) {
     for (const [i, [symbol, name]] of game[7].entries()) {
       const choice = document.createElement('button');
       choice.type = 'button';
+      choice.dataset.piece = i;
       const icon = document.createElement('span');
       icon.textContent = symbol;
       icon.setAttribute('aria-hidden', 'true');
@@ -1267,10 +1268,29 @@ function resetChapterGame(id) {
 function drawTileGame(message, celebrate) {
   const sequence = game[8], pieces = game[7];
   const target = $('vocab-game-target');
+  const clues = game[9];
+  const clue = clues?.[sequence[tileProgress]];
+  if (clues) {
+    const progress = $('vocab-game-progress');
+    if (progress) {
+      progress.max = sequence.length;
+      progress.value = tileProgress;
+    }
+    const matched = sequence.slice(0, tileProgress);
+    for (const card of $('vocab-game-grid').querySelectorAll('button[data-piece]')) {
+      const collected = matched.includes(Number(card.dataset.piece));
+      card.classList.toggle('is-collected', collected);
+      card.setAttribute('aria-disabled', String(collected));
+    }
+    if (clue && target.textContent !== 'Clue · ' + clue) {
+      animateMazePiece(target, [{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}], 320);
+    }
+  }
   if (won) target.textContent = 'Challenge complete!';
   else if (game[0] === 'Base Pair Code') target.textContent = 'Template: A G C T C A · Next base to pair: ' + 'AGCTCA'[tileProgress];
   else if (game[0] === 'Cell Cycle Shuffle') target.textContent = 'Event ' + (tileProgress + 1) + ' of ' + sequence.length;
   else if (game[1] === 'pattern') target.textContent = 'Pattern: ' + sequence.map(i => pieces[i][0]).join('  ') + ' · Step ' + (tileProgress + 1);
+  else if (clue) target.textContent = 'Clue · ' + clue;
   else target.textContent = 'Find: ' + pieces[sequence[tileProgress]][1];
   $('vocab-rat-score').textContent = tileProgress + '/' + sequence.length + ' completed · ' + moves + ' moves ready';
   const reward = $('vocab-rat-reward');
@@ -1279,10 +1299,11 @@ function drawTileGame(message, celebrate) {
 }
 
 function playTile(index, choice) {
-  if (won || cheeseRun.hidden) return;
+  const clues = game[9];
+  if (won || cheeseRun.hidden || (clues && choice.getAttribute('aria-disabled') === 'true')) return;
   if (!moves) { drawMaze('Earn a move by answering a quiz question correctly.'); return; }
   if (index !== game[8][tileProgress]) {
-    drawMaze('Try a different piece.');
+    drawMaze(clues ? 'Try another card. You still have your move.' : 'Try a different piece.');
     animateMazePiece(choice, [{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}], 220);
     return;
   }
@@ -1290,7 +1311,8 @@ function playTile(index, choice) {
   tileProgress++;
   won = tileProgress === game[8].length;
   animateMazePiece(choice, [{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], 360);
-  drawMaze(won ? 'Challenge complete! ✦' : 'Nice match! Keep going.', true);
+  if (clues) celebrateCorrectAnswer(choice, $('vocab-game-grid'), won ? 64 : 24);
+  drawMaze(won ? 'Challenge complete! ✦' : clues ? 'Match collected! ✦' : 'Nice match! Keep going.', true);
 }
 
 gameSelect?.addEventListener('change', () => {
@@ -1386,18 +1408,19 @@ function updateCheeseRun(correct) {
   drawMaze(streak > 1 ? '+1 move · ' + streak + ' correct in a row!' : '+1 move earned!', true);
 }
 
-function celebrateCorrectAnswer(choice) {
+function celebrateCorrectAnswer(choice, container = options, count = 72) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
       document.documentElement.hasAttribute('data-az-motion-paused')) return;
   const burst = document.createElement('span');
   burst.className = 'vocab-confetti';
   burst.setAttribute('aria-hidden', 'true');
-  const box = options.getBoundingClientRect();
+  const box = container.getBoundingClientRect();
   const answer = choice.getBoundingClientRect();
+  if (container !== options) burst.style.left = answer.left - box.left + answer.width / 2 + 'px';
   burst.style.top = answer.top - box.top + answer.height / 2 + 'px';
   const colors = ['#ffbc52', '#ff709f', '#68dced', '#a58bff', '#80d89a'];
   const spread = Math.min(box.width * .46, 340);
-  for (let i = 0; i < 72; i++) {
+  for (let i = 0; i < count; i++) {
     const piece = document.createElement('span');
     const angle = Math.random() * Math.PI * 2;
     const reach = .35 + Math.random() * .65;
@@ -1407,7 +1430,7 @@ function celebrateCorrectAnswer(choice) {
     piece.style.backgroundColor = colors[i % colors.length];
     burst.append(piece);
   }
-  options.append(burst);
+  container.append(burst);
   setTimeout(() => burst.remove(), 1400);
 }
 
