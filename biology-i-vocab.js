@@ -1437,6 +1437,21 @@ function showCertificate() {
   printButton.prepend(icon);
 }
 
+function pickUpCard([term, definition]) {
+  const dialog = $('vocab-hand-dialog');
+  const card = $('vocab-hand-flip');
+  $('vocab-hand-term').textContent = term;
+  $('vocab-hand-definition').textContent = definition;
+  card.dataset.flipped = 'false';
+  card.setAttribute('aria-label', term + '. Flip for definition.');
+  card.onclick = () => {
+    const flipped = card.dataset.flipped !== 'true';
+    card.dataset.flipped = String(flipped);
+    card.setAttribute('aria-label', flipped ? definition + ' Flip back to term.' : term + '. Flip for definition.');
+  };
+  dialog.showModal();
+}
+
 function updateCardView() {
   if (!cardView) return;
   const reviewing = mode === 'cards';
@@ -1446,6 +1461,19 @@ function updateCardView() {
   const tally = $('vocab-card-tally');
   tally.hidden = !table;
   tally.textContent = 'Know it: ' + knownCards + ' · Practice again: ' + practiceCards.length + ' · In hand: ' + cardHand.size;
+  const hand = $('vocab-hand');
+  if (hand) {
+    hand.hidden = !table || !cardHand.size;
+    const cards = $('vocab-hand-cards');
+    cards.replaceChildren();
+    if (table) {
+      for (const saved of cardHand) {
+        const tile = button(cards, saved[0], () => pickUpCard(saved));
+        tile.className = 'vocab-hand-card';
+        tile.setAttribute('aria-label', 'Pick up ' + saved[0]);
+      }
+    }
+  }
 }
 
 cardView?.addEventListener('change', () => { render(); cardView.focus(); });
