@@ -2,7 +2,9 @@
 const headerControlsStyle = document.createElement('style');
 headerControlsStyle.textContent = `
 .az-header .az-theme,.az-header .az-motion { position:relative; justify-content:center; }
-.az-header .az-theme { min-width:68px; padding-inline:9px; }
+.az-header .az-theme { min-width:48px; padding-inline:0; border:0; background:transparent; }
+.az-header .az-theme:focus:not(:focus-visible) { outline:none; }
+.az-header .az-theme:focus-visible { outline-offset:1px; }
 .az-header .az-motion { width:44px; padding-inline:0; }
 .az-header [data-az-tooltip]::after {
   content:attr(data-az-tooltip); position:absolute; z-index:20; inset-block-start:calc(100% + 7px);
