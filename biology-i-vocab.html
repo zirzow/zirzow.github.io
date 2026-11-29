@@ -178,6 +178,11 @@ html[data-az-motion-paused] .vocab-maze[data-won]::after { animation: none; }
 .vocab-rat-reward { min-height: 1.6em; color: var(--az-accent); font-weight: 750; }
 html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 @media (prefers-reduced-motion: reduce) { .vocab-rat-runner { transition: none; } }
+@media (min-width: 761px) {
+  #vocab-study[data-maze]:not([hidden]) { padding: 0; gap: 0; overflow: hidden; }
+  #vocab-study[data-maze] .vocab-question { padding: clamp(1.25rem, 2.5vw, 2rem); }
+  #vocab-study[data-maze] .vocab-cheese-run { border: 0; border-inline-start: 1px solid var(--az-edge); border-radius: 0; }
+}
 @media (max-width: 760px) {
   #vocab-study[data-maze]:not([hidden]) { grid-template-columns: minmax(0,1fr); }
   .vocab-cheese-run { grid-row: 1; }
