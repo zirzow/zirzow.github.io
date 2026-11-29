@@ -265,10 +265,10 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 #vocab-study[data-card-table] #vocab-actions { justify-content: center; }
 #vocab-card-view { margin-inline-start: .35rem; }
 #vocab-study[data-card-table] #vocab-actions .az-button {
-  color: #f2fff8; border-color: #84b9a9; background: #163c37;
+  color: #f2fff8 !important; border-color: #84b9a9; background: #163c37;
 }
 #vocab-study[data-card-table] #vocab-actions .az-button:not(:disabled):hover { background: #255c50; }
-#vocab-study[data-card-table] #vocab-actions .az-button:disabled { opacity: .65; }
+#vocab-study[data-card-table] #vocab-actions .az-button:disabled { color: #c3dbd3 !important; border-color: #64877e; background: #254440; opacity: 1; cursor: default; }
 .vocab-hand { border-top: 1px solid #84b9a9; margin-top: 1.5rem; padding-top: 1rem; }
 #vocab-study[data-card-table] .vocab-hand h3 { color: #f2fff8; }
 .vocab-hand-cards { display: flex; flex-wrap: wrap; gap: .65rem; }
