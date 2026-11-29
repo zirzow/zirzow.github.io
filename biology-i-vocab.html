@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=cheese-maze-2"></script>
+<script defer src="/biology-i-vocab.js?v=correct-confetti-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -189,6 +189,20 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 }
 .vocab-question-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
 .vocab-question-header > p:empty, #vocab-maze-toggle[hidden] { display: none; }
+.vocab-options { position: relative; }
+.vocab-confetti { position: absolute; left: min(72%, 22rem); z-index: 1; pointer-events: none; }
+.vocab-confetti > span {
+  position: absolute; width: 7px; height: 5px; border-radius: 1px;
+  animation: vocabConfettiBurst .65s ease-out both;
+}
+.vocab-confetti > span:nth-child(odd) { border-radius: 50%; }
+@keyframes vocabConfettiBurst {
+  from { opacity: 1; transform: translate(0,0) rotate(0); }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--confetti-x),var(--confetti-y)) rotate(230deg); }
+}
+html[data-az-motion-paused] .vocab-confetti { display: none; }
+@media (prefers-reduced-motion: reduce) { .vocab-confetti { display: none; } }
 </style>
 </head>
 <body class="az-site">
