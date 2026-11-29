@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=cheese-run-1"></script>
+<script defer src="/biology-i-vocab.js?v=cheese-maze-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -138,27 +138,48 @@ html[data-az-motion-paused] .vocab-hero :is(h1,.vocab-hero-suits span) { animati
 .vocab-print:hover .vocab-print-icon::after { background: transparent; }
 
 .vocab-ready { margin-top: 1rem; padding: 1rem; border: 1px solid var(--az-edge); border-radius: .75rem; }
-#vocab-study[data-mode="quiz"]:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) minmax(15rem, 29%); gap: 1.5rem; align-items: start; }
+#vocab-study[data-maze]:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) minmax(15rem, 29%); gap: 1.5rem; align-items: start; }
 .vocab-question { min-width: 0; }
 .vocab-cheese-run { padding: 1.1rem; border: 1px solid var(--az-edge); border-radius: 1rem; background: var(--az-soft); }
 .vocab-cheese-run h3 { margin-bottom: .4rem; }
 .vocab-cheese-run p { margin-block: .5rem; }
-.vocab-rat-track {
-  position: relative; height: 4.2rem; margin: 1rem 0 .5rem; border-radius: .7rem;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--az-edge) calc(20% - 1px) 20%), var(--az-card);
+.vocab-maze-opt-in { display: block; margin-top: 1rem; }
+.vocab-maze {
+  position: relative; aspect-ratio: 1; margin-block: .9rem; overflow: hidden;
+  border: 3px solid #3c8591; border-radius: .85rem; background: #0b2636;
+  box-shadow: 0 6px 16px #061b3455;
 }
-.vocab-rat-runner {
-  position: absolute; inset: .55rem 2rem auto .4rem;
-  transform: translateX(var(--rat-progress,0%)); transition: transform .45s ease-out;
+.vocab-maze-tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5,1fr); grid-template-rows: repeat(5,1fr); }
+.vocab-maze-tiles span { border: 1px solid #94e4e92b; background: radial-gradient(circle, #256071, #183c4c); }
+.vocab-maze-tiles .is-wall { background: repeating-linear-gradient(135deg,#151f37 0 7px,#293451 7px 14px); box-shadow: inset 0 0 0 2px #48627b; }
+.vocab-maze-tiles .is-goal { background: radial-gradient(circle, #af7e29, #473a34); }
+.vocab-rat-runner, .vocab-cheese {
+  position: absolute; inset: 0 auto auto 0; display: grid; place-items: center;
+  width: 20%; height: 20%; font-size: clamp(1.25rem,3vw,2.3rem); line-height: 1;
 }
-.vocab-rat-runner > span { display: inline-block; font-size: 2rem; scale: -1 1; }
-.vocab-cheese { position: absolute; inset: .65rem .3rem auto auto; font-size: 1.65rem; }
-.vocab-run-meter progress { width: 100%; accent-color: var(--az-accent); }
+.vocab-rat-runner { z-index: 1; transform: translate(var(--rat-x,0%),var(--rat-y,0%)); transition: transform .28s ease-out; filter: drop-shadow(0 0 6px #a3ffff); }
+.vocab-rat-runner > span { scale: -1 1; }
+.vocab-cheese { left: 80%; top: 80%; filter: drop-shadow(0 0 7px #ffb63d); }
+.vocab-maze[data-won] { border-color: #e8b74c; box-shadow: 0 0 18px #e8b74c77; }
+.vocab-maze[data-won] .vocab-cheese { opacity: .35; }
+.vocab-maze[data-won]::after {
+  content: "✦  ✧  ✦"; position: absolute; inset: 12% 0 auto; text-align: center;
+  color: #ffe19a; font-size: 2rem; text-shadow: 0 0 10px #e8b74c;
+  pointer-events: none; animation: vocabCheeseSparkle .7s ease-out 3 alternate;
+}
+@keyframes vocabCheeseSparkle { from { opacity: .4; transform: translateY(.3rem) scale(.85); } to { opacity: 1; transform: translateY(-.25rem) scale(1.1); } }
+html[data-az-motion-paused] .vocab-maze[data-won]::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vocab-maze[data-won]::after { animation: none; } }
+.vocab-maze-controls { display: grid; justify-content: center; grid-template-columns: repeat(3, 44px); gap: .3rem; }
+.vocab-maze-controls button { min-height: 44px; border: 1px solid var(--az-edge); border-radius: .5rem; background: var(--az-card); color: var(--az-ink); font-size: 1.25rem; cursor: pointer; }
+.vocab-maze-controls button:first-child { grid-column: 2; }
+.vocab-maze-controls button:nth-child(2) { grid-column: 1; }
+.vocab-maze-hint { margin-top: .65rem; }
 .vocab-rat-reward { min-height: 1.6em; color: var(--az-accent); font-weight: 750; }
 html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 @media (prefers-reduced-motion: reduce) { .vocab-rat-runner { transition: none; } }
 @media (max-width: 760px) {
-  #vocab-study[data-mode="quiz"]:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  #vocab-study[data-maze]:not([hidden]) { grid-template-columns: minmax(0,1fr); }
   .vocab-cheese-run { grid-row: 1; }
 }
 </style>
@@ -194,6 +215,7 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
   <input id="vocab-student-name" type="text" maxlength="100" autocomplete="off" aria-describedby="vocab-student-help">
   <p id="vocab-student-help">The quiz uses your name on this certificate only. It stays in this page unless you print or save the certificate.</p>
 </div>
+<label class="vocab-maze-opt-in"><input id="vocab-maze-opt-in" type="checkbox"> Play Cheese Run alongside the quiz</label>
 <div class="vocab-actions"><button class="az-button" type="submit">Begin quiz</button><button class="az-button secondary" id="vocab-quiz-cancel" type="button">Cancel</button></div>
 </form>
 </div>
@@ -221,14 +243,21 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 </div>
 <aside id="vocab-cheese-run" class="vocab-cheese-run" hidden aria-labelledby="vocab-cheese-title">
   <h3 id="vocab-cheese-title">Cheese Run</h3>
-  <p>Every correct answer moves the lab rat closer.</p>
-  <div class="vocab-rat-track" aria-hidden="true">
-    <span class="vocab-rat-runner" id="vocab-rat-runner"><span>🐀</span></span>
-    <span class="vocab-cheese">🧀</span>
+  <p>Earn a move with each correct answer. Guide the rat through the maze to reach the cheese.</p>
+  <div class="vocab-maze" id="vocab-maze" tabindex="0" role="region" aria-label="Maze. Use the arrow keys to move.">
+    <div class="vocab-maze-tiles" id="vocab-maze-tiles" aria-hidden="true"></div>
+    <span id="vocab-rat-runner" class="vocab-rat-runner" aria-hidden="true"><span>🐀</span></span>
+    <span class="vocab-cheese" aria-hidden="true">🧀</span>
   </div>
-  <div class="vocab-run-meter"><progress id="vocab-rat-meter" aria-label="Correct answers" max="1" value="0"></progress></div>
+  <div class="vocab-maze-controls" role="group" aria-label="Maze directions">
+    <button type="button" data-maze-direction="up" aria-label="Move up">↑</button>
+    <button type="button" data-maze-direction="left" aria-label="Move left">←</button>
+    <button type="button" data-maze-direction="down" aria-label="Move down">↓</button>
+    <button type="button" data-maze-direction="right" aria-label="Move right">→</button>
+  </div>
+  <button type="button" class="az-button secondary vocab-maze-hint" id="vocab-maze-hint">Take a hinted step</button>
   <p id="vocab-rat-score"></p>
-  <p id="vocab-rat-reward" class="vocab-rat-reward"></p>
+  <p id="vocab-rat-reward" class="vocab-rat-reward" role="status" aria-atomic="true"></p>
 </aside>
 </section>
 <section class="vocab-certificate" id="vocab-certificate" hidden aria-labelledby="vocab-certificate-title">
