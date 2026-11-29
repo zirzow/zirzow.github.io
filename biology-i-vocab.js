@@ -1,4 +1,4 @@
-const chapters = [
+const chapters = globalThis.biologyVocabDeck?.chapters ?? [
   {
     "title": "The Scientific Study of Life",
     "terms": [
@@ -468,7 +468,7 @@ const chapters = [
 ];
 
 // Related concepts used as quiz distractors for each vocabulary term.
-const quizDistractors = {
+const quizDistractors = globalThis.biologyVocabDeck?.distractors ?? {
   "Hypothesis": [
     "Scientific theory",
     "Scientific law",
@@ -1095,7 +1095,7 @@ const quizDistractors = {
   ]
 };
 const definitions = new Map(chapters.flatMap(({terms}) => terms));
-const quizExamples = {
+const quizExamples = globalThis.biologyVocabDeck?.examples ?? {
   Prokaryote: 'A bacterium such as E. coli has DNA in a nucleoid rather than a membrane-bound nucleus. A virus has no cells at all.',
   Hypothesis: '“More light increases bean seedling growth” can be tested by changing how much light the seedlings receive.',
   Osmosis: 'In a concentrated salt solution, a cell can lose water across its membrane and shrink.',
@@ -1120,7 +1120,7 @@ const quizReady = $('vocab-quiz-ready');
 const cheeseRun = $('vocab-cheese-run');
 const maze = $('vocab-maze');
 const mazeToggle = $('vocab-maze-toggle');
-const chapterGames = [["Cheese Run","maze","🐀","🧀","#46b7c9",[".....",".##.#","...#.",".#...","....."],"Guide the lab rat to the cheese."],["Bond Builder","pattern","⚛️","","#a99cff",null,"Replay the bond symbols from left to right.",[["⚛️","Atom"],["➕","Positive"],["➖","Negative"],["💧","Water"],["🔗","Bond"],["⚡","Charge"]],[0,4,1,2,3,4]],["Organelle Express","hunt","🚚","","#6ddaa2",null,"Find the matching cargo for each cell delivery.",[["🟣","Nucleus"],["⚙️","Ribosome"],["📦","Vesicle"],["🟢","Chloroplast"],["🔋","Mitochondrion"],["💧","Vacuole"]],[1,2,4,0,3,5]],["ATP Dash","maze","🤖","⚡","#ffc476",["...#.","##.#.","...#.","#.##.","....."],"Guide the robot to its charge station."],["Photon Catch","hunt","🌱","","#b4ea75",null,"Select the light signal shown above the grid.",[["🟦","Blue"],["🟥","Red"],["🟩","Green"],["🟨","Yellow"],["🟪","Violet"],["🟧","Orange"]],[0,1,4,0,1,4]],["Respiration Relay","maze","🐝","🔋","#ff9e84",[".....",".###.","...#.","##.#.","....."],"Guide the bee to the energy station."],["Base Pair Code","pattern","🧬","","#73def1",null,"Build the complementary DNA strand. Use A–T and C–G.",[["A","Adenine"],["C","Cytosine"],["G","Guanine"],["T","Thymine"]],[3,2,1,0,2,3]],["Cell Cycle Shuffle","pattern","🦎","","#ef9edd",null,"Play the events in order, starting with DNA copying in interphase.",[["🧬","Copy DNA"],["🧶","Condense"],["📏","Line up"],["↔️","Separate"],["⭕","Reform nuclei"],["✂️","Divide cytoplasm"]],[0,1,2,3,4,5]],["Meiosis Match","hunt","🦋","","#c6a3ff",null,"Find the matching token for each event or cell type.",[["🔁","Crossing over"],["1️⃣","Meiosis I"],["2️⃣","Meiosis II"],["🌱","Gamete"],["🤝","Fertilization"],["🥚","Zygote"]],[0,1,2,3,4,5]],["Inheritance Trail","maze","🐞","🏁","#f9a3a6",["..#..","#.#.#","....#",".##..","....."],"Guide the ladybug to the finish."]];
+const chapterGames = globalThis.biologyVocabDeck?.games ?? [["Cheese Run","maze","🐀","🧀","#46b7c9",[".....",".##.#","...#.",".#...","....."],"Guide the lab rat to the cheese."],["Bond Builder","pattern","⚛️","","#a99cff",null,"Replay the bond symbols from left to right.",[["⚛️","Atom"],["➕","Positive"],["➖","Negative"],["💧","Water"],["🔗","Bond"],["⚡","Charge"]],[0,4,1,2,3,4]],["Organelle Express","hunt","🚚","","#6ddaa2",null,"Find the matching cargo for each cell delivery.",[["🟣","Nucleus"],["⚙️","Ribosome"],["📦","Vesicle"],["🟢","Chloroplast"],["🔋","Mitochondrion"],["💧","Vacuole"]],[1,2,4,0,3,5]],["ATP Dash","maze","🤖","⚡","#ffc476",["...#.","##.#.","...#.","#.##.","....."],"Guide the robot to its charge station."],["Photon Catch","hunt","🌱","","#b4ea75",null,"Select the light signal shown above the grid.",[["🟦","Blue"],["🟥","Red"],["🟩","Green"],["🟨","Yellow"],["🟪","Violet"],["🟧","Orange"]],[0,1,4,0,1,4]],["Respiration Relay","maze","🐝","🔋","#ff9e84",[".....",".###.","...#.","##.#.","....."],"Guide the bee to the energy station."],["Base Pair Code","pattern","🧬","","#73def1",null,"Build the complementary DNA strand. Use A–T and C–G.",[["A","Adenine"],["C","Cytosine"],["G","Guanine"],["T","Thymine"]],[3,2,1,0,2,3]],["Cell Cycle Shuffle","pattern","🦎","","#ef9edd",null,"Play the events in order, starting with DNA copying in interphase.",[["🧬","Copy DNA"],["🧶","Condense"],["📏","Line up"],["↔️","Separate"],["⭕","Reform nuclei"],["✂️","Divide cytoplasm"]],[0,1,2,3,4,5]],["Meiosis Match","hunt","🦋","","#c6a3ff",null,"Find the matching token for each event or cell type.",[["🔁","Crossing over"],["1️⃣","Meiosis I"],["2️⃣","Meiosis II"],["🌱","Gamete"],["🤝","Fertilization"],["🥚","Zygote"]],[0,1,2,3,4,5]],["Inheritance Trail","maze","🐞","🏁","#f9a3a6",["..#..","#.#.#","....#",".##..","....."],"Guide the ladybug to the finish."]];
 let game = chapterGames[0], mazeLayout = game[5], tileProgress = 0;
 const gameSelect = $('vocab-game-select');
 const gameProgress = new Map();
@@ -1136,7 +1136,7 @@ const checks = chapters.map(({title}, i) => {
   const input = document.createElement('input');
   input.type = 'checkbox';
   input.checked = i === 0;
-  label.append(input, 'Chapter ' + (i + 1) + ' · ' + title);
+  label.append(input, 'Chapter ' + (chapters[i].number ?? i + 1) + ' · ' + title);
   chapterList.append(label);
   return input;
 });
@@ -1194,7 +1194,7 @@ function start(kind, terms, {continueMaze = false, handChallenge = false} = {}) 
       gameSelect.replaceChildren(...ids.map(id => {
         const option = document.createElement('option');
         option.value = id;
-        option.textContent = 'Chapter ' + (id + 1) + ' · ' + chapterGames[id][0];
+        option.textContent = 'Chapter ' + (chapters[id].number ?? id + 1) + ' · ' + chapterGames[id][0];
         return option;
       }));
       $('vocab-game-picker').hidden = ids.length < 2;
