@@ -184,6 +184,34 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
   box-shadow: inset 0 0 0 .65rem #341329;
   font: bold 6rem/1 Georgia, serif;
 }
+</style><style>
+.gg-gallery .gg-vocab-medallion { overflow: visible; }
+.gg-vocab-medallion img { border-radius: inherit; }
+.gg-gallery .gg-vocab-medallion::before,
+.gg-gallery .gg-vocab-medallion::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 1px, #fff 0 2px, var(--suit) 2.5px, transparent 5px);
+  filter: drop-shadow(0 0 4px var(--suit));
+  animation: vocabOrbit 12s linear infinite;
+}
+.gg-gallery .gg-vocab-medallion::before {
+  inset: -.53rem;
+  border: 1px dashed var(--suit);
+  opacity: .85;
+}
+.gg-gallery .gg-vocab-medallion::after {
+  inset: -.24rem;
+  border: 1px dotted var(--suit);
+  animation-duration: 8s;
+  animation-direction: reverse;
+}
+.gg-vocab-bio2 .gg-vocab-medallion::before { animation-delay: -4s; }
+.gg-vocab-micro .gg-vocab-medallion::before { animation-delay: -8s; }
+@keyframes vocabOrbit { to { transform: rotate(1turn); } }
 </style></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html" aria-current="page">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content" class="gg-gallery"><section class="gg-intro" aria-labelledby="games-hero-title">
   <picture class="gg-intro-art">
     <source media="(max-width: 700px)" srcset="/images/games/learning-arcade-transmitted-mobile.webp" width="651" height="725">
