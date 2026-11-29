@@ -1,4 +1,58 @@
-/* Remember the visitor's theme across all site pages. */(()=>{const root=document.documentElement;let saved;try{saved=localStorage.getItem('az-theme')}catch(e){};const media=matchMedia('(prefers-color-scheme: dark)');function apply(t){root.dataset.azTheme=t;document.querySelectorAll('.az-theme').forEach(b=>{b.textContent=t==='dark'?'Light mode':'Dark mode';b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')})}apply(saved==='light'||saved==='dark'?saved:'dark');document.querySelectorAll('.az-theme').forEach(b=>b.addEventListener('click',()=>{const t=root.dataset.azTheme==='dark'?'light':'dark';try{localStorage.setItem('az-theme',t)}catch(e){}apply(t)}));})();
+/* Shared theme and motion control styling. */
+const headerControlsStyle = document.createElement('style');
+headerControlsStyle.textContent = `
+.az-header .az-theme,.az-header .az-motion { position:relative; justify-content:center; }
+.az-header .az-theme { min-width:68px; padding-inline:9px; }
+.az-header .az-motion { width:44px; padding-inline:0; }
+.az-header [data-az-tooltip]::after {
+  content:attr(data-az-tooltip); position:absolute; z-index:20; inset-block-start:calc(100% + 7px);
+  inset-inline-end:0; width:max-content; max-width:min(14rem,70vw); padding:6px 9px; border-radius:6px;
+  background:var(--az-card); color:var(--az-ink); border:1px solid var(--az-edge);
+  font:600 12px/1.4 system-ui,sans-serif; pointer-events:none; opacity:0;
+}
+.az-header [data-az-tooltip]:hover::after,.az-header [data-az-tooltip]:focus-visible::after { opacity:1; }
+.az-theme-track { position:relative; display:block; width:48px; height:24px; border:1px solid var(--az-edge); border-radius:20px; background:var(--az-soft); }
+.az-theme-thumb { position:absolute; inset:2px auto auto 2px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--az-accent); color:var(--az-card); font:700 14px/1 system-ui,sans-serif; }
+.az-theme[aria-checked="true"] .az-theme-thumb { transform:translateX(24px); }
+.az-motion-icon { display:block; box-sizing:border-box; width:13px; height:14px; border-inline:4px solid currentColor; }
+.az-motion[data-paused] .az-motion-icon { width:0; height:0; margin-inline-start:2px; border:7px solid transparent; border-inline-start:11px solid currentColor; border-inline-end:0; }
+.az-motion[aria-disabled="true"] { cursor:default; opacity:.65; }
+`;
+document.head.append(headerControlsStyle);
+
+/* Remember the visitor's theme across all site pages. */
+(() => {
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('.az-theme')];
+  let saved;
+  try { saved = localStorage.getItem('az-theme'); } catch (_) {}
+  function apply(theme) {
+    const dark = theme === 'dark';
+    root.dataset.azTheme = theme;
+    for (const button of buttons) {
+      button.setAttribute('role', 'switch');
+      button.setAttribute('aria-label', 'Dark mode');
+      button.setAttribute('aria-checked', String(dark));
+      button.dataset.azTooltip = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.querySelector('.az-theme-thumb').textContent = dark ? '☾' : '☀';
+    }
+  }
+  for (const button of buttons) {
+    const track = document.createElement('span');
+    const thumb = document.createElement('span');
+    track.className = 'az-theme-track';
+    track.setAttribute('aria-hidden', 'true');
+    thumb.className = 'az-theme-thumb';
+    track.append(thumb);
+    button.replaceChildren(track);
+    button.addEventListener('click', () => {
+      const theme = root.dataset.azTheme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('az-theme', theme); } catch (_) {}
+      apply(theme);
+    });
+  }
+  apply(saved === 'light' ? 'light' : 'dark');
+})();
 
 /* Shared footer: retain fallback if the request fails, and update copyright year after loading. */
 function updateCopyrightYear(scope = document) {
@@ -35,17 +89,23 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'az-motion';
+  const icon = document.createElement('span');
+  icon.className = 'az-motion-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon);
   theme.after(button);
   function render() {
     const effective = paused || reduced.matches;
     root.toggleAttribute('data-az-motion-paused', effective);
-    button.textContent = effective ? 'Resume animations' : 'Pause animations';
-    button.setAttribute('aria-pressed', String(effective));
-    button.disabled = reduced.matches;
-    button.title = reduced.matches ? 'Animations are disabled by your system reduced-motion setting.' : 'Control decorative website animations';
-    if (reduced.matches) button.textContent = 'Animations off';
+    const label = reduced.matches ? 'Animations off by system preference'
+      : effective ? 'Resume animations' : 'Pause animations';
+    button.toggleAttribute('data-paused', effective);
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-disabled', String(reduced.matches));
+    button.dataset.azTooltip = label;
   }
   button.addEventListener('click', () => {
+    if (reduced.matches) return;
     paused = !paused;
     try { localStorage.setItem('az-motion', paused ? 'paused' : 'playing'); } catch (_) {}
     render();
