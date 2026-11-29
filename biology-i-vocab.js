@@ -1129,6 +1129,7 @@ let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
 let mode, deck, index, missed, certificateName;
 const cardView = $('vocab-card-view');
 let practiceCards = [], knownCards = 0;
+const cardHand = new Set();
 
 const checks = chapters.map(({title}, i) => {
   const label = document.createElement('label');
@@ -1444,7 +1445,7 @@ function updateCardView() {
   study.toggleAttribute('data-card-table', table);
   const tally = $('vocab-card-tally');
   tally.hidden = !table;
-  tally.textContent = 'Know it: ' + knownCards + ' · Practice again: ' + practiceCards.length;
+  tally.textContent = 'Know it: ' + knownCards + ' · Practice again: ' + practiceCards.length + ' · In hand: ' + cardHand.size;
 }
 
 cardView?.addEventListener('change', () => { render(); cardView.focus(); });
@@ -1462,6 +1463,9 @@ function render() {
       ? (deck.length - missed.length) + ' of ' + deck.length + ' correct'
       : 'Flashcard review complete';
     if (mode === 'quiz' && certificate) showCertificate();
+    if (mode === 'cards' && cardHand.size) {
+      button(actions, 'Review my hand (' + cardHand.size + ')', () => start('cards', [...cardHand]));
+    }
     if (mode === 'cards' && practiceCards.length) {
       button(actions, 'Review practice pile', () => start('cards', practiceCards));
     }
@@ -1499,9 +1503,19 @@ function render() {
       knowButton = button(actions, 'Know it', () => { knownCards++; next(); });
       practiceButton = button(actions, 'Practice again', () => { practiceCards.push(deck[index]); next(); });
       knowButton.disabled = practiceButton.disabled = true;
-    } else {
-      button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
+      const currentCard = deck[index];
+      const handButton = button(actions, '', () => {
+        if (cardHand.has(currentCard)) cardHand.delete(currentCard);
+        else cardHand.add(currentCard);
+        updateHandButton();
+        updateCardView();
+      });
+      function updateHandButton() {
+        handButton.textContent = cardHand.has(currentCard) ? 'Remove from hand' : 'Keep in hand';
+      }
+      updateHandButton();
     }
+    button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
     flipCard.focus();
     return;
   } else if (mode === 'cards') {
