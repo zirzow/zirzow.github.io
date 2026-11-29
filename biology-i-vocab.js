@@ -1299,17 +1299,19 @@ function celebrateCorrectAnswer(choice) {
   const answer = choice.getBoundingClientRect();
   burst.style.top = answer.top - box.top + answer.height / 2 + 'px';
   const colors = ['#ffbc52', '#ff709f', '#68dced', '#a58bff', '#80d89a'];
-  for (let i = 0; i < 20; i++) {
+  const spread = Math.min(box.width * .46, 340);
+  for (let i = 0; i < 72; i++) {
     const piece = document.createElement('span');
-    const angle = i * Math.PI / 10;
-    const distance = 34 + (i % 4) * 11;
-    piece.style.setProperty('--confetti-x', Math.cos(angle) * distance + 'px');
-    piece.style.setProperty('--confetti-y', Math.sin(angle) * distance + 'px');
+    const angle = Math.random() * Math.PI * 2;
+    const reach = .35 + Math.random() * .65;
+    piece.style.setProperty('--confetti-x', Math.cos(angle) * reach * spread + 'px');
+    piece.style.setProperty('--confetti-y', Math.sin(angle) * reach * 165 + 'px');
+    piece.style.setProperty('--confetti-delay', (i % 9) * 18 + 'ms');
     piece.style.backgroundColor = colors[i % colors.length];
     burst.append(piece);
   }
   options.append(burst);
-  setTimeout(() => burst.remove(), 700);
+  setTimeout(() => burst.remove(), 1400);
 }
 
 function showCertificate() {
