@@ -1126,7 +1126,7 @@ const gameSelect = $('vocab-game-select');
 const gameProgress = new Map();
 const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
 let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
-let mode, deck, index, missed, certificateName;
+let mode, deck, index, missed, certificateName, handRound = false;
 const cardView = $('vocab-card-view');
 let practiceCards = [], knownCards = 0;
 const cardHand = new Set();
@@ -1170,11 +1170,12 @@ function button(container, label, action) {
   return element;
 }
 
-function start(kind, terms, continueMaze = false) {
+function start(kind, terms, {continueMaze = false, handChallenge = false} = {}) {
   if (!terms.length) return;
   certificateName = $('vocab-student-name')?.value.trim() || '';
   if (quizReady) quizReady.hidden = true;
   mode = kind;
+  handRound = handChallenge;
   streak = 0;
   deck = shuffle(terms);
   index = 0;
@@ -1184,10 +1185,10 @@ function start(kind, terms, continueMaze = false) {
   if (certificate) certificate.hidden = true;
   study.dataset.mode = kind;
   if (cheeseRun) {
-    const playing = kind === 'quiz' && Boolean(maze && $('vocab-maze-opt-in').checked);
+    const playing = kind === 'quiz' && !handRound && Boolean(maze && $('vocab-maze-opt-in').checked);
     setMazeVisibility(playing);
-    if (mazeToggle) mazeToggle.hidden = kind !== 'quiz';
-    if (gameSelect && kind === 'quiz' && !continueMaze) {
+    if (mazeToggle) mazeToggle.hidden = kind !== 'quiz' || handRound;
+    if (gameSelect && kind === 'quiz' && !handRound && !continueMaze) {
       const ids = chapters.flatMap(({terms: chapterTerms}, i) =>
         chapterTerms.some(term => terms.includes(term)) ? [i] : []);
       gameSelect.replaceChildren(...ids.map(id => {
@@ -1370,7 +1371,7 @@ function hintedDirection() {
 }
 
 function updateCheeseRun(correct) {
-  if (!maze || !gameSelect) return;
+  if (!maze || !gameSelect || handRound) return;
   if (won) { if (correct) moves++; return; }
   if (!correct) {
     streak = 0;
@@ -1490,20 +1491,30 @@ function render() {
     prompt.textContent = mode === 'quiz'
       ? (deck.length - missed.length) + ' of ' + deck.length + ' correct'
       : 'Flashcard review complete';
-    if (mode === 'quiz' && certificate) showCertificate();
+    if (mode === 'quiz' && !handRound && certificate) showCertificate();
+    if (handRound) {
+      feedback.textContent = missed.length
+        ? 'Practice again: ' + missed.map(([term]) => term).join(', ') + '.'
+        : 'Perfect hand! You matched every saved card.';
+      button(actions, 'Back to flashcards', () => start('cards', selectedTerms().length ? selectedTerms() : [...cardHand]));
+    }
     if (mode === 'cards' && cardHand.size) {
+      feedback.textContent = 'You have ' + cardHand.size + (cardHand.size === 1 ? ' card' : ' cards') + ' in hand. Ready to test your recall?';
+      button(actions, 'Play Hand Challenge', () => start('quiz', [...cardHand], {handChallenge: true}));
       button(actions, 'Review my hand (' + cardHand.size + ')', () => start('cards', [...cardHand]));
     }
     if (mode === 'cards' && practiceCards.length) {
       button(actions, 'Review practice pile', () => start('cards', practiceCards));
     }
-    if (missed.length) button(actions, 'Retry missed terms', () => start('quiz', missed, true));
-    button(actions, 'Start a new round', () => start(mode, selectedTerms()));
+    if (missed.length) button(actions, 'Retry missed terms', () => start('quiz', missed,
+      {continueMaze: !handRound, handChallenge: handRound}));
+    if (handRound) button(actions, 'Play the full hand again', () => start('quiz', [...cardHand], {handChallenge: true}));
+    else button(actions, 'Start a new round', () => start(mode, selectedTerms()));
     prompt.focus();
     return;
   }
   const [term, definition] = deck[index];
-  $('vocab-progress').textContent = (mode === 'quiz' ? 'Question ' : 'Card ') + (index + 1) + ' of ' + deck.length;
+  $('vocab-progress').textContent = (handRound ? 'Hand Challenge · Card ' : mode === 'quiz' ? 'Question ' : 'Card ') + (index + 1) + ' of ' + deck.length;
   prompt.textContent = mode === 'quiz' ? definition : flipCard ? 'Flashcard review' : term;
   const next = () => { index++; render(); };
   if (mode === 'cards' && flipCard) {
