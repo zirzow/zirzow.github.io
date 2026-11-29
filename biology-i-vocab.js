@@ -466,6 +466,634 @@ const chapters = [
     ]
   }
 ];
+
+// Related concepts used as quiz distractors for each vocabulary term.
+const quizDistractors = {
+  "Hypothesis": [
+    "Scientific theory",
+    "Scientific law",
+    "Observation",
+    "Prediction"
+  ],
+  "Independent variable": [
+    "Dependent variable",
+    "Control group",
+    "Controlled variable",
+    "Confounding variable"
+  ],
+  "Dependent variable": [
+    "Independent variable",
+    "Control group",
+    "Controlled variable",
+    "Confounding variable"
+  ],
+  "Control group": [
+    "Independent variable",
+    "Dependent variable",
+    "Controlled variable",
+    "Confounding variable"
+  ],
+  "Scientific theory": [
+    "Hypothesis",
+    "Scientific law",
+    "Observation",
+    "Prediction"
+  ],
+  "Population": [
+    "Community",
+    "Ecosystem",
+    "Biome",
+    "Biosphere"
+  ],
+  "Community": [
+    "Population",
+    "Ecosystem",
+    "Biome",
+    "Biosphere"
+  ],
+  "Ecosystem": [
+    "Population",
+    "Community",
+    "Biome",
+    "Biosphere"
+  ],
+  "Homeostasis": [
+    "Acclimation",
+    "Evolution",
+    "Metabolism",
+    "Development"
+  ],
+  "Prokaryote": [
+    "Eukaryote",
+    "Virus",
+    "Viroid",
+    "Prion"
+  ],
+  "Isotope": [
+    "Ion",
+    "Element",
+    "Compound",
+    "Isomer"
+  ],
+  "Ion": [
+    "Isotope",
+    "Element",
+    "Compound",
+    "Isomer"
+  ],
+  "Covalent bond": [
+    "Ionic bond",
+    "Hydrogen bond",
+    "Van der Waals interaction",
+    "Hydrophobic interaction"
+  ],
+  "Ionic bond": [
+    "Covalent bond",
+    "Hydrogen bond",
+    "Van der Waals interaction",
+    "Hydrophobic interaction"
+  ],
+  "Hydrogen bond": [
+    "Covalent bond",
+    "Ionic bond",
+    "Van der Waals interaction",
+    "Hydrophobic interaction"
+  ],
+  "Polarity": [
+    "Charge",
+    "Electronegativity",
+    "Solubility",
+    "Cohesion"
+  ],
+  "pH": [
+    "pKa",
+    "Molarity",
+    "Osmolarity",
+    "Temperature"
+  ],
+  "Buffer": [
+    "Strong acid",
+    "Strong base",
+    "Salt",
+    "Nonpolar solvent"
+  ],
+  "Amino acid": [
+    "Nucleotide",
+    "Nucleoside",
+    "Nitrogenous base",
+    "Phospholipid"
+  ],
+  "Phospholipid": [
+    "Nucleotide",
+    "Nucleoside",
+    "Nitrogenous base",
+    "Amino acid"
+  ],
+  "Plasma membrane": [
+    "Nuclear envelope",
+    "Cell wall",
+    "Cytoskeleton",
+    "Cell junction"
+  ],
+  "Ribosome": [
+    "Proteasome",
+    "Lysosome",
+    "Peroxisome",
+    "Centrosome"
+  ],
+  "Nucleus": [
+    "Nucleoid",
+    "Nucleolus",
+    "Chromatin",
+    "Cytoplasm"
+  ],
+  "Nucleoid": [
+    "Nucleus",
+    "Nucleolus",
+    "Chromatin",
+    "Cytoplasm"
+  ],
+  "Rough endoplasmic reticulum": [
+    "Golgi apparatus",
+    "Smooth endoplasmic reticulum",
+    "Transport vesicle",
+    "Lysosome"
+  ],
+  "Golgi apparatus": [
+    "Rough endoplasmic reticulum",
+    "Smooth endoplasmic reticulum",
+    "Transport vesicle",
+    "Lysosome"
+  ],
+  "Mitochondrion": [
+    "Chloroplast",
+    "Central vacuole",
+    "Peroxisome",
+    "Lysosome"
+  ],
+  "Chloroplast": [
+    "Mitochondrion",
+    "Central vacuole",
+    "Peroxisome",
+    "Lysosome"
+  ],
+  "Central vacuole": [
+    "Mitochondrion",
+    "Chloroplast",
+    "Peroxisome",
+    "Lysosome"
+  ],
+  "Cell junction": [
+    "Plasma membrane",
+    "Cell wall",
+    "Cytoskeleton",
+    "Nuclear envelope"
+  ],
+  "ATP": [
+    "NADH",
+    "NAD⁺",
+    "FAD",
+    "Coenzyme A"
+  ],
+  "Activation energy": [
+    "Free-energy change",
+    "Enthalpy change",
+    "Bond energy",
+    "Heat of reaction"
+  ],
+  "Enzyme": [
+    "Substrate",
+    "Product",
+    "Inhibitor",
+    "Cofactor"
+  ],
+  "Active site": [
+    "Allosteric site",
+    "Promoter",
+    "Receptor binding site",
+    "Transport channel"
+  ],
+  "Exergonic reaction": [
+    "Endergonic reaction",
+    "Exothermic reaction",
+    "Endothermic reaction",
+    "Equilibrium reaction"
+  ],
+  "Endergonic reaction": [
+    "Exergonic reaction",
+    "Exothermic reaction",
+    "Endothermic reaction",
+    "Equilibrium reaction"
+  ],
+  "Diffusion": [
+    "Osmosis",
+    "Facilitated diffusion",
+    "Active transport",
+    "Endocytosis"
+  ],
+  "Osmosis": [
+    "Passive ion transport",
+    "Simple diffusion of gases",
+    "Active transport",
+    "Endocytosis"
+  ],
+  "Facilitated diffusion": [
+    "Diffusion",
+    "Osmosis",
+    "Active transport",
+    "Endocytosis"
+  ],
+  "Active transport": [
+    "Chemiosmosis",
+    "Substrate-level phosphorylation",
+    "Electron transfer",
+    "Carbon fixation"
+  ],
+  "Chlorophyll": [
+    "Carotenoid",
+    "Anthocyanin",
+    "Phytochrome",
+    "Melanin"
+  ],
+  "Thylakoid": [
+    "Stroma",
+    "Stoma",
+    "Granum",
+    "Chloroplast envelope"
+  ],
+  "Stroma": [
+    "Thylakoid",
+    "Stoma",
+    "Granum",
+    "Chloroplast envelope"
+  ],
+  "Stoma": [
+    "Thylakoid",
+    "Stroma",
+    "Granum",
+    "Chloroplast envelope"
+  ],
+  "Light reactions": [
+    "Calvin cycle",
+    "Glycolysis",
+    "Citric acid cycle",
+    "Photorespiration"
+  ],
+  "Photosystem": [
+    "ATP synthase",
+    "Rubisco",
+    "NADP⁺ reductase",
+    "Cytochrome complex"
+  ],
+  "NADPH": [
+    "NADP⁺",
+    "ATP",
+    "ADP",
+    "Carbon dioxide"
+  ],
+  "Calvin cycle": [
+    "Light reactions",
+    "Glycolysis",
+    "Citric acid cycle",
+    "Photorespiration"
+  ],
+  "Carbon fixation": [
+    "Chemiosmosis",
+    "Active transport",
+    "Substrate-level phosphorylation",
+    "Electron transfer"
+  ],
+  "Rubisco": [
+    "PEP carboxylase",
+    "ATP synthase",
+    "NADP⁺ reductase",
+    "DNA polymerase"
+  ],
+  "Glycolysis": [
+    "Electron transport chain",
+    "ATP synthase",
+    "Citric acid cycle",
+    "Fermentation"
+  ],
+  "Pyruvate": [
+    "Acetyl-CoA",
+    "Lactate",
+    "Citrate",
+    "Glucose"
+  ],
+  "Acetyl-CoA": [
+    "Pyruvate",
+    "Lactate",
+    "Citrate",
+    "Glucose"
+  ],
+  "Citric acid cycle": [
+    "Electron transport chain",
+    "ATP synthase",
+    "Glycolysis",
+    "Fermentation"
+  ],
+  "NADH": [
+    "NAD⁺",
+    "FAD",
+    "ATP",
+    "Coenzyme A"
+  ],
+  "Electron transport chain": [
+    "ATP synthase",
+    "Citric acid cycle",
+    "Glycolysis",
+    "Fermentation"
+  ],
+  "Chemiosmosis": [
+    "Active transport",
+    "Substrate-level phosphorylation",
+    "Electron transfer",
+    "Carbon fixation"
+  ],
+  "ATP synthase": [
+    "Electron transport chain",
+    "Citric acid cycle",
+    "Glycolysis",
+    "Fermentation"
+  ],
+  "Oxidative phosphorylation": [
+    "Glycolysis",
+    "Citric acid cycle",
+    "Fermentation",
+    "Pyruvate oxidation"
+  ],
+  "Fermentation": [
+    "Electron transport chain",
+    "ATP synthase",
+    "Citric acid cycle",
+    "Glycolysis"
+  ],
+  "Nucleotide": [
+    "Nucleoside",
+    "Nitrogenous base",
+    "Amino acid",
+    "Phospholipid"
+  ],
+  "Complementary base pairing": [
+    "Codon recognition",
+    "Peptide bond formation",
+    "Phosphodiester bond formation",
+    "Chromosome pairing"
+  ],
+  "Transcription": [
+    "Semiconservative replication",
+    "Conservative replication",
+    "Dispersive replication",
+    "Reverse transcription"
+  ],
+  "Messenger RNA": [
+    "Transfer RNA",
+    "Ribosomal RNA",
+    "Small nuclear RNA",
+    "MicroRNA"
+  ],
+  "Codon": [
+    "Anticodon",
+    "Promoter",
+    "Operator",
+    "Intron"
+  ],
+  "Anticodon": [
+    "Codon",
+    "Promoter",
+    "Operator",
+    "Intron"
+  ],
+  "Translation": [
+    "Transcription",
+    "DNA replication",
+    "RNA splicing",
+    "Reverse transcription"
+  ],
+  "RNA splicing": [
+    "Transcription",
+    "Translation",
+    "DNA replication",
+    "Reverse transcription"
+  ],
+  "Mutation": [
+    "Recombination",
+    "Gene expression",
+    "RNA editing",
+    "Protein modification"
+  ],
+  "Operon": [
+    "Operator",
+    "Promoter",
+    "Enhancer",
+    "Single gene"
+  ],
+  "Semiconservative replication": [
+    "Conservative replication",
+    "Dispersive replication",
+    "Transcription",
+    "Reverse transcription"
+  ],
+  "Helicase": [
+    "Primase",
+    "DNA polymerase",
+    "DNA ligase",
+    "Topoisomerase"
+  ],
+  "Primase": [
+    "Helicase",
+    "DNA polymerase",
+    "DNA ligase",
+    "Topoisomerase"
+  ],
+  "DNA polymerase": [
+    "Helicase",
+    "Primase",
+    "DNA ligase",
+    "Topoisomerase"
+  ],
+  "Okazaki fragment": [
+    "RNA primer",
+    "Replication fork",
+    "Leading strand",
+    "Replication origin"
+  ],
+  "DNA ligase": [
+    "Helicase",
+    "Primase",
+    "DNA polymerase",
+    "Topoisomerase"
+  ],
+  "Binary fission": [
+    "Mitosis",
+    "Meiosis",
+    "Budding",
+    "Cytokinesis"
+  ],
+  "Interphase": [
+    "Meiosis I",
+    "Meiosis II",
+    "Mitosis",
+    "Fertilization"
+  ],
+  "Mitosis": [
+    "Meiosis I",
+    "Meiosis II",
+    "Interphase",
+    "Fertilization"
+  ],
+  "Cytokinesis": [
+    "Mitosis",
+    "DNA replication",
+    "Chromosome condensation",
+    "Spindle assembly"
+  ],
+  "Metaphase": [
+    "Interphase",
+    "Prophase",
+    "Anaphase",
+    "Telophase"
+  ],
+  "Anaphase": [
+    "Interphase",
+    "Prophase",
+    "Metaphase",
+    "Telophase"
+  ],
+  "Homologous chromosomes": [
+    "Sister chromatids",
+    "Nonhomologous chromosomes",
+    "Alleles",
+    "Spindle fibers"
+  ],
+  "Sister chromatids": [
+    "Homologous chromosomes",
+    "Nonhomologous chromosomes",
+    "Alleles",
+    "Spindle fibers"
+  ],
+  "Haploid": [
+    "Heterozygous",
+    "Homozygous",
+    "Hemizygous",
+    "Polyploid"
+  ],
+  "Diploid": [
+    "Haploid",
+    "Triploid",
+    "Tetraploid",
+    "Aneuploid"
+  ],
+  "Gamete": [
+    "Zygote",
+    "Somatic cell",
+    "Germline precursor",
+    "Embryo"
+  ],
+  "Fertilization": [
+    "Meiosis I",
+    "Meiosis II",
+    "Mitosis",
+    "Interphase"
+  ],
+  "Crossing over": [
+    "Segregation",
+    "Independent assortment",
+    "Linkage",
+    "Nondisjunction"
+  ],
+  "Meiosis I": [
+    "Meiosis II",
+    "Mitosis",
+    "Interphase",
+    "Fertilization"
+  ],
+  "Meiosis II": [
+    "Meiosis I",
+    "Mitosis",
+    "Interphase",
+    "Fertilization"
+  ],
+  "Independent assortment": [
+    "Segregation",
+    "Crossing over",
+    "Linkage",
+    "Nondisjunction"
+  ],
+  "Allele": [
+    "Gene",
+    "Locus",
+    "Genotype",
+    "Phenotype"
+  ],
+  "Genotype": [
+    "Allele",
+    "Gene",
+    "Locus",
+    "Phenotype"
+  ],
+  "Phenotype": [
+    "Allele",
+    "Gene",
+    "Locus",
+    "Genotype"
+  ],
+  "Heterozygous": [
+    "Homozygous",
+    "Hemizygous",
+    "Haploid",
+    "Polyploid"
+  ],
+  "Homozygous": [
+    "Heterozygous",
+    "Hemizygous",
+    "Haploid",
+    "Polyploid"
+  ],
+  "Dominant allele": [
+    "Recessive allele",
+    "Codominant allele",
+    "Incompletely dominant allele",
+    "Nonexpressed allele"
+  ],
+  "Segregation": [
+    "Independent assortment",
+    "Crossing over",
+    "Linkage",
+    "Nondisjunction"
+  ],
+  "Testcross": [
+    "Self-cross",
+    "Heterozygote intercross",
+    "Cross with a homozygous dominant individual",
+    "Reciprocal cross"
+  ],
+  "Incomplete dominance": [
+    "Codominance",
+    "Complete dominance",
+    "Epistasis",
+    "Polygenic inheritance"
+  ],
+  "Codominance": [
+    "Incomplete dominance",
+    "Complete dominance",
+    "Epistasis",
+    "Polygenic inheritance"
+  ],
+  "Sex-linked trait": [
+    "Autosomal trait",
+    "Mitochondrial trait",
+    "Sex-limited trait",
+    "Polygenic trait"
+  ],
+  "Pedigree": [
+    "Punnett square",
+    "Karyotype",
+    "Linkage map",
+    "Phylogenetic tree"
+  ]
+};
 const $ = id => document.getElementById(id);
 const chapterList = $('vocab-chapters');
 const study = $('vocab-study');
@@ -584,9 +1212,7 @@ function render() {
     button(actions, 'Reveal definition', () => { feedback.textContent = definition; });
     button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
   } else {
-    const chapter = chapters.find(item => item.terms.some(([name]) => name === term));
-    const pool = new Set(chapter.terms.map(([name]) => name).filter(name => name !== term));
-    const choices = shuffle([term, ...shuffle([...pool]).slice(0, 4)]);
+    const choices = shuffle([term, ...quizDistractors[term]]);
     const correctIndex = choices.indexOf(term);
     let answered = false;
     choices.forEach((name, i) => {
