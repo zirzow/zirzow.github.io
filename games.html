@@ -122,34 +122,30 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
   .gg-intro h1 { font-size: clamp(2.65rem, 9vw, 4rem); }
 }
 .gg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.gg-tile{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--az-edge);border-radius:24px;background:var(--az-card);box-shadow:0 12px 32px #0002;transition:transform .2s,border-color .2s}.gg-tile:hover,.gg-tile:focus-within{transform:translateY(-3px);border-color:var(--az-accent)}.gg-feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}.gg-cover{position:relative;isolation:isolate;overflow:hidden;min-height:220px;display:grid;place-items:center;background:#10243c;color:#eff7ff}.gg-cover svg{width:100%;height:auto;max-height:235px;display:block}.gg-photo{display:grid;grid-template-columns:1.25fr .75fr;min-height:340px;gap:3px;background:#081827}.gg-main-photo{position:relative;min-width:0;overflow:hidden}.gg-main-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.gg-photo-side{display:grid;grid-template-rows:1fr 1fr;gap:3px;min-height:0}.gg-photo-side figure{position:relative;margin:0;min-height:0;overflow:hidden}.gg-photo-side img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;background:#081827}.gg-photo-side figcaption,.gg-photo-tag{position:absolute;left:10px;bottom:10px;background:#081827e8;color:#eff7ff;font-size:12px;font-weight:750;padding:5px 9px;border-radius:8px}.gg-scan-line{position:absolute;left:0;right:0;height:2px;background:#ffdf72;box-shadow:0 0 12px #ffdf72;top:15%;animation:ggGalleryScan 6s ease-in-out infinite alternate;pointer-events:none}.gg-body{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,32px);flex:1}.gg-body h3{font-size:clamp(25px,3vw,35px)}.gg-body p{color:var(--az-muted);margin-top:0}.gg-body .az-kicker{color:var(--az-accent);margin-bottom:10px}.gg-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}.gg-tags span{padding:5px 10px;border:1px solid var(--az-edge);border-radius:999px;color:var(--az-muted);font-size:13px}.gg-body .az-button{margin-top:auto}.gg-visual-label{position:absolute;top:14px;left:16px;color:#eaf6ff;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.gg-cover .gg-float{animation:ggGalleryFloat 4s ease-in-out infinite}.gg-cover .gg-flow{stroke-dasharray:7 10;animation:ggGalleryFlow 12s linear infinite}.gg-cover .gg-pulse{animation:ggGalleryPulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.gg-gen1{background:radial-gradient(ellipse at center,#254e78,#0a1832)}.gg-gen2{background:radial-gradient(ellipse at center,#43366e,#14172e)}.gg-nix{background:radial-gradient(ellipse at center,#314b60,#0c1928)}.gg-tide{background:radial-gradient(ellipse at center,#176c84,#09243d)}@keyframes ggGalleryFloat{50%{transform:translateY(-7px)}}@keyframes ggGalleryFlow{to{stroke-dashoffset:-170}}@keyframes ggGalleryPulse{50%{opacity:.55;transform:scale(.94)}}@keyframes ggGalleryScan{to{top:85%}}html[data-az-motion-paused] .gg-gallery *,html[data-az-motion-paused] .gg-gallery *:before,html[data-az-motion-paused] .gg-gallery *:after{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){.gg-gallery *,.gg-gallery *:before,.gg-gallery *:after{animation:none!important;transition:none!important}}@media(max-width:760px){.gg-grid,.gg-feature{grid-template-columns:1fr}.gg-photo{min-height:250px}.gg-tile:hover{transform:none}}
-.gg-vocab-decks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; margin-block-end: 1.4rem; }
-.gg-vocab { display: flex; }
-.gg-vocab-bio2 { --gg-vocab-front: "A ♣"; --gg-vocab-rear: "A ♦"; --gg-vocab-light: #34734d; --gg-vocab-dark: #102d27; --gg-vocab-ink: #215a43; }
-.gg-vocab-micro { --gg-vocab-front: "A ♦"; --gg-vocab-rear: "A ♣"; --gg-vocab-light: #634f98; --gg-vocab-dark: #21173b; --gg-vocab-ink: #793886; }
-.gg-vocab-art {
-  position: relative; display: grid; place-items: center; min-height: 15rem; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 48%, var(--gg-vocab-light,#14606b), var(--gg-vocab-dark,#10263d) 72%);
+.gg-vocab-decks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-block-end: 1.4rem; }
+.gg-tile.gg-vocab {
+  --suit: #9b2547;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 25rem;
+  border: 1px solid #c7bfae;
+  border-radius: 1.15rem;
+  background: #fffaf0;
+  color: #172c3d;
+  box-shadow: inset 0 0 0 7px #fff, 0 .45rem 1rem #0002;
 }
-.gg-vocab-playing {
-  display: grid; place-items: center; position: relative; isolation: isolate;
-  width: 6.7rem; height: 9rem; border: 3px solid #fff; border-radius: .65rem;
-  background: #fbf8ee; color: var(--gg-vocab-ink,#9c284c); font: 700 3.1rem/1 Georgia, serif;
-  box-shadow: 0 .65rem 1.2rem #0006; transform: rotate(7deg);
-}
-.gg-vocab-playing::before, .gg-vocab-playing::after {
-  content: var(--gg-vocab-front,"A ♥"); position: absolute; left: .42rem; top: .42rem; width: 1ch;
-  font-size: .92rem; line-height: 1; white-space: normal;
-}
-.gg-vocab-playing::after { inset: auto .42rem .42rem auto; transform: rotate(180deg); }
-.gg-vocab-playing.gg-vocab-back {
-  position: absolute; transform: translateX(-2.1rem) rotate(-17deg);
-  background: #c4eaf0; color: #17495a;
-}
-.gg-vocab-back::before, .gg-vocab-back::after { content: var(--gg-vocab-rear,"A ♠"); }
-.gg-vocab-suits { position: absolute; inset: auto 0 .65rem; text-align: center; color: #bcebf3; font-size: 1.2rem; letter-spacing: .75em; }
-@media (max-width: 640px) {
-  .gg-vocab-decks { grid-template-columns: 1fr; }
-  .gg-vocab-art { min-height: 13rem; }
+.gg-tile.gg-vocab-bio2 { --suit: #246448; }
+.gg-tile.gg-vocab-micro { --suit: #74418d; }
+.gg-vocab-corner { position: absolute; inset: 1.25rem auto auto 1.25rem; color: var(--suit); font: bold 1.4rem/1 Georgia, serif; text-align: center; }
+.gg-vocab-corner-end { inset: auto 1.25rem 1.25rem auto; transform: rotate(180deg); }
+.gg-vocab-pip { justify-self: center; color: var(--suit); font: 6rem/1 Georgia, serif; margin-top: 2.4rem; }
+.gg-vocab .gg-body { align-items: center; text-align: center; padding: 1rem 1.65rem 3rem; }
+.gg-vocab .gg-body h3 { color: #172c3d; }
+.gg-vocab .gg-body p { color: #385365; }
+@media (max-width: 680px) {
+  .gg-vocab-decks { grid-template-columns: minmax(0, 25rem); justify-content: center; }
+  .gg-tile.gg-vocab { min-height: 21rem; }
 }
 </style></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html" aria-current="page">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content" class="gg-gallery"><section class="gg-intro" aria-labelledby="games-hero-title">
   <picture class="gg-intro-art">
@@ -192,11 +188,9 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 </script>
 <section class="az-wrap" id="games"><h2>Choose your challenge</h2><p>Explore interactive biology labs, genetics challenges and adventures.</p><div class="gg-vocab-decks" aria-label="Vocabulary study decks" role="group">
 <article class="gg-tile gg-vocab">
-  <div class="gg-vocab-art" aria-hidden="true">
-    <span class="gg-vocab-playing gg-vocab-back">♠</span>
-    <span class="gg-vocab-playing">♥</span>
-    <span class="gg-vocab-suits">♠ ♥ ♣ ♦</span>
-  </div>
+  <span class="gg-vocab-corner" aria-hidden="true">A<br>♥</span>
+  <span class="gg-vocab-pip" aria-hidden="true">♥</span>
+  <span class="gg-vocab-corner gg-vocab-corner-end" aria-hidden="true">A<br>♥</span>
   <div class="gg-body">
     <h3>Biology I Vocab</h3>
     <p>Study Chapters 1–11 with flip cards, an untimed quiz, or mixed review.</p>
@@ -204,22 +198,18 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
   </div>
 </article>
 <article class="gg-tile gg-vocab gg-vocab-bio2">
-  <div class="gg-vocab-art" aria-hidden="true">
-    <span class="gg-vocab-playing gg-vocab-back">♦</span>
-    <span class="gg-vocab-playing">♣</span>
-    <span class="gg-vocab-suits">♠ ♥ ♣ ♦</span>
-  </div>
+  <span class="gg-vocab-corner" aria-hidden="true">A<br>♣</span>
+  <span class="gg-vocab-pip" aria-hidden="true">♣</span>
+  <span class="gg-vocab-corner gg-vocab-corner-end" aria-hidden="true">A<br>♣</span>
   <div class="gg-body">
     <h3>Biology II Vocab</h3>
     <p>Study deck coming soon.</p>
   </div>
 </article>
 <article class="gg-tile gg-vocab gg-vocab-micro">
-  <div class="gg-vocab-art" aria-hidden="true">
-    <span class="gg-vocab-playing gg-vocab-back">♣</span>
-    <span class="gg-vocab-playing">♦</span>
-    <span class="gg-vocab-suits">♠ ♥ ♣ ♦</span>
-  </div>
+  <span class="gg-vocab-corner" aria-hidden="true">A<br>♦</span>
+  <span class="gg-vocab-pip" aria-hidden="true">♦</span>
+  <span class="gg-vocab-corner gg-vocab-corner-end" aria-hidden="true">A<br>♦</span>
   <div class="gg-body">
     <h3>Microbiology</h3>
     <p>Study deck coming soon.</p>
