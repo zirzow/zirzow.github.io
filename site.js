@@ -1,3 +1,11 @@
+/* Use the same wordmark in each main navigation header. */
+document.querySelectorAll('.az-header .az-nav .az-brand').forEach(brand => {
+  const label = brand.firstChild;
+  if (label?.nodeType === Node.TEXT_NODE && label.textContent.trim() === 'ZIRZOW') {
+    label.textContent = label.textContent.replace('ZIRZOW', 'ZIRZOWLAB');
+  }
+});
+
 /* Shared theme and motion control styling. */
 const headerControlsStyle = document.createElement('style');
 headerControlsStyle.textContent = `
