@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=answer-feedback-1"></script>
+<script defer src="/biology-i-vocab.js?v=certificate-design-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -70,11 +70,25 @@ html[data-az-motion-paused] .vocab-flip-inner { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .vocab-flip-inner { transition: none; }
 }
-.vocab-certificate { margin-block: 1.5rem; padding: clamp(1rem,4vw,2.75rem); border: 4px double var(--az-accent); border-radius: .7rem; background: var(--az-card); }
-.vocab-certificate dl { display: grid; gap: .65rem; margin-bottom: 0; }
-.vocab-certificate dl > div { display: grid; grid-template-columns: 6rem minmax(0,1fr); gap: .5rem; }
+.vocab-cert-entry { margin-top: 1rem; }
+.vocab-cert-entry label, .vocab-cert-entry input { display: block; }
+.vocab-cert-entry input { margin-top: .4rem; width: min(100%, 24rem); padding: .6rem; color: var(--az-ink); background: var(--az-card); border: 1px solid var(--az-edge); border-radius: .45rem; }
+.vocab-cert-entry p { font-size: .9rem; color: var(--az-muted); }
+.vocab-certificate {
+  margin-block: 1.5rem; padding: clamp(1.35rem,5vw,3.8rem); text-align: center;
+  border: 5px double #886039; outline: 1px solid #c5a779; outline-offset: -12px;
+  border-radius: .35rem; background: #fffaf0; color: #24374b;
+}
+.vocab-certificate::before { content: "✦"; display: block; color: #886039; font: 2.25rem/1 Georgia,serif; }
+.vocab-certificate :is(.az-kicker,a) { color: #6e4928; }
+.vocab-certificate h2 { color: #24374b; font: 700 clamp(1.7rem,4vw,3rem)/1.1 Georgia,serif; }
+.vocab-cert-recipient { margin: .75rem 0; color: #623756; font: italic 700 clamp(1.4rem,4vw,2.55rem)/1.2 Georgia,serif; overflow-wrap: anywhere; }
+.vocab-certificate dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-inline: auto; max-width: 30rem; }
+.vocab-certificate dl > div:nth-child(-n+2) { padding: .4rem; border-block: 1px solid #c5a779; }
+.vocab-certificate dl > div:nth-child(n+3) { grid-column: 1/-1; }
 .vocab-certificate dt { font-weight: 700; }
 .vocab-certificate dd { margin: 0; overflow-wrap: anywhere; }
+.vocab-certificate dl > div:nth-child(-n+2) dd { font: 700 1.8rem/1.3 Georgia,serif; }
 @media print {
   body:has(#vocab-certificate:not([hidden])) > :not(main),
   body:has(#vocab-certificate:not([hidden])) #main-content > section > :not(#vocab-certificate) { display: none !important; }
@@ -138,6 +152,11 @@ html[data-az-motion-paused] .vocab-hero :is(h1,.vocab-hero-suits span) { animati
 <button class="az-button secondary" type="button" id="vocab-all">Select all</button>
 <button class="az-button secondary" type="button" id="vocab-clear">Clear selection</button>
 </div>
+<div class="vocab-cert-entry">
+  <label for="vocab-student-name">Name <span>(optional, for certificate)</span></label>
+  <input id="vocab-student-name" type="text" maxlength="100" autocomplete="off" aria-describedby="vocab-student-help">
+  <p id="vocab-student-help">The quiz uses your name on this certificate only. It stays in this page unless you print or save the certificate.</p>
+</div>
 <div class="vocab-actions">
 <button class="az-button" type="button" data-vocab-mode="cards">Start flashcards</button>
 <button class="az-button" type="button" data-vocab-mode="quiz">Start practice quiz</button>
@@ -168,6 +187,7 @@ html[data-az-motion-paused] .vocab-hero :is(h1,.vocab-hero-suits span) { animati
 <section class="vocab-certificate" id="vocab-certificate" hidden aria-labelledby="vocab-certificate-title">
   <p class="az-kicker">Zirzow Lab · Biology I Vocab</p>
   <h2 id="vocab-certificate-title">Practice Quiz Certificate</h2>
+  <p id="vocab-cert-recipient" class="vocab-cert-recipient" hidden></p>
   <p>Completed a Biology I vocabulary practice quiz.</p>
   <dl>
     <div><dt>Correct</dt><dd id="vocab-cert-correct"></dd></div>
