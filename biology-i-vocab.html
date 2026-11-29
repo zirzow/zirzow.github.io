@@ -106,18 +106,25 @@ html[data-az-motion-paused] .vocab-flip-inner { transition: none; }
 .vocab-hero::before { content: ""; background: linear-gradient(90deg,#180f24ee,#211128bd 50%,#21112825); z-index: -2; }
 .vocab-hero-suits { z-index: -1; overflow: hidden; pointer-events: none; }
 .vocab-hero-suits span {
-  position: absolute; top: 12%; left: var(--x); color: #ffafce;
+  position: absolute; top: 8%; left: var(--x); color: #ffafce;
   font: 700 clamp(2rem,5vw,4.5rem)/1 Georgia,serif;
-  opacity: .18; animation: vocabSuitDrift 9s ease-in-out var(--delay) infinite;
+  opacity: .24; text-shadow: 0 0 .5em currentColor;
+  animation: vocabSuitDrift var(--duration, 7s) ease-in-out var(--delay) infinite;
 }
 .vocab-hero-suits span:nth-child(1) { --x: 8%; --delay: -2s; }
 .vocab-hero-suits span:nth-child(2) { --x: 29%; --delay: -6s; }
 .vocab-hero-suits span:nth-child(3) { --x: 65%; --delay: -4s; }
 .vocab-hero-suits span:nth-child(4) { --x: 91%; --delay: -7s; }
+.vocab-hero-suits span:nth-child(5) { --x: 19%; --delay: -4s; --duration: 9s; }
+.vocab-hero-suits span:nth-child(6) { --x: 49%; --delay: -1s; --duration: 8s; }
+.vocab-hero-suits span:nth-child(7) { --x: 76%; --delay: -5s; --duration: 9s; }
+.vocab-hero-suits span:nth-child(8) { --x: 85%; --delay: -3s; --duration: 8s; }
 @keyframes vocabSuitDrift {
-  0%,100% { opacity: 0; transform: translateY(3.5rem) rotate(-12deg); }
-  45% { opacity: .23; }
-  85% { opacity: 0; transform: translateY(-2rem) rotate(14deg); }
+  0% { opacity: 0; transform: translate(0, 8rem) rotate(-24deg) scale(.78); }
+  25% { opacity: .46; }
+  55% { opacity: .53; transform: translate(1.2rem, 2rem) rotate(13deg) scale(1.13); }
+  82% { opacity: .32; }
+  100% { opacity: 0; transform: translate(-.65rem, -3.5rem) rotate(30deg) scale(.9); }
 }
 .vocab-hero-copy { width: 100%; box-sizing: border-box; padding-block: 2rem 2.75rem; }
 .vocab-hero-copy h1 { color: #fff; max-width: none; animation: vocabTitleReveal .75s ease-out backwards; }
@@ -294,7 +301,7 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 <main id="main-content">
 <section class="vocab-hero" aria-labelledby="vocab-title">
   <img src="/images/games/biology-i-vocab-banner.webp" width="1680" height="560" alt="" fetchpriority="high">
-  <div class="vocab-hero-suits" aria-hidden="true"><span>♥︎</span><span>♣︎</span><span>♦︎</span><span>♠︎</span></div>
+  <div class="vocab-hero-suits" aria-hidden="true"><span>♥︎</span><span>♣︎</span><span>♦︎</span><span>♠︎</span><span>♦︎</span><span>♥︎</span><span>♠︎</span><span>♣︎</span></div>
   <div class="az-wrap vocab-hero-copy">
     <p><a href="/games.html">Back to Games</a></p>
     <h1 id="vocab-title">Biology I Vocab</h1>
