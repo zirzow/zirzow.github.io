@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=correct-confetti-1"></script>
+<script defer src="/biology-i-vocab.js?v=maze-motion-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -203,6 +203,21 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 }
 html[data-az-motion-paused] .vocab-confetti { display: none; }
 @media (prefers-reduced-motion: reduce) { .vocab-confetti { display: none; } }
+.vocab-maze-tiles .is-visited:not(.is-goal) {
+  background: radial-gradient(circle, #49a4ad 0 3px, transparent 5px), radial-gradient(circle, #256071, #183c4c);
+}
+.vocab-rat-runner > span[data-face-left] { scale: 1 1; }
+.vocab-maze:not([data-won]) .vocab-cheese { animation: vocabCheeseBeacon 2.6s ease-in-out infinite; }
+.vocab-maze[data-move-ready] + .vocab-maze-controls button { animation: vocabMoveReady 1.9s ease-in-out infinite; }
+@keyframes vocabCheeseBeacon {
+  50% { transform: translateY(-4px) scale(1.1); filter: drop-shadow(0 0 11px #ffd886); }
+}
+@keyframes vocabMoveReady { 50% { box-shadow: 0 0 9px var(--az-accent); } }
+#vocab-rat-score { transform-origin: left center; }
+html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-controls button) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-controls button) { animation: none !important; }
+}
 </style>
 </head>
 <body class="az-site">
