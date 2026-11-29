@@ -1094,6 +1094,19 @@ const quizDistractors = {
     "Phylogenetic tree"
   ]
 };
+const definitions = new Map(chapters.flatMap(({terms}) => terms));
+const quizExamples = {
+  Prokaryote: 'A bacterium such as E. coli has DNA in a nucleoid rather than a membrane-bound nucleus. A virus has no cells at all.',
+  Hypothesis: '“More light increases bean seedling growth” can be tested by changing how much light the seedlings receive.',
+  Osmosis: 'In a concentrated salt solution, a cell can lose water across its membrane and shrink.',
+  ATP: 'A muscle cell couples ATP breakdown to the movement of motor proteins.',
+  Chlorophyll: 'Chlorophyll captures light energy. The thylakoid is the membrane where that pigment does its work.',
+  Fermentation: 'During fermentation, yeast regenerates NAD⁺ so glycolysis can continue supplying ATP.',
+  Transcription: 'A cell first copies the instructions from DNA into RNA. During translation, a ribosome uses RNA to build a protein.',
+  Mitosis: 'Mitosis separates duplicated chromosomes into two nuclei. Cytokinesis then divides the cytoplasm.',
+  'Meiosis I': 'Homologous chromosome pairs separate in meiosis I. Sister chromatids separate in meiosis II.',
+  Codominance: 'A person with AB blood expresses both A and B antigens.'
+};
 const $ = id => document.getElementById(id);
 const chapterList = $('vocab-chapters');
 const study = $('vocab-study');
@@ -1174,6 +1187,7 @@ function showCertificate() {
 
 function render() {
   feedback.textContent = '';
+  delete feedback.dataset.outcome;
   if (flipCard) flipCard.hidden = true;
   options.replaceChildren();
   actions.replaceChildren();
@@ -1223,8 +1237,22 @@ function render() {
         const correct = i === correctIndex;
         if (!correct) missed.push(deck[index]);
         for (const choice of options.children) choice.disabled = true;
-        options.children[correctIndex].dataset.result = 'correct';
-        feedback.textContent = correct ? 'Correct.' : 'Correct answer: ' + options.children[correctIndex].textContent + '.';
+        for (const [choiceIndex, choice] of Array.from(options.children).entries()) {
+          if (choiceIndex === correctIndex) {
+            choice.dataset.result = 'correct';
+            choice.textContent += correct ? ' — Your answer · Correct' : ' — Correct answer';
+          } else if (choiceIndex === i) {
+            choice.dataset.result = 'incorrect';
+            choice.textContent += ' — Your answer · Incorrect';
+          }
+        }
+        const explanation = [correct ? 'Correct.' : 'Incorrect. The correct answer is ' + term + '.',
+          term + ': ' + definition];
+        if (quizExamples[term]) explanation.push(quizExamples[term]);
+        const selectedDefinition = definitions.get(name);
+        if (!correct && selectedDefinition) explanation.push('Compare with ' + name + ': ' + selectedDefinition);
+        feedback.dataset.outcome = correct ? 'correct' : 'incorrect';
+        feedback.textContent = explanation.join('\n');
         button(actions, index + 1 === deck.length ? 'See results' : 'Next question', next).focus();
       });
     });
