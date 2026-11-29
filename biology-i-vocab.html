@@ -138,9 +138,9 @@ html[data-az-motion-paused] .vocab-hero :is(h1,.vocab-hero-suits span) { animati
 .vocab-print:hover .vocab-print-icon::after { background: transparent; }
 
 .vocab-ready { margin-top: 1rem; padding: 1rem; border: 1px solid var(--az-edge); border-radius: .75rem; }
-#vocab-study[data-maze]:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) minmax(15rem, 29%); gap: 1.5rem; align-items: start; }
-.vocab-question { min-width: 0; }
-.vocab-cheese-run { padding: 1.1rem; border: 1px solid var(--az-edge); border-radius: 1rem; background: var(--az-soft); }
+#vocab-study[data-maze]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+.vocab-question { min-width: 0; align-self: start; }
+.vocab-cheese-run { min-width: 0; padding: 1.1rem; border: 1px solid var(--az-edge); border-radius: 1rem; background: var(--az-soft); }
 .vocab-cheese-run h3 { margin-bottom: .4rem; }
 .vocab-cheese-run p { margin-block: .5rem; }
 .vocab-maze-opt-in { display: block; margin-top: 1rem; }
