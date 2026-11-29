@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biology I Vocab | Zirzow Lab</title>
+<meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
+<link rel="stylesheet" href="/site.css?v=20261126-navhover">
+<script defer src="/site.js?v=lab-navigation-1"></script>
+<script defer src="/biology-i-vocab.js"></script>
+<style>
+.vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
+.vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
+.vocab-chapters input { flex: none; margin-top: .35rem; }
+.vocab-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
+.vocab-options { display: grid; gap: .55rem; align-items: start; margin-block: 1rem; }
+.vocab-options button { text-align: left; white-space: normal; }
+.vocab-options button[data-result="correct"] { outline: 3px solid var(--az-accent); }
+</style>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="/games.html" aria-current="true">Games</a></nav></div></header>
+<main id="main-content">
+<section class="az-wrap">
+<p><a href="/games.html">Back to Games</a></p>
+<h1>Biology I Vocab</h1>
+<p class="az-lead">Review Chapters 1–11 one at a time or mix chapters for an exam review.</p>
+<div class="az-card">
+<fieldset><legend>Choose one or more chapters</legend><div class="vocab-chapters" id="vocab-chapters"></div></fieldset>
+<div class="vocab-actions">
+<button class="az-button secondary" type="button" id="vocab-all">Select all</button>
+<button class="az-button secondary" type="button" id="vocab-clear">Clear selection</button>
+</div>
+<div class="vocab-actions">
+<button class="az-button" type="button" data-vocab-mode="cards">Start flashcards</button>
+<button class="az-button" type="button" data-vocab-mode="quiz">Start practice quiz</button>
+</div>
+<p id="vocab-selection" role="status"></p>
+</div>
+<section class="az-card" id="vocab-study" hidden aria-labelledby="vocab-prompt">
+<p id="vocab-progress"></p>
+<h2 id="vocab-prompt" tabindex="-1"></h2>
+<p id="vocab-feedback" role="status"></p>
+<div class="vocab-options" id="vocab-options"></div>
+<div class="vocab-actions" id="vocab-actions"></div>
+</section>
+<p>Chapter order follows <a href="https://www.mheducation.ca/product/biology-concepts-and-investigations-2024-release-ise-9781266934711-can-group">Mariëlle Hoefnagels’s <i>Biology: Concepts &amp; Investigations</i></a>. Chapter 11 is supplemental review. No account or timer is required.</p>
+<noscript><p>Enable JavaScript to use the flashcards and practice quiz.</p></noscript>
+</section>
+</main>
+<div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/">Home</a></div></footer></div>
+</body></html>
