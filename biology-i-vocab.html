@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=cheese-maze-1"></script>
+<script defer src="/biology-i-vocab.js?v=cheese-maze-2"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -187,6 +187,8 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
   #vocab-study[data-maze]:not([hidden]) { grid-template-columns: minmax(0,1fr); }
   .vocab-cheese-run { grid-row: 1; }
 }
+.vocab-question-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.vocab-question-header > p:empty, #vocab-maze-toggle[hidden] { display: none; }
 </style>
 </head>
 <body class="az-site">
@@ -227,7 +229,10 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 </div>
 <section class="az-card" id="vocab-study" hidden aria-labelledby="vocab-prompt">
 <div class="vocab-question">
-<p id="vocab-progress"></p>
+<div class="vocab-question-header">
+  <p id="vocab-progress"></p>
+  <button type="button" class="az-button secondary" id="vocab-maze-toggle" aria-controls="vocab-cheese-run" aria-expanded="false" hidden>Show Cheese Run</button>
+</div>
 <h2 id="vocab-prompt" tabindex="-1"></h2>
 <p id="vocab-feedback" role="status" aria-atomic="true"></p>
 <button class="vocab-flip" id="vocab-flip" type="button" hidden>
