@@ -209,13 +209,14 @@ html[data-az-motion-paused] .vocab-rat-runner { transition: none; }
 <button class="az-button" type="button" data-vocab-mode="quiz">Start practice quiz</button>
 </div>
 <p id="vocab-selection" role="status"></p>
+<label class="vocab-maze-opt-in"><input id="vocab-maze-opt-in" type="checkbox" checked> Play the Cheese Run maze during the quiz</label>
 <form id="vocab-quiz-ready" class="vocab-ready" hidden>
 <div class="vocab-cert-entry">
   <label for="vocab-student-name">Name <span>(optional, for certificate)</span></label>
   <input id="vocab-student-name" type="text" maxlength="100" autocomplete="off" aria-describedby="vocab-student-help">
   <p id="vocab-student-help">The quiz uses your name on this certificate only. It stays in this page unless you print or save the certificate.</p>
 </div>
-<label class="vocab-maze-opt-in"><input id="vocab-maze-opt-in" type="checkbox"> Play Cheese Run alongside the quiz</label>
+
 <div class="vocab-actions"><button class="az-button" type="submit">Begin quiz</button><button class="az-button secondary" id="vocab-quiz-cancel" type="button">Cancel</button></div>
 </form>
 </div>
