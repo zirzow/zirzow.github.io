@@ -1127,6 +1127,8 @@ const gameProgress = new Map();
 const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
 let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
 let mode, deck, index, missed, certificateName;
+const cardView = $('vocab-card-view');
+let practiceCards = [], knownCards = 0;
 
 const checks = chapters.map(({title}, i) => {
   const label = document.createElement('label');
@@ -1176,6 +1178,8 @@ function start(kind, terms, continueMaze = false) {
   deck = shuffle(terms);
   index = 0;
   missed = [];
+  practiceCards = [];
+  knownCards = 0;
   if (certificate) certificate.hidden = true;
   study.dataset.mode = kind;
   if (cheeseRun) {
@@ -1432,7 +1436,21 @@ function showCertificate() {
   printButton.prepend(icon);
 }
 
+function updateCardView() {
+  if (!cardView) return;
+  const reviewing = mode === 'cards';
+  const table = reviewing && cardView.value === 'table';
+  $('vocab-card-view-label').hidden = !reviewing;
+  study.toggleAttribute('data-card-table', table);
+  const tally = $('vocab-card-tally');
+  tally.hidden = !table;
+  tally.textContent = 'Know it: ' + knownCards + ' · Practice again: ' + practiceCards.length;
+}
+
+cardView?.addEventListener('change', () => { render(); cardView.focus(); });
+
 function render() {
+  updateCardView();
   feedback.textContent = '';
   delete feedback.dataset.outcome;
   if (flipCard) flipCard.hidden = true;
@@ -1444,6 +1462,9 @@ function render() {
       ? (deck.length - missed.length) + ' of ' + deck.length + ' correct'
       : 'Flashcard review complete';
     if (mode === 'quiz' && certificate) showCertificate();
+    if (mode === 'cards' && practiceCards.length) {
+      button(actions, 'Review practice pile', () => start('cards', practiceCards));
+    }
     if (missed.length) button(actions, 'Retry missed terms', () => start('quiz', missed, true));
     button(actions, 'Start a new round', () => start(mode, selectedTerms()));
     prompt.focus();
@@ -1458,15 +1479,29 @@ function render() {
     $('vocab-card-definition').textContent = definition;
     flipCard.dataset.flipped = 'false';
     flipCard.setAttribute('aria-label', term + '. Flip for definition.');
+    let revealed = false;
+    const table = cardView?.value === 'table';
+    let knowButton, practiceButton;
     flipCard.onclick = () => {
       const flipped = flipCard.dataset.flipped !== 'true';
       flipCard.dataset.flipped = String(flipped);
+      if (flipped) revealed = true;
+      if (table) {
+        knowButton.disabled = !revealed;
+        practiceButton.disabled = !revealed;
+      }
       flipCard.setAttribute('aria-label', flipped
         ? definition + ' Flip back to term.'
         : term + '. Flip for definition.');
     };
     flipCard.hidden = false;
-    button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
+    if (table) {
+      knowButton = button(actions, 'Know it', () => { knownCards++; next(); });
+      practiceButton = button(actions, 'Practice again', () => { practiceCards.push(deck[index]); next(); });
+      knowButton.disabled = practiceButton.disabled = true;
+    } else {
+      button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
+    }
     flipCard.focus();
     return;
   } else if (mode === 'cards') {
