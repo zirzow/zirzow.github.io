@@ -1,4 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shell Shape Dendrograms | Amanda Zirzow</title><meta name="description" content="Group up to eight 3D shell scans by shape similarity."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/water-observatory.css?v=1"><link rel="stylesheet" href="/shells.css?v=phylogenetics-1"><script defer src="/site.js?v=lab-navigation-1"></script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/src/index.js"}}</script><script type="module" src="/shell-dendrograms.js?v=shape-assessment-1"></script></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shell Shape Dendrograms | Amanda Zirzow</title><meta name="description" content="Group up to eight 3D shell scans by shape similarity."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/water-observatory.css?v=1"><link rel="stylesheet" href="/shells.css?v=phylogenetics-1"><script defer src="/site.js?v=lab-navigation-1"></script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/src/index.js"}}</script><script type="module" src="/shell-dendrograms.js?v=shape-assessment-1"></script><style>
+.dendrogram-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(19rem, 34vw, 30rem);
+  overflow: hidden;
+  background: #081725;
+  color: #fff;
+}
+.dendrogram-hero img, .dendrogram-hero svg, .dendrogram-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dendrogram-hero img { z-index: -3; object-fit: cover; object-position: 75% center; }
+.dendrogram-hero::before {
+  content: "";
+  z-index: -2;
+  background: linear-gradient(90deg, #06121fea 4%, #06121f72 56%, #06121f14);
+}
+.dendrogram-hero svg { z-index: -1; pointer-events: none; opacity: .68; }
+.dendrogram-hero .az-wrap { width: 100%; box-sizing: border-box; }
+.dendrogram-hero h1 { color: #fff; margin: 0; }
+.dendrogram-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dendrogram-trace 7s ease-in-out infinite var(--delay, 0s) both;
+  animation-play-state: paused;
+}
+.dendrogram-hero[data-visible] .dendrogram-trace { animation-play-state: running; }
+[data-az-motion-paused] .dendrogram-hero[data-visible] .dendrogram-trace { animation-play-state: paused; }
+@keyframes dendrogram-trace {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+  60%, 78% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dendrogram-hero .dendrogram-trace { animation: none; stroke-dashoffset: 0; opacity: .35; }
+}
+@media (max-width: 600px) {
+  .dendrogram-hero img { object-position: 80% center; }
+  .dendrogram-hero::before { background: linear-gradient(0deg, #06121fee, #06121f22 85%); }
+}
+</style></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
 <div class="water-observatory shell-lab-menu">
   <nav class="az-water-nav" aria-label="Shell Research Lab">
     <div class="wq-nav-inner">
@@ -15,8 +62,33 @@
     </div>
   </nav>
 </div>
+<section class="dendrogram-hero" aria-labelledby="dendrogram-title">
+  <img src="/images/shells/dendrograms-banner.webp" alt="" width="1600" height="533" fetchpriority="high">
+  <svg viewBox="0 0 850 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#88e9fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path opacity=".22" d="M80 205H274V94H440V44H630"/>
+      <path opacity=".22" d="M274 94H440V144H665"/>
+      <path opacity=".22" d="M274 205V299H470V250H675"/>
+      <path opacity=".22" d="M470 299V352H705"/>
+      <path class="dendrogram-trace" pathLength="1" style="--delay:0s" d="M80 205H274V94H440V44H630"/>
+      <path class="dendrogram-trace" pathLength="1" style="--delay:0.3s" d="M274 94H440V144H665"/>
+      <path class="dendrogram-trace" pathLength="1" style="--delay:0.6s" d="M274 205V299H470V250H675"/>
+      <path class="dendrogram-trace" pathLength="1" style="--delay:0.8999999999999999s" d="M470 299V352H705"/>
+    </g>
+  </svg>
+  <div class="az-wrap"><h1 id="dendrogram-title">Dendrograms</h1></div>
+</section>
+<script>
+(() => {
+  const hero = document.querySelector('.dendrogram-hero');
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    hero.toggleAttribute('data-visible', entry.isIntersecting);
+  });
+  observer.observe(hero);
+})();
+</script>
 <section class="az-wrap shell-compare">
-  <h1>Dendrograms</h1>
   <article class="az-card">
     <h2>Group up to eight shells by shape</h2>
     <p>Choose 2–8 mesh files. The tool assesses each scan’s shape, then groups the scans into a similarity dendrogram. Branches represent geometric differences, with closer matches joining at smaller distances.</p>
