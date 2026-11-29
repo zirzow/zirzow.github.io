@@ -474,6 +474,7 @@ const feedback = $('vocab-feedback');
 const options = $('vocab-options');
 const actions = $('vocab-actions');
 const flipCard = $('vocab-flip');
+const certificate = $('vocab-certificate');
 let mode, deck, index, missed;
 
 const checks = chapters.map(({title}, i) => {
@@ -521,8 +522,26 @@ function start(kind, terms) {
   deck = shuffle(terms);
   index = 0;
   missed = [];
+  if (certificate) certificate.hidden = true;
   study.hidden = false;
   render();
+}
+
+function showCertificate() {
+  const finished = new Date();
+  const link = $('vocab-cert-url');
+  const time = $('vocab-cert-time');
+  $('vocab-cert-correct').textContent = String(deck.length - missed.length);
+  $('vocab-cert-incorrect').textContent = String(missed.length);
+  time.dateTime = finished.toISOString();
+  time.textContent = new Intl.DateTimeFormat(undefined, {
+    year: 'numeric', month: 'long', day: 'numeric',
+    hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+  }).format(finished);
+  link.href = location.origin + location.pathname;
+  link.textContent = link.href;
+  certificate.hidden = false;
+  button(actions, 'Print certificate', () => window.print());
 }
 
 function render() {
@@ -535,6 +554,7 @@ function render() {
     prompt.textContent = mode === 'quiz'
       ? (deck.length - missed.length) + ' of ' + deck.length + ' correct'
       : 'Flashcard review complete';
+    if (mode === 'quiz' && certificate) showCertificate();
     if (missed.length) button(actions, 'Retry missed terms', () => start('quiz', missed));
     button(actions, 'Start a new round', () => start(mode, selectedTerms()));
     prompt.focus();
@@ -565,18 +585,23 @@ function render() {
     button(actions, index + 1 === deck.length ? 'Finish review' : 'Next card', next);
   } else {
     const chapter = chapters.find(item => item.terms.some(([name]) => name === term));
-    const distractors = shuffle(chapter.terms.filter(([name]) => name !== term)).slice(0, 3);
-    for (const [name] of shuffle([[term, definition], ...distractors])) {
-      button(options, name, () => {
-        if (name !== term) missed.push(deck[index]);
-        for (const choice of options.children) {
-          choice.disabled = true;
-          if (choice.textContent === term) choice.dataset.result = 'correct';
-        }
-        feedback.textContent = name === term ? 'Correct.' : 'Correct answer: ' + term + '.';
+    const pool = new Set(chapter.terms.map(([name]) => name).filter(name => name !== term));
+    const choices = shuffle([term, ...shuffle([...pool]).slice(0, 4)]);
+    const correctIndex = choices.indexOf(term);
+    let answered = false;
+    choices.forEach((name, i) => {
+      const label = 'ABCDE'[i] + ') ' + name;
+      button(options, label, () => {
+        if (answered) return;
+        answered = true;
+        const correct = i === correctIndex;
+        if (!correct) missed.push(deck[index]);
+        for (const choice of options.children) choice.disabled = true;
+        options.children[correctIndex].dataset.result = 'correct';
+        feedback.textContent = correct ? 'Correct.' : 'Correct answer: ' + options.children[correctIndex].textContent + '.';
         button(actions, index + 1 === deck.length ? 'See results' : 'Next question', next).focus();
       });
-    }
+    });
   }
   prompt.focus();
 }

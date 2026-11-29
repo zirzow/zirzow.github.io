@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=chapters-1-10"></script>
+<script defer src="/biology-i-vocab.js?v=quiz-certificate-1"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -61,6 +61,18 @@ html[data-az-motion-paused] .vocab-flip-inner { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .vocab-flip-inner { transition: none; }
 }
+.vocab-certificate { margin-block: 1.5rem; padding: clamp(1rem,4vw,2.75rem); border: 4px double var(--az-accent); border-radius: .7rem; background: var(--az-card); }
+.vocab-certificate dl { display: grid; gap: .65rem; margin-bottom: 0; }
+.vocab-certificate dl > div { display: grid; grid-template-columns: 6rem minmax(0,1fr); gap: .5rem; }
+.vocab-certificate dt { font-weight: 700; }
+.vocab-certificate dd { margin: 0; overflow-wrap: anywhere; }
+@media print {
+  body:has(#vocab-certificate:not([hidden])) > :not(main),
+  body:has(#vocab-certificate:not([hidden])) #main-content > section > :not(#vocab-certificate) { display: none !important; }
+  body:has(#vocab-certificate:not([hidden])) #main-content > section { padding: 0; }
+  #vocab-certificate { break-inside: avoid; background: #fff; color: #111; border-color: #25445b; }
+  #vocab-certificate :is(h2,.az-kicker,a) { color: #25445b; }
+}
 </style>
 </head>
 <body class="az-site">
@@ -104,7 +116,18 @@ html[data-az-motion-paused] .vocab-flip-inner { transition: none; }
 <div class="vocab-options" id="vocab-options"></div>
 <div class="vocab-actions" id="vocab-actions"></div>
 </section>
-<p>Chapter order follows <a href="https://www.mheducation.ca/product/biology-concepts-and-investigations-2024-release-ise-9781266934711-can-group">Mariëlle Hoefnagels’s <i>Biology: Concepts &amp; Investigations</i></a>. No account or timer is required.</p>
+<section class="vocab-certificate" id="vocab-certificate" hidden aria-labelledby="vocab-certificate-title">
+  <p class="az-kicker">Zirzow Lab · Biology I Vocab</p>
+  <h2 id="vocab-certificate-title">Practice Quiz Certificate</h2>
+  <p>Completed a Biology I vocabulary practice quiz.</p>
+  <dl>
+    <div><dt>Correct</dt><dd id="vocab-cert-correct"></dd></div>
+    <div><dt>Incorrect</dt><dd id="vocab-cert-incorrect"></dd></div>
+    <div><dt>Completed</dt><dd><time id="vocab-cert-time"></time></dd></div>
+    <div><dt>Study tool</dt><dd><a id="vocab-cert-url"></a></dd></div>
+  </dl>
+</section>
+<p>No account or timer is required.</p>
 <noscript><p>Enable JavaScript to use the flashcards and practice quiz.</p></noscript>
 </section>
 </main>
