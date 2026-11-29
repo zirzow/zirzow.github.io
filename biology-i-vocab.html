@@ -7,7 +7,7 @@
 <meta name="description" content="Review Biology I vocabulary with chapter flashcards and untimed practice quizzes.">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
-<script defer src="/biology-i-vocab.js?v=card-table-2"></script>
+<script defer src="/biology-i-vocab.js?v=card-table-3"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -269,6 +269,21 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 }
 #vocab-study[data-card-table] #vocab-actions .az-button:not(:disabled):hover { background: #255c50; }
 #vocab-study[data-card-table] #vocab-actions .az-button:disabled { opacity: .65; }
+.vocab-hand { border-top: 1px solid #84b9a9; margin-top: 1.5rem; padding-top: 1rem; }
+#vocab-study[data-card-table] .vocab-hand h3 { color: #f2fff8; }
+.vocab-hand-cards { display: flex; flex-wrap: wrap; gap: .65rem; }
+.vocab-hand-card {
+  position: relative; min-height: 6rem; min-width: min(7rem,100%); max-width: 12rem;
+  padding: 1.5rem .8rem .7rem; border: 3px double #b98b62; border-radius: .6rem;
+  background: #fff9e9; color: #301b28; font: 700 .95rem/1.2 Georgia,serif;
+  cursor: pointer; overflow-wrap: anywhere; box-shadow: 0 .25rem .6rem #0004;
+}
+.vocab-hand-card::before { content: "♥" / ""; position: absolute; top: .3rem; left: .4rem; color: #a12e53; }
+.vocab-hand-card:hover { background: #fce8d8; }
+#vocab-hand-dialog { width: min(38rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 1.25rem; border: 1px solid var(--az-edge); border-radius: 1rem; color: var(--az-ink); background: var(--az-card); }
+#vocab-hand-dialog::backdrop { background: #061714aa; }
+#vocab-hand-dialog form { text-align: center; }
+#vocab-hand-term { font-size: clamp(1.4rem, 4vw, 2.2rem); }
 </style>
 </head>
 <body class="az-site">
@@ -342,6 +357,20 @@ html[data-az-motion-paused] .vocab-cheese-run :is(.vocab-cheese,.vocab-maze-cont
 </button>
 <div class="vocab-options" id="vocab-options"></div>
 <div class="vocab-actions" id="vocab-actions"></div>
+<section id="vocab-hand" class="vocab-hand" aria-labelledby="vocab-hand-title" hidden>
+  <h3 id="vocab-hand-title">Your hand</h3>
+  <div id="vocab-hand-cards" class="vocab-hand-cards"></div>
+</section>
+<dialog id="vocab-hand-dialog" aria-labelledby="vocab-hand-dialog-title">
+  <h3 id="vocab-hand-dialog-title">Card from your hand</h3>
+  <button type="button" class="vocab-flip" id="vocab-hand-flip" autofocus>
+    <span class="vocab-flip-inner" aria-hidden="true">
+      <span class="vocab-face"><span class="vocab-face-label">Term</span><strong id="vocab-hand-term"></strong><span class="vocab-face-hint">Flip for definition</span></span>
+      <span class="vocab-face vocab-face-back"><span class="vocab-face-label">Definition</span><span id="vocab-hand-definition"></span><span class="vocab-face-hint">Flip back to term</span></span>
+    </span>
+  </button>
+  <form method="dialog"><button class="az-button secondary">Put back</button></form>
+</dialog>
 </div>
 <aside id="vocab-cheese-run" class="vocab-cheese-run" hidden aria-labelledby="vocab-cheese-title">
   <h3 id="vocab-cheese-title">Cheese Run</h3>
