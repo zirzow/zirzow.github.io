@@ -1124,7 +1124,7 @@ const chapterGames = globalThis.biologyVocabDeck?.games ?? [["Cheese Run","maze"
 let game = chapterGames[0], mazeLayout = game[5], tileProgress = 0;
 const gameSelect = $('vocab-game-select');
 const gameProgress = new Map();
-let scanLevel = 0;
+let slideScanned = false;
 const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
 let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
 let mode, deck, index, missed, certificateName, handRound = false;
@@ -1227,7 +1227,7 @@ function resetChapterGame(id) {
   game = chapterGames[id];
   mazeLayout = game[5];
   const savedGame = gameProgress.get(id);
-  scanLevel = savedGame?.scanLevel ?? 0;
+  slideScanned = savedGame?.slideScanned ?? false;
   cheeseRun.dataset.gameBoard = game[10] ?? '';
   ({ratX, ratY, tileProgress, won} = savedGame || {ratX: 0, ratY: 0, tileProgress: 0, won: false});
   const [title, type, avatar, goal, accent, , rule] = game;
@@ -1265,7 +1265,7 @@ function resetChapterGame(id) {
       grid.append(choice);
     }
   }
-  drawMaze(won ? 'Challenge complete!' : game[10] === 'slide' ? (scanLevel ? 'Your scanned slide is ready.' : moves ? 'Scan a slide to play.' : 'Answer correctly to earn your first scan.') : moves ? 'Choose a move to play.' : 'Answer correctly to earn your first move.');
+  drawMaze(won ? 'Challenge complete!' : game[10] === 'slide' ? (slideScanned ? 'Your scanned slide is ready.' : moves ? 'Scan a slide to play.' : 'Answer correctly to earn your first scan.') : moves ? 'Choose a move to play.' : 'Answer correctly to earn your first move.');
 }
 
 function drawTileGame(message, celebrate) {
@@ -1291,7 +1291,7 @@ function drawTileGame(message, celebrate) {
     }
   }
   if (won) target.textContent = 'Challenge complete!';
-  else if (game[10] === 'slide') target.textContent = ['Scan the slide to uncover a clue.', 'Identify the specimen or spend a second scan for a written hint.', clue][scanLevel];
+  else if (game[10] === 'slide') target.textContent = slideScanned ? 'Lab clue · ' + clue : 'Scan the slide to reveal the specimen and a written clue.';
   else if (game[0] === 'Base Pair Code') target.textContent = 'Template: A G C T C A · Next base to pair: ' + 'AGCTCA'[tileProgress];
   else if (game[0] === 'Cell Cycle Shuffle') target.textContent = 'Event ' + (tileProgress + 1) + ' of ' + sequence.length;
   else if (game[1] === 'pattern') target.textContent = 'Pattern: ' + sequence.map(i => pieces[i][0]).join('  ') + ' · Step ' + (tileProgress + 1);
@@ -1308,16 +1308,15 @@ function drawMicroBoard(index) {
   const scan = $('micro-game-scan');
   if (!board || !scan) return;
   const type = game[10];
-  scan.hidden = type !== 'slide' || won || scanLevel >= 2;
+  scan.hidden = type !== 'slide' || won || slideScanned;
   scan.disabled = !moves;
-  if (type === 'slide') scan.textContent = scanLevel ? 'Reveal written hint' : 'Scan slide';
   if (type === 'slide') {
     const picture = $('micro-slide-picture');
-    picture.dataset.specimen = !won && scanLevel ? index : '';
-    picture.setAttribute('aria-label', !won && scanLevel ?
+    picture.dataset.specimen = !won && slideScanned ? index : '';
+    picture.setAttribute('aria-label', !won && slideScanned ?
       ['Small rods in clusters', 'Stylized angular cells', 'A large cell with a visible nucleus', 'Round cells with small buds', 'Geometric protein shells', 'Small closed RNA loops'][index] :
       'Unscanned microscope slide');
-    for (const card of $('vocab-game-grid').querySelectorAll('button')) card.disabled = !scanLevel && !won;
+    for (const card of $('vocab-game-grid').querySelectorAll('button')) card.disabled = !slideScanned && !won;
   } else if (type === 'curve') {
     for (const [step, segment] of [...$('micro-growth-curve').querySelectorAll('path')].entries()) {
       segment.dataset.phase = step < tileProgress ? 'restored' : step === tileProgress ? 'active' : 'pending';
@@ -1328,20 +1327,19 @@ function drawMicroBoard(index) {
 }
 
 $('micro-game-scan')?.addEventListener('click', () => {
-  if (game[10] !== 'slide' || !moves || won || scanLevel >= 2 || cheeseRun.hidden) return;
+  if (game[10] !== 'slide' || !moves || won || slideScanned || cheeseRun.hidden) return;
   moves--;
-  scanLevel++;
-  drawMaze(scanLevel === 1 ? 'Scan complete. Make an identification or reveal a hint.' : 'Written hint revealed.');
+  slideScanned = true;
+  drawMaze('Scan complete. Use the written clue to identify the specimen.');
   animateMazePiece($('micro-slide-picture'), [{opacity:.2,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}], 520);
-  if (scanLevel === 2) $('vocab-game-target').focus();
-  else $('vocab-game-grid').querySelector('button[aria-disabled="false"]')?.focus();
+  $('vocab-game-target').focus();
 });
 
 function playTile(index, choice) {
   const clues = game[9];
   if (won || cheeseRun.hidden || (clues && choice.getAttribute('aria-disabled') === 'true')) return;
   const isSlide = game[10] === 'slide';
-  if (isSlide ? !scanLevel : !moves) {
+  if (isSlide ? !slideScanned : !moves) {
     drawMaze(isSlide ? 'Scan the slide before identifying it.' : 'Earn a move by answering a quiz question correctly.');
     return;
   }
@@ -1351,7 +1349,7 @@ function playTile(index, choice) {
     return;
   }
   if (!isSlide) moves--;
-  scanLevel = 0;
+  slideScanned = false;
   tileProgress++;
   won = tileProgress === game[8].length;
   animateMazePiece(choice, [{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], 360);
@@ -1366,7 +1364,7 @@ function playTile(index, choice) {
 gameSelect?.addEventListener('change', () => {
   const visited = new Set([...$('vocab-maze-tiles').children].flatMap((tile, i) =>
     tile.classList.contains('is-visited') ? [i] : []));
-  gameProgress.set(chapterGames.indexOf(game), {ratX, ratY, tileProgress, won, visited, scanLevel});
+  gameProgress.set(chapterGames.indexOf(game), {ratX, ratY, tileProgress, won, visited, slideScanned});
   resetChapterGame(Number(gameSelect.value));
 });
 
