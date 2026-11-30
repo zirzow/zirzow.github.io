@@ -6,12 +6,12 @@
 .seeing-hero .az-lead, .seeing-hero a:not(.az-button) { color: #f0f0ff; }
 .seeing-controls, .seeing-picker, .seeing-hex { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
 .seeing-controls[hidden], .seeing-image [hidden] { display: none; }
-:is(#art-analysis, #color-lab) button {
+:is(#art-analysis, #color-code-guide) button {
   min-height: 44px; padding: .45rem .85rem; border-radius: .6rem; border: 1px solid var(--az-edge);
   background: var(--az-card); color: var(--az-ink); font: inherit; cursor: pointer;
 }
-:is(#art-analysis, #color-lab) button:is(:hover, [aria-pressed="true"]) { border-color: var(--az-accent); background: var(--az-soft); }
-:is(#art-analysis, #color-lab) :is(button, input, .seeing-image):focus-visible { outline: 3px solid var(--az-accent); outline-offset: 3px; }
+:is(#art-analysis, #color-code-guide) button:is(:hover, [aria-pressed="true"]) { border-color: var(--az-accent); background: var(--az-soft); }
+:is(#art-analysis, #color-code-guide) :is(button, input, .seeing-image):focus-visible { outline: 3px solid var(--az-accent); outline-offset: 3px; }
 .seeing-figure { margin: 1rem 0; }
 .seeing-image { position: relative; overflow: hidden; border-radius: 1rem; background: #162548; }
 .seeing-image img { display: block; width: 100%; height: auto; }
@@ -44,3 +44,21 @@
 .seeing-codes code { overflow-wrap: anywhere; }
 .seeing-codes button { margin: .2rem 0 .2rem .4rem; }
 .seeing-status { min-height: 1.5em; margin: .4rem 0; }
+
+.seeing-workbench { display:grid; gap:1rem; align-items:start; margin-block:1rem; }
+.seeing-workbench .seeing-figure { margin:0; min-width:0; }
+.seeing-panel { min-width:0; padding:1rem; border:1px solid var(--az-edge); border-radius:1rem; background:var(--az-card); }
+.seeing-panel h3 { margin:0 0 .65rem; font-size:1.2rem; }
+.seeing-panel .seeing-preview { width:100%; height:clamp(4rem,7vw,6rem); aspect-ratio:auto; }
+.seeing-color-values { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem .65rem; margin-top:.35rem; }
+.seeing-color-values strong { font-size:1.2rem; }
+.seeing-panel .seeing-palette { grid-template-columns:repeat(6,minmax(0,1fr)); gap:.3rem; margin:.65rem 0; }
+#art-analysis .seeing-panel .seeing-palette button { font-size:0; padding:.25rem; }
+.seeing-panel .seeing-palette button span { height:1.65rem; margin:0; }
+.seeing-panel .seeing-picker-inputs { align-items:center; gap:.4rem .5rem; }
+.seeing-panel .seeing-picker-inputs label { font-size:.85rem; }
+.seeing-panel .seeing-picker form { width:100%; }
+.seeing-panel .seeing-status { font-size:.85rem; margin-block:.3rem; }
+@media (min-width: 820px) {
+  .seeing-workbench { grid-template-columns:minmax(0,1fr) minmax(16rem,19rem); }
+}
