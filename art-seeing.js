@@ -108,6 +108,7 @@
   });
   byId('gray').addEventListener('click', event => {
     const gray = image.classList.toggle('seeing-grayscale');
+    event.currentTarget.textContent = gray ? 'Back to color' : 'Grayscale view';
     event.currentTarget.setAttribute('aria-pressed', String(gray));
   });
 
