@@ -2,11 +2,14 @@
 #color-analysis input { display:block; max-width:100%; margin-top:.3rem; font:inherit; color:var(--az-ink); }
 #spectrum-mood { width:min(100%,26rem); border:1px solid var(--az-edge); border-radius:.5rem; padding:.45rem .65rem; background:var(--az-bg); }
 .art-spectrum-controls { display:flex; align-items:end; gap:1rem; flex-wrap:wrap; }
-.art-spectrum-overview,.art-spectrum-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1rem; margin-block:1rem; align-items:start; }
+.art-spectrum-overview,.art-spectrum-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1rem; margin-block:1rem; align-items:stretch; }
 .art-spectrum-overview img { max-width:100%; width:100%; max-height:24rem; object-fit:contain; border-radius:.75rem; background:var(--az-soft); }
-.art-spectrum-charts figure,.art-spectrum-overview > div { margin:0; padding:1rem; border:1px solid var(--az-edge); border-radius:.75rem; background:var(--az-card); min-width:0; }
-.art-spectrum-charts svg { display:block; width:100%; height:auto; color:var(--az-ink); margin-top:.55rem; }
-</style><script defer src="/art-spectrum.js?v=1"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
+.art-spectrum-charts figure,.art-spectrum-overview > * { margin:0; padding:1rem; border:1px solid var(--az-edge); border-radius:.75rem; background:var(--az-card); min-width:0; }
+.art-spectrum-charts svg { display:block; width:100%; height:auto; color:var(--az-ink); margin:0 0 .75rem; }
+.art-spectrum-overview figure,.art-spectrum-charts figure { display:flex; flex-direction:column; }
+.art-spectrum-overview figcaption,.art-spectrum-charts figcaption { margin-top:.65rem; padding-top:.65rem; border-top:1px solid var(--az-edge); line-height:1.5; overflow-wrap:anywhere; }
+.art-spectrum-charts .az-note { margin:.4rem 0 0; }
+</style><script defer src="/art-spectrum.js?v=2"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
   <div class="az-wrap">
     <h1>The Science of Seeing</h1>
     <p class="az-lead">Look closely at a painting by Amanda Zirzow. Explore sea turtle anatomy, see how light and dark shape the composition, and turn a pixel into a color you can use in code.</p>
@@ -89,9 +92,12 @@
   <p id="spectrum-status" role="status"></p>
   <div id="spectrum-result" hidden>
     <div class="art-spectrum-overview">
-      <img id="spectrum-preview" alt="" hidden>
+      <figure>
+        <img id="spectrum-preview" alt="" hidden>
+        <figcaption><strong>Figure 1. <span id="spectrum-name"></span>.</strong> <span id="spectrum-caption"></span></figcaption>
+      </figure>
       <div>
-        <h3 id="spectrum-name"></h3>
+        <h3>Intended mood and tonal values</h3>
         <p id="spectrum-summary"></p>
         <label for="spectrum-mood">Intended mood</label>
         <input id="spectrum-mood" type="text" maxlength="100" placeholder="For example, calm or energetic">
@@ -100,8 +106,14 @@
       </div>
     </div>
     <div class="art-spectrum-charts">
-      <figure><figcaption><strong>RGB channels</strong> · How often each red, green, and blue intensity appears.</figcaption><div id="spectrum-rgb"></div><p class="az-note">Red (solid), green (dashed), blue (dotted)</p></figure>
-      <figure><figcaption><strong>Black-to-white values</strong> · How much of the image falls in shadows, midtones, or highlights.</figcaption><div id="spectrum-gray"></div></figure>
+      <figure>
+        <div id="spectrum-rgb"></div>
+        <figcaption><strong>Figure 2. RGB intensity distribution.</strong> Percentage of analyzed pixels in each intensity bin for red (solid), green (dashed), and blue (dotted).</figcaption>
+      </figure>
+      <figure>
+        <div id="spectrum-gray"></div>
+        <figcaption><strong>Figure 3. Black-to-white tonal distribution.</strong> Percentage of analyzed pixels in each brightness bin, from darkest to lightest.</figcaption>
+      </figure>
     </div>
     <p class="az-note">Each chart groups values from 0 to 255 into 32 bins. RGB counts each channel separately. Black-to-white values use a weighted RGB estimate of brightness. The measurements describe the image. Mood is your interpretation.</p>
   </div>
