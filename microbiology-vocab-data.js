@@ -35,6 +35,14 @@ globalThis.biologyVocabDeck = {
         [
           "Microbiota",
           "The community of microorganisms associated with a particular habitat or host."
+        ],
+        [
+          "Scientific hypothesis",
+          "A testable explanation for an observation that can be evaluated against evidence."
+        ],
+        [
+          "Aseptic technique",
+          "A set of practices used to prevent unintended transfer of microorganisms between samples, people, and the environment."
         ]
       ]
     },
@@ -73,6 +81,14 @@ globalThis.biologyVocabDeck = {
         [
           "Phospholipid",
           "An amphipathic lipid with a phosphate-containing head and hydrophobic tails."
+        ],
+        [
+          "Buffer",
+          "A mixture that resists a change in pH when small amounts of acid or base are added."
+        ],
+        [
+          "Denaturation",
+          "Loss of a protein’s native three-dimensional shape without necessarily breaking its peptide bonds."
         ]
       ]
     },
@@ -111,6 +127,14 @@ globalThis.biologyVocabDeck = {
         [
           "Peptidoglycan",
           "A mesh of sugar chains linked by short peptides that strengthens bacterial cell walls."
+        ],
+        [
+          "Gram stain",
+          "A differential staining procedure that separates many bacteria into groups based on differences in their cell envelopes."
+        ],
+        [
+          "Endospore",
+          "A dormant, highly resistant structure formed inside certain bacterial cells to survive unfavorable conditions."
         ]
       ]
     },
@@ -149,6 +173,14 @@ globalThis.biologyVocabDeck = {
         [
           "Biofilm",
           "A surface-associated microbial community embedded in a matrix its members help produce."
+        ],
+        [
+          "Binary fission",
+          "Cell division in which one bacterial cell separates into two daughter cells after copying its chromosome."
+        ],
+        [
+          "Viable count",
+          "An estimate of how many cells or cell clusters in a sample can reproduce under the conditions used to assess them."
         ]
       ]
     },
@@ -187,6 +219,14 @@ globalThis.biologyVocabDeck = {
         [
           "Bactericidal effect",
           "Killing of bacterial cells by a treatment."
+        ],
+        [
+          "Decimal reduction time",
+          "At a specified treatment intensity, the time required to reduce the viable population by 90 percent."
+        ],
+        [
+          "Thermal death time",
+          "The shortest time needed to kill all organisms in a specified sample at a given temperature under stated test conditions."
         ]
       ]
     },
@@ -225,6 +265,14 @@ globalThis.biologyVocabDeck = {
         [
           "Anaerobic respiration",
           "Respiration that uses a terminal electron acceptor other than oxygen."
+        ],
+        [
+          "Enzyme",
+          "A biological catalyst that speeds a reaction by lowering its activation energy."
+        ],
+        [
+          "Competitive inhibition",
+          "A reduction in enzyme activity caused by an inhibitor competing with the substrate for the enzyme’s active site."
         ]
       ]
     },
@@ -263,6 +311,14 @@ globalThis.biologyVocabDeck = {
         [
           "Operon",
           "A set of genes controlled together and typically transcribed into one RNA in bacteria."
+        ],
+        [
+          "Messenger RNA",
+          "The RNA that carries a coding sequence to the ribosome, where it is read to build a protein."
+        ],
+        [
+          "Transfer RNA",
+          "An RNA that brings an amino acid to the ribosome and matches its anticodon to a codon."
         ]
       ]
     },
@@ -301,6 +357,14 @@ globalThis.biologyVocabDeck = {
         [
           "Frameshift mutation",
           "An insertion or deletion in a coding region that changes how downstream bases are grouped into codons."
+        ],
+        [
+          "Missense mutation",
+          "A coding change that substitutes one amino acid for another in the resulting protein."
+        ],
+        [
+          "Nonsense mutation",
+          "A coding change that converts an amino-acid codon into a premature stop codon."
         ]
       ]
     },
@@ -339,6 +403,14 @@ globalThis.biologyVocabDeck = {
         [
           "DNA probe",
           "A labeled nucleic acid fragment used to find a complementary target sequence."
+        ],
+        [
+          "Complementary DNA",
+          "DNA copied from an RNA template."
+        ],
+        [
+          "DNA ladder",
+          "A mixture of fragments of known lengths used as a size reference on an electrophoresis gel."
         ]
       ]
     },
@@ -377,6 +449,14 @@ globalThis.biologyVocabDeck = {
         [
           "Whole-genome comparison",
           "Comparing genome-scale sequence data to estimate relatedness or distinguish closely related organisms."
+        ],
+        [
+          "Binomial nomenclature",
+          "The naming system that gives a species a two-part scientific name consisting of its genus and specific epithet."
+        ],
+        [
+          "Strain",
+          "An identifiable variant or lineage within a microbial species."
         ]
       ]
     },
@@ -415,6 +495,14 @@ globalThis.biologyVocabDeck = {
         [
           "Host range",
           "The set of cell types or organisms a virus can infect."
+        ],
+        [
+          "Temperate phage",
+          "A bacteriophage able to establish lysogeny and later enter a productive cycle."
+        ],
+        [
+          "Viral attachment",
+          "The early step in infection in which proteins on a viral particle bind compatible receptors on a host cell."
         ]
       ]
     },
@@ -453,6 +541,14 @@ globalThis.biologyVocabDeck = {
         [
           "Pattern recognition receptor",
           "A host receptor that detects common microbial features or signals of damage."
+        ],
+        [
+          "Neutrophil",
+          "A short-lived phagocytic white blood cell commonly among the first recruited to sites of acute inflammation."
+        ],
+        [
+          "Defensin",
+          "A short host defense peptide that can disrupt the membranes of some microbes."
         ]
       ]
     },
@@ -491,6 +587,14 @@ globalThis.biologyVocabDeck = {
         [
           "Passive immunity",
           "Temporary protection obtained by receiving antibodies produced by another individual or source."
+        ],
+        [
+          "Active immunity",
+          "Protection produced by a person’s own adaptive response after exposure to an antigen, such as through vaccination."
+        ],
+        [
+          "Antigen presentation",
+          "Display of peptide fragments on MHC molecules for recognition by T cells."
         ]
       ]
     },
@@ -529,6 +633,14 @@ globalThis.biologyVocabDeck = {
         [
           "Adhesin",
           "A microbial surface molecule that binds a structure on a host cell or tissue."
+        ],
+        [
+          "Portal of entry",
+          "The anatomical site or route through which an infectious agent enters a host."
+        ],
+        [
+          "Incubation period",
+          "The interval from infection to the first appearance of symptoms."
         ]
       ]
     },
@@ -567,6 +679,14 @@ globalThis.biologyVocabDeck = {
         [
           "Fomite",
           "A contaminated inanimate object through which an infectious agent can be transferred."
+        ],
+        [
+          "Attack rate",
+          "The proportion of an at-risk group that becomes ill during a defined outbreak."
+        ],
+        [
+          "Case definition",
+          "A standard set of criteria used to decide who counts as a case in a public health investigation."
         ]
       ]
     },
@@ -605,6 +725,14 @@ globalThis.biologyVocabDeck = {
         [
           "Efflux",
           "A resistance mechanism in which pumps lower the amount of drug inside a cell."
+        ],
+        [
+          "Therapeutic index",
+          "A ratio comparing a toxic dose with an effective dose of a drug."
+        ],
+        [
+          "Antimicrobial susceptibility testing",
+          "A laboratory assessment of how effectively different drugs inhibit a particular microbial isolate."
         ]
       ]
     }
@@ -1377,6 +1505,198 @@ globalThis.biologyVocabDeck = {
       "Drug inactivation",
       "Minimum bactericidal concentration",
       "Minimum inhibitory concentration"
+    ],
+    "Scientific hypothesis": [
+      "Scientific theory",
+      "Observation",
+      "Prediction",
+      "Experimental control"
+    ],
+    "Aseptic technique": [
+      "Differential staining",
+      "Microscopy",
+      "Taxonomic classification",
+      "Experimental replication"
+    ],
+    "Buffer": [
+      "Strong acid",
+      "Strong base",
+      "Solvent",
+      "Salt"
+    ],
+    "Denaturation": [
+      "Hydrolysis",
+      "Dehydration synthesis",
+      "Phosphorylation",
+      "Protein folding"
+    ],
+    "Gram stain": [
+      "Acid-fast stain",
+      "Endospore stain",
+      "Capsule stain",
+      "Simple stain"
+    ],
+    "Endospore": [
+      "Capsule",
+      "Fimbria",
+      "Flagellum",
+      "Vegetative cell"
+    ],
+    "Binary fission": [
+      "Budding",
+      "Endospore formation",
+      "Fragmentation",
+      "Germination"
+    ],
+    "Viable count": [
+      "Direct microscopic count",
+      "Turbidity",
+      "Biomass measurement",
+      "Generation time"
+    ],
+    "Decimal reduction time": [
+      "Generation time",
+      "Exposure time",
+      "Thermal death time",
+      "Lag phase"
+    ],
+    "Thermal death time": [
+      "Decimal reduction time",
+      "Generation time",
+      "Lag phase",
+      "Incubation period"
+    ],
+    "Enzyme": [
+      "Substrate",
+      "Product",
+      "Inhibitor",
+      "Electron acceptor"
+    ],
+    "Competitive inhibition": [
+      "Feedback inhibition",
+      "Noncompetitive inhibition",
+      "Enzyme induction",
+      "Substrate saturation"
+    ],
+    "Messenger RNA": [
+      "Transfer RNA",
+      "Ribosomal RNA",
+      "DNA template",
+      "Promoter"
+    ],
+    "Transfer RNA": [
+      "Messenger RNA",
+      "Ribosomal RNA",
+      "DNA primer",
+      "Operator"
+    ],
+    "Missense mutation": [
+      "Silent mutation",
+      "Nonsense mutation",
+      "Frameshift mutation",
+      "Neutral substitution outside a coding region"
+    ],
+    "Nonsense mutation": [
+      "Silent mutation",
+      "Missense mutation",
+      "Frameshift mutation",
+      "Neutral substitution outside a coding region"
+    ],
+    "Complementary DNA": [
+      "Genomic DNA",
+      "Messenger RNA",
+      "Protein",
+      "Polysaccharide"
+    ],
+    "DNA ladder": [
+      "Loading dye",
+      "DNA probe",
+      "Primer",
+      "Restriction endonuclease"
+    ],
+    "Binomial nomenclature": [
+      "Phylogeny",
+      "Phenotypic identification",
+      "Whole-genome comparison",
+      "Clade"
+    ],
+    "Strain": [
+      "Domain",
+      "Genus",
+      "Family",
+      "Order"
+    ],
+    "Temperate phage": [
+      "Obligately lytic phage",
+      "Prophage",
+      "Viroid",
+      "Prion"
+    ],
+    "Viral attachment": [
+      "Viral entry",
+      "Uncoating",
+      "Genome replication",
+      "Viral release"
+    ],
+    "Neutrophil": [
+      "Macrophage",
+      "Plasma cell",
+      "Helper T cell",
+      "Eosinophil"
+    ],
+    "Defensin": [
+      "Interferon",
+      "Antibody",
+      "Histamine",
+      "Pattern recognition receptor"
+    ],
+    "Active immunity": [
+      "Passive immunity",
+      "Innate immunity",
+      "Immune tolerance",
+      "Inflammation"
+    ],
+    "Antigen presentation": [
+      "Clonal selection",
+      "Opsonization",
+      "Antibody secretion",
+      "Complement activation"
+    ],
+    "Portal of entry": [
+      "Portal of exit",
+      "Reservoir",
+      "Vector",
+      "Fomite"
+    ],
+    "Incubation period": [
+      "Infectious period",
+      "Symptomatic period",
+      "Recovery period",
+      "Latent period"
+    ],
+    "Attack rate": [
+      "Prevalence",
+      "Case fatality proportion",
+      "Mortality rate",
+      "Test positivity"
+    ],
+    "Case definition": [
+      "Case report",
+      "Exposure history",
+      "Surveillance system",
+      "Outbreak hypothesis"
+    ],
+    "Therapeutic index": [
+      "Minimum inhibitory concentration",
+      "Minimum bactericidal concentration",
+      "Half-life",
+      "Bioavailability"
+    ],
+    "Antimicrobial susceptibility testing": [
+      "Gram stain",
+      "Species identification",
+      "Viral load testing",
+      "Antibody testing"
     ]
   },
   "games": [
