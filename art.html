@@ -59,17 +59,6 @@
 <section class="seeing-lab" id="color-code-guide">
   <div class="az-wrap">
     <h2>Color codes explained</h2>
-    <div class="seeing-picker">
-      <div class="seeing-preview" id="art-preview" aria-hidden="true"></div>
-      <div class="seeing-picker-inputs">
-        <label for="art-color">Color selector</label><input type="color" id="art-color" value="#3063bd">
-        <form id="art-hex-form">
-          <label for="art-hex">Enter a HEX color</label>
-          <div class="seeing-hex"><input id="art-hex" value="#3063BD" maxlength="7" spellcheck="false" autocomplete="off" required><button type="submit">Apply</button></div>
-        </form>
-      </div>
-    </div>
-    <p id="art-status" class="seeing-status" role="status"></p>
     <dl class="seeing-codes">
       <div><dt>HEX</dt><dd><code id="art-code-hex">#3063BD</code><button type="button" data-copy="hex" aria-label="Copy HEX">Copy</button><p>Six hexadecimal digits, grouped as <code>RR GG BB</code>. Each pair uses 0–9 and A–F to represent one red, green, or blue channel.</p></dd></div>
       <div><dt>RGB and RGBA</dt><dd><code id="art-code-rgb">rgb(48, 99, 189)</code><button type="button" data-copy="rgb" aria-label="Copy RGB">Copy</button><br><code id="art-code-rgba">rgba(48, 99, 189, 1)</code><button type="button" data-copy="rgba" aria-label="Copy RGBA">Copy</button><p>Red, green, and blue use whole numbers from 0 to 255. RGBA adds alpha, where 0 is transparent and 1 is opaque.</p></dd></div>
