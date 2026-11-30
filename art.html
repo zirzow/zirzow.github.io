@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Science of Seeing | ZirzowLab</title><meta name="description" content="Explore the science of seeing through Amanda Zirzow’s paintings, sea turtle anatomy, and an interactive color lab."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=lab-navigation-1"></script><link rel="stylesheet" href="/art-seeing.css?v=1"><script defer src="/art-seeing.js?v=1"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Science of Seeing | ZirzowLab</title><meta name="description" content="Explore the science of seeing through Amanda Zirzow’s paintings, sea turtle anatomy, and an interactive color lab."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=lab-navigation-1"></script><link rel="stylesheet" href="/art-seeing.css?v=2"><script defer src="/art-seeing.js?v=2"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
   <div class="az-wrap">
     <h1>The Science of Seeing</h1>
     <p class="az-lead">Look closely at a painting by Amanda Zirzow. Explore sea turtle anatomy, see how light and dark shape the composition, and turn a pixel into a color you can use in code.</p>
@@ -15,6 +15,7 @@
     <button type="button" aria-pressed="false" id="art-eyedropper">Eyedropper</button>
   </div>
   <p id="art-sampling-help" hidden>Pick a point on the painting. With the painting focused, use the arrow keys to move the crosshair and Enter or Space to sample.</p>
+  <div class="seeing-workbench">
   <figure class="seeing-figure">
     <div class="seeing-image" id="art-surface">
       <img id="art-painting" src="/images/art/dream-chasers.webp" width="1250" height="625" alt="Two sea turtles swim toward the center through swirling blue water. Warm streaks of color run across their shells.">
@@ -26,6 +27,27 @@
       <span id="art-crosshair" class="seeing-crosshair" aria-hidden="true" hidden></span>
     </div>
   </figure>
+  <aside class="seeing-panel" id="color-lab" aria-labelledby="art-panel-title">
+    <h3 id="art-panel-title">Selected color</h3>
+    <div class="seeing-preview" id="art-preview" aria-hidden="true"></div>
+    <div class="seeing-color-values">
+      <strong><code data-color-code="hex">#3063BD</code></strong>
+      <code data-color-code="rgb">rgb(48, 99, 189)</code>
+    </div>
+    <div class="seeing-palette" id="art-palette" aria-label="Palette sampled from Dream Chasers"></div>
+    <div class="seeing-picker">
+      <div class="seeing-picker-inputs">
+        <label for="art-color">Color selector</label><input type="color" id="art-color" value="#3063bd">
+        <form id="art-hex-form">
+          <label for="art-hex">Enter a HEX color</label>
+          <div class="seeing-hex"><input id="art-hex" value="#3063BD" maxlength="7" spellcheck="false" autocomplete="off" required><button type="submit">Apply</button></div>
+        </form>
+      </div>
+    </div>
+    <p id="art-status" class="seeing-status" role="status"></p>
+    <a href="#color-code-guide">More codes and explanations</a>
+  </aside>
+  </div>
   <div id="art-anatomy-notes" hidden>
     <p>The <strong>carapace</strong> is the upper shell. <strong>Scutes</strong> are the visible keratin plates covering it in many sea turtles. The <strong>front flippers</strong> provide most of the thrust as the turtles swim.</p>
   </div>
@@ -34,11 +56,9 @@
     <div><h3>Compare shell shapes</h3><p>A turtle’s carapace is part of its skeleton. A conch shell is made by the mollusk’s mantle. Compare the turtles’ broad, low shells with a conch’s spiral and opening in the specimen viewer.</p><a href="/shell-morphometrics.html">Explore a 3D shell specimen</a></div>
   </div>
 </section>
-<section class="seeing-lab" id="color-lab">
+<section class="seeing-lab" id="color-code-guide">
   <div class="az-wrap">
-    <h2>Color lab</h2>
-    <p>Choose a swatch sampled from the painting, pick a custom color, or use the eyedropper above.</p>
-    <div class="seeing-palette" id="art-palette" aria-label="Palette sampled from Dream Chasers"></div>
+    <h2>Color codes explained</h2>
     <div class="seeing-picker">
       <div class="seeing-preview" id="art-preview" aria-hidden="true"></div>
       <div class="seeing-picker-inputs">
