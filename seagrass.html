@@ -12,7 +12,7 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
-<script defer src="/seagrass-map.js?v=2"></script>
+<script defer src="/seagrass-map.js?v=3"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
 .seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
@@ -60,7 +60,8 @@
           <select id="seagrass-view"><option value="observations">Field observations</option><option value="beds">Mapped bed extent</option></select>
         </label>
         <label for="seagrass-species" id="seagrass-species-filter">Seagrass species
-          <select id="seagrass-species"></select>
+          <select id="seagrass-species" aria-describedby="seagrass-selected-taxon"></select>
+          <span id="seagrass-selected-taxon" hidden></span>
         </label>
       </div>
       <label for="seagrass-year">Survey year <output id="seagrass-year-value" for="seagrass-year"></output></label>
@@ -77,6 +78,7 @@
     <summary>Map methods and sources</summary>
     <p>Field observations come from Florida SEACAR Programs 570 and 571. For each station, year, and taxon, the map averages the included quadrat-level Braun–Blanquet scores across sampling dates and shows the number of score records. The score is on an ordinal 0–5 scale. The station marker uses the most commonly reported coordinates for that station and year. The total uses rows labeled “Total seagrass.” Presence/absence records, algae, and separate “No grass in quadrat” rows are excluded. Missing scores remain missing. The mapped-bed layers show a separate record of the surveyed bed footprint, and coverage varies by agency and year.</p>
     <p>The layers use the single-year records from the FWC seagrass layer and the continuous and patchy seagrass classes from the separate 2018 SWFWMD layer in the CHNEP Water Atlas archive. The displayed layers are clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for quick viewing. The original archive is available below for GIS analysis.</p>
+    <p>Common names follow the <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses">Florida DEP seagrass guide</a>.</p>
   </details>
 </section>
 <section class="az-wrap" id="seagrass-monitoring-data" aria-labelledby="seagrass-monitoring-title">

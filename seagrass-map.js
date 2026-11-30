@@ -4,6 +4,7 @@
   const note = get('layer-note');
   const view = get('view');
   const species = get('species');
+  const selectedTaxon = get('selected-taxon');
   const layers = globalThis.seagrassLayers;
   const monitoring = globalThis.seagrassMonitoring;
   if (!globalThis.L || !layers) {
@@ -31,7 +32,27 @@
     view.options[0].disabled = true;
     view.value = 'beds';
   }
-  monitoring?.species.forEach((name, index) => species.add(new Option(name, index)));
+  const commonNames = {
+    'Halodule wrightii': 'Shoal grass',
+    'Halophila decipiens': 'Paddle grass',
+    'Halophila engelmannii': 'Star grass (Engelmann’s seagrass)',
+    'Halophila sp.': 'Unidentified Halophila',
+    'Ruppia maritima': 'Widgeon grass',
+    'Syringodium filiforme': 'Manatee grass',
+    'Thalassia testudinum': 'Turtle grass'
+  };
+
+  function scientificName(name) {
+    const italic = document.createElement('i');
+    italic.textContent = name.replace(/ sp\.$/, '');
+    const nameParts = [italic];
+    if (name.endsWith(' sp.')) nameParts.push(' sp.');
+    return nameParts;
+  }
+
+  monitoring?.species.forEach((name, index) => {
+    species.add(new Option(commonNames[name] ?? name, index));
+  });
 
   function renderStations(year) {
     stations.clearLayers();
@@ -49,9 +70,11 @@
       heading.textContent = regions[program] + ' · ' + station;
       const detail = document.createElement('div');
       const taxon = monitoring.species[Number(species.value)];
-      detail.textContent = score
-        ? year + ' · ' + taxon + ' · Mean score ' + mean.toFixed(2) + ' / 5 (' + score[2] + ' records)'
-        : year + ' · ' + taxon + ' · No score recorded';
+      detail.append(year + ' · ' + (commonNames[taxon] ?? taxon));
+      if (commonNames[taxon]) detail.append(' (', ...scientificName(taxon), ')');
+      detail.append(score
+        ? ' · Mean score ' + mean.toFixed(2) + ' / 5 (' + score[2] + ' records)'
+        : ' · No score recorded');
       const source = document.createElement('a');
       source.href = 'https://data.florida-seacar.org/programs/details/' + program;
       source.textContent = 'SEACAR Program ' + program;
@@ -87,6 +110,9 @@
     slider.setAttribute('aria-valuetext', year);
     get('year-value').value = year;
     if (field) {
+      const taxon = monitoring.species[Number(species.value)];
+      selectedTaxon.hidden = !commonNames[taxon];
+      selectedTaxon.replaceChildren(...(commonNames[taxon] ? scientificName(taxon) : []));
       renderStations(year);
       return;
     }
