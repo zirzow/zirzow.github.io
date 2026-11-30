@@ -61,4 +61,8 @@
 .seeing-panel .seeing-status { font-size:.85rem; margin-block:.3rem; }
 @media (min-width: 820px) {
   .seeing-workbench { grid-template-columns:minmax(0,1fr) minmax(16rem,19rem); }
+  /* Let the artwork determine the row height. Keep controls reachable at narrower widths. */
+  .seeing-panel { contain:size; align-self:stretch; min-height:0; overflow:auto; }
+  .seeing-panel .seeing-preview { height:clamp(3rem, 5vw, 4.25rem); }
+  .seeing-panel .seeing-status:empty { min-height:0; margin:0; }
 }
