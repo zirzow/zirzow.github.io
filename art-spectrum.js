@@ -3,7 +3,14 @@
   const example = document.getElementById('art-painting');
   const file = get('file'), preview = get('preview'), mood = get('mood');
   const status = get('status'), result = get('result');
-  let request = 0, previewUrl = '';
+  let request = 0, sourcePixels, previewLabel;
+  const presets = {
+    calm: {saturation:.7, contrast:.88, tint:[-10, 5, 22], description:'Softer contrast and a cooler blue tint.'},
+    joyful: {saturation:1.2, contrast:.95, tint:[31, 17, -12], description:'Brighter, warmer colors with boosted saturation.'},
+    energetic: {saturation:1.65, contrast:1.23, tint:[9, 0, 8], description:'Stronger saturation and sharper light–dark contrast.'},
+    dramatic: {saturation:.82, contrast:1.34, tint:[-18, -25, -10], description:'Deeper shadows and a cooler, more contrasted palette.'},
+    nostalgic: {saturation:.52, contrast:.78, tint:[24, 12, -4], description:'Muted colors, softened contrast, and a warm tint.'}
+  };
 
   function measure(pixels) {
     const channels = Array.from({length:4}, () => Array(32).fill(0));
@@ -39,11 +46,34 @@
       grid + plots + ticks + '<text x="240" y="213" text-anchor="middle">Pixel intensity</text></svg>';
   }
 
-  function question() {
-    const target = mood.value.trim();
-    get('question').textContent = target ?
-      'To express “' + target + ',” which colors and light–dark contrasts did you use? Point to one feature in a chart and one place in the image.' :
-      'Pick a mood, then connect a pattern in the charts with a detail you can see in the image.';
+  function renderMood() {
+    if (!sourcePixels) return;
+    const preset = presets[mood.value];
+    const pixels = new Uint8ClampedArray(sourcePixels.data);
+    if (preset) {
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (!pixels[i + 3]) continue;
+        const gray = .2126 * pixels[i] + .7152 * pixels[i + 1] + .0722 * pixels[i + 2];
+        for (let c = 0; c < 3; c++) {
+          const saturated = gray + (pixels[i + c] - gray) * preset.saturation;
+          pixels[i + c] = (saturated - 128) * preset.contrast + 128 + preset.tint[c];
+        }
+      }
+    }
+    const {width, height} = sourcePixels;
+    preview.width = width;
+    preview.height = height;
+    preview.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+    const label = mood.selectedOptions[0].textContent;
+    preview.setAttribute('aria-label', previewLabel + ' · ' + label);
+    const {channels, tones, count} = measure(pixels);
+      get('rgb').innerHTML = chart(channels.slice(0,3), count, 'RGB intensity distribution. Vertical axis is percent of pixels per bin.', ['#e44959','#5aa849','#4488ef'], ['none','7 4','2 4']);
+      get('gray').innerHTML = chart(channels.slice(3), count, 'Brightness distribution. Vertical axis is percent of pixels per bin.', ['currentColor'], ['none']);
+      const pct = value => (100 * value / count).toFixed(1) + '%';
+      get('summary').textContent = pct(tones[0]) + ' shadows · ' + pct(tones[1]) + ' midtones · ' + pct(tones[2]) + ' highlights';
+    get('question').textContent = preset ?
+      preset.description + ' What changed in the charts, and where do you see it in the artwork?' :
+      'Select a mood to compare its color treatment with the original.';
   }
 
   async function analyze(source, name, isExample) {
@@ -61,30 +91,24 @@
       canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
       const context = canvas.getContext('2d', {willReadFrequently:true});
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const {channels, tones, count} = measure(context.getImageData(0,0,canvas.width,canvas.height).data);
+      const pixels = context.getImageData(0,0,canvas.width,canvas.height);
+      const {count} = measure(pixels.data);
       if (!count) throw Error('No visible pixels');
-      get('rgb').innerHTML = chart(channels.slice(0,3), count, 'RGB intensity distribution. Vertical axis is percent of pixels per bin.', ['#e44959','#5aa849','#4488ef'], ['none','7 4','2 4']);
-      get('gray').innerHTML = chart(channels.slice(3), count, 'Brightness distribution. Vertical axis is percent of pixels per bin.', ['currentColor'], ['none']);
-      const pct = value => (100 * value / count).toFixed(1) + '%';
       get('name').textContent = name;
       get('caption').textContent = isExample ?
         'Acrylic painting by Amanda Zirzow showing two sea turtles in swirling blue water. The digital reproduction is used for the pixel measurements in Figures 2 and 3.' :
         'Artwork selected for analysis. The image supplies the pixel measurements in Figures 2 and 3.';
-      get('summary').textContent = pct(tones[0]) + ' shadows · ' + pct(tones[1]) + ' midtones · ' + pct(tones[2]) + ' highlights';
       get('example').hidden = !isExample;
-      preview.src = url;
-      preview.alt = isExample ? example.alt : 'Preview of your artwork';
-      preview.hidden = false;
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = isExample ? '' : url;
-      mood.value = '';
-      question();
+      sourcePixels = pixels;
+      previewLabel = isExample ? example.alt : 'Preview of your artwork';
+      mood.value = 'original';
+      renderMood();
       result.hidden = false;
       status.textContent = count.toLocaleString() + ' visible pixels analyzed.';
     } catch {
       if (id === request) status.textContent = 'Could not analyze this image. Try a JPEG, PNG, or WebP with visible content.';
     } finally {
-      if (!isExample && previewUrl !== url) URL.revokeObjectURL(url);
+      if (!isExample) URL.revokeObjectURL(url);
     }
   }
 
@@ -97,6 +121,6 @@
     if (artwork) analyze(artwork, artwork.name, false);
   });
   get('reset').addEventListener('click', reset);
-  mood.addEventListener('input', question);
+  mood.addEventListener('change', renderMood);
   reset();
 })();
