@@ -67,6 +67,9 @@
       get('gray').innerHTML = chart(channels.slice(3), count, 'Brightness distribution. Vertical axis is percent of pixels per bin.', ['currentColor'], ['none']);
       const pct = value => (100 * value / count).toFixed(1) + '%';
       get('name').textContent = name;
+      get('caption').textContent = isExample ?
+        'Acrylic painting by Amanda Zirzow showing two sea turtles in swirling blue water. The digital reproduction is used for the pixel measurements in Figures 2 and 3.' :
+        'Artwork selected for analysis. The image supplies the pixel measurements in Figures 2 and 3.';
       get('summary').textContent = pct(tones[0]) + ' shadows · ' + pct(tones[1]) + ' midtones · ' + pct(tones[2]) + ' highlights';
       get('example').hidden = !isExample;
       preview.src = url;
