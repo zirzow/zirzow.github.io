@@ -1,1 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Art in motion. | Amanda Zirzow</title><meta name="description" content="From the first brushstroke to the finished painting, discover how curiosity and the natural world inspire my creative process."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=20261125-motion"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="az-hero"><div class="az-wrap"><div><p class="az-kicker">Create & inspire</p><h1>Art in motion.</h1><p class="az-lead">From the first brushstroke to the finished painting, discover how curiosity and the natural world inspire my creative process.</p><a class="az-button" href="#watch">Watch the creative process</a></div></div></section><section class="az-wrap" id="watch"><h2>See the process</h2><iframe class="az-embed" title="Art process and timelapse playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLCHVsPjwYEan3weAuxlgJUo5HKtEtCgcj" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a class="az-button secondary" href="#source-1">Video collection reference</a></p></section><section class="az-wrap"><h2>Explore the finished work</h2><a target="_blank" rel="noopener noreferrer" class="az-button" href="https://www.teravarna.com/artists/amanda-zirzow">View my paintings on TERAVARNA</a><a class="az-button secondary" href="caloosa-riders.html#jersey-reveal">Discover the mystery jersey</a></section><section class="az-wrap" id="prints"><p class="az-kicker">The Curious Life · Photography</p><h2>Nature photography</h2><p>My photography celebrates the details of nature that are easy to overlook. Explore the field journal for photographs and the stories behind them.</p><a class="az-button" href="/blog.html">Explore the field journal</a><a class="az-button secondary" href="/subscribe.html">Keep in touch</a></section><section class="az-wrap" id="external-references" aria-labelledby="external-references-title"><h2 id="external-references-title">References &amp; source credits</h2><p>Source addresses are provided for reference. Continue exploring this site using the navigation above.</p><ol><li id="source-1"><strong>Watch playlist on YouTube</strong><br><span style="overflow-wrap:anywhere">https://www.youtube.com/playlist?list=PLCHVsPjwYEan3weAuxlgJUo5HKtEtCgcj</span></li></ol></section></main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Science of Seeing | ZirzowLab</title><meta name="description" content="Explore the science of seeing through Amanda Zirzow’s paintings, sea turtle anatomy, and an interactive color lab."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=lab-navigation-1"></script><link rel="stylesheet" href="/art-seeing.css?v=1"><script defer src="/art-seeing.js?v=1"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
+  <div class="az-wrap">
+    <h1>The Science of Seeing</h1>
+    <p class="az-lead">Look closely at a painting by Amanda Zirzow. Explore sea turtle anatomy, see how light and dark shape the composition, and turn a pixel into a color you can use in code.</p>
+    <a class="az-button" href="#art-analysis">Analyze the painting</a>
+    <a href="#color-lab">Open the color lab</a>
+  </div>
+</section>
+<section class="az-wrap" id="art-analysis">
+  <h2><i>Dream Chasers</i></h2>
+  <p>Acrylic painting by Amanda Zirzow</p>
+  <div class="seeing-controls" id="art-view-controls" hidden>
+    <button type="button" aria-pressed="false" id="art-anatomy">Show anatomy</button>
+    <button type="button" aria-pressed="false" id="art-gray">Grayscale view</button>
+    <button type="button" aria-pressed="false" id="art-eyedropper">Eyedropper</button>
+  </div>
+  <p id="art-sampling-help" hidden>Pick a point on the painting. With the painting focused, use the arrow keys to move the crosshair and Enter or Space to sample.</p>
+  <figure class="seeing-figure">
+    <div class="seeing-image" id="art-surface">
+      <img id="art-painting" src="/images/art/dream-chasers.webp" width="1250" height="625" alt="Two sea turtles swim toward the center through swirling blue water. Warm streaks of color run across their shells.">
+      <svg id="art-overlay" viewBox="0 0 500 250" aria-hidden="true" hidden>
+        <path d="M100 85 L75 36 H18 M367 97 L331 54 H280 M125 187 L86 222 H26"/>
+        <circle cx="100" cy="85" r="4"/><circle cx="367" cy="97" r="4"/><circle cx="125" cy="187" r="4"/>
+        <text x="18" y="29">Carapace</text><text x="280" y="47">Scutes</text><text x="26" y="215">Front flipper</text>
+      </svg>
+      <span id="art-crosshair" class="seeing-crosshair" aria-hidden="true" hidden></span>
+    </div>
+  </figure>
+  <div id="art-anatomy-notes" hidden>
+    <p>The <strong>carapace</strong> is the upper shell. <strong>Scutes</strong> are the visible keratin plates covering it in many sea turtles. The <strong>front flippers</strong> provide most of the thrust as the turtles swim.</p>
+  </div>
+  <div class="seeing-notes">
+    <div><h3>Follow the light</h3><p>Compare the bright rims of the shells with the darker water around them. In grayscale, look for the edges that still stand out. Those edges have strong light–dark contrast.</p></div>
+    <div><h3>Compare shell shapes</h3><p>A turtle’s carapace is part of its skeleton. A conch shell is made by the mollusk’s mantle. Compare the turtles’ broad, low shells with a conch’s spiral and opening in the specimen viewer.</p><a href="/shell-morphometrics.html">Explore a 3D shell specimen</a></div>
+  </div>
+</section>
+<section class="seeing-lab" id="color-lab">
+  <div class="az-wrap">
+    <h2>Color lab</h2>
+    <p>Choose a swatch sampled from the painting, pick a custom color, or use the eyedropper above.</p>
+    <div class="seeing-palette" id="art-palette" aria-label="Palette sampled from Dream Chasers"></div>
+    <div class="seeing-picker">
+      <div class="seeing-preview" id="art-preview" aria-hidden="true"></div>
+      <div class="seeing-picker-inputs">
+        <label for="art-color">Color selector</label><input type="color" id="art-color" value="#3063bd">
+        <form id="art-hex-form">
+          <label for="art-hex">Enter a HEX color</label>
+          <div class="seeing-hex"><input id="art-hex" value="#3063BD" maxlength="7" spellcheck="false" autocomplete="off" required><button type="submit">Apply</button></div>
+        </form>
+      </div>
+    </div>
+    <p id="art-status" class="seeing-status" role="status"></p>
+    <dl class="seeing-codes">
+      <div><dt>HEX</dt><dd><code id="art-code-hex">#3063BD</code><button type="button" data-copy="hex" aria-label="Copy HEX">Copy</button><p>Six hexadecimal digits, grouped as <code>RR GG BB</code>. Each pair uses 0–9 and A–F to represent one red, green, or blue channel.</p></dd></div>
+      <div><dt>RGB and RGBA</dt><dd><code id="art-code-rgb">rgb(48, 99, 189)</code><button type="button" data-copy="rgb" aria-label="Copy RGB">Copy</button><br><code id="art-code-rgba">rgba(48, 99, 189, 1)</code><button type="button" data-copy="rgba" aria-label="Copy RGBA">Copy</button><p>Red, green, and blue use whole numbers from 0 to 255. RGBA adds alpha, where 0 is transparent and 1 is opaque.</p></dd></div>
+      <div><dt>HSL</dt><dd><code id="art-code-hsl">hsl(218.3, 59.5%, 46.5%)</code><button type="button" data-copy="hsl" aria-label="Copy HSL">Copy</button><p>Hue is an angle around the color wheel. Saturation is the strength of the hue, and lightness ranges from black at 0% to white at 100%.</p></dd></div>
+      <div><dt>CSS</dt><dd><code id="art-code-css">background-color: #3063BD;</code><button type="button" data-copy="css" aria-label="Copy CSS">Copy</button><p>Paste this declaration inside a CSS rule to set an element’s background color.</p></dd></div>
+      <div><dt>JavaScript</dt><dd><code id="art-code-js">const color = { r: 48, g: 99, b: 189 };</code><button type="button" data-copy="js" aria-label="Copy JavaScript">Copy</button><p>A JavaScript object stores each channel as a number, so your program can read or adjust it.</p></dd></div>
+      <div><dt>Python</dt><dd><code id="art-code-python">rgb = (48, 99, 189)</code><button type="button" data-copy="python" aria-label="Copy Python">Copy</button><p>This tuple stores the three channels in red, green, blue order, the format used by many Python imaging tools.</p></dd></div>
+    </dl>
+    <p class="az-note">The eyedropper reads pixels from this digital reproduction. Grayscale changes the view. Samples still report the original color.</p>
+  </div>
+</section>
+<noscript><p class="az-wrap">Enable JavaScript to use the artwork overlays and interactive color lab.</p></noscript><section class="az-wrap" id="watch"><h2>See the process</h2><iframe class="az-embed" title="Art process and timelapse playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLCHVsPjwYEan3weAuxlgJUo5HKtEtCgcj" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a class="az-button secondary" href="#source-1">Video collection reference</a></p></section><section class="az-wrap"><h2>Explore the finished work</h2><a target="_blank" rel="noopener noreferrer" class="az-button" href="https://www.teravarna.com/artists/amanda-zirzow">View my paintings on TERAVARNA</a><a class="az-button secondary" href="caloosa-riders.html#jersey-reveal">Discover the mystery jersey</a></section><section class="az-wrap" id="prints"><p class="az-kicker">The Curious Life · Photography</p><h2>Nature photography</h2><p>My photography celebrates the details of nature that are easy to overlook. Explore the field journal for photographs and the stories behind them.</p><a class="az-button" href="/blog.html">Explore the field journal</a><a class="az-button secondary" href="/subscribe.html">Keep in touch</a></section><section class="az-wrap" id="external-references" aria-labelledby="external-references-title"><h2 id="external-references-title">References &amp; source credits</h2><p>Source addresses are provided for reference. Continue exploring this site using the navigation above.</p><ol><li><a href="https://www.teravarna.com/artists/amanda-zirzow">Dream Chasers and Amanda Zirzow’s gallery at TERAVARNA</a></li><li id="source-1"><strong>Watch playlist on YouTube</strong><br><span style="overflow-wrap:anywhere">https://www.youtube.com/playlist?list=PLCHVsPjwYEan3weAuxlgJUo5HKtEtCgcj</span></li></ol></section></main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
