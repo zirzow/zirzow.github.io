@@ -1381,36 +1381,36 @@ globalThis.biologyVocabDeck = {
   },
   "games": [
     [
-      "Microbe Match",
+      "Mystery Slide",
       "hunt",
       "🔬",
       "",
       "#79ebcd",
       null,
-      "Read the clue and tap the matching card.",
+      "Spend a scan to uncover a stylized clue, then identify the specimen. A second scan reveals a written hint.",
       [
         [
-          "◆",
+          "▰",
           "Bacterium"
         ],
         [
-          "●",
+          "⬡",
           "Archaeon"
         ],
         [
-          "▲",
+          "◉",
           "Protozoan"
         ],
         [
-          "■",
+          "♧",
           "Microscopic fungus"
         ],
         [
-          "★",
+          "⬢",
           "Virus"
         ],
         [
-          "⬟",
+          "◌",
           "Viroid"
         ]
       ],
@@ -1429,7 +1429,8 @@ globalThis.biologyVocabDeck = {
         "A eukaryote such as a yeast or mold that absorbs nutrients and has walls commonly containing chitin.",
         "An infectious agent with a DNA or RNA genome enclosed in a protein coat that depends on cells for replication.",
         "A small, circular infectious RNA that lacks a protein coat and affects plants."
-      ]
+      ],
+      "slide"
     ],
     [
       "Molecule Match",
@@ -1534,13 +1535,13 @@ globalThis.biologyVocabDeck = {
       ]
     ],
     [
-      "Growth Curve",
+      "Growth Curve Repair",
       "hunt",
       "📈",
       "",
       "#b5ec8b",
       null,
-      "Read the clue and tap the matching card.",
+      "Restore the curve from left to right. Choose the phase for the highlighted segment.",
       [
         [
           "◆",
@@ -1557,32 +1558,21 @@ globalThis.biologyVocabDeck = {
         [
           "■",
           "Death phase"
-        ],
-        [
-          "★",
-          "Generation time"
-        ],
-        [
-          "⬟",
-          "Colony-forming unit"
         ]
       ],
       [
-        2,
         0,
-        4,
         1,
-        5,
+        2,
         3
       ],
       [
-        "The period when cells adjust to a new environment before the population begins rapid growth.",
-        "The period when the population doubles at roughly regular intervals under steady conditions.",
-        "The period when viable cell count levels off as new cells and losses roughly balance.",
-        "The period when the number of viable cells declines.",
-        "The time required for a population to double under specified conditions.",
-        "An estimate of one viable cell or cell cluster capable of giving rise to a visible colony."
-      ]
+        "The line is nearly flat just after the start.",
+        "The line climbs steeply and steadily on this log-scale plot.",
+        "The line levels off after rapid growth.",
+        "The line drops as viable cells become less common."
+      ],
+      "curve"
     ],
     [
       "Clean Lab",
@@ -2101,30 +2091,30 @@ globalThis.biologyVocabDeck = {
       "",
       "#d9b3ff",
       null,
-      "Read the clue and tap the matching card.",
+      "Route each fictional field report to the right location on the evidence board.",
       [
         [
-          "◆",
+          "▣",
           "Incidence"
         ],
         [
-          "●",
+          "◉",
           "Prevalence"
         ],
         [
-          "▲",
+          "⌂",
           "Endemic occurrence"
         ],
         [
-          "■",
+          "⚑",
           "Epidemic"
         ],
         [
-          "★",
+          "◎",
           "Pandemic"
         ],
         [
-          "⬟",
+          "♧",
           "Reservoir"
         ]
       ],
@@ -2137,13 +2127,14 @@ globalThis.biologyVocabDeck = {
         3
       ],
       [
-        "A measure of new cases arising in an at-risk population during a specified interval.",
-        "The proportion of a population that has a condition at a particular time or over a specified period.",
-        "The usual or expected presence of a disease in a population or region.",
-        "Occurrence of disease above the level expected for a population, place, and time.",
-        "An epidemic that spreads across many countries or continents.",
-        "A habitat or host population in which an infectious agent normally persists."
-      ]
+        "A field team counts 18 newly reported cases this week.",
+        "A one-day survey counts everyone currently living with the condition.",
+        "A district reports its usual seasonal case count.",
+        "A county records far more cases than expected this month.",
+        "Sustained outbreaks are reported across multiple continents.",
+        "A field survey identifies an animal population where the agent normally persists."
+      ],
+      "map"
     ],
     [
       "Drug Targets",
