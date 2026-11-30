@@ -1,100 +1,52 @@
-BEGIN:VCALENDA
- R
-VERSION:2.
- 0
-PRODID:-//ZirzowLab//Endurance Race Calendar//E
- N
-CALSCALE:GREGORIA
- N
-X-WR-CALNAME:ZirzowLab Enduranc
- e
-BEGIN:VEVEN
- T
-UID:bell-tower-2026@zirzowlab.or
- g
-DTSTAMP:20261130T010000
- Z
-SUMMARY:Rockin Around the Bell Towe
- r
-DTSTART;VALUE=DATE:2026121
- 2
-DTEND;VALUE=DATE:2026121
- 3
-LOCATION:Fort Myers\, Florid
- a
-URL:https://runsignup.com/Race/FL/FortMyers/RockinAroundtheTowe
- r
-END:VEVEN
- T
-BEGIN:VEVEN
- T
-UID:everglades-half-2027@zirzowlab.or
- g
-DTSTAMP:20261130T010000
- Z
-SUMMARY:Inaugural Everglades Half Maratho
- n
-DTSTART;VALUE=DATE:2027012
- 4
-DTEND;VALUE=DATE:2027012
- 5
-LOCATION:Everglades Holiday Park\, Fort Lauderdale\, Florid
- a
-URL:https://my.raceresult.com/409486/registratio
- n
-END:VEVEN
- T
-BEGIN:VEVEN
- T
-UID:strides-2027@zirzowlab.or
- g
-DTSTAMP:20261130T010000
- Z
-SUMMARY:Strides for Education 5
- K
-DTSTART:20270206T123000
- Z
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ZirzowLab//Endurance Race Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:ZirzowLab Endurance
+BEGIN:VEVENT
+UID:bell-tower-2026@zirzowlab.org
+DTSTAMP:20261130T010000Z
+SUMMARY:Rockin Around the Bell Tower
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+LOCATION:Fort Myers\, Florida
+URL:https://runsignup.com/Race/FL/FortMyers/RockinAroundtheTower
+END:VEVENT
+BEGIN:VEVENT
+UID:everglades-half-2027@zirzowlab.org
+DTSTAMP:20261130T010000Z
+SUMMARY:Inaugural Everglades Half Marathon
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+LOCATION:Everglades Holiday Park\, Fort Lauderdale\, Florida
+URL:https://my.raceresult.com/409486/registration
+END:VEVENT
+BEGIN:VEVENT
+UID:strides-2027@zirzowlab.org
+DTSTAMP:20261130T010000Z
+SUMMARY:Strides for Education 5K
+DTSTART:20270206T123000Z
 LOCATION:Florida SouthWestern State College\, 8099 College Pkwy\, Fort Myer
  s\, FL 33919
-URL:https://runsignup.com/Race/FL/FortMyers/StridesforEducation5
- K
+URL:https://runsignup.com/Race/FL/FortMyers/StridesforEducation5K
 DESCRIPTION:Race starts at 7:30 a.m. Eastern. Race contact: fmtrackclub.inf
  o@gmail.com
-END:VEVEN
- T
-BEGIN:VEVEN
- T
-UID:st-anthonys-2027@zirzowlab.or
- g
-DTSTAMP:20261130T010000
- Z
-SUMMARY:St. Anthony's Triathlo
- n
-DTSTART;VALUE=DATE:2027042
- 4
-DTEND;VALUE=DATE:2027042
- 6
-LOCATION:St. Petersburg\, Florid
- a
-URL:https://runsignup.com/Race/FL/SAINTPETERSBURG/StAnthony
- s
-END:VEVEN
- T
-BEGIN:VEVEN
- T
-UID:captiva-2027@zirzowlab.or
- g
-DTSTAMP:20261130T010000
- Z
-SUMMARY:South Seas Captiva Island Triathlo
- n
-DTSTART;VALUE=DATE:2027092
- 6
-DTEND;VALUE=DATE:2027092
- 7
-LOCATION:Captiva Island\, Florid
- a
-URL:https://runsignup.com/Race/FL/CaptivaIsland/CaptivaIslandTriathlo
- n
-END:VEVEN
- T
+END:VEVENT
+BEGIN:VEVENT
+UID:st-anthonys-2027@zirzowlab.org
+DTSTAMP:20261130T010000Z
+SUMMARY:St. Anthony's Triathlon
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+LOCATION:St. Petersburg\, Florida
+URL:https://runsignup.com/Race/FL/SAINTPETERSBURG/StAnthonys
+END:VEVENT
+BEGIN:VEVENT
+UID:captiva-2027@zirzowlab.org
+DTSTAMP:20261130T010000Z
+SUMMARY:South Seas Captiva Island Triathlon
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+LOCATION:Captiva Island\, Florida
+URL:https://runsignup.com/Race/FL/CaptivaIsland/CaptivaIslandTriathlon
+END:VEVENT
