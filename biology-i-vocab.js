@@ -1124,6 +1124,7 @@ const chapterGames = globalThis.biologyVocabDeck?.games ?? [["Cheese Run","maze"
 let game = chapterGames[0], mazeLayout = game[5], tileProgress = 0;
 const gameSelect = $('vocab-game-select');
 const gameProgress = new Map();
+let scanLevel = 0;
 const directions = {up: [0,-1], left: [-1,0], down: [0,1], right: [1,0]};
 let ratX = 0, ratY = 0, moves = 0, streak = 0, won = false;
 let mode, deck, index, missed, certificateName, handRound = false;
@@ -1226,10 +1227,12 @@ function resetChapterGame(id) {
   game = chapterGames[id];
   mazeLayout = game[5];
   const savedGame = gameProgress.get(id);
+  scanLevel = savedGame?.scanLevel ?? 0;
+  cheeseRun.dataset.gameBoard = game[10] ?? '';
   ({ratX, ratY, tileProgress, won} = savedGame || {ratX: 0, ratY: 0, tileProgress: 0, won: false});
   const [title, type, avatar, goal, accent, , rule] = game;
   $('vocab-cheese-title').textContent = title;
-  $('vocab-game-rule').textContent = avatar + ' ' + rule + ' Each correct quiz answer earns one move.';
+  $('vocab-game-rule').textContent = avatar + ' ' + rule + (game[10] === 'slide' ? ' Each correct quiz answer earns a scan.' : ' Each correct quiz answer earns one move.');
   cheeseRun.style.setProperty('--game-accent', accent);
   $('vocab-navigation-game').hidden = type !== 'maze';
   $('vocab-tile-game').hidden = type === 'maze';
@@ -1270,6 +1273,7 @@ function drawTileGame(message, celebrate) {
   const target = $('vocab-game-target');
   const clues = game[9];
   const clue = clues?.[sequence[tileProgress]];
+  if (game[10]) drawMicroBoard(sequence[tileProgress]);
   if (clues) {
     const progress = $('vocab-game-progress');
     if (progress) {
@@ -1287,38 +1291,82 @@ function drawTileGame(message, celebrate) {
     }
   }
   if (won) target.textContent = 'Challenge complete!';
+  else if (game[10] === 'slide') target.textContent = ['Scan the slide to uncover a clue.', 'Identify the specimen or spend a second scan for a written hint.', clue][scanLevel];
   else if (game[0] === 'Base Pair Code') target.textContent = 'Template: A G C T C A · Next base to pair: ' + 'AGCTCA'[tileProgress];
   else if (game[0] === 'Cell Cycle Shuffle') target.textContent = 'Event ' + (tileProgress + 1) + ' of ' + sequence.length;
   else if (game[1] === 'pattern') target.textContent = 'Pattern: ' + sequence.map(i => pieces[i][0]).join('  ') + ' · Step ' + (tileProgress + 1);
   else if (clue) target.textContent = 'Clue · ' + clue;
   else target.textContent = 'Find: ' + pieces[sequence[tileProgress]][1];
-  $('vocab-rat-score').textContent = tileProgress + '/' + sequence.length + ' completed · ' + moves + ' moves ready';
+  $('vocab-rat-score').textContent = tileProgress + '/' + sequence.length + ' completed · ' + moves + (game[10] === 'slide' ? ' scans ready' : ' moves ready');
   const reward = $('vocab-rat-reward');
   reward.textContent = message;
   if (celebrate) animateMazePiece(reward, [{transform:'scale(.94)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], 400);
 }
 
+function drawMicroBoard(index) {
+  const board = $('micro-game-board');
+  const scan = $('micro-game-scan');
+  if (!board || !scan) return;
+  const type = game[10];
+  scan.hidden = type !== 'slide' || won || scanLevel >= 2;
+  scan.disabled = !moves;
+  scan.textContent = scanLevel ? 'Reveal written hint' : 'Scan slide';
+  if (type === 'slide') {
+    const picture = $('micro-slide-picture');
+    picture.dataset.specimen = !won && scanLevel ? index : '';
+    picture.setAttribute('aria-label', !won && scanLevel ?
+      ['Small rods in clusters', 'Stylized angular cells', 'A large cell with a visible nucleus', 'Round cells with small buds', 'Geometric protein shells', 'Small closed RNA loops'][index] :
+      'Unscanned microscope slide');
+    for (const card of $('vocab-game-grid').querySelectorAll('button')) card.disabled = !scanLevel && !won;
+  } else if (type === 'curve') {
+    for (const [step, segment] of [...$('micro-growth-curve').querySelectorAll('path')].entries()) {
+      segment.dataset.phase = step < tileProgress ? 'restored' : step === tileProgress ? 'active' : 'pending';
+    }
+  } else {
+    $('micro-map-report').textContent = won ? 'Case board complete' : 'Field report ' + (tileProgress + 1);
+  }
+}
+
+$('micro-game-scan')?.addEventListener('click', () => {
+  if (game[10] !== 'slide' || !moves || won || scanLevel >= 2 || cheeseRun.hidden) return;
+  moves--;
+  scanLevel++;
+  drawMaze(scanLevel === 1 ? 'Scan complete. Make an identification or reveal a hint.' : 'Written hint revealed.');
+  animateMazePiece($('micro-slide-picture'), [{opacity:.2,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}], 520);
+  if (scanLevel === 2) $('vocab-game-target').focus();
+  else $('vocab-game-grid').querySelector('button[aria-disabled="false"]')?.focus();
+});
+
 function playTile(index, choice) {
   const clues = game[9];
   if (won || cheeseRun.hidden || (clues && choice.getAttribute('aria-disabled') === 'true')) return;
-  if (!moves) { drawMaze('Earn a move by answering a quiz question correctly.'); return; }
+  const isSlide = game[10] === 'slide';
+  if (isSlide ? !scanLevel : !moves) {
+    drawMaze(isSlide ? 'Scan the slide before identifying it.' : 'Earn a move by answering a quiz question correctly.');
+    return;
+  }
   if (index !== game[8][tileProgress]) {
-    drawMaze(clues ? 'Try another card. You still have your move.' : 'Try a different piece.');
+    drawMaze(isSlide ? 'Try another identification. Your slide is still open.' : clues ? 'Try another card. You still have your move.' : 'Try a different piece.');
     animateMazePiece(choice, [{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}], 220);
     return;
   }
-  moves--;
+  if (!isSlide) moves--;
+  scanLevel = 0;
   tileProgress++;
   won = tileProgress === game[8].length;
   animateMazePiece(choice, [{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], 360);
   if (clues) celebrateCorrectAnswer(choice, $('vocab-game-grid'), won ? 64 : 24);
-  drawMaze(won ? 'Challenge complete! ✦' : clues ? 'Match collected! ✦' : 'Nice match! Keep going.', true);
+  drawMaze(won ? 'Challenge complete! ✦' : isSlide ? 'Specimen added to your collection! ✦' : game[10] === 'curve' ? 'Segment restored! ✦' : game[10] === 'map' ? 'Report filed! ✦' : clues ? 'Match collected! ✦' : 'Nice match! Keep going.', true);
+  if (isSlide && !won) {
+    if (moves) $('micro-game-scan').focus();
+    else $('vocab-game-target').focus();
+  }
 }
 
 gameSelect?.addEventListener('change', () => {
   const visited = new Set([...$('vocab-maze-tiles').children].flatMap((tile, i) =>
     tile.classList.contains('is-visited') ? [i] : []));
-  gameProgress.set(chapterGames.indexOf(game), {ratX, ratY, tileProgress, won, visited});
+  gameProgress.set(chapterGames.indexOf(game), {ratX, ratY, tileProgress, won, visited, scanLevel});
   resetChapterGame(Number(gameSelect.value));
 });
 
