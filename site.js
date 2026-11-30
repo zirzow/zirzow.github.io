@@ -132,6 +132,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   const links = [
     ['Shell Research Lab', '/shell-research.html', /^\/(?:shells|shell-.+)\.html$/],
     ['Water Quality Lab', '/water-map.html', /^\/(?:water-.+|win-water-map|cwk-water-map|calusa-waterkeeper(?:-water-map)?)\.html$/],
+    ['Seagrass', '/seagrass.html'],
     ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
     ['Games', '/games.html', /^\/games\//],
     ['Art', '/art.html'],

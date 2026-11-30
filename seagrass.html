@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eyes on Seagrass | ZirzowLab</title>
+<meta name="description" content="Explore historical Southwest Florida seagrass maps and learn about Eyes on Seagrass volunteer monitoring.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/site.css?v=20261126-navhover">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="/site.js?v=seagrass-nav"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer src="/seagrass-layers.js?v=1"></script>
+<script defer src="/seagrass-map.js?v=1"></script>
+<style>
+.seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
+.seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
+.seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#cefae8; }
+.seagrass-hero h1 { max-width:none; }
+.seagrass-map-card { padding:clamp(.85rem,2vw,1.5rem); }
+.seagrass-slider { display:grid; gap:.5rem; margin-bottom:.85rem; }
+.seagrass-slider[hidden] { display:none; }
+.seagrass-slider output { font-size:1.4em; font-weight:750; margin-left:.5rem; }
+.seagrass-slider input { width:100%; accent-color:var(--az-accent); }
+.seagrass-years { display:flex; justify-content:space-between; gap:.25rem; flex-wrap:wrap; }
+.seagrass-years button { min-height:44px; min-width:44px; padding:.2rem; color:var(--az-ink); background:transparent; border:1px solid transparent; border-radius:.35rem; font:inherit; cursor:pointer; }
+.seagrass-years button[aria-pressed="true"] { background:var(--az-soft); border-color:var(--az-edge); font-weight:750; }
+#seagrass-map { height:clamp(320px,61vh,560px); border-radius:.65rem; background:#cce2e9; }
+#seagrass-map a { color:#075381; }
+.seagrass-map-legend { display:flex; gap:.45rem; align-items:center; margin-bottom:.35rem; }
+.seagrass-map-legend span { display:inline-block; width:1rem; height:1rem; background:#06a76f; border:1px solid #08724e; border-radius:.15rem; }
+#seagrass-layer-note { margin-top:.35rem; }
+</style>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<header class="az-header"><div class="az-nav">
+<a class="az-brand" href="/">ZIRZOWLAB<span>.</span></a>
+<button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button>
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/water-map.html">Water Quality Lab</a><a href="/seagrass.html" aria-current="page">Seagrass</a></nav>
+</div></header>
+<main id="main-content">
+<section class="seagrass-hero"><div class="az-wrap">
+  <p class="az-kicker">Southwest Florida · Community science</p>
+  <h1>Eyes on Seagrass</h1>
+  <p class="az-lead">See where seagrass beds have been mapped along Florida’s Gulf Coast, and learn how volunteers monitor them today.</p>
+</div></section>
+<section class="az-wrap" aria-labelledby="seagrass-history-title">
+  <h2 id="seagrass-history-title">Seagrass beds over time</h2>
+  <p>Move the slider or choose a year to switch between the available map layers. Pan and zoom to look more closely at the same place in different years.</p>
+  <div class="az-card seagrass-map-card">
+    <div class="seagrass-slider" id="seagrass-slider-controls" hidden>
+      <label for="seagrass-year">Survey year <output id="seagrass-year-value" for="seagrass-year"></output></label>
+      <input type="range" id="seagrass-year" min="0" step="1">
+      <div class="seagrass-years" id="seagrass-year-buttons" aria-label="Available years" role="group"></div>
+    </div>
+    <div id="seagrass-map" role="region" aria-label="Interactive map of historical seagrass beds"></div>
+    <p class="seagrass-map-legend"><span aria-hidden="true"></span> Mapped seagrass beds</p>
+    <p id="seagrass-layer-note" class="az-note" role="status"></p>
+    <p class="az-note">Survey coverage varies by year and by agency. A blank area may be outside that layer’s survey coverage. Use these maps to explore historical records. Comparing the green areas alone cannot establish how much seagrass was gained or lost.</p>
+    <noscript><p>Enable JavaScript to use the slider and interactive map.</p></noscript>
+  </div>
+  <details>
+    <summary>Map methods and source</summary>
+    <p>The layers use the single-year records from the FWC seagrass layer and the continuous and patchy seagrass classes from the separate 2018 SWFWMD layer in the CHNEP Water Atlas archive. The displayed layers are clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for quick viewing. The original archive is available below for GIS analysis.</p>
+  </details>
+</section>
+<section class="az-wrap" aria-labelledby="seagrass-resources">
+  <h2 id="seagrass-resources">Volunteer and research resources</h2>
+  <div class="az-grid">
+    <article class="az-card">
+      <h3>Volunteer monitoring</h3>
+      <p>Eyes on Seagrass began in upper Charlotte Harbor and Lemon Bay. Volunteers survey seagrass and macroalgae. UF/IFAS Extension provides program details and participation information.</p>
+      <a class="az-button" href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/">Visit the official Eyes on Seagrass program</a>
+    </article>
+    <article class="az-card">
+      <h3>Download the GIS data</h3>
+      <p>The CHNEP Water Atlas archive contains seagrass and monitoring layers in an Esri file geodatabase.</p>
+      <a class="az-button" href="https://maps.wateratlas.usf.edu/downloads/CHNEPSeagrass.zip">Download GIS archive (ZIP, 88 MB)</a>
+      <p>For other GIS data, contact Ruth Costley, Applications Developer at the Water Institute at USF. <a href="mailto:rcostley@usf.edu">rcostley@usf.edu</a></p>
+      <a href="https://chnep.wateratlas.usf.edu/seagrass/">Explore seagrass on the CHNEP Water Atlas</a>
+    </article>
+    <article class="az-card">
+      <h3>Color Florida wildlife</h3>
+      <p>Print a page from the Zirzow Coloring Book and explore animals from Florida’s coastal habitats through art.</p>
+      <a class="az-button secondary" href="/art.html#coloring-book">Download from ZirzowLab</a>
+      <p><a href="https://ko-fi.com/s/c8b7573645">Find the coloring book on Ko-fi</a></p>
+    </article>
+  </div>
+</section>
+</main>
+<div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda C. Zirzow</p></div></footer></div>
+</body>
+</html>
