@@ -12,14 +12,23 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
-<script defer src="/seagrass-map.js?v=3"></script>
+<script defer src="/seagrass-map.js?v=4"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
 .seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
 .seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#cefae8; }
 .seagrass-hero h1 { max-width:none; }
 .seagrass-filters { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:.85rem; }
-.seagrass-filters label { display:grid; gap:.25rem; }
+.seagrass-filters { align-items:start; }
+.seagrass-filters label { display:grid; gap:.25rem; min-width:0; }
+.seagrass-species-filter { display:flex; gap:.75rem; flex-wrap:wrap; min-width:0; }
+#seagrass-scientific-name.is-scientific, #seagrass-scientific-name option.is-scientific { font-style:italic; }
+.seagrass-ticks { display:flex; justify-content:space-between; margin:0 8px .75rem; height:1.5rem; color:var(--az-ink); }
+.seagrass-tick { position:relative; width:1px; height:5px; background:currentColor; }
+.seagrass-tick[data-year] { height:8px; }
+.seagrass-tick[data-year]::after { content:attr(data-year); position:absolute; top:8px; left:50%; transform:translateX(-50%); font-size:.72rem; line-height:1.2; }
+.seagrass-tick:first-child::after { transform:none; }
+.seagrass-tick:last-child::after { transform:translateX(-100%); }
 .seagrass-filters select { font:inherit; color:var(--az-ink); background:var(--az-soft); border:1px solid var(--az-edge); border-radius:.35rem; padding:.45rem; max-width:100%; }
 .seagrass-map-card { padding:clamp(.85rem,2vw,1.5rem); }
 .seagrass-slider { display:grid; gap:.5rem; margin-bottom:.85rem; }
@@ -59,13 +68,19 @@
         <label for="seagrass-view">Map view
           <select id="seagrass-view"><option value="observations">Field observations</option><option value="beds">Mapped bed extent</option></select>
         </label>
-        <label for="seagrass-species" id="seagrass-species-filter">Seagrass species
-          <select id="seagrass-species" aria-describedby="seagrass-selected-taxon"></select>
-          <span id="seagrass-selected-taxon" hidden></span>
-        </label>
+        <div class="seagrass-species-filter" id="seagrass-species-filter">
+          <label for="seagrass-species">Common name
+            <select id="seagrass-species"></select>
+          </label>
+          <label for="seagrass-scientific-name">Scientific name
+            <select id="seagrass-scientific-name"></select>
+            <span id="seagrass-selected-taxon" hidden></span>
+          </label>
+        </div>
       </div>
       <label for="seagrass-year">Survey year <output id="seagrass-year-value" for="seagrass-year"></output></label>
       <input type="range" id="seagrass-year" min="0" step="1">
+      <div class="seagrass-ticks" id="seagrass-year-ticks" aria-hidden="true"></div>
       <div class="seagrass-years" id="seagrass-year-buttons" aria-label="Available years" role="group"></div>
     </div>
     <div id="seagrass-map" role="region" aria-label="Interactive seagrass map"></div>

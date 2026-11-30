@@ -4,6 +4,7 @@
   const note = get('layer-note');
   const view = get('view');
   const species = get('species');
+  const scientific = get('scientific-name');
   const selectedTaxon = get('selected-taxon');
   const layers = globalThis.seagrassLayers;
   const monitoring = globalThis.seagrassMonitoring;
@@ -52,6 +53,9 @@
 
   monitoring?.species.forEach((name, index) => {
     species.add(new Option(commonNames[name] ?? name, index));
+    const scientificOption = new Option(name, index);
+    scientificOption.classList.toggle('is-scientific', Boolean(commonNames[name]) && !name.endsWith(' sp.'));
+    scientific.add(scientificOption);
   });
 
   function renderStations(year) {
@@ -111,8 +115,10 @@
     get('year-value').value = year;
     if (field) {
       const taxon = monitoring.species[Number(species.value)];
-      selectedTaxon.hidden = !commonNames[taxon];
-      selectedTaxon.replaceChildren(...(commonNames[taxon] ? scientificName(taxon) : []));
+      scientific.value = species.value;
+      scientific.classList.toggle('is-scientific', scientific.selectedOptions[0].classList.contains('is-scientific'));
+      selectedTaxon.hidden = taxon !== 'Halophila sp.';
+      selectedTaxon.replaceChildren(...(selectedTaxon.hidden ? [] : scientificName(taxon)));
       renderStations(year);
       return;
     }
@@ -126,7 +132,16 @@
     const field = view.value === 'observations';
     get('species-filter').style.display = field ? '' : 'none';
     yearButtons.style.display = field ? "none" : "";
-    slider.max = (field ? fieldYears : bedYears).length - 1;
+    const years = field ? fieldYears : bedYears;
+    slider.max = years.length - 1;
+    get('year-ticks').replaceChildren(...years.map((year, index) => {
+      const tick = document.createElement('span');
+      tick.className = 'seagrass-tick';
+      const isEndpoint = index === 0 || index === years.length - 1;
+      const isMajorYear = index >= 3 && index <= years.length - 4 && Number(year) % 5 === 0;
+      if (isEndpoint || isMajorYear) tick.dataset.year = year;
+      return tick;
+    }));
     slider.value = selected[view.value];
     if (field) {
       overlay.remove();
@@ -156,6 +171,10 @@
   view.addEventListener('change', selectView);
   slider.addEventListener('input', renderYear);
   species.addEventListener('change', renderYear);
+  scientific.addEventListener('change', () => {
+    species.value = scientific.value;
+    renderYear();
+  });
   get('slider-controls').hidden = false;
   selectView();
 })();
