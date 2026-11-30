@@ -1387,7 +1387,7 @@ globalThis.biologyVocabDeck = {
       "",
       "#79ebcd",
       null,
-      "Spend a scan to uncover a stylized clue, then identify the specimen. A second scan reveals a written hint.",
+      "Scan to reveal a stylized specimen and a written lab clue. Use the clue to identify it.",
       [
         [
           "▰",
@@ -1423,8 +1423,8 @@ globalThis.biologyVocabDeck = {
         3
       ],
       [
-        "A cellular organism in the domain whose members typically have peptidoglycan in their walls.",
-        "A cellular organism without a nucleus whose lineage has distinctive membrane lipids and lacks peptidoglycan.",
+        "A lab test detected peptidoglycan in the cell wall. The rod shape alone does not distinguish this specimen.",
+        "The membrane has ether-linked lipids with branched chains, and the cell wall lacks peptidoglycan.",
         "An informal name for a mostly single-celled eukaryote that typically obtains food from organic matter.",
         "A eukaryote such as a yeast or mold that absorbs nutrients and has walls commonly containing chitin.",
         "An infectious agent with a DNA or RNA genome enclosed in a protein coat that depends on cells for replication.",
