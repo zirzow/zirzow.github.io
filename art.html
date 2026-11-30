@@ -1,9 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Science of Seeing | ZirzowLab</title><meta name="description" content="Explore the science of seeing through Amanda Zirzow’s paintings, sea turtle anatomy, and an interactive color lab."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=lab-navigation-1"></script><link rel="stylesheet" href="/art-seeing.css?v=3"><script defer src="/art-seeing.js?v=grayscale-toggle"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Science of Seeing | ZirzowLab</title><meta name="description" content="Explore the science of seeing through Amanda Zirzow’s paintings, sea turtle anatomy, and an interactive color lab."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=lab-navigation-1"></script><link rel="stylesheet" href="/art-seeing.css?v=3"><script defer src="/art-seeing.js?v=grayscale-toggle"></script><style>
+#color-analysis input { display:block; max-width:100%; margin-top:.3rem; font:inherit; color:var(--az-ink); }
+#spectrum-mood { width:min(100%,26rem); border:1px solid var(--az-edge); border-radius:.5rem; padding:.45rem .65rem; background:var(--az-bg); }
+.art-spectrum-controls { display:flex; align-items:end; gap:1rem; flex-wrap:wrap; }
+.art-spectrum-overview,.art-spectrum-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1rem; margin-block:1rem; align-items:start; }
+.art-spectrum-overview img { max-width:100%; width:100%; max-height:24rem; object-fit:contain; border-radius:.75rem; background:var(--az-soft); }
+.art-spectrum-charts figure,.art-spectrum-overview > div { margin:0; padding:1rem; border:1px solid var(--az-edge); border-radius:.75rem; background:var(--az-card); min-width:0; }
+.art-spectrum-charts svg { display:block; width:100%; height:auto; color:var(--az-ink); margin-top:.55rem; }
+</style><script defer src="/art-spectrum.js?v=1"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="seeing-hero">
   <div class="az-wrap">
     <h1>The Science of Seeing</h1>
     <p class="az-lead">Look closely at a painting by Amanda Zirzow. Explore sea turtle anatomy, see how light and dark shape the composition, and turn a pixel into a color you can use in code.</p>
     <a class="az-button" href="#art-analysis">Analyze the painting</a>
-    <a href="#color-lab">Open the color lab</a>
+    <a href="#color-lab">Open the color lab</a> · <a href="#color-analysis">Analyze your artwork</a>
   </div>
 </section>
 <section class="az-wrap" id="art-analysis">
@@ -68,6 +76,34 @@
       <div><dt>Python</dt><dd><code id="art-code-python">rgb = (48, 99, 189)</code><button type="button" data-copy="python" aria-label="Copy Python">Copy</button><p>This tuple stores the three channels in red, green, blue order, the format used by many Python imaging tools.</p></dd></div>
     </dl>
     <p class="az-note">The eyedropper reads pixels from this digital reproduction. Grayscale changes the view. Samples still report the original color.</p>
+  </div>
+</section>
+<section class="az-wrap" id="color-analysis" aria-labelledby="art-analysis-title">
+  <h2 id="art-analysis-title">Color, contrast, and mood</h2>
+  <p class="az-lead">What mood do you want the painting to evoke? Use the charts to find evidence for how your color choices support that intention.</p>
+  <div class="art-spectrum-controls">
+    <label>Choose your artwork <input id="spectrum-file" type="file" accept="image/*"></label>
+    <button id="spectrum-reset" class="az-button secondary" type="button">Use Dream Chasers</button>
+  </div>
+  <p class="az-note">Images are processed on your device. This tool measures digital pixel colors and brightness. Physical wavelengths require a different instrument.</p>
+  <p id="spectrum-status" role="status"></p>
+  <div id="spectrum-result" hidden>
+    <div class="art-spectrum-overview">
+      <img id="spectrum-preview" alt="" hidden>
+      <div>
+        <h3 id="spectrum-name"></h3>
+        <p id="spectrum-summary"></p>
+        <label for="spectrum-mood">Intended mood</label>
+        <input id="spectrum-mood" type="text" maxlength="100" placeholder="For example, calm or energetic">
+        <p id="spectrum-question"></p>
+        <p id="spectrum-example">For <i>Dream Chasers</i>, try “calm and flowing” as a starting interpretation. Compare the blue water with the brighter, warmer marks on the shells. Where do your eyes go first?</p>
+      </div>
+    </div>
+    <div class="art-spectrum-charts">
+      <figure><figcaption><strong>RGB channels</strong> · How often each red, green, and blue intensity appears.</figcaption><div id="spectrum-rgb"></div><p class="az-note">Red (solid), green (dashed), blue (dotted)</p></figure>
+      <figure><figcaption><strong>Black-to-white values</strong> · How much of the image falls in shadows, midtones, or highlights.</figcaption><div id="spectrum-gray"></div></figure>
+    </div>
+    <p class="az-note">Each chart groups values from 0 to 255 into 32 bins. RGB counts each channel separately. Black-to-white values use a weighted RGB estimate of brightness. The measurements describe the image. Mood is your interpretation.</p>
   </div>
 </section>
 <noscript><p class="az-wrap">Enable JavaScript to use the artwork overlays and interactive color lab.</p></noscript><section class="az-wrap" id="watch"><h2>See the process</h2><iframe class="az-embed" title="Art process and timelapse playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLCHVsPjwYEan3weAuxlgJUo5HKtEtCgcj" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a class="az-button secondary" href="#source-1">Video collection reference</a></p></section><section class="az-wrap"><h2>Explore the finished work</h2><a target="_blank" rel="noopener noreferrer" class="az-button" href="https://www.teravarna.com/artists/amanda-zirzow">View my paintings on TERAVARNA</a><a class="az-button secondary" href="caloosa-riders.html#jersey-reveal">Discover the mystery jersey</a></section><section class="az-wrap" id="prints"><p class="az-kicker">The Curious Life · Photography</p><h2>Nature photography</h2><p>My photography celebrates the details of nature that are easy to overlook. Explore the field journal for photographs and the stories behind them.</p><a class="az-button" href="/blog.html">Explore the field journal</a><a class="az-button secondary" href="/subscribe.html">Keep in touch</a></section><section class="az-wrap" id="external-references" aria-labelledby="external-references-title"><h2 id="external-references-title">References &amp; source credits</h2><p>Source addresses are provided for reference. Continue exploring this site using the navigation above.</p><ol><li><a href="https://www.teravarna.com/artists/amanda-zirzow">Dream Chasers and Amanda Zirzow’s gallery at TERAVARNA</a></li><li id="source-1"><strong>Watch playlist on YouTube</strong><br><span style="overflow-wrap:anywhere">https://www.youtube.com/playlist?list=PLCHVsPjwYEan3weAuxlgJUo5HKtEtCgcj</span></li></ol></section></main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
