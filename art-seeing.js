@@ -47,6 +47,7 @@
       python: 'rgb = (' + [r, g, b].join(', ') + ')'
     };
     for (const [language, code] of Object.entries(codes)) byId('code-' + language).textContent = code;
+    for (const output of document.querySelectorAll('[data-color-code]')) output.textContent = codes[output.dataset.colorCode];
     for (const swatch of byId('palette').children) {
       swatch.setAttribute('aria-pressed', String(swatch.dataset.color === hex));
     }
@@ -62,6 +63,7 @@
     chip.setAttribute('aria-hidden', 'true');
     swatch.append(chip, name);
     swatch.setAttribute('aria-label', name + ' ' + hex);
+    swatch.title = name + ' ' + hex;
     swatch.addEventListener('click', () => updateColor(hex, name));
     byId('palette').append(swatch);
   }
@@ -142,7 +144,7 @@
       ).data;
       const hex = '#' + [...rgba.slice(0, 3)].map(channel => channel.toString(16).padStart(2, '0')).join('').toUpperCase();
       updateColor(hex, 'Sampled color');
-      byId('sampling-help').textContent = 'Sampled ' + hex + '. Move the crosshair to sample again, or open the Color lab to see the codes.';
+      byId('sampling-help').textContent = 'Sampled ' + hex + '. The Selected color panel shows your sample.';
     } catch {
       announce('Pixel sampling is unavailable. Choose a palette swatch or use the color selector.');
     }
