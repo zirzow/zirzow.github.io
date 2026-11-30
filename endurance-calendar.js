@@ -8,10 +8,19 @@
     card.id = 'race-' + card.dataset.raceEnd;
     return {title:title.textContent, start:time.dateTime.slice(0,10), end:card.dataset.raceEnd, date:card.querySelector('[data-race-date]').textContent.trim(), registration:card.querySelector('.race-location-copy > a.az-button'), link:'#' + card.id};
   });
+  const firstRace = races[0];
+  for (const item of document.querySelectorAll('#past-race-list li[data-race-end]')) {
+    const end = item.dataset.raceEnd;
+    const title = item.querySelector('strong').textContent;
+    const date = item.textContent.slice(title.length).replace(/^\s*·\s*/, '');
+    const start = item.dataset.raceStart || item.querySelector('time')?.dateTime.slice(0,10) || end;
+    item.id ||= 'past-race-' + end;
+    races.push({title, start, end, date, link:'#' + item.id, past:true});
+  }
+  races.sort((a, b) => a.start.localeCompare(b.start));
   const eastern = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',year:'numeric',month:'numeric'}).formatToParts(new Date());
   const getPart = type => Number(eastern.find(part => part.type === type).value);
   let month = new Date(getPart('year'), getPart('month') - 1, 1);
-  const firstRace = races[0];
   if (firstRace) {
     const [year, number] = firstRace.start.split('-').map(Number);
     month = new Date(year, number - 1, 1);
@@ -55,7 +64,7 @@
         registration.setAttribute('aria-label', 'Register for ' + event.title);
         panel.append(registration);
       }
-      panel.append(makeLink(event, 'View race card'));
+      panel.append(makeLink(event, event.past ? 'View past race' : 'View race card'));
     }
     wrapper.append(trigger, panel);
 
@@ -140,7 +149,7 @@
     }
     if (!thisMonth.length) {
       const item = document.createElement('li');
-      item.textContent = 'No upcoming races listed this month.';
+      item.textContent = 'No races listed this month.';
       agenda.append(item);
     }
   }
