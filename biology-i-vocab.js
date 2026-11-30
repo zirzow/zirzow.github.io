@@ -1265,7 +1265,7 @@ function resetChapterGame(id) {
       grid.append(choice);
     }
   }
-  drawMaze(won ? 'Challenge complete!' : moves ? 'Choose a move to play.' : 'Answer correctly to earn your first move.');
+  drawMaze(won ? 'Challenge complete!' : game[10] === 'slide' ? (scanLevel ? 'Your scanned slide is ready.' : moves ? 'Scan a slide to play.' : 'Answer correctly to earn your first scan.') : moves ? 'Choose a move to play.' : 'Answer correctly to earn your first move.');
 }
 
 function drawTileGame(message, celebrate) {
@@ -1445,7 +1445,7 @@ function updateCheeseRun(correct) {
   if (won) { if (correct) moves++; return; }
   if (!correct) {
     streak = 0;
-    drawMaze('Earn your next move on the next question.');
+    drawMaze(game[10] === 'slide' ? 'Earn your next scan on the next question.' : 'Earn your next move on the next question.');
     return;
   }
   moves++;
@@ -1453,7 +1453,8 @@ function updateCheeseRun(correct) {
   animateMazePiece($('vocab-rat-score'), [
     {transform: 'scale(1)'}, {transform: 'scale(1.08)'}, {transform: 'scale(1)'}
   ], 380);
-  drawMaze(streak > 1 ? '+1 move · ' + streak + ' correct in a row!' : '+1 move earned!', true);
+  const reward = game[10] === 'slide' ? '+1 scan' : '+1 move';
+  drawMaze(streak > 1 ? reward + ' · ' + streak + ' correct in a row!' : reward + ' earned!', true);
 }
 
 function celebrateCorrectAnswer(choice, container = options, count = 72) {
