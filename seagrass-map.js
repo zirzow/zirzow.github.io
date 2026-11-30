@@ -1,48 +1,135 @@
 (() => {
-  const mapNode = document.getElementById('seagrass-map');
-  const slider = document.getElementById('seagrass-year');
-  const note = document.getElementById('seagrass-layer-note');
-  const output = document.getElementById('seagrass-year-value');
+  const get = id => document.getElementById('seagrass-' + id);
+  const slider = get('year');
+  const note = get('layer-note');
+  const view = get('view');
+  const species = get('species');
   const layers = globalThis.seagrassLayers;
+  const monitoring = globalThis.seagrassMonitoring;
   if (!globalThis.L || !layers) {
-    note.textContent = 'The interactive map could not load. The original GIS archive is linked below.';
+    note.textContent = 'The interactive map could not load. The source programs and GIS archive are linked below.';
     return;
   }
-  const bounds = [[26.49082644330417,-82.91450072423183],[28.261633398985786,-81.71974139635286]];
-  const map = L.map(mapNode, {scrollWheelZoom:false, maxZoom:13});
+
+  const bounds = [[26.49082644330417, -82.91450072423183], [28.261633398985786, -81.71974139635286]];
+  const map = L.map(get('map'), { scrollWheelZoom: false, maxZoom: 13 });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    maxZoom:13
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxZoom: 13
   }).addTo(map);
-  map.fitBounds(bounds);
-  const years = Object.keys(layers).sort();
-  const overlay = L.imageOverlay(layers[years.at(-1)], bounds, {opacity:.83}).addTo(map);
-  const wrapper = document.getElementById('seagrass-year-buttons');
-  const buttons = years.map((year, i) => {
+
+  const bedYears = Object.keys(layers).sort();
+  const overlay = L.imageOverlay(layers[bedYears.at(-1)], bounds, { opacity: .83 });
+  const stations = L.layerGroup();
+  const sites = monitoring?.sites ?? [];
+  const fieldYears = [...new Set(sites.flatMap(([, , series]) => Object.keys(series)))].sort();
+  const fieldBounds = sites.flatMap(([, , series]) => Object.values(series).map(([lat, lon]) => [lat, lon]));
+  const selected = { observations: fieldYears.length - 1, beds: bedYears.length - 1 };
+  const yearButtons = get('year-buttons');
+  const regions = { 570: 'Charlotte Harbor', 571: 'Estero Bay' };
+  if (!fieldYears.length) {
+    view.options[0].disabled = true;
+    view.value = 'beds';
+  }
+  monitoring?.species.forEach((name, index) => species.add(new Option(name, index)));
+
+  function renderStations(year) {
+    stations.clearLayers();
+    let surveyed = 0;
+    let scored = 0;
+    sites.forEach(([program, station, series]) => {
+      if (!series[year]) return;
+      surveyed += 1;
+      const [lat, lon, metrics] = series[year];
+      const score = metrics.find(([id]) => id === Number(species.value));
+      if (score) scored += 1;
+      const mean = score?.[1] ?? 0;
+      const popup = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = regions[program] + ' · ' + station;
+      const detail = document.createElement('div');
+      const taxon = monitoring.species[Number(species.value)];
+      detail.textContent = score
+        ? year + ' · ' + taxon + ' · Mean score ' + mean.toFixed(2) + ' / 5 (' + score[2] + ' records)'
+        : year + ' · ' + taxon + ' · No score recorded';
+      const source = document.createElement('a');
+      source.href = 'https://data.florida-seacar.org/programs/details/' + program;
+      source.textContent = 'SEACAR Program ' + program;
+      popup.append(heading, detail, source);
+      const marker = L.circleMarker([lat, lon], {
+        radius: 6 + mean * 2,
+        color: score ? '#074937' : '#334155',
+        weight: 2,
+        fillColor: mean > 0 ? '#06a76f' : '#f8fafc',
+        fillOpacity: score ? .9 : 0
+      }).bindPopup(popup).addTo(stations);
+      const path = marker.getElement();
+      if (path) {
+        path.setAttribute('tabindex', '0');
+        path.setAttribute('role', 'button');
+        path.setAttribute('aria-label', heading.textContent + ', ' + detail.textContent);
+        L.DomEvent.on(path, 'keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            L.DomEvent.stop(event);
+            marker.openPopup();
+          }
+        });
+      }
+    });
+    note.textContent = year + ' · ' + surveyed + ' surveyed stations · ' + scored + ' with a score for this selection';
+  }
+
+  function renderYear() {
+    const field = view.value === 'observations';
+    const index = Number(slider.value);
+    const year = (field ? fieldYears : bedYears)[index];
+    selected[view.value] = index;
+    slider.setAttribute('aria-valuetext', year);
+    get('year-value').value = year;
+    if (field) {
+      renderStations(year);
+      return;
+    }
+    overlay.setUrl(layers[year]);
+    Array.from(yearButtons.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    const source = year === '2018' ? 'SWFWMD' : 'Florida Fish and Wildlife Conservation Commission';
+    note.textContent = year + ' · ' + source + ' layer, via the CHNEP Water Atlas.';
+  }
+
+  function selectView() {
+    const field = view.value === 'observations';
+    get('species-filter').style.display = field ? '' : 'none';
+    yearButtons.style.display = field ? "none" : "";
+    slider.max = (field ? fieldYears : bedYears).length - 1;
+    slider.value = selected[view.value];
+    if (field) {
+      overlay.remove();
+      stations.addTo(map);
+      map.fitBounds(fieldBounds, { padding: [22, 22] });
+    } else {
+      stations.remove();
+      overlay.addTo(map);
+      map.fitBounds(bounds);
+    }
+    get('legend').textContent = field
+      ? 'Larger green circles indicate higher mean scores. White circles indicate a recorded zero.'
+      : 'Green areas show mapped seagrass beds.';
+    renderYear();
+  }
+
+  bedYears.forEach((year, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = year;
     button.addEventListener('click', () => {
-      slider.value = i;
-      selectYear();
+      slider.value = index;
+      renderYear();
     });
-    wrapper.append(button);
-    return button;
+    yearButtons.append(button);
   });
-  function selectYear() {
-    const index = Number(slider.value);
-    const year = years[index];
-    overlay.setUrl(layers[year]);
-    slider.setAttribute('aria-valuetext', year);
-    output.value = year;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    const source = year === '2018' ? 'SWFWMD' : 'Florida Fish and Wildlife Conservation Commission';
-    const context = index < 2 ? ' Few patches from this year are mapped in this archive within the displayed region.' : '';
-    note.textContent = year + ' · ' + source + ' layer, via the CHNEP Water Atlas.' + context;
-  }
-  slider.max = years.length - 1;
-  slider.value = slider.max;
-  slider.addEventListener('input', selectYear);
-  document.getElementById('seagrass-slider-controls').hidden = false;
-  selectYear();
+  view.addEventListener('change', selectView);
+  slider.addEventListener('input', renderYear);
+  species.addEventListener('change', renderYear);
+  get('slider-controls').hidden = false;
+  selectView();
 })();

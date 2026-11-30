@@ -11,12 +11,16 @@
 <script defer src="/site.js?v=seagrass-nav"></script>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="/seagrass-layers.js?v=1"></script>
-<script defer src="/seagrass-map.js?v=1"></script>
+<script defer src="/seagrass-monitoring.js?v=1"></script>
+<script defer src="/seagrass-map.js?v=2"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
 .seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
 .seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#cefae8; }
 .seagrass-hero h1 { max-width:none; }
+.seagrass-filters { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:.85rem; }
+.seagrass-filters label { display:grid; gap:.25rem; }
+.seagrass-filters select { font:inherit; color:var(--az-ink); background:var(--az-soft); border:1px solid var(--az-edge); border-radius:.35rem; padding:.45rem; max-width:100%; }
 .seagrass-map-card { padding:clamp(.85rem,2vw,1.5rem); }
 .seagrass-slider { display:grid; gap:.5rem; margin-bottom:.85rem; }
 .seagrass-slider[hidden] { display:none; }
@@ -47,22 +51,31 @@
 </div></section>
 <section class="az-wrap" aria-labelledby="seagrass-history-title">
   <h2 id="seagrass-history-title">Seagrass beds over time</h2>
-  <p>Move the slider or choose a year to switch between the available map layers. Pan and zoom to look more closely at the same place in different years.</p>
-  <p><a href="#seagrass-monitoring-data">Find species and abundance monitoring data</a></p>
+  <p>Move the year slider to explore field observations from Charlotte Harbor and Estero Bay. Choose a species and select a station for its survey results, or switch to mapped bed extent to explore historical GIS layers.</p>
+  <p><a href="#seagrass-monitoring-data">Explore the source programs</a></p>
   <div class="az-card seagrass-map-card">
     <div class="seagrass-slider" id="seagrass-slider-controls" hidden>
+      <div class="seagrass-filters">
+        <label for="seagrass-view">Map view
+          <select id="seagrass-view"><option value="observations">Field observations</option><option value="beds">Mapped bed extent</option></select>
+        </label>
+        <label for="seagrass-species" id="seagrass-species-filter">Seagrass species
+          <select id="seagrass-species"></select>
+        </label>
+      </div>
       <label for="seagrass-year">Survey year <output id="seagrass-year-value" for="seagrass-year"></output></label>
       <input type="range" id="seagrass-year" min="0" step="1">
       <div class="seagrass-years" id="seagrass-year-buttons" aria-label="Available years" role="group"></div>
     </div>
-    <div id="seagrass-map" role="region" aria-label="Interactive map of historical seagrass beds"></div>
-    <p class="seagrass-map-legend"><span aria-hidden="true"></span> Mapped seagrass beds</p>
+    <div id="seagrass-map" role="region" aria-label="Interactive seagrass map"></div>
+    <p id="seagrass-legend" class="seagrass-map-legend"></p>
     <p id="seagrass-layer-note" class="az-note" role="status"></p>
-    <p class="az-note">Survey coverage varies by year and by agency. A blank area may be outside that layer’s survey coverage. Use these maps to explore historical records. Comparing the green areas alone cannot establish how much seagrass was gained or lost.</p>
+    <p class="az-note">Survey coverage varies by year. In the field view, a hollow circle indicates a surveyed station with no score for the selected species. A zero score is shown separately.</p>
     <noscript><p>Enable JavaScript to use the slider and interactive map.</p></noscript>
   </div>
   <details>
-    <summary>Map methods and source</summary>
+    <summary>Map methods and sources</summary>
+    <p>Field observations come from Florida SEACAR Programs 570 and 571. For each station, year, and taxon, the map averages the included quadrat-level Braun–Blanquet scores across sampling dates and shows the number of score records. The score is on an ordinal 0–5 scale. The station marker uses the most commonly reported coordinates for that station and year. The total uses rows labeled “Total seagrass.” Presence/absence records, algae, and separate “No grass in quadrat” rows are excluded. Missing scores remain missing. The mapped-bed layers show a separate record of the surveyed bed footprint, and coverage varies by agency and year.</p>
     <p>The layers use the single-year records from the FWC seagrass layer and the continuous and patchy seagrass classes from the separate 2018 SWFWMD layer in the CHNEP Water Atlas archive. The displayed layers are clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for quick viewing. The original archive is available below for GIS analysis.</p>
   </details>
 </section>
