@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=lab-navigation-1"></script>
 <script defer src="/microbiology-vocab-data.js?v=3"></script>
-<script defer src="/biology-i-vocab.js?v=micro-boards-1"></script>
+<script defer src="/biology-i-vocab.js?v=micro-boards-2"></script>
 <style>
 .vocab-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .55rem; margin-block: 1rem; }
 .vocab-chapters label { display: flex; align-items: start; gap: .45rem; }
@@ -355,7 +355,8 @@ html[data-az-motion-paused] .vocab-game-grid button:is(:hover,:focus-visible):no
 #micro-slide-picture[data-specimen="3"] span { width:1.15rem;height:1.35rem;background:#ffb48a; }
 #micro-slide-picture[data-specimen="3"] span::after { content:""; position:absolute;top:-.35rem;left:.65rem;width:.6rem;height:.6rem;border:1px solid white;border-radius:50%;background:#ffb48a; }
 #micro-slide-picture[data-specimen="5"] span { width:.78rem;height:.95rem;background:transparent;border-color:#fbe185; }
-#micro-game-scan { margin-inline:auto; }
+#micro-game-scan { display:none; margin-inline:auto; }
+[data-game-board="slide"] #micro-game-scan:not([hidden]) { display:inline-flex; }
 #micro-growth-curve, #micro-map-report {
   margin:.65rem 0; padding:.65rem; background:#12253a; color:#eaf6ff; border-radius:.8rem; text-align:center;
 }
