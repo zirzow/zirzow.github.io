@@ -1273,7 +1273,7 @@ function drawTileGame(message, celebrate) {
   const target = $('vocab-game-target');
   const clues = game[9];
   const clue = clues?.[sequence[tileProgress]];
-  if (game[10]) drawMicroBoard(sequence[tileProgress]);
+  drawMicroBoard(sequence[tileProgress]);
   if (clues) {
     const progress = $('vocab-game-progress');
     if (progress) {
@@ -1310,7 +1310,7 @@ function drawMicroBoard(index) {
   const type = game[10];
   scan.hidden = type !== 'slide' || won || scanLevel >= 2;
   scan.disabled = !moves;
-  scan.textContent = scanLevel ? 'Reveal written hint' : 'Scan slide';
+  if (type === 'slide') scan.textContent = scanLevel ? 'Reveal written hint' : 'Scan slide';
   if (type === 'slide') {
     const picture = $('micro-slide-picture');
     picture.dataset.specimen = !won && scanLevel ? index : '';
