@@ -14,14 +14,14 @@ hero_caption: "Amanda C. Zirzow · Florida SouthWestern State College"
 
 A plate with a mix of smooth, wrinkled, tiny, and spreading colonies can prompt a good ecology question in a microbiology class. What can we learn from the differences we see? What other evidence would we need to explain them? That distinction between observation and inference is one of the reasons I wanted to bring more ecology into the biology and microbiology courses I teach at Florida SouthWestern State College.
 
+<figure class="journal-side-portrait">
+  <img src="/images/journal/esa-4dee/lab-portrait.webp" width="936" height="1450" alt="Amanda Zirzow wearing safety glasses and a lab coat at a microbiology bench." loading="lazy" decoding="async">
+  <figcaption>In the microbiology lab at Florida SouthWestern State College.</figcaption>
+</figure>
+
 ## Working with the ESA Faculty Mentoring Network
 
 I participated in the Ecological Society of America’s *Transforming Ecology Education to 4D* Faculty Mentoring Network and was recognized as a **4DEE Education Scholar**. The collaboration centered on designing teaching resources that put the Four-Dimensional Ecology Education framework into practice. It gave me a way to connect concepts students encounter in separate courses and ask them to bring those ideas together when interpreting evidence.
-
-<figure>
-  <img src="/images/journal/esa-4dee/lab-portrait.webp" width="936" height="1450" alt="Amanda Zirzow wearing safety glasses and a lab coat at a microbiology bench." loading="lazy" decoding="async" style="max-width:min(100%,30rem);height:auto">
-  <figcaption>In the microbiology lab at Florida SouthWestern State College.</figcaption>
-</figure>
 
 ## What 4DEE adds to the classroom
 

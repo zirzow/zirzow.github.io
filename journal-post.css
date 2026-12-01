@@ -1,0 +1,31 @@
+@keyframes journalBannerReveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-az-motion-paused]) .journal-banner-copy > * {
+    animation: journalBannerReveal .75s ease-out backwards;
+  }
+
+  .journal-banner-copy > :nth-child(2) { animation-delay: .15s; }
+  .journal-banner-copy > :nth-child(3) { animation-delay: .3s; }
+  .journal-banner-copy > :nth-child(4) { animation-delay: .45s; }
+  .journal-banner-copy > :nth-child(5) { animation-delay: .6s; }
+}
+
+.journal-story .journal-side-portrait {
+  width: min(100%, 190px);
+  margin: 1rem auto;
+}
+
+.journal-side-portrait img { display: block; }
+.journal-side-portrait figcaption { margin-top: .45rem; }
+
+@media (min-width: 640px) {
+  .journal-story .journal-side-portrait {
+    float: inline-end;
+    width: clamp(165px, 24%, 190px);
+    margin: .4rem 0 1rem 1.5rem;
+  }
+}
