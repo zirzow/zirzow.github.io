@@ -27,4 +27,4 @@ Manatees breathe air and spend much of their time underwater. In cold weather, F
   <figcaption>A West Indian manatee underwater in Florida. Photo by <a href="https://commons.wikimedia.org/wiki/File:Manatee_photo.jpg">NASA</a> · Public domain in the United States · resized for the web.</figcaption>
 </figure>
 
-Compare the broad, rounded manatee silhouettes with the long flippers in the sea turtle painting. Both paintings give you room to follow how the animals move. [Read *Christmas Spirit*]({{ '/studio-notes/christmas-spirit/' | relative_url }}).
+Compare the broad, rounded manatee silhouettes with the long flippers in the sea turtle painting. Both paintings give you room to follow how the animals move. [Read *Winter Wonderland*]({{ '/studio-notes/winter-wonderland/' | relative_url }}).

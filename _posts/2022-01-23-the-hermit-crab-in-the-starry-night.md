@@ -27,4 +27,4 @@ A hermit crab protects its soft abdomen inside an empty shell made by a gastropo
   <figcaption>A Caribbean hermit crab in its shell at Dry Tortugas National Park. Photo by <a href="https://commons.wikimedia.org/wiki/File:Hermite_Crab_Dry_Tortugas.jpg">Daniel Kraft</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · resized for the web.</figcaption>
 </figure>
 
-Compare the hermit crab’s borrowed shell with the blue crab’s own hard outer covering. The two paintings turn that difference into something you can see at a glance. [Read *Winter Wonderland*]({{ '/studio-notes/winter-wonderland/' | relative_url }}).
+Compare the hermit crab’s borrowed shell with the blue crab’s own hard outer covering. The two paintings turn that difference into something you can see at a glance. [Read *Christmas Spirit*]({{ '/studio-notes/christmas-spirit/' | relative_url }}).

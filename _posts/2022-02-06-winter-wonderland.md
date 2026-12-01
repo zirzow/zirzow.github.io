@@ -1,30 +1,30 @@
 ---
 layout: field-note
 title: "Winter Wonderland"
-description: "Amanda Zirzow’s underwater painting pairs a blue crab and sea star to explore claws, swimming paddles, and marine silhouettes."
+description: "Two sea turtles swim through a dark sea filled with jellyfish in Amanda Zirzow’s painting Winter Wonderland."
 date: 2022-02-06 12:00:00 -0500
 category: Studio Notes
 hero_image: /images/art/studio-notes/winter-wonderland.webp
 image: /images/art/studio-notes/winter-wonderland.webp
-image_alt: "A vividly colored blue crab and a yellow sea star among underwater rocks."
+image_alt: "Two sea turtles swim among translucent jellyfish in dark blue water."
 hero_caption: Painting by Amanda C. Zirzow
-tags: ["blue crab","sea star","crustacean","exoskeleton","marine wildlife"]
+tags: ["sea turtles","jellyfish","marine wildlife","underwater painting","flippers"]
 permalink: /studio-notes/winter-wonderland/
 ---
-A yellow sea star sits between the claws of a blue crab. Its five rays give the eye a place to rest amid the crab’s sharper joints, serrated shell edge, and crowded spots of color. In the blue water behind them, small silhouettes make the foreground feel even closer.
+Two sea turtles cross a dark blue canvas scattered with translucent jellyfish. The brightest color sits on the shells and flippers, while the thin outlines of the jellies let the dark water show through. Their round bells give the eye smaller shapes to follow between the turtles.
 
 <figure>
-  <img src="{{ '/images/art/studio-notes/winter-wonderland.webp' | relative_url }}" width="1600" height="1257" alt="A vividly colored blue crab and a yellow sea star among underwater rocks." loading="lazy" decoding="async">
+  <img src="{{ '/images/art/studio-notes/winter-wonderland.webp' | relative_url }}" width="1600" height="1200" alt="Two sea turtles swim among translucent jellyfish in dark blue water." loading="lazy" decoding="async">
   <figcaption>Full painting by Amanda C. Zirzow.</figcaption>
 </figure>
 
-## Blue Crab Anatomy in an Underwater Painting
+## Sea Turtles and Jellyfish in a Nighttime Seascape
 
-Blue crabs have flattened rear legs that serve as swimming paddles. The jointed claws work differently from those rear legs and have a very different shape. Try following just the outline of the painting before looking again at the colored spots and stripes.
+Sea turtle diets differ by species and can change with age. Leatherbacks are especially well known for eating jellyfish. Compare the painting’s hard-shelled turtles with reference photographs and look for the features a field observer would use, starting with the shell and flippers.
 
 <figure>
-  <img src="{{ '/images/art/studio-notes/wildlife/winter-wonderland.webp' | relative_url }}" width="960" height="640" alt="A male blue crab photographed in southern Louisiana" loading="lazy" decoding="async">
-  <figcaption>A male blue crab photographed in southern Louisiana. Photo by <a href="https://commons.wikimedia.org/wiki/File:Blue_crab_%28Callinectes_sapidus%29.JPG">Karkinos19</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized for the web.</figcaption>
+  <img src="{{ '/images/art/studio-notes/wildlife/winter-wonderland.webp' | relative_url }}" width="960" height="630" alt="A green sea turtle underwater, shown for comparison" loading="lazy" decoding="async">
+  <figcaption>A green sea turtle underwater, shown for comparison. Photo by <a href="https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg">David Vogel / U.S. Fish and Wildlife Service</a> · Public domain in the United States · resized for the web.</figcaption>
 </figure>
 
-The hermit crab painting moves from the underwater scene to the shoreline and gives another crustacean a very different silhouette. [Read *The Hermit Crab in the Starry Night*]({{ '/studio-notes/the-hermit-crab-in-the-starry-night/' | relative_url }}).
+The split-level manatee painting also takes the viewer beneath the surface. Here, with the shoreline out of view, the animals and the marks around them supply the sense of depth. [Read *Manatee Park in the Starry Night*]({{ '/studio-notes/manatee-park-in-the-starry-night/' | relative_url }}).
