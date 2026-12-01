@@ -14,8 +14,8 @@
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
 <script defer src="/seagrass-trends.js?v=8"></script>
-<script defer src="/seagrass-compare.js?v=1"></script>
-<script defer src="/seagrass-map.js?v=10"></script>
+<script defer src="/seagrass-compare.js?v=2"></script>
+<script defer src="/seagrass-map.js?v=11"></script>
 <style>
 .seagrass-hero {
   color:#f0fffa;
@@ -139,6 +139,9 @@
 #seagrass-compare-tools { margin-bottom:1rem; }
 #seagrass-compare-selected { display:flex; flex-wrap:wrap; gap:.45rem 1rem; padding-left:1.25rem; }
 #seagrass-compare-tools select,#seagrass-compare-results select { font:inherit; max-width:100%; padding:.4rem; }
+.leaflet-tooltip.seagrass-selection-number { box-shadow:none; border:0; background:#662791; color:#fff; border-radius:50%; width:16px; height:16px; padding:0; text-align:center; font:bold 11px/16px system-ui,sans-serif; pointer-events:none; }
+.seagrass-selection-number::before { display:none; }
+#seagrass-compare-selected { padding-left:1.6rem; column-gap:1.9rem; }
 </style>
 </head>
 <body class="az-site">
@@ -207,7 +210,7 @@
       <label for="seagrass-compare-station">Find a station</label>
       <select id="seagrass-compare-station"><option value="">Choose a station</option></select>
       <button type="button" class="az-button secondary" id="seagrass-compare-add">Add station</button>
-      <ul id="seagrass-compare-selected" aria-label="Selected stations"></ul>
+      <ol id="seagrass-compare-selected" aria-label="Selected stations"></ol>
       <p id="seagrass-compare-status" role="status"></p>
       <button type="button" class="az-button" id="seagrass-compare-analyze" disabled>Analyze selected stations</button>
     </div>
