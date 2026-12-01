@@ -13,8 +13,8 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-trends.js?v=7"></script>
-<script defer src="/seagrass-map.js?v=8"></script>
+<script defer src="/seagrass-trends.js?v=8"></script>
+<script defer src="/seagrass-map.js?v=9"></script>
 <style>
 .seagrass-hero {
   color:#f0fffa;
@@ -211,6 +211,7 @@
     <p>Station observations come from the Florida SEACAR standardized submerged aquatic vegetation (SAV) exports for Charlotte Harbor and Estero Bay. On the program pages, use <strong>Export Standardized Data</strong> to obtain the original files. The map uses the site identifier, reported coordinates, survey year, taxon, cover score, and record count. The station tables also retain the reported sampling date, quadrat identifier when available, and individual cover score. <a href="https://data.florida-seacar.org/programs/details/570">Program 570</a> · <a href="https://data.florida-seacar.org/programs/details/571">Program 571</a></p>
     <p>The analysis uses records flagged for inclusion by SEACAR that report quadrat-level Braun–Blanquet scores in the source’s seagrass group. It excludes presence/absence records, algae, and separate “No grass in quadrat” rows. Total seagrass uses the source’s reported “Total seagrass” scores. Taxon records are grouped by their source identification, including records identified only as <i>Halophila</i> sp.</p>
     <h4>Map and annual calculations</h4>
+    <p>Station labels use the monitoring strata documented by Florida DEP. Stations without a verified stratum show the station code. SEACAR program numbers identify the data source. <a href="https://floridadep.gov/sites/default/files/Southwest-FL-Seagrasses-Report-2022.pdf#page=22">Florida DEP 2022 report, Table 5</a> · <a href="https://chnep.wateratlas.usf.edu/upload/documents/CHAP-Seagrass-Report-1999-2016.pdf#page=7">Charlotte Harbor Aquatic Preserves station map</a></p>
     <p>The field map groups records by program, station, survey year, and taxon. A station marker uses the most frequently reported coordinates for that station and year. Marker size increases with mean cover score. A hollow marker indicates a sampled station with no score for the selected taxon. Recorded zeros are retained and displayed separately.</p>
     <p>For each annual point, the browser adds the included quadrat scores and divides by the number of scores (<i>n</i>). Scores are on an ordinal 0–5 scale. Each included score has equal weight, so dates with more records contribute more to the mean. The optional error bars extend one sample standard deviation above and below the mean. The script calculates this from the individual scores by taking the square root of the sum of squared deviations from the mean divided by <i>n</i> − 1. Error bars require at least two records and describe the spread among recorded scores. Missing scores remain blank in the tables and appear as gaps in the graphs. The dated observation table shows the records underlying the annual summaries.</p>
     <h4>Historical mapped bed extent</h4>
