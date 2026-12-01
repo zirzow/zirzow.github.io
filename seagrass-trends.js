@@ -309,7 +309,7 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
 
   function render() {
     const { code, region, program, years, scores } = selection;
-    const place = `${code}, ${region}`;
+    const place = region ? code + ', ' + region : code;
     const span = years[0] === years.at(-1) ? String(years[0]) : `${years[0]}–${years.at(-1)}`;
     const sdNote = showSd.checked && !showSd.disabled ? ' Error bars show ±1 sample SD calculated from the original quadrat scores where at least two records are available.' : '';
     const labelsNote = (showValue.checked ? ' Value labels give the annual mean, rounded to three decimal places.' : '') +
@@ -357,7 +357,7 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
       for (const [id, mean, count] of series[year][2]) scores.get(id).set(year, { mean, count });
     }
     selection = { program, code, region, years, scores };
-    get('trends-title').textContent = `Station ${code} · ${region}`;
+    get('trends-title').textContent = region ? 'Station ' + code + ' · ' + region : 'Station ' + code;
     const options = taxa.flatMap((name, id) => {
       if (id === totalId) return [];
       const label = document.createElement('label');
