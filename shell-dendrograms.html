@@ -163,4 +163,28 @@
     <p>Credit each scan separately using its creator, model title, source URL, and license.</p>
   </section>
 </section>
+<section class="az-wrap shell-compare" aria-labelledby="dendrogram-developer-title">
+  <article class="az-card">
+    <h2 id="dendrogram-developer-title">Developer notes</h2>
+    <h3>Languages, libraries, and runtime</h3>
+    <p>HTML defines the file controls, status messages, and result tables. CSS handles the responsive layout and banner animation. Native JavaScript ES modules manage the file queue, calculate shape distances, and build the SVG chart and tables using browser DOM APIs. The page is served as a static site and runs without a frontend framework, analytics backend, or AI service for the analysis. The code reads selected scans in the browser without uploading them to ZirzowLab.</p>
+    <p>The HTML import map pins Three.js to version 0.170.0 and <code>three-mesh-bvh</code> to 0.8.3 through jsDelivr. Three.js provides mesh parsers, geometry, and vector math. <code>MeshBVH</code> indexes the triangles so repeated nearest-surface queries can skip parts of the mesh that are too far away.</p>
+    <h3>From mesh files to shape measurements</h3>
+    <ol>
+      <li><strong>Read and validate.</strong> The loader accepts OBJ, PLY, STL, and GLB triangle meshes. It checks file size, triangle count, and finite vertex coordinates. The analysis processes up to eight files in sequence and reports any that it skips. Two readable meshes are required to build a tree.</li>
+      <li><strong>Sample and orient.</strong> Each mesh is sampled at 5,000 surface points. Triangle selection is weighted by surface area to reduce the influence of uneven mesh tessellation. The script centers the samples and estimates their principal axis from their covariance. Axial span is measured between the 2.5th and 97.5th percentiles along that axis to reduce the influence of extreme points.</li>
+      <li><strong>Measure shape and symmetry.</strong> The script searches candidate mirror planes and checks how far reflected points fall from the original mesh surface. The four clustering inputs are transverse root-mean-square radius, mirror-plane depth, and widest sampled section, each divided by axial span, plus mirror mismatch normalized by the specimen’s root-mean-square radius. These unitless measurements let scans with different absolute scales be compared.</li>
+    </ol>
+    <h3>From distances to the dendrogram</h3>
+    <p>The script computes Euclidean distance between every pair of four-value feature vectors. Each specimen starts in its own cluster. At each step, average linkage merges the pair of clusters with the smallest mean distance across all cross-cluster specimen pairs. The merge distance sets the branch position in the SVG tree. The shape assessment labels are displayed separately from the numeric features used to make the tree.</p>
+    <p>The diagram adds a side-projection thumbnail to each tip. The distance and measurement tables expose the numbers behind the plot. The JSON export includes the method, feature order, specimen measurements, pairwise distance matrix, tree, and skipped-file messages.</p>
+    <p>The tree describes similarity for these four measurements and this set of scans. Incomplete or noisy meshes can affect the results, and changing the feature set or distance method can change the grouping.</p>
+    <h3>Source files</h3>
+    <ul>
+      <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/shell-dendrograms.html">Page markup, styles, and dependency import map</a></li>
+      <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/shell-dendrograms.js">File queue, clustering, chart rendering, and export</a></li>
+      <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/shell-mesh-shared.js">Shared mesh loading, sampling, and geometry utilities</a></li>
+    </ul>
+  </article>
+</section>
 </main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
