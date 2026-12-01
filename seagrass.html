@@ -16,10 +16,36 @@
 <script defer src="/seagrass-trends.js?v=7"></script>
 <script defer src="/seagrass-map.js?v=8"></script>
 <style>
-.seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
-.seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
-.seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#cefae8; }
+.seagrass-hero {
+  color:#f0fffa;
+  background-color:#102d39;
+  background-image:linear-gradient(90deg,rgba(6,28,39,.97) 0%,rgba(6,28,39,.9) 33%,rgba(6,28,39,.75) 60%,rgba(6,28,39,.12) 100%),url('/assets/seagrass/paddle-grass.webp');
+  background-position:center,center 55%;
+  background-size:cover;
+}
+.seagrass-hero .az-wrap { padding-block:clamp(3rem,8vw,7rem); }
+.seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#dbfff1; }
+.seagrass-hero .az-lead { max-width:54ch; }
 .seagrass-hero h1 { max-width:none; }
+.seagrass-hero .az-button { background:#c5f7df; color:#10392f!important; }
+@keyframes seagrass-hero-enter {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-az-motion-paused]) .seagrass-hero .az-wrap > * {
+    animation:seagrass-hero-enter .72s ease-out both;
+  }
+  html:not([data-az-motion-paused]) .seagrass-hero h1 { animation-delay:.10s; }
+  html:not([data-az-motion-paused]) .seagrass-hero .az-lead { animation-delay:.21s; }
+  html:not([data-az-motion-paused]) .seagrass-hero .az-button { animation-delay:.31s; }
+}
+@media (max-width:640px) {
+  .seagrass-hero {
+    background-image:linear-gradient(90deg,rgba(6,28,39,.92),rgba(6,28,39,.76)),url('/assets/seagrass/paddle-grass.webp');
+    background-position:center,64% center;
+  }
+}
 .seagrass-filters { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:.85rem; }
 .seagrass-filters { align-items:start; }
 .seagrass-photo { margin-left:auto; width:clamp(125px,16vw,180px); text-align:left; }
@@ -88,7 +114,8 @@
 <section class="seagrass-hero"><div class="az-wrap">
   <p class="az-kicker">Southwest Florida · Community science</p>
   <h1>Eyes on Seagrass</h1>
-  <p class="az-lead">Explore how seagrass cover and species composition have varied across monitoring stations in Charlotte Harbor and Estero Bay. Use the year slider to see where species were recorded, select a station to compare annual trends and inspect the original quadrat scores, or switch to mapped bed extent to explore the historical footprint of seagrass beds.</p>
+  <p class="az-lead">Compare seagrass cover and species records across Charlotte Harbor and Estero Bay. Explore historical bed maps, then select a monitoring station to see annual trends and the quadrat observations behind them.</p>
+  <a class="az-button" href="#seagrass-history-title">Explore the seagrass map</a>
 </div></section>
 <section class="az-wrap" aria-labelledby="seagrass-history-title">
   <h2 id="seagrass-history-title">Seagrass beds over time</h2>
@@ -242,6 +269,7 @@
     <li>CHNEP Water Atlas. <a href="https://chnep.wateratlas.usf.edu/seagrass/">Seagrass mapping and GIS archive</a>. Includes layers from the Florida Fish and Wildlife Conservation Commission and the Southwest Florida Water Management District.</li>
     <li>Florida Department of Environmental Protection. <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses">Florida Seagrasses</a>. Common names and species information.</li>
     <li>UF/IFAS Extension and Florida Sea Grant. <a href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/">Eyes on Seagrass volunteer monitoring</a>.</li>
+    <li>Banner photograph by the NOAA CCMA Biogeography Team. <a href="https://commons.wikimedia.org/wiki/File:Halophila_decipiens_in_La_Parguera%2C_Lajas%2C_Puerto_Rico.jpg">Paddle grass meadow in La Parguera, Puerto Rico</a>. Public domain.</li>
     <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/assets/seagrass/README.md">Species image credits and licenses</a>.</li>
   </ul>
 </section>
