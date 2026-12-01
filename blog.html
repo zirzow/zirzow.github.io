@@ -30,17 +30,41 @@
 #journal-posts .journal-card-body .az-kicker { margin-top:0; }
 #journal-posts .journal-card-body .az-button { margin-top:auto; }
 #journal-category { font:inherit; color:var(--az-ink); background:var(--az-card); border:1px solid var(--az-edge); border-radius:8px; padding:.4rem .65rem; margin:.15rem 0 .8rem; }
-</style></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="/index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/index.html">Home</a><a href="/about.html">My story</a><a href="/science.html">Science</a><a href="/art.html">Art</a><a href="/nature.html">Nature</a><a href="/cycling.html">Cycling & racing</a><a href="/diving.html">Diving</a><a href="/water-map.html">Water map</a><a href="/games.html">Games</a><a href="/blog.html">Journal</a><a href="/support.html">Support</a></nav></div></header><main id="main-content"><section class="journal-hero has-paddle-photo"><div class="az-wrap"><p class="az-kicker">Southwest Florida</p><h1>Journal</h1><p class="az-lead">Stories from Florida’s waterways, trails, and my painting studio, plus adventures and collaborations in science, art, and conservation.</p><a class="az-button" href="#stories">Explore the journal</a></div></section><section class="az-wrap"><p class="az-kicker">Coastal field notes</p><h2>Discoveries along the shoreline.</h2><p>Explore my Shell Ambassador work, shell identification and upcoming beach observations.</p><a class="az-button" href="/shells.html">Explore shells, science &amp; discovery</a></section><section class="az-wrap" id="stories"><h2>Latest posts</h2><div class="journal-filter"><label for="journal-category">Journal category</label><select id="journal-category"><option value="">All posts</option><option value="studio notes">Studio Notes</option></select><label for="journal-search">Search the journal</label><input id="journal-search" type="search" placeholder="Search post text and topics"><p id="journal-search-status" role="status"></p></div><div class="journal-grid" id="journal-posts">{% for post in site.posts %}<article class="journal-card" data-category="{{ post.category | escape }}" data-search="{{ post.tags | join: ' ' | escape }} {{ post.image_alt | escape }} {{ post.content | replace: '><', '> <' | strip_html | normalize_whitespace | escape }}">{% if post.image %}<a class="journal-card-cover" href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | escape }}"></a>{% else %}<div class="journal-visual" aria-hidden="true">🌿</div>{% endif %}<div class="journal-card-body"><p class="az-kicker">{{ post.date | date: "%B %d, %Y" }} · {{ post.category | escape }}</p><h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2><p>{{ post.description | escape }}</p><a class="az-button" href="{{ post.url | relative_url }}">Read the story →</a></div></article>{% endfor %}</div><div class="journal-card"><h2>Coming next: CREW Marsh Trails</h2><p>Flowers, butterflies and discoveries from a November 25, 2026 hike. Photographs and the full story are coming.</p></div></section><section class="az-wrap"><h2>Photography &amp; prints</h2><p>Explore my photography collections as they become available, or follow the public RSS feed to keep up with new stories.</p><a class="az-button" href="/art.html#prints">Explore photography</a><a class="az-button secondary" href="/feed.xml">Follow RSS</a></section></main><script>
+.journal-section-links{display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;margin-block:.5rem 1.25rem}
+.journal-group{margin-block:2rem;scroll-margin-top:1rem}
+.journal-group > h3{font-size:clamp(1.5rem,3vw,2.3rem);margin-bottom:.8rem}
+.journal-card-body h4{font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.15;margin:.5rem 0}
+</style></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="/index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/index.html">Home</a><a href="/about.html">My story</a><a href="/science.html">Science</a><a href="/art.html">Art</a><a href="/nature.html">Nature</a><a href="/cycling.html">Cycling & racing</a><a href="/diving.html">Diving</a><a href="/water-map.html">Water map</a><a href="/games.html">Games</a><a href="/blog.html">Journal</a><a href="/support.html">Support</a></nav></div></header><main id="main-content"><section class="journal-hero has-paddle-photo"><div class="az-wrap"><p class="az-kicker">Southwest Florida</p><h1>Journal</h1><p class="az-lead">Stories from Florida’s waterways, trails, and my painting studio, plus adventures and collaborations in science, art, and conservation.</p><a class="az-button" href="#stories">Explore the journal</a></div></section><section class="az-wrap"><p class="az-kicker">Coastal field notes</p><h2>Discoveries along the shoreline.</h2><p>Explore my Shell Ambassador work, shell identification and upcoming beach observations.</p><a class="az-button" href="/shells.html">Explore shells, science &amp; discovery</a></section><section class="az-wrap" id="stories"><h2>Explore the Journal</h2><nav class="journal-section-links" aria-label="Journal sections"><a href="#field-notes">Field Notes</a><a href="#studio-notes">Studio Notes</a><a href="#collaborations">Collaborations</a></nav><div class="journal-filter"><label for="journal-category">Journal category</label><select id="journal-category"><option value="">All posts</option><option value="field-notes">Field Notes</option><option value="studio-notes">Studio Notes</option><option value="collaborations">Collaborations</option></select><label for="journal-search">Search the journal</label><input id="journal-search" type="search" placeholder="Search post text and topics"><p id="journal-search-status" role="status"></p></div><div id="journal-posts">
+{% assign journal_groups = 'Field Notes|Studio Notes|Collaborations' | split: '|' %}
+{% for group in journal_groups %}
+<section class="journal-group" id="{{ group | slugify }}" aria-labelledby="{{ group | slugify }}-heading">
+  <h3 id="{{ group | slugify }}-heading">{{ group }}</h3>
+  <div class="journal-grid">
+  {% for post in site.posts %}
+    {% case post.category %}
+      {% when 'Studio Notes' %}{% assign post_group = 'Studio Notes' %}
+      {% when 'Collaborations' %}{% assign post_group = 'Collaborations' %}
+      {% else %}{% assign post_group = 'Field Notes' %}
+    {% endcase %}
+    {% if post_group == group %}
+    <article class="journal-card" data-category="{{ group | slugify }}" data-search="{{ post.tags | join: ' ' | escape }} {{ post.image_alt | escape }} {{ post.content | replace: '><', '> <' | strip_html | normalize_whitespace | escape }}">{% if post.image %}<a class="journal-card-cover" href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | escape }}"></a>{% else %}<div class="journal-visual" aria-hidden="true">🌿</div>{% endif %}<div class="journal-card-body"><p class="az-kicker">{{ post.date | date: "%B %d, %Y" }} · {{ post.category | escape }}</p><h4><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h4><p>{{ post.description | escape }}</p><a class="az-button" href="{{ post.url | relative_url }}">Read the story →</a></div></article>
+    {% endif %}
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div><div class="journal-card"><h2>Coming next: CREW Marsh Trails</h2><p>Flowers, butterflies and discoveries from a November 25, 2026 hike. Photographs and the full story are coming.</p></div></section><section class="az-wrap"><h2>Photography &amp; prints</h2><p>Explore my photography collections as they become available, or follow the public RSS feed to keep up with new stories.</p><a class="az-button" href="/art.html#prints">Explore photography</a><a class="az-button secondary" href="/feed.xml">Follow RSS</a></section></main><script>
 (() => {
   const input = document.getElementById('journal-search');
   const status = document.getElementById('journal-search-status');
   const category = document.getElementById('journal-category');
-  if (new URLSearchParams(location.search).get('category') === 'studio-notes') category.value = 'studio notes';
+  const initial = new URLSearchParams(location.search).get('category');
+  if (Array.from(category.options).some(option => option.value === initial)) category.value = initial;
   const normalize = value => value.toLowerCase().normalize('NFD')
     .replace(/\p{M}/gu, '').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const posts = Array.from(document.querySelectorAll('#journal-posts .journal-card'), card => ({
     card,
-    category: normalize(card.dataset.category || ''),
+    category: card.dataset.category,
     text: normalize(card.textContent + ' ' + (card.dataset.search || ''))
   }));
   function filter() {
@@ -51,8 +75,18 @@
       card.hidden = !match;
       if (match) count += 1;
     }
-    status.textContent = terms.length || category.value ? (count === 0 ? 'No field notes match your search.' :
-      count + (count === 1 ? ' matching field note' : ' matching field notes')) : '';
+    for (const group of document.querySelectorAll('.journal-group')) {
+      group.hidden = !group.querySelector('.journal-card:not([hidden])');
+    }
+    status.textContent = terms.length || category.value ? (count === 0 ? 'No posts match your search.' :
+      count + (count === 1 ? ' matching post' : ' matching posts')) : '';
+  }
+  for (const link of document.querySelectorAll('.journal-section-links a')) {
+    link.addEventListener('click', () => {
+      category.value = '';
+      input.value = '';
+      filter();
+    });
   }
   input.addEventListener('input', filter);
   category.addEventListener('change', filter);

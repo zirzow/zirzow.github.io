@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }} | Amanda Zirzow</title>{% if page.category == 'Studio Notes' %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }} | Amanda Zirzow</title>{% if page.category == 'Studio Notes' or page.category == 'Collaborations' %}
 <meta name="description" content="{{ page.description | escape }}">
 <link rel="canonical" href="https://zirzowlab.org{{ page.url | relative_url }}">
 <meta property="og:type" content="article">
@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://zirzowlab.org{{ page.url | relative_url }}">
 {% if page.image %}<meta property="og:image" content="https://zirzowlab.org{{ page.image | relative_url }}"><meta property="og:image:alt" content="{{ page.image_alt | escape }}">{% endif %}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{{ '/coloring-book.css' | relative_url }}"><script defer src="/coloring-preview.js?v=1"></script>
+{% endif %}{% if page.category == 'Studio Notes' %}<link rel="stylesheet" href="{{ '/coloring-book.css' | relative_url }}"><script defer src="/coloring-preview.js?v=1"></script>
 {% endif %}<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/blog.css"><link rel="alternate" type="application/rss+xml" title="The Curious Life" href="/feed.xml"><script defer src="/site.js?v=20261125-journal"></script><style>
 .field-note-photo-hero{position:relative;isolation:isolate;overflow:hidden;background:#102a34;padding-block:clamp(2rem,7vw,6rem)}
 .field-note-photo-hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 54%}
