@@ -83,7 +83,7 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
   }
 
   function configureExports(kind, lines) {
-    const { years, scores, program, code } = selection;
+    const { years, scores, program, code, region } = selection;
     const rows = lines.flatMap(({ id }) => years.map(year => {
       const name = taxa[id];
       const score = scores.get(id).get(year);
@@ -112,10 +112,20 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     get(kind + '-source').href = 'https://data.florida-seacar.org/programs/details/' + program;
     const status = get(kind + '-export-status');
     status.hidden = true;
-    png.disabled = !chart;
+    const csv = get(kind + '-csv');
+    png.disabled = csv.disabled = !chart;
     const name = `seagrass-${program}-${code}-${kind}`.replace(/[^a-z0-9_-]/gi, '-');
     const title = get(kind + '-title').textContent;
     const description = get(kind + '-caption').textContent;
+    csv.onclick = () => {
+      const credits = citations(program);
+      const records = [
+        [...columns, 'Station code', 'Region', 'SEACAR program', 'Figure title', 'Figure description', 'Data citation', 'Web tool citation'],
+        ...rows.map(row => [...row, code, region, program, title, description, ...credits])
+      ];
+      const text = records.map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+      download(new Blob(['\uFEFF', text, '\r\n'], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+    };
     png.onclick = async () => {
       try {
         await saveChartImage(chart, name, title, description, citations(program), kind === 'taxa' ? lines : []);
