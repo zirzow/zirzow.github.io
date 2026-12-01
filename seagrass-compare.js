@@ -77,7 +77,7 @@ globalThis.createSeagrassComparison = ({ get, sites, taxa, commonNames, stationR
     const host = get('compare-' + kind + '-chart');
     const legend = get('compare-' + kind + '-legend');
     const lines = analyzed.map(([program, code, series], index) => ({
-      program, code, color: colors[index], dash: dashes[index],
+      program, code, number: index + 1, color: colors[index], dash: dashes[index],
       points: Object.entries(series).flatMap(([year, [, , metrics]]) => {
         const score = metrics.find(metric => metric[0] === id);
         return score ? [[Number(year), score[1], score[2]]] : [];
@@ -94,7 +94,7 @@ globalThis.createSeagrassComparison = ({ get, sites, taxa, commonNames, stationR
       const item = document.createElement('li');
       const key = svgNode('svg', { width: 27, height: 12, viewBox: '0 0 27 12', 'aria-hidden': 'true' });
       key.append(svgNode('line', { x1: 1, y1: 6, x2: 26, y2: 6, stroke: line.color, 'stroke-width': 3, 'stroke-dasharray': line.dash }));
-      item.append(key, ' ', line.code, line.points.length ? '' : ' (no scores)');
+      item.append(key, ' ', line.number + '. ' + line.code, line.points.length ? '' : ' (no scores)');
       return item;
     }));
     if (!years.length) {
@@ -154,7 +154,7 @@ globalThis.createSeagrassComparison = ({ get, sites, taxa, commonNames, stationR
   updateSelection();
   return {
     isActive: () => active,
-    isSelected: site => active && selected.has(site),
+    numberOf: site => active ? [...selected].indexOf(site) + 1 : 0,
     toggle,
     hide: () => {
       active = false;
