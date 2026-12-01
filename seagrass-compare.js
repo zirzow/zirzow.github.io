@@ -22,9 +22,26 @@ globalThis.createSeagrassComparison = ({ get, sites, taxa, commonNames, stationR
   [...sites].sort((a, b) => a[1].localeCompare(b[1], undefined, { numeric: true })).forEach(site => {
     picker.add(new Option(stationName(site), sites.indexOf(site)));
   });
-  taxa.forEach((name, id) => {
-    if (id !== totalId) taxonPicker.add(new Option(commonNames[name] ?? name, id));
-  });
+  function refreshTaxa() {
+    const previous = taxonPicker.value;
+    const counts = taxa.map(() => 0);
+    for (const [, , series] of analyzed) {
+      for (const [, , metrics] of Object.values(series)) {
+        for (const [id] of metrics) counts[id] += 1;
+      }
+    }
+    const options = taxa.flatMap((name, id) => {
+      if (id === totalId) return [];
+      const option = new Option((commonNames[name] ?? name) + ' (' + counts[id] + ')', id);
+      option.disabled = counts[id] === 0;
+      return [option];
+    });
+    taxonPicker.replaceChildren(...options);
+    const available = options.filter(option => !option.disabled);
+    const preferred = available.find(option => option.value === previous) ?? available[0];
+    taxonPicker.disabled = !preferred;
+    taxonPicker.value = preferred?.value ?? '';
+  }
 
   function updateSelection(message = '') {
     selectedList.replaceChildren();
@@ -76,6 +93,13 @@ globalThis.createSeagrassComparison = ({ get, sites, taxa, commonNames, stationR
     const caption = get('compare-' + kind + '-caption');
     const host = get('compare-' + kind + '-chart');
     const legend = get('compare-' + kind + '-legend');
+    if (id === null) {
+      title.textContent = 'Figure 2. Seagrass cover by taxon.';
+      caption.textContent = 'No taxon-specific scores are available for the selected stations.';
+      host.replaceChildren();
+      legend.replaceChildren();
+      return;
+    }
     const lines = analyzed.map(([program, code, series], index) => ({
       program, code, number: index + 1, color: colors[index], dash: dashes[index],
       points: Object.entries(series).flatMap(([year, [, , metrics]]) => {
@@ -145,7 +169,8 @@ globalThis.createSeagrassComparison = ({ get, sites, taxa, commonNames, stationR
     if (selected.size < 2) return;
     analyzed = [...selected];
     draw('total', totalId);
-    draw('species', Number(taxonPicker.value));
+    refreshTaxa();
+    draw('species', taxonPicker.disabled ? null : Number(taxonPicker.value));
     results.hidden = false;
     results.focus({ preventScroll: true });
     results.scrollIntoView({ block: 'start' });
