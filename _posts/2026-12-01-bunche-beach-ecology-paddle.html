@@ -49,12 +49,8 @@ image_alt: Kayaker paddling beside a mangrove-lined shore
     .paddle-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
     .paddle-gallery img { aspect-ratio:4/3; object-fit:cover; }
     .paddle-gallery figure:nth-child(3) img { object-position:center 65%; }
-    .paddle-plan { background:var(--az-soft); }
-    .paddle-plan .az-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .paddle-plan .az-card { display:flex; flex-direction:column; align-items:flex-start; }
-    .paddle-plan .az-button { margin-top:auto; }
     @media (max-width:680px) {
-      .paddle-story,.paddle-plan .az-grid { grid-template-columns:1fr; }
+      .paddle-story { grid-template-columns:1fr; }
       .paddle-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .paddle-hero::after { background:linear-gradient(90deg,#06202bf0,#06202b99); }
     }
@@ -75,7 +71,7 @@ image_alt: Kayaker paddling beside a mangrove-lined shore
       <p class="az-kicker">San Carlos Bay · Fort Myers, Florida</p>
       <h1 id="paddle-title">Bunche Beach Ecology Paddle</h1>
       <p class="az-lead">From mangrove channels to open tidal flats, a kayak gives you a water-level view of where the estuary changes.</p>
-      <a class="az-button" href="#future-paddles">Future guided paddles</a>
+      <a class="az-button" href="#paddle-ecology">Explore the field notes</a>
     </div>
   </section>
   <section class="az-wrap paddle-story" aria-labelledby="paddle-ecology">
@@ -113,24 +109,9 @@ image_alt: Kayaker paddling beside a mangrove-lined shore
       <figure><a href="/assets/bunche-beach/paddle-7426.webp"><img src="/assets/bunche-beach/paddle-7426.webp" alt="Kayakers holding debris gathered from the water" loading="lazy" decoding="async"></a><figcaption>A moment from a separate Southwest Florida cleanup paddle.</figcaption></figure>
     </div>
   </section>
-  <section class="paddle-plan" id="future-paddles" aria-labelledby="paddle-plan-title">
-    <div class="az-wrap">
-      <h2 id="paddle-plan-title">Future guided ecology paddles</h2>
-      <div class="az-grid">
-        <article class="az-card">
-          <h3>Paddle with ZirzowLab</h3>
-          <p>I’m exploring a small-group paddle focused on mangroves, tidal flats, and the wildlife that uses them. Confirmed dates, outfitter details, and reservations will appear here when available.</p>
-          <a class="az-button" href="/subscribe.html">Subscribe for Field Journal updates</a>
-        </article>
-        <article class="az-card">
-          <h3>Kayak Excursions at Bunche Beach</h3>
-          <p>Planning your own visit? Kayak Excursions offers rentals and guided trips at Bunche Beach. This listing is for their existing outings. A ZirzowLab collaboration is still an idea.</p>
-          <a class="az-button secondary" href="https://www.visitfortmyers.com/listing/kayak-excursions/41914">Explore Kayak Excursions</a>
-        </article>
-      </div>
-      <p><a href="https://www.leefl.gov/Facilities/Facility/Details/San-Carlos-Bay-Bunche-Beach-Preserve-42">Preserve and launch information from Lee County</a></p>
-    </div>
-  </section>
+  <div class="az-wrap">
+    <a href="https://www.leefl.gov/Facilities/Facility/Details/San-Carlos-Bay-Bunche-Beach-Preserve-42">Preserve and launch information from Lee County</a>
+  </div>
 </main>
 <div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/blog.html">Field Journal</a></div></footer></div>
 </body>
