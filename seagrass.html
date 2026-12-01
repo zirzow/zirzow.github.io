@@ -17,49 +17,27 @@
 <script defer src="/seagrass-compare.js?v=3"></script>
 <script defer src="/seagrass-map.js?v=11"></script>
 <style>
-.seagrass-hero {
-  color:#f0fffa;
-  background-color:#102d39;
-  background-image:linear-gradient(90deg,rgba(6,28,39,.97) 0%,rgba(6,28,39,.9) 33%,rgba(6,28,39,.75) 60%,rgba(6,28,39,.12) 100%),url('/assets/seagrass/paddle-grass.webp');
-  background-position:center,center 55%;
-  background-size:cover;
-}
-.seagrass-hero { position:relative; isolation:isolate; overflow:hidden; }
+.seagrass-hero { position:relative; isolation:isolate; overflow:hidden; color:#f0fffa; background:#102d39; }
 .seagrass-hero::before,.seagrass-hero::after {
-  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.3) 52%,#000 76%);
-  mask-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.3) 52%,#000 76%);
-  mix-blend-mode:screen;
+  content:""; position:absolute; inset:0; pointer-events:none;
 }
 .seagrass-hero::before {
-  background:
-    linear-gradient(116deg,transparent 44%,rgba(123,255,225,.38) 51%,transparent 60%),
-    linear-gradient(103deg,transparent 62%,rgba(150,238,255,.34) 68%,transparent 78%),
-    radial-gradient(ellipse at 87% -12%,rgba(180,255,229,.62),transparent 60%);
-  opacity:.72;
-  transform-origin:86% 0%;
+  z-index:-2;
+  background:url('/assets/seagrass/paddle-grass.webp') center 55% / cover no-repeat;
+  transform:scale(1.06);
 }
 .seagrass-hero::after {
-  background:
-    repeating-radial-gradient(ellipse 84% 33% at 85% -19%,transparent 0 24px,rgba(159,255,238,.08) 30px,rgba(184,255,245,.40) 34px,transparent 39px 56px),
-    repeating-radial-gradient(ellipse 77% 29% at 45% -12%,transparent 0 31px,rgba(119,220,255,.28) 39px,transparent 44px 68px);
-  background-size:125% 132%,134% 147%;
-  background-position:0% 0%,100% 0%;
-  opacity:.76;
+  z-index:-1;
+  background:linear-gradient(90deg,#061c27f7 0%,#061c27e6 34%,#061c27bd 60%,#061c2729 100%);
 }
-@keyframes seagrass-light-drift {
-  from { transform:scale(1.04) skewX(-5deg); opacity:.55; }
-  to { transform:scale(1.15) skewX(7deg); opacity:.92; }
-}
-@keyframes seagrass-ripple-drift {
-  0%,100% { background-position:0% 0%,100% 0%; opacity:.62; }
-  38% { opacity:.9; }
-  50% { background-position:78% 32%,18% 55%; }
-  72% { opacity:.74; }
+@keyframes seagrass-meadow-drift {
+  from { transform:translate3d(-1.2%,.8%,0) scale(1.06); }
+  to { transform:translate3d(1.2%,-.8%,0) scale(1.13); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  html:not([data-az-motion-paused]) .seagrass-hero::before { animation:seagrass-light-drift 8s ease-in-out infinite alternate; }
-  html:not([data-az-motion-paused]) .seagrass-hero::after { animation:seagrass-ripple-drift 6s ease-in-out infinite; }
+  html:not([data-az-motion-paused]) .seagrass-hero::before {
+    animation:seagrass-meadow-drift 18s ease-in-out infinite alternate;
+  }
 }
 .seagrass-hero .az-wrap { position:relative; z-index:1; padding-block:clamp(3rem,8vw,7rem); }
 .seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#dbfff1; }
@@ -79,10 +57,8 @@
   html:not([data-az-motion-paused]) .seagrass-hero .az-button { animation-delay:.31s; }
 }
 @media (max-width:640px) {
-  .seagrass-hero {
-    background-image:linear-gradient(90deg,rgba(6,28,39,.92),rgba(6,28,39,.76)),url('/assets/seagrass/paddle-grass.webp');
-    background-position:center,64% center;
-  }
+  .seagrass-hero::before { background-position:64% center; }
+  .seagrass-hero::after { background:linear-gradient(90deg,#061c27eb,#061c27bf); }
 }
 .seagrass-filters { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:.85rem; }
 .seagrass-filters { align-items:start; }
