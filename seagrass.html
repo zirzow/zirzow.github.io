@@ -13,7 +13,7 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-trends.js?v=4"></script>
+<script defer src="/seagrass-trends.js?v=5"></script>
 <script defer src="/seagrass-map.js?v=8"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
@@ -71,6 +71,7 @@
 .seagrass-table-wrap table { width:100%; border-collapse:collapse; text-align:left; }
 .seagrass-table-wrap th, .seagrass-table-wrap td { padding:.45rem; border-bottom:1px solid var(--az-edge); }
 .seagrass-table-wrap caption { text-align:left; padding-block:.5rem; }
+.seagrass-sample-card { padding:clamp(.85rem,2vw,1.5rem); }
 </style>
 </head>
 <body class="az-site">
@@ -135,6 +136,7 @@
   </div>
   <section id="seagrass-trends" class="seagrass-trends" aria-labelledby="seagrass-trends-title" hidden>
     <h3 id="seagrass-trends-title"></h3>
+    <p><label><input type="checkbox" id="seagrass-show-sd" autocomplete="off" disabled> Show sample standard deviation (±1 SD)</label></p>
     <figure class="az-card">
       <div id="seagrass-total-chart"></div>
       <figcaption><strong id="seagrass-total-title"></strong> <span id="seagrass-total-caption"></span></figcaption>
@@ -161,10 +163,17 @@
       <p id="seagrass-taxa-export-status" role="status" hidden></p>
         <div class="seagrass-table-wrap"><table id="seagrass-taxa-table"></table></div>
     </figure>
+    <section class="az-card seagrass-sample-card" aria-labelledby="seagrass-samples-title">
+      <h4 id="seagrass-samples-title">Quadrat observations used in the annual means</h4>
+      <p>All included observations for this station, including taxa hidden in the graph. Dates are shown as reported by SEACAR.</p>
+      <p id="seagrass-samples-status" role="status"></p>
+      <div class="seagrass-table-wrap"><table id="seagrass-samples-table" hidden></table></div>
+    </section>
   </section>
   <section aria-labelledby="seagrass-methods">
     <h3 id="seagrass-methods">Map methods and sources</h3>
     <p>Field observations come from Florida SEACAR Programs 570 and 571. For each station, year, and taxon, the map averages the included quadrat-level Braun–Blanquet scores across sampling dates and shows the number of score records. The score is on an ordinal 0–5 scale. The station marker uses the most commonly reported coordinates for that station and year. The total uses rows labeled “Total seagrass.” Presence/absence records, algae, and separate “No grass in quadrat” rows are excluded. Missing scores remain missing. The mapped-bed layers show a separate record of the surveyed bed footprint, and coverage varies by agency and year.</p>
+    <p>The station table lists the individual scores and reported sampling dates used in the annual means. Optional error bars show the mean ± one sample standard deviation of the included quadrat scores for that station, year, and taxon (at least two records). These bars describe variation among the recorded scores.</p>
     <p>The layers use the single-year records from the FWC seagrass layer and the continuous and patchy seagrass classes from the separate 2018 SWFWMD layer in the CHNEP Water Atlas archive. The displayed layers are clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for quick viewing. The original archive is available below for GIS analysis.</p>
     <p>Common names follow the <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses">Florida DEP seagrass guide</a>.</p>
   </section>

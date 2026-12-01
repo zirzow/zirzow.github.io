@@ -1,6 +1,8 @@
 globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) => {
   const panel = get('trends');
   const toggles = get('trend-taxa');
+  const showSd = get('show-sd');
+  showSd.checked = false;
   const palette = ['#168B80', '#C05C0E', '#5D72CF', '#B54589', '#668713', '#B23C49', '#267BAC'];
   const patterns = ['', '8 4', '3 3', '10 3 2 3', '1 4', '12 5', '5 2'];
   const totalId = taxa.indexOf('Total seagrass');
@@ -18,8 +20,12 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     const first = years[0];
     const last = years.at(-1);
     const x = year => first === last ? 340 : 52 + (year - first) / (last - first) * 598;
-    const y = score => 207 - 36 * score;
-    for (let score = 0; score <= 5; score += 1) {
+    const ranges = showSd.checked ? lines.flatMap(({ id }) => [...selection.scores.get(id).values()]
+      .filter(score => score.sd !== undefined).map(({ mean, sd }) => [mean - sd, mean + sd])) : [];
+    const low = Math.floor(Math.min(0, ...ranges.map(([min]) => min)));
+    const high = Math.ceil(Math.max(5, ...ranges.map(([, max]) => max)));
+    const y = score => 207 - (score - low) * 180 / (high - low);
+    for (let score = low; score <= high; score += 1) {
       svg.append(
         svgElement('line', { x1: 52, x2: 650, y1: y(score), y2: y(score), class: 'seagrass-gridline' }),
         svgElement('text', { x: 41, y: y(score) + 4, 'text-anchor': 'end' }, score)
@@ -51,6 +57,15 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
             stroke: color, 'stroke-width': 2.5, 'stroke-dasharray': dash
           }));
         }
+        if (showSd.checked && score.sd !== undefined) {
+          const top = y(score.mean + score.sd);
+          const bottom = y(score.mean - score.sd);
+          const [cx] = point;
+          svg.append(svgElement('path', {
+            d: `M ${cx} ${top} V ${bottom} M ${cx - 4} ${top} h 8 M ${cx - 4} ${bottom} h 8`,
+            fill: 'none', stroke: color, 'stroke-width': 1.4
+          }));
+        }
         const dot = svgElement('circle', { cx: point[0], cy: point[1], r: 4, fill: color });
         dot.append(svgElement('title', {}, `${taxa[id]} · ${year} · ${score.mean.toFixed(2)} / 5 · ${score.count} records`));
         svg.append(dot);
@@ -63,7 +78,7 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     target.replaceChildren(hasPoints ? svg : empty);
   }
 
-  const columns = ['Year', 'Common name', 'Scientific name', 'Mean cover score (0–5)', 'Quadrat score records'];
+  const columns = ['Year', 'Common name', 'Scientific name', 'Mean cover score (0–5)', 'Quadrat score records', 'Sample SD'];
   const toolUrl = 'https://zirzowlab.org/seagrass.html';
   const citations = program => {
     const accessed = new Date().toISOString().slice(0, 10);
@@ -87,7 +102,7 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     const rows = lines.flatMap(({ id }) => years.map(year => {
       const name = taxa[id];
       const score = scores.get(id).get(year);
-      return [year, commonNames[name] ?? name, id === totalId ? '' : name, score?.mean ?? '', score?.count ?? ''];
+      return [year, commonNames[name] ?? name, id === totalId ? '' : name, score?.mean ?? '', score?.count ?? '', score?.sd?.toFixed(4) ?? ''];
     }));
     const table = get(kind + '-table');
     table.replaceChildren();
@@ -215,11 +230,69 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     }
   }
 
+  async function loadSamples(station) {
+    const status = get('samples-status');
+    const table = get('samples-table');
+    table.hidden = true;
+    status.textContent = 'Loading quadrat observations…';
+    showSd.disabled = true;
+    try {
+      const path = `${station.program}-${encodeURIComponent(station.code)}.json`;
+      const response = await fetch('/data/seagrass/' + path + '?v=1');
+      if (!response.ok) throw new Error('Samples unavailable');
+      const source = await response.json();
+      if (station !== selection) return;
+      const rows = [];
+      for (const [year, groups] of Object.entries(source)) {
+        for (const [id, samples] of Object.entries(groups)) {
+          const score = station.scores.get(Number(id)).get(Number(year));
+          if (samples.length < 1 || samples.length !== score?.count) throw new Error('Sample counts differ');
+          const mean = samples.reduce((sum, [, , value]) => sum + value, 0) / samples.length;
+          if (samples.length > 1) {
+            score.sd = Math.sqrt(samples.reduce((sum, [, , value]) => sum + (value - mean) ** 2, 0) / (samples.length - 1));
+          }
+          for (const [date, quadrat, value] of samples) rows.push({ date, quadrat, value, id: Number(id) });
+        }
+      }
+      rows.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id || a.quadrat.localeCompare(b.quadrat, undefined, { numeric: true }));
+      table.replaceChildren();
+      table.createCaption().textContent = `${rows.length.toLocaleString()} records · Florida SEACAR Program ${station.program}`;
+      const head = table.createTHead().insertRow();
+      for (const name of ['Sample date', 'Common name', 'Scientific name', 'Quadrat ID', 'Cover score (0–5)']) {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = name;
+        head.append(th);
+      }
+      const body = table.createTBody();
+      for (const { date, quadrat, value, id } of rows) {
+        const row = body.insertRow();
+        const name = taxa[id];
+        row.insertCell().textContent = date;
+        row.insertCell().textContent = commonNames[name] ?? name;
+        if (id !== totalId) row.insertCell().append(...scientificName(name));
+        else row.insertCell();
+        row.insertCell().textContent = quadrat || '—';
+        row.insertCell().textContent = value;
+      }
+      table.hidden = false;
+      status.textContent = '';
+      showSd.disabled = ![...station.scores.values()].some(scores => [...scores.values()].some(score => score.sd !== undefined));
+      render();
+    } catch {
+      if (station !== selection) return;
+      status.textContent = 'The station’s quadrat observations could not be loaded. Select the station again to retry.';
+      return;
+    }
+    station.loaded = true;
+  }
+
   function render() {
     const { code, region, program, years, scores } = selection;
     const place = `${code}, ${region}`;
     const span = years[0] === years.at(-1) ? String(years[0]) : `${years[0]}–${years.at(-1)}`;
-    const method = `Each point is the mean of included quadrat-level Braun–Blanquet cover scores (0–5) for that year. Gaps indicate years without a recorded score. Source: Florida SEACAR Program ${program}.`;
+    const sdNote = showSd.checked && !showSd.disabled ? ' Error bars show ±1 sample SD where at least two records are available.' : '';
+    const method = `Each point is the mean of included quadrat-level Braun–Blanquet cover scores (0–5) for that year. Gaps indicate years without a recorded score. Source: Florida SEACAR Program ${program}.${sdNote}`;
     get('total-title').textContent = `Figure 1. Total seagrass cover at station ${place}, ${span}.`;
     get('total-caption').textContent = `Annual means use the reported total-seagrass scores. ${method}`;
     const totalLine = [{ id: totalId, color: palette[0], dash: '' }];
@@ -246,39 +319,44 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
   }
 
   toggles.addEventListener('change', render);
+  showSd.addEventListener('change', render);
   return ([program, code, series], region, selectedTaxon) => {
+    if (selection?.program === program && selection.code === code) {
+      panel.hidden = false;
+      if (!selection.loaded) loadSamples(selection);
+      return;
+    }
     const scores = new Map(taxa.map((_, id) => [id, new Map()]));
     const surveyYears = Object.keys(series).map(Number).sort((a, b) => a - b);
     const years = Array.from({ length: surveyYears.at(-1) - surveyYears[0] + 1 }, (_, i) => surveyYears[0] + i);
     for (const year of surveyYears) {
       for (const [id, mean, count] of series[year][2]) scores.get(id).set(year, { mean, count });
     }
-    const sameStation = selection?.program === program && selection.code === code;
     selection = { program, code, region, years, scores };
     get('trends-title').textContent = `Station ${code} · ${region}`;
-    if (!sameStation) {
-      const options = taxa.flatMap((name, id) => {
-        if (id === totalId) return [];
-        const label = document.createElement('label');
-        const input = document.createElement('input');
-        input.type = 'checkbox';
-        input.value = id;
-        input.disabled = scores.get(id).size === 0;
-        input.checked = !input.disabled && (selectedTaxon === totalId || id === selectedTaxon);
-        const key = svgElement('svg', { viewBox: '0 0 25 10', width: 25, height: 10, 'aria-hidden': 'true' });
-        key.append(svgElement('line', { x1: 1, y1: 5, x2: 24, y2: 5,
-          stroke: palette[id - 1], 'stroke-width': 2.5, 'stroke-dasharray': patterns[id - 1] }));
-        label.append(input, key, commonNames[name] ?? name);
-        if (input.disabled) label.append(' (no scores)');
-        return [label];
-      });
-      if (!options.some(label => label.firstChild.checked)) {
-        const available = options.find(label => !label.firstChild.disabled);
-        if (available) available.firstChild.checked = true;
-      }
-      toggles.replaceChildren(...options);
+    const options = taxa.flatMap((name, id) => {
+      if (id === totalId) return [];
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = id;
+      input.disabled = scores.get(id).size === 0;
+      input.checked = !input.disabled && (selectedTaxon === totalId || id === selectedTaxon);
+      const key = svgElement('svg', { viewBox: '0 0 25 10', width: 25, height: 10, 'aria-hidden': 'true' });
+      key.append(svgElement('line', { x1: 1, y1: 5, x2: 24, y2: 5,
+        stroke: palette[id - 1], 'stroke-width': 2.5, 'stroke-dasharray': patterns[id - 1] }));
+      label.append(input, key, commonNames[name] ?? name);
+      if (input.disabled) label.append(' (no scores)');
+      return [label];
+    });
+    if (!options.some(label => label.firstChild.checked)) {
+      const available = options.find(label => !label.firstChild.disabled);
+      if (available) available.firstChild.checked = true;
     }
+    toggles.replaceChildren(...options);
     panel.hidden = false;
+    showSd.checked = false;
     render();
+    loadSamples(selection);
   };
 };
