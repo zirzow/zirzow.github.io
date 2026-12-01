@@ -106,6 +106,46 @@
     note.textContent = year + ' · ' + surveyed + ' surveyed stations · ' + scored + ' with a score for this selection';
   }
 
+  const photos = globalThis.seagrassPhotos ?? {};
+  const preview = get('photo-preview');
+  const openPhoto = get('open-photo');
+  const dialog = get('photo-dialog');
+
+  function updatePhoto(taxon) {
+    const photo = photos[taxon];
+    get('photo').hidden = !photo;
+    if (!photo) {
+      preview.removeAttribute('src');
+      return;
+    }
+    preview.src = '/assets/seagrass/' + photo.slug + '-preview.webp';
+    openPhoto.setAttribute('aria-label', 'Enlarge photo of ' + commonNames[taxon]);
+  }
+
+  openPhoto.addEventListener('click', () => {
+    const taxon = monitoring.species[Number(species.value)];
+    const photo = photos[taxon];
+    const full = get('photo-full');
+    full.alt = commonNames[taxon] + ' (' + taxon + ')';
+    full.src = '/assets/seagrass/' + photo.slug + '.webp';
+    get('photo-title').replaceChildren(commonNames[taxon] + ' (', ...scientificName(taxon), ')');
+    const source = document.createElement('a');
+    source.href = photo.source;
+    source.textContent = photo.author;
+    const credit = get('photo-credit');
+    credit.replaceChildren('Photo by ', source, ' · ');
+    if (photo.licenseUrl) {
+      const license = document.createElement('a');
+      license.href = photo.licenseUrl;
+      license.textContent = photo.license;
+      credit.append(license);
+    } else {
+      credit.append(photo.license);
+    }
+    credit.append(' · Resized for the web');
+    dialog.showModal();
+  });
+
   function renderYear() {
     const field = view.value === 'observations';
     const index = Number(slider.value);
@@ -119,9 +159,11 @@
       scientific.classList.toggle('is-scientific', scientific.selectedOptions[0].classList.contains('is-scientific'));
       selectedTaxon.hidden = taxon !== 'Halophila sp.';
       selectedTaxon.replaceChildren(...(selectedTaxon.hidden ? [] : scientificName(taxon)));
+      updatePhoto(taxon);
       renderStations(year);
       return;
     }
+    updatePhoto(null);
     overlay.setUrl(layers[year]);
     Array.from(yearButtons.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     const source = year === '2018' ? 'SWFWMD' : 'Florida Fish and Wildlife Conservation Commission';
