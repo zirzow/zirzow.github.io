@@ -2,15 +2,29 @@
 layout: field-note
 title: "Lionfish"
 description: "Get a head-on view of a lionfish in Amanda Zirzow’s reef painting, from its fan-shaped fins to its venomous spines."
-date: 2026-11-17 12:00:00 -0500
+date: 2022-02-13 12:00:00 -0500
 category: Studio Notes
+hero_image: /images/art/studio-notes/lionfish-commission.webp
+image: /images/art/studio-notes/lionfish-commission.webp
+image_alt: "A lionfish facing forward with its striped fins spread above a rocky reef."
+hero_caption: Painting by Amanda C. Zirzow
 tags: ["lionfish","invasive species","Florida reefs","fin rays","marine art"]
 permalink: /studio-notes/lionfish-commission/
 ---
 Seen head-on, the lionfish looks almost symmetrical. Its fins flare across the canvas and its dorsal spines draw the eye upward through the blue strokes. The small differences between the two sides keep that near symmetry from looking rigid.
 
+<figure>
+  <img src="{{ '/images/art/studio-notes/lionfish-commission.webp' | relative_url }}" width="1600" height="1199" alt="A lionfish facing forward with its striped fins spread above a rocky reef." loading="lazy" decoding="async">
+  <figcaption>Full painting by Amanda C. Zirzow.</figcaption>
+</figure>
+
 ## Lionfish Fins, Stripes, and Florida Reef Ecology
 
 In Florida waters, invasive lionfish prey on native reef fishes and other small animals. The fanlike pectoral fins and the long venomous spines are worth distinguishing. Look for the broad membranes at the sides, then trace the individual spines projecting up from the back.
+
+<figure>
+  <img src="{{ '/images/art/studio-notes/wildlife/lionfish-commission.webp' | relative_url }}" width="960" height="721" alt="A red lionfish with striped fins photographed underwater" loading="lazy" decoding="async">
+  <figcaption>A red lionfish with striped fins photographed underwater. Photo by <a href="https://commons.wikimedia.org/wiki/File:Pterois_volitans_%28Lionfish_-_Caribbean_invasive%29.jpg">Nick Hobgood</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · resized for the web.</figcaption>
+</figure>
 
 The sea turtle painting uses a similarly dark underwater setting, but its main lines sweep outward with the turtles’ flippers instead of radiating from a single face. [Read *Christmas Spirit*]({{ '/studio-notes/christmas-spirit/' | relative_url }}).
