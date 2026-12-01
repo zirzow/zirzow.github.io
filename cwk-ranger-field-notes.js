@@ -167,7 +167,58 @@ function openRangerMap() {
       points.length + ' recorded readings in this date range.'), svg, values);
   }
 
-  function render() {
+  const colorBy = document.getElementById('ranger-color-by');
+  const legend = document.getElementById('ranger-color-legend');
+  const parameters = [...stripReadings, ...keyReadings, [0, 'Air temperature', '°C']];
+  for (const [index, label, unit] of parameters) {
+    const option = node('option', withUnit(label, unit));
+    option.value = String(index);
+    colorBy.append(option);
+  }
+
+  function markerColors(sites) {
+    legend.replaceChildren();
+    if (colorBy.value === '') return null;
+    const [index, label, unit] = parameters.find(([i]) => String(i) === colorBy.value);
+    const latest = new Map();
+    for (const [key, observations] of sites) {
+      const row = observations.find(({values}) => reported(values[index]) && Number.isFinite(Number(values[index])));
+      if (row) latest.set(key, row);
+    }
+
+    const values = [...latest.values()].map(row => Number(row.values[index]));
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const lowCut = min + (max - min) / 3;
+    const highCut = min + 2 * (max - min) / 3;
+    const fmt = new Intl.NumberFormat('en-US', {maximumSignificantDigits: 6});
+    const display = value => withUnit(fmt.format(value), unit);
+    const low = ['#217396', 'Below ' + display(lowCut)];
+    const mid = ['#a57508', display(lowCut) + ' to below ' + display(highCut)];
+    const high = ['#ad3c30', 'At or above ' + display(highCut)];
+    const same = ['#217396', 'All reported values: ' + display(min)];
+    const missing = ['#687785', 'No numeric reading'];
+    const bands = !values.length ? [] : min === max ? [same] : [low, mid, high];
+    const items = node('ul', '');
+    for (const [color, caption] of [...bands, missing]) {
+      const item = node('li', caption);
+      const swatch = node('span', '');
+      swatch.className = 'ranger-swatch';
+      swatch.style.backgroundColor = color;
+      item.prepend(swatch);
+      items.append(item);
+    }
+    legend.append(node('strong', label + ' · latest numeric reading per location in the selected dates'), items);
+    return key => {
+      const row = latest.get(key);
+      if (!row) return {color: missing[0], summary: label + ' · no numeric reading'};
+      const value = Number(row.values[index]);
+      const band = min === max ? same : value >= highCut ? high : value >= lowCut ? mid : low;
+      return {color: band[0], summary: label + ' · ' + withUnit(row.values[index], unit) + ' · ' + displayDate.format(new Date(row.date + 'Z'))};
+    };
+  }
+
+  function render(keepViewport = false) {
     if (!data) return;
     const today = localDay.format(new Date());
     const earliest = new Date(today + 'T00:00:00Z');
@@ -182,6 +233,7 @@ function openRangerMap() {
       sites.get(key).push(row);
     }
 
+    const colorFor = markerColors(sites);
     list.replaceChildren();
     markers?.clearLayers();
     status.textContent = results.length + ' observations at ' + sites.size + ' mapped locations · Sheet snapshot ' + data.updated + (map ? '' : ' · Map unavailable. Site observations are listed below.');
@@ -243,12 +295,19 @@ function openRangerMap() {
           map.closePopup();
           showTrend(siteKey, observations, id, true);
         });
+        const reading = colorFor?.(siteKey);
+        if (reading) popup.append(node('p', reading.summary));
         popup.append(link);
-        L.marker([lat, lon], { title: site, alt: site }).bindPopup(popup).addTo(markers);
+        const icon = reading ? L.divIcon({
+          className: 'ranger-colored-marker',
+          html: '<span style="background-color:' + reading.color + '"></span>',
+          iconSize: [19, 19],
+        }) : undefined;
+        L.marker([lat, lon], { title: site, alt: site, ...(icon ? {icon} : {}) }).bindPopup(popup).addTo(markers);
       }
     }
     if (!bounds.length) list.append(node('p', 'No observations in this date range. Choose a longer range to see earlier samples.'));
-    if (map && bounds.length) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+    if (map && bounds.length && !keepViewport) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
   }
 
   async function load() {
@@ -266,7 +325,8 @@ function openRangerMap() {
     }
   }
 
-  filter.addEventListener('change', render);
+  filter.addEventListener('change', () => render());
+  colorBy.addEventListener('change', () => render(true));
   refresh.addEventListener('click', load);
   load();
 }

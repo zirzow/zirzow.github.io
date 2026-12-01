@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
 <script defer src="/site.js"></script>
-<script defer src="/cwk-ranger-field-notes.js?v=site-trends"></script>
+<script defer src="/cwk-ranger-field-notes.js?v=marker-colors"></script>
 <style>
 .ranger-hero{padding-block:clamp(1.4rem,4vw,3rem)}
 .ranger-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem}
@@ -42,6 +42,10 @@
 .ranger-point{fill:var(--az-accent,#16869e)}
 .ranger-trend dl > div{display:flex;gap:.5rem}
 .ranger-trend details{margin-bottom:1rem}
+#ranger-color-legend ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;padding:0;list-style:none}
+#ranger-color-legend li{display:flex;align-items:center;gap:.35rem}
+.ranger-swatch{width:.8rem;height:.8rem;border-radius:50%;display:inline-block}
+.ranger-colored-marker span{box-sizing:border-box;display:block;width:100%;height:100%;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #243f52}
 </style>
 </head>
 <body class="az-site">
@@ -74,6 +78,12 @@
 <select id="ranger-days"><option value="15">Past 15 days</option><option value="30">Past 30 days</option><option value="45">Past 45 days</option><option value="60">Past 60 days</option><option value="90" selected>Past 90 days</option><option value="all">All dates</option></select>
 <button class="az-button secondary" id="ranger-refresh" type="button">Reload map data</button>
 </div>
+<div class="ranger-toolbar">
+  <label for="ranger-color-by">Color markers by</label>
+  <select id="ranger-color-by"><option value="">Standard markers</option></select>
+</div>
+<div id="ranger-color-legend" aria-live="polite"></div>
+<p>Red highlights the upper third of the displayed measurement range for follow-up. The form records nitrate, nitrite, and ammonia nitrogen. Phosphorus and total nitrogen are unavailable. See <a href="https://floridadep.gov/dear/water-quality-standards/content/numeric-nutrient-criteria-development">Florida DEP’s waterbody-specific nutrient criteria</a> for regulatory interpretation.</p>
 <p id="ranger-status" role="status">Loading field observations…</p>
 <div id="ranger-map" class="ranger-map" role="region" aria-label="Map of Ranger Kit sampling locations"></div>
 <section id="ranger-trend" class="az-card ranger-trend" aria-labelledby="ranger-trend-heading" hidden></section>
