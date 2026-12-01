@@ -18,7 +18,28 @@
 .art-spectrum-overview figure,.art-spectrum-charts figure { display:flex; flex-direction:column; }
 .art-spectrum-overview figcaption,.art-spectrum-charts figcaption { margin-top:.65rem; padding-top:.65rem; border-top:1px solid var(--az-edge); line-height:1.5; overflow-wrap:anywhere; }
 .art-spectrum-charts .az-note { margin:.4rem 0 0; }
-</style><script defer src="/art-spectrum.js?v=3"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="cause-hero-banner art-hero-banner" aria-labelledby="art-hero-title">
+.coloring-feature { display:grid; grid-template-columns:minmax(105px,220px) minmax(0,1fr); align-items:center; gap:clamp(1.25rem,5vw,4rem); background:radial-gradient(ellipse at 0 100%,var(--az-soft),transparent 65%),var(--az-card); padding:clamp(1.25rem,4vw,3rem); }
+.coloring-cover img { display:block; width:100%; height:auto; border-radius:3px 9px 9px 3px; box-shadow:5px 7px 0 -2px #d8deeb, 12px 19px 28px #05122f4d; }
+.coloring-book-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+#coloring-preview-open[hidden] { display:none; }
+#coloring-preview { width:min(960px,calc(100% - 1rem)); max-height:calc(100dvh - 1rem); border:1px solid var(--az-edge); border-radius:18px; background:var(--az-card); color:var(--az-ink); padding:clamp(.55rem,2vw,1.2rem); }
+#coloring-preview::backdrop { background:#06111ddd; }
+.coloring-preview-bar { display:flex; align-items:center; justify-content:space-between; gap:.45rem; }
+.coloring-preview-bar h3,.coloring-preview-bar .az-button { margin:0; }
+.coloring-preview-bar .az-button { cursor:pointer; }
+.coloring-preview-bar button:disabled { opacity:.45; cursor:default; }
+.coloring-preview-stage { display:grid; place-items:center; min-height:12rem; margin:.65rem 0; padding:.45rem; border-radius:12px; background:radial-gradient(ellipse at center,#253e58,#0a1624); overflow:hidden; }
+.coloring-spread { display:flex; justify-content:center; min-width:0; }
+.coloring-spread canvas { display:block; width:auto; height:auto; max-width:100%; max-height:min(61dvh,660px); background:#fff; box-shadow:0 6px 22px #0007; }
+.coloring-spread-pair canvas { max-width:50%; }
+.coloring-spread-pair canvas + canvas { border-left:1px solid #b7bac3; }
+.coloring-page-controls p { margin:.35rem 0; text-align:center; font-size:.9rem; }
+@media (max-width:560px) {
+  .coloring-feature { grid-template-columns:1fr; gap:1.25rem; }
+  .coloring-cover { width:min(48%,160px); }
+  .coloring-page-controls .az-button { padding:.4rem .55rem; font-size:.85rem; }
+}
+</style><script defer src="/art-spectrum.js?v=3"></script><script defer src="/coloring-preview.js?v=1"></script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOWLAB<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html" aria-current="page">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content"><section class="cause-hero-banner art-hero-banner" aria-labelledby="art-hero-title">
   <img class="cause-hero-image" src="/images/art/dream-chasers.webp" width="1250" height="625" alt="" fetchpriority="high">
   <div class="cause-hero-overlay">
     <div class="az-wrap cause-hero-copy">
@@ -34,12 +55,31 @@
   </div>
 </section>
 <section class="az-wrap" id="coloring-book" aria-labelledby="coloring-book-title">
-  <div class="az-card">
-    <h2 id="coloring-book-title">Free Zirzow Coloring Book</h2>
-    <p>Print ten black-and-white coloring pages based on my original paintings. The PDF is formatted for US Letter paper.</p>
-    <a class="az-button" id="coloring-download" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" download>Download the free coloring book</a>
-    <p><a class="az-button secondary" href="https://ko-fi.com/zirzow">Support my work on Ko-fi</a></p>
+  <div class="az-card coloring-feature">
+    <div class="coloring-cover"><img src="/downloads/zirzow-coloring-cover.webp" width="387" height="500" alt="Coloring Book cover showing two flamingos under a starry sky" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="coloring-book-title">Free Zirzow Coloring Book</h2>
+      <p>Flip through ten coloring pages inspired by my original paintings, then print your favorites on US Letter paper.</p>
+      <div class="coloring-book-actions">
+        <button type="button" class="az-button" id="coloring-preview-open" aria-haspopup="dialog" hidden>Flip through the book</button>
+        <a class="az-button secondary" id="coloring-download" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" download>Download the free coloring book</a>
+      </div>
+      <p><a href="https://ko-fi.com/zirzow">Support my work on Ko-fi</a></p>
+    </div>
   </div>
+  <dialog id="coloring-preview" aria-labelledby="coloring-preview-title">
+    <header class="coloring-preview-bar">
+      <h3 id="coloring-preview-title">Zirzow Coloring Book</h3>
+      <form method="dialog"><button type="submit" class="az-button secondary" autofocus>Close</button></form>
+    </header>
+    <div class="coloring-preview-stage" id="coloring-preview-pages"></div>
+    <div class="coloring-preview-bar coloring-page-controls">
+      <button type="button" class="az-button secondary" id="coloring-preview-prev" disabled>← Previous</button>
+      <p id="coloring-preview-status" role="status"></p>
+      <button type="button" class="az-button secondary" id="coloring-preview-next" disabled>Next →</button>
+    </div>
+    <a id="coloring-preview-direct" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" hidden>Open the PDF</a>
+  </dialog>
   <dialog id="coloring-download-dialog" class="az-card" aria-labelledby="coloring-download-title">
     <h3 id="coloring-download-title">Your coloring book</h3>
     <p id="coloring-download-status" role="status"></p>
