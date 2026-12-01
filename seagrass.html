@@ -13,7 +13,7 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-trends.js?v=5"></script>
+<script defer src="/seagrass-trends.js?v=6"></script>
 <script defer src="/seagrass-map.js?v=8"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
@@ -72,6 +72,8 @@
 .seagrass-table-wrap th, .seagrass-table-wrap td { padding:.45rem; border-bottom:1px solid var(--az-edge); }
 .seagrass-table-wrap caption { text-align:left; padding-block:.5rem; }
 .seagrass-sample-card { padding:clamp(.85rem,2vw,1.5rem); }
+.seagrass-point-options label { display:inline-block; margin-right:1rem; }
+.seagrass-trends svg .seagrass-point-label { font-size:11px; font-weight:700; paint-order:stroke; stroke:var(--az-soft); stroke-width:2px; }
 </style>
 </head>
 <body class="az-site">
@@ -136,7 +138,12 @@
   </div>
   <section id="seagrass-trends" class="seagrass-trends" aria-labelledby="seagrass-trends-title" hidden>
     <h3 id="seagrass-trends-title"></h3>
-    <p><label><input type="checkbox" id="seagrass-show-sd" autocomplete="off" disabled> Show sample standard deviation (±1 SD)</label></p>
+    <fieldset class="seagrass-point-options">
+      <legend>Graph display options</legend>
+      <label><input type="checkbox" id="seagrass-show-sd" autocomplete="off" disabled> Show sample standard deviation (±1 SD)</label>
+      <label><input type="checkbox" id="seagrass-show-count" autocomplete="off"> Show record counts (n)</label>
+      <label><input type="checkbox" id="seagrass-show-value" autocomplete="off"> Show mean values</label>
+    </fieldset>
     <figure class="az-card">
       <div id="seagrass-total-chart"></div>
       <figcaption><strong id="seagrass-total-title"></strong> <span id="seagrass-total-caption"></span></figcaption>
