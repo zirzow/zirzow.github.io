@@ -133,7 +133,11 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     const body = table.createTBody();
     for (const values of rows) {
       const row = body.insertRow();
-      values.forEach(value => { row.insertCell().textContent = value; });
+      values.forEach((value, index) => {
+        const cell = row.insertCell();
+        if (index === 2 && value) cell.append(...scientificName(value));
+        else cell.textContent = value;
+      });
     }
 
     const chart = get(kind + '-chart').querySelector('svg');
