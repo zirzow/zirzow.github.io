@@ -34,6 +34,10 @@ image_alt: Kayaker paddling beside a mangrove-lined shore
   <style>
     .paddle-hero { position:relative; isolation:isolate; color:#fff; background:#102a34; }
     .paddle-hero > .paddle-hero-video { position:absolute; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:44% 62%; }
+    @media (prefers-reduced-motion:no-preference) {
+      html:not([data-az-motion-paused]) .paddle-hero-video { transition:opacity 500ms ease; }
+      html:not([data-az-motion-paused]) .paddle-hero-video.paddle-video-fading { opacity:0; }
+    }
     .paddle-hero::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#06202bf5,#06202bb8 52%,#06202b22); }
     .paddle-hero .az-wrap { padding-block:clamp(3rem,8vw,8rem); }
     .paddle-hero h1 { max-width:13ch; }
@@ -65,7 +69,7 @@ image_alt: Kayaker paddling beside a mangrove-lined shore
 </div></header>
 <main id="main-content">
   <section class="paddle-hero" aria-labelledby="paddle-title">
-    <video class="paddle-hero-video" data-src="/assets/bunche-beach/on-the-water.mp4" poster="/assets/bunche-beach/video-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video class="paddle-hero-video" data-src="/assets/bunche-beach/on-the-water.mp4" poster="/assets/bunche-beach/video-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
     <div class="az-wrap">
       <a href="/blog.html#stories">← Field Journal</a>
       <p class="az-kicker">San Carlos Bay · Fort Myers, Florida</p>
@@ -119,15 +123,38 @@ image_alt: Kayaker paddling beside a mangrove-lined shore
   const video = document.querySelector('.paddle-hero-video');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  const update = () => {
-    if (reducedMotion.matches || root.hasAttribute('data-az-motion-paused')) {
+  const motionAllowed = () => !reducedMotion.matches && !root.hasAttribute('data-az-motion-paused');
+  let timer;
+
+  function replayAfterHold() {
+    if (!motionAllowed()) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!motionAllowed()) return;
+      video.classList.add('paddle-video-fading');
+      timer = setTimeout(() => {
+        if (!motionAllowed()) return;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+        video.classList.remove('paddle-video-fading');
+      }, 500);
+    }, 5000);
+  }
+
+  function update() {
+    clearTimeout(timer);
+    video.classList.remove('paddle-video-fading');
+    if (!motionAllowed()) {
       video.pause();
       return;
     }
     if (!video.hasAttribute('src')) video.src = video.dataset.src;
     video.muted = true;
-    video.play().catch(() => {});
-  };
+    if (video.ended) replayAfterHold();
+    else video.play().catch(() => {});
+  }
+
+  video.addEventListener('ended', replayAfterHold);
   new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['data-az-motion-paused'] });
   reducedMotion.addEventListener('change', update);
   window.addEventListener('DOMContentLoaded', update, { once: true });
