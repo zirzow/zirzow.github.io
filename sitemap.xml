@@ -1,0 +1,11 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://zirzowlab.org/</loc></url>
+  <url><loc>https://zirzowlab.org/blog.html</loc></url>
+  {% for post in site.posts %}
+  <url><loc>https://zirzowlab.org{{ post.url | relative_url | xml_escape }}</loc></url>
+  {% endfor %}
+</urlset>
