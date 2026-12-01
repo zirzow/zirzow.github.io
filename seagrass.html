@@ -27,34 +27,39 @@
 .seagrass-hero { position:relative; isolation:isolate; overflow:hidden; }
 .seagrass-hero::before,.seagrass-hero::after {
   content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 78%);
-  mask-image:linear-gradient(90deg,transparent 32%,#000 78%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.3) 52%,#000 76%);
+  mask-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.3) 52%,#000 76%);
+  mix-blend-mode:screen;
 }
 .seagrass-hero::before {
   background:
-    linear-gradient(117deg,transparent 47%,rgba(142,255,229,.27) 53%,transparent 63%),
-    linear-gradient(105deg,transparent 65%,rgba(160,245,255,.22) 68%,transparent 76%),
-    radial-gradient(ellipse at 88% -9%,rgba(187,255,231,.42),transparent 53%);
-  opacity:.65;
-  transform-origin:88% 0%;
+    linear-gradient(116deg,transparent 44%,rgba(123,255,225,.38) 51%,transparent 60%),
+    linear-gradient(103deg,transparent 62%,rgba(150,238,255,.34) 68%,transparent 78%),
+    radial-gradient(ellipse at 87% -12%,rgba(180,255,229,.62),transparent 60%);
+  opacity:.72;
+  transform-origin:86% 0%;
 }
 .seagrass-hero::after {
   background:
-    repeating-radial-gradient(ellipse at 90% -38%,transparent 0 38px,rgba(111,246,226,.10) 48px,transparent 61px 93px),
-    radial-gradient(ellipse at 95% 26%,rgba(78,203,227,.20),transparent 47%);
-  opacity:.53;
+    repeating-radial-gradient(ellipse 84% 33% at 85% -19%,transparent 0 24px,rgba(159,255,238,.08) 30px,rgba(184,255,245,.40) 34px,transparent 39px 56px),
+    repeating-radial-gradient(ellipse 77% 29% at 45% -12%,transparent 0 31px,rgba(119,220,255,.28) 39px,transparent 44px 68px);
+  background-size:125% 132%,134% 147%;
+  background-position:0% 0%,100% 0%;
+  opacity:.76;
 }
 @keyframes seagrass-light-drift {
-  from { transform:scale(1.03) skewX(-3deg); opacity:.45; }
-  to { transform:scale(1.12) skewX(5deg); opacity:.78; }
+  from { transform:scale(1.04) skewX(-5deg); opacity:.55; }
+  to { transform:scale(1.15) skewX(7deg); opacity:.92; }
 }
 @keyframes seagrass-ripple-drift {
-  from { transform:translateY(-2%) scale(1.06); opacity:.27; }
-  to { transform:translateY(3%) scale(1.14); opacity:.62; }
+  0%,100% { background-position:0% 0%,100% 0%; opacity:.62; }
+  38% { opacity:.9; }
+  50% { background-position:78% 32%,18% 55%; }
+  72% { opacity:.74; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  html:not([data-az-motion-paused]) .seagrass-hero::before { animation:seagrass-light-drift 11s ease-in-out infinite alternate; }
-  html:not([data-az-motion-paused]) .seagrass-hero::after { animation:seagrass-ripple-drift 8s ease-in-out infinite alternate; }
+  html:not([data-az-motion-paused]) .seagrass-hero::before { animation:seagrass-light-drift 8s ease-in-out infinite alternate; }
+  html:not([data-az-motion-paused]) .seagrass-hero::after { animation:seagrass-ripple-drift 6s ease-in-out infinite; }
 }
 .seagrass-hero .az-wrap { position:relative; z-index:1; padding-block:clamp(3rem,8vw,7rem); }
 .seagrass-hero .az-lead,.seagrass-hero .az-kicker { color:#dbfff1; }
