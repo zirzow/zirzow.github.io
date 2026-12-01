@@ -33,6 +33,11 @@
   const bedYears = Object.keys(layers).sort();
   const overlay = L.imageOverlay(layers[bedYears.at(-1)], bounds, { opacity: .83 });
   const stations = L.layerGroup();
+  const showLabels = get('show-labels');
+  showLabels.checked = false;
+  showLabels.addEventListener('change', () => {
+    stations.eachLayer(marker => marker.fire(showLabels.checked ? 'showcode' : 'hidecode'));
+  });
   const sites = monitoring?.sites ?? [];
   const fieldYears = [...new Set(sites.flatMap(([, , series]) => Object.keys(series)))].sort();
   const fieldBounds = sites.flatMap(([, , series]) => Object.values(series).map(([lat, lon]) => [lat, lon]));
@@ -110,7 +115,12 @@
       }).bindPopup(popup).addTo(stations);
       const label = document.createElement('span');
       label.textContent = station;
-      marker.bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -5], className: 'seagrass-site-label' });
+      // Standalone permanent tooltips can be opened without adding hover behavior to the marker.
+      const tooltip = L.tooltip({ permanent: true, direction: 'top', offset: [0, -5], className: 'seagrass-site-label' })
+        .setLatLng(marker.getLatLng()).setContent(label);
+      marker.on('showcode', () => tooltip.addTo(map));
+      marker.on('hidecode remove', () => tooltip.remove());
+      if (showLabels.checked) marker.fire('showcode');
       const selectStation = () => showTrends(site, regions[program], Number(species.value));
       marker.on('click', selectStation);
       const path = marker.getElement();
@@ -196,6 +206,7 @@
 
   function selectView() {
     const field = view.value === 'observations';
+    get('label-option').hidden = !field;
     if (!field) get('trends').hidden = true;
     get('species-filter').style.display = field ? '' : 'none';
     yearButtons.style.display = field ? "none" : "";

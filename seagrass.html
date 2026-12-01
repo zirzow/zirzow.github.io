@@ -14,7 +14,7 @@
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
 <script defer src="/seagrass-trends.js?v=1"></script>
-<script defer src="/seagrass-map.js?v=7"></script>
+<script defer src="/seagrass-map.js?v=8"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
 .seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
@@ -54,8 +54,9 @@
 .seagrass-map-legend { display:flex; gap:.45rem; align-items:center; margin-bottom:.35rem; }
 .seagrass-map-legend span { display:inline-block; width:1rem; height:1rem; background:#06a76f; border:1px solid #08724e; border-radius:.15rem; }
 #seagrass-layer-note { margin-top:.35rem; }
-.seagrass-satellite { display:inline-flex; align-items:center; gap:.4rem; margin:.3rem 0 .7rem; }
-.leaflet-tooltip.seagrass-site-label { background:#fff; color:#12283b; border:0; padding:0 .2rem; font-size:.68rem; font-weight:750; pointer-events:none; }
+.seagrass-map-options { display:flex; flex-wrap:wrap; gap:0 1rem; }
+.seagrass-map-options label:not([hidden]) { display:inline-flex; align-items:center; gap:.4rem; margin:.3rem 0 .7rem; }
+.leaflet-tooltip.seagrass-site-label { background:transparent; box-shadow:none; color:#12283b; text-shadow:0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; border:0; padding:0 .2rem; font-size:.68rem; font-weight:750; pointer-events:none; }
 .seagrass-site-label::before { display:none; }
 .seagrass-trends { margin-block:1rem; }
 .seagrass-trends figure { margin:0 0 1rem; padding:clamp(.85rem,2vw,1.5rem); }
@@ -82,7 +83,7 @@
 </div></section>
 <section class="az-wrap" aria-labelledby="seagrass-history-title">
   <h2 id="seagrass-history-title">Seagrass beds over time</h2>
-  <p>Move the year slider to explore field observations from Charlotte Harbor and Estero Bay. Choose a species and select a labeled station to open its time-series graphs below the map, or switch to mapped bed extent to explore historical GIS layers.</p>
+  <p>Move the year slider to explore field observations from Charlotte Harbor and Estero Bay. Choose a species and select a station to open its time-series graphs below the map, or switch to mapped bed extent to explore historical GIS layers.</p>
   <p><a href="#seagrass-monitoring-data">Explore the source programs</a></p>
   <div class="az-card seagrass-map-card">
     <div class="seagrass-slider" id="seagrass-slider-controls" hidden>
@@ -117,7 +118,10 @@
       <div class="seagrass-ticks" id="seagrass-year-ticks" aria-hidden="true"></div>
       <div class="seagrass-years" id="seagrass-year-buttons" aria-label="Available years" role="group"></div>
     </div>
-    <label class="seagrass-satellite"><input type="checkbox" id="seagrass-satellite"> Satellite imagery</label>
+    <div class="seagrass-map-options">
+      <label><input type="checkbox" id="seagrass-satellite"> Satellite imagery</label>
+      <label id="seagrass-label-option"><input type="checkbox" id="seagrass-show-labels" autocomplete="off"> Show station codes</label>
+    </div>
     <div id="seagrass-map" role="region" aria-label="Interactive seagrass map"></div>
     <p id="seagrass-legend" class="seagrass-map-legend"></p>
     <p id="seagrass-layer-note" class="az-note" role="status"></p>
