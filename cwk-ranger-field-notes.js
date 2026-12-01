@@ -1,4 +1,24 @@
 (() => {
+  const gate = document.getElementById('ranger-gate');
+  const form = document.getElementById('ranger-access');
+  const password = document.getElementById('ranger-password');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (password.value !== 'ranger239') {
+      document.getElementById('ranger-access-status').textContent = 'Incorrect password. Try again.';
+      password.select();
+      return;
+    }
+
+    gate.replaceWith(document.getElementById('ranger-content').content.cloneNode(true));
+    const main = document.getElementById('main-content');
+    document.querySelector('.az-skip').href = '#main-content';
+    main.focus();
+    openRangerMap();
+  });
+})();
+
+function openRangerMap() {
   const filter = document.getElementById('ranger-days');
   const refresh = document.getElementById('ranger-refresh');
   const status = document.getElementById('ranger-status');
@@ -133,4 +153,4 @@
   filter.addEventListener('change', render);
   refresh.addEventListener('click', load);
   load();
-})();
+}
