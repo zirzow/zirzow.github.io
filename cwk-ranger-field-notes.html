@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
 <script defer src="/site.js"></script>
-<script defer src="/cwk-ranger-field-notes.js?v=access"></script>
+<script defer src="/cwk-ranger-field-notes.js?v=site-trends"></script>
 <style>
 .ranger-hero{padding-block:clamp(1.4rem,4vw,3rem)}
 .ranger-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem}
@@ -33,6 +33,15 @@
 .ranger-observation-note h4,.ranger-observation-note p{margin:0}
 .ranger-strips{margin:.8rem 0}
 .ranger-strips summary{font-weight:600}
+.ranger-trend{margin-block:1rem;padding:clamp(1rem,3vw,2rem)}
+.ranger-trend[hidden]{display:none}
+.ranger-trend svg{display:block;width:100%;max-width:780px;margin-block:.75rem;color:var(--az-ink)}
+.ranger-trend svg text{fill:currentColor;font-size:14px}
+.ranger-gridline{stroke:var(--az-edge)}
+.ranger-series{fill:none;stroke:var(--az-accent,#16869e);stroke-width:2}
+.ranger-point{fill:var(--az-accent,#16869e)}
+.ranger-trend dl > div{display:flex;gap:.5rem}
+.ranger-trend details{margin-bottom:1rem}
 </style>
 </head>
 <body class="az-site">
@@ -67,6 +76,7 @@
 </div>
 <p id="ranger-status" role="status">Loading field observations…</p>
 <div id="ranger-map" class="ranger-map" role="region" aria-label="Map of Ranger Kit sampling locations"></div>
+<section id="ranger-trend" class="az-card ranger-trend" aria-labelledby="ranger-trend-heading" hidden></section>
 <p>Readings are ranger-reported field measurements, including test-strip results. A displayed zero is a recorded value. Missing readings are marked “Not recorded.”</p>
 <section aria-labelledby="ranger-heading">
 <h2 id="ranger-heading">Site observations</h2>
