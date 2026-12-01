@@ -7,6 +7,8 @@ author: "Zirzow Gallery"
 description: "Amanda Zirzow’s Burrowing Owls in the Starry Night became part of Cape Coral’s utility box art initiative in April 2022."
 permalink: "/journal/public-art/burrowing-owls-public-art/"
 tags: ["Public Art", "Amanda Zirzow", "Zirzow Gallery"]
+image: /images/journal/covers/public-art/burrowing-owls-public-art.webp
+image_alt: "Flyer for the April 15, 2022 Cape Coral Utility Box Art Unveiling, with the burrowing owl artwork at right."
 ---
 
 Amanda Zirzow’s Burrowing Owls in the Starry Night became part of Cape Coral’s utility box art initiative in April 2022. She was one of fifteen artists selected to contribute imagery to the downtown streetscape.
@@ -16,3 +18,8 @@ The installation was unveiled at 1023 SE 47th Terrace, in front of Dixie Roadhou
 The painting reflects a period when she was raising her two children as a single mother. Its owls and luminous night sky carry themes of resilience, hope, and the pursuit of a dream.
 
 The original painting was exhibited and sold during Amanda’s first solo show at Arts for ACT Gallery. Its selection for the utility box project gave the imagery another life, bringing it into the daily experience of residents and visitors.
+
+<figure>
+  <img src="/images/journal/covers/public-art/burrowing-owls-public-art.webp" alt="Flyer for the April 15, 2022 Cape Coral Utility Box Art Unveiling, with the burrowing owl artwork at right." loading="lazy" decoding="async">
+  <figcaption>Archival event flyer.</figcaption>
+</figure>

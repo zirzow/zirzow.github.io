@@ -7,6 +7,8 @@ author: "Zirzow Gallery"
 description: "Bears Across Collier brought student craftsmanship, local artists, and wildlife conservation together through a collaborative project in 2022."
 permalink: "/journal/art-community/bears-across-collier/"
 tags: ["Art & Community", "Amanda Zirzow", "Zirzow Gallery"]
+image: /images/journal/covers/art-community/bears-across-collier.webp
+image_alt: "Bears Across Collier silent art auction flyer featuring a black bear."
 ---
 
 Bears Across Collier brought student craftsmanship, local artists, and wildlife conservation together through a collaborative project in 2022.
@@ -16,3 +18,8 @@ Students in Palmetto Ridge High School’s Construction Academy built wooden bea
 An April 16 community event at Cambier Park in Naples brought the sculptures together with artist information, student music, and culinary contributions.
 
 The project’s combination of creativity and environmental purpose reflects interests central to Amanda Zirzow’s practice and Zirzow Gallery’s coverage of the local arts community. It offered an engaging way to introduce conversations about habitat protection and human-wildlife coexistence while celebrating the work of students and artists.
+
+<figure>
+  <img src="/images/journal/covers/art-community/bears-across-collier.webp" alt="Bears Across Collier silent art auction flyer featuring a black bear." loading="lazy" decoding="async">
+  <figcaption>Archival event flyer.</figcaption>
+</figure>

@@ -7,6 +7,9 @@ author: "Zirzow Gallery"
 description: "Battle of the Arts brought local artists and audiences together at Bell Tower Shops in 2021 for an evening built around live creativity and community support."
 permalink: "/journal/live-painting/battle-of-the-arts/"
 tags: ["Live Painting", "Amanda Zirzow", "Zirzow Gallery"]
+image: /images/journal/covers/live-painting/battle-of-the-arts.webp
+image_alt: "Battle of the Arts participants display their paintings outdoors."
+hero_image: /images/journal/covers/live-painting/battle-of-the-arts.webp
 ---
 
 Battle of the Arts brought local artists and audiences together at Bell Tower Shops in 2021 for an evening built around live creativity and community support.
@@ -20,3 +23,8 @@ Amanda Zirzow’s participation offered a chance to share her process in a livel
 Zirzow Gallery appreciates opportunities that connect artists with the community through the experience of making art.
 
 [Watch the event recap by Spencer Duke](https://www.youtube.com/watch?v=v2Owx9ZOu8E)
+
+<figure>
+  <img src="/images/journal/covers/live-painting/battle-of-the-arts.webp" alt="Battle of the Arts participants display their paintings outdoors." loading="lazy" decoding="async">
+  <figcaption>Battle of the Arts participants display their paintings outdoors.</figcaption>
+</figure>
