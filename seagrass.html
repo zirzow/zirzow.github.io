@@ -327,6 +327,26 @@
     <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/assets/seagrass/README.md">Species image credits and licenses</a>.</li>
   </ul>
 </section>
+<section class="az-wrap" aria-labelledby="seagrass-developer-title">
+  <h2 id="seagrass-developer-title">Developer notes</h2>
+  <h3>Stack and runtime</h3>
+  <p>This is a static GitHub Pages site built with HTML, CSS, and vanilla JavaScript. Leaflet 1.9.4 handles the map, markers, popups, and raster overlays. The basemap controls switch between OpenStreetMap street tiles and Esri satellite imagery. The graphs use SVG created with browser DOM APIs. There is no frontend framework, application server, or AI service involved in running the analysis.</p>
+  <h3>Data flow and design choices</h3>
+  <ol>
+    <li><strong>Load the map.</strong> The page loads a compact JavaScript summary of SEACAR observations and a set of historical raster overlays. The summary groups field records by program, station, year, and taxon. It contains the reported coordinates used for display and the annual mean and record count for each available series. This lets the year slider and species filters update immediately. The historical bed view uses a separate raster layer for each available map year.</li>
+    <li><strong>Open a station.</strong> The trend script displays the annual summaries first, then requests that station’s JSON file. It checks the quadrat counts and recomputed means against the summaries before using the individual scores in the results. Loading one station’s observations at a time keeps the initial page download smaller. Individual records populate the dated table and supply the sample standard deviations for optional error bars.</li>
+    <li><strong>Compare stations.</strong> The comparison script uses the loaded annual summaries to plot total seagrass and one selected taxon across two to eight stations. A recorded zero is plotted as an observation, and missing years leave breaks in the lines. The taxon picker counts recorded station-year points across the analyzed stations and disables taxa with zero available points.</li>
+    <li><strong>Export a station graph.</strong> The trend script builds CSV rows from the displayed annual series. For PNG, it renders the SVG chart to a browser canvas and adds its caption and source credits. Both formats are generated on the device.</li>
+  </ol>
+  <h3>Source files</h3>
+  <ul>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass.html">Page markup, styles, and script order</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-map.js">Leaflet map, controls, and station selection</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-trends.js">Station statistics, charts, tables, and exports</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-compare.js">Multi-station selection and comparison charts</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-monitoring.js">Prepared monitoring summaries</a>, <a href="https://github.com/zirzow/zirzow.github.io/tree/main/data/seagrass">station quadrat files</a>, and <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-layers.js">historical raster layers</a></li>
+  </ul>
+</section>
 </main>
 <div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda C. Zirzow</p></div></footer></div>
 </body>
