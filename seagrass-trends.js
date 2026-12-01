@@ -63,6 +63,157 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     target.replaceChildren(hasPoints ? svg : empty);
   }
 
+  const columns = ['Year', 'Common name', 'Scientific name', 'Mean cover score (0–5)', 'Quadrat score records'];
+  const toolUrl = 'https://zirzowlab.org/seagrass.html';
+  const citations = program => {
+    const accessed = new Date().toISOString().slice(0, 10);
+    return [
+      `Florida SEACAR. Program ${program}, standardized SAV monitoring data. https://data.florida-seacar.org/programs/details/${program}. Accessed ${accessed}.`,
+      `Zirzow, A. C. (n.d.). Eyes on Seagrass [Interactive web tool]. ZirzowLab. ${toolUrl}. Accessed ${accessed}.`
+    ];
+  };
+
+  function download(blob, name) {
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  }
+
+  function configureExports(kind, lines) {
+    const { years, scores, program, code, region } = selection;
+    const rows = lines.flatMap(({ id }) => years.map(year => {
+      const name = taxa[id];
+      const score = scores.get(id).get(year);
+      return [year, commonNames[name] ?? name, id === totalId ? '' : name, score?.mean ?? '', score?.count ?? ''];
+    }));
+    const table = get(kind + '-table');
+    table.replaceChildren();
+    table.createCaption().textContent = rows.length
+      ? 'Annual scores used in this figure. Blank values indicate unrecorded scores.'
+      : 'Select a taxon to view its annual scores.';
+    const header = table.createTHead().insertRow();
+    columns.forEach(name => {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = name;
+      header.append(cell);
+    });
+    const body = table.createTBody();
+    for (const values of rows) {
+      const row = body.insertRow();
+      values.forEach(value => { row.insertCell().textContent = value; });
+    }
+
+    const chart = get(kind + '-chart').querySelector('svg');
+    const png = get(kind + '-png');
+    const csv = get(kind + '-csv');
+    const status = get(kind + '-export-status');
+    status.hidden = true;
+    png.disabled = csv.disabled = !chart;
+    const name = `seagrass-${program}-${code}-${kind}`.replace(/[^a-z0-9_-]/gi, '-');
+    const title = get(kind + '-title').textContent;
+    const description = get(kind + '-caption').textContent;
+    csv.onclick = () => {
+      const credits = citations(program);
+      const records = [
+        [...columns, 'Station code', 'Region', 'SEACAR program', 'Figure title', 'Figure description', 'Data citation', 'Web tool citation'],
+        ...rows.map(row => [...row, code, region, program, title, description, ...credits])
+      ];
+      const text = records.map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+      download(new Blob(['\uFEFF', text, '\r\n'], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+    };
+    png.onclick = async () => {
+      try {
+        await saveChartImage(chart, name, title, description, citations(program), kind === 'taxa' ? lines : []);
+      } catch {
+        status.textContent = 'The PNG could not be saved. Please try again.';
+        status.hidden = false;
+      }
+    };
+  }
+
+  async function saveChartImage(chart, name, title, description, credits, legend) {
+    const copy = chart.cloneNode(true);
+    copy.setAttribute('width', '680');
+    copy.setAttribute('height', '260');
+    copy.querySelectorAll('text').forEach(node => {
+      node.setAttribute('fill', '#142536');
+      node.setAttribute('font-family', 'system-ui, sans-serif');
+      node.setAttribute('font-size', '14');
+    });
+    copy.querySelectorAll('.seagrass-gridline').forEach(node => node.setAttribute('stroke', '#c9d4dc'));
+    const svg = new XMLSerializer().serializeToString(copy);
+    const src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    try {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      const width = 760;
+      const blocks = [
+        [title, 'bold 17px system-ui', 23],
+        [description, '14px system-ui', 20],
+        ['Data source: ' + credits[0], '13px system-ui', 18],
+        ['Cite this tool: ' + credits[1], '13px system-ui', 18]
+      ];
+      const wrapped = blocks.map(([value, font, lineHeight]) => {
+        context.font = font;
+        const lines = [];
+        let line = '';
+        for (const word of value.split(/\s+/)) {
+          const next = line ? line + ' ' + word : word;
+          if (line && context.measureText(next).width > width - 64) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = next;
+          }
+        }
+        lines.push(line);
+        return { font, lineHeight, lines };
+      });
+      const height = 285 + legend.length * 19 + wrapped.reduce((sum, block) => sum + block.lines.length * block.lineHeight + 9, 0);
+      canvas.width = width * 2;
+      canvas.height = height * 2;
+      context.scale(2, 2);
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, width, height);
+      context.drawImage(image, 40, 8, 680, 260);
+      context.fillStyle = '#142536';
+      let y = 280;
+      context.font = '13px system-ui';
+      for (const { id, color, dash } of legend) {
+        context.strokeStyle = color;
+        context.lineWidth = 2.5;
+        context.setLineDash(dash ? dash.split(' ').map(Number) : []);
+        context.beginPath();
+        context.moveTo(32, y - 4);
+        context.lineTo(64, y - 4);
+        context.stroke();
+        const taxon = taxa[id];
+        context.fillText(commonNames[taxon] ? `${commonNames[taxon]} (${taxon})` : taxon, 74, y);
+        y += 19;
+      }
+      for (const { font, lineHeight, lines } of wrapped) {
+        context.font = font;
+        for (const line of lines) {
+          context.fillText(line, 32, y);
+          y += lineHeight;
+        }
+        y += 9;
+      }
+      const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!png) throw new Error('PNG encoding failed');
+      download(png, name + '.png');
+    } finally {
+      URL.revokeObjectURL(src);
+    }
+  }
+
   function render() {
     const { code, region, program, years, scores } = selection;
     const place = `${code}, ${region}`;
@@ -70,7 +221,8 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     const method = `Each point is the mean of included quadrat-level Braun–Blanquet cover scores (0–5) for that year. Gaps indicate years without a recorded score. Source: Florida SEACAR Program ${program}.`;
     get('total-title').textContent = `Figure 1. Total seagrass cover at station ${place}, ${span}.`;
     get('total-caption').textContent = `Annual means use the reported total-seagrass scores. ${method}`;
-    drawChart(get('total-chart'), [{ id: totalId, color: palette[0], dash: '' }], years,
+    const totalLine = [{ id: totalId, color: palette[0], dash: '' }];
+    drawChart(get('total-chart'), totalLine, years,
       get('total-title').textContent, 'No total seagrass scores were recorded at this station.');
 
     const lines = [...toggles.querySelectorAll('input:checked')].map(input => {
@@ -88,6 +240,8 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     caption.append(method);
     drawChart(get('taxa-chart'), lines, years, get('taxa-title').textContent,
       'Select a taxon with recorded scores to display its time series.');
+    configureExports('total', totalLine);
+    configureExports('taxa', lines);
   }
 
   toggles.addEventListener('change', render);

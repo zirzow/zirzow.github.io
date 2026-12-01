@@ -13,7 +13,7 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-trends.js?v=1"></script>
+<script defer src="/seagrass-trends.js?v=2"></script>
 <script defer src="/seagrass-map.js?v=8"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
@@ -66,6 +66,11 @@
 .seagrass-trends fieldset { border:1px solid var(--az-edge); border-radius:.5rem; margin:0 0 .75rem; }
 #seagrass-trend-taxa { display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
 #seagrass-trend-taxa label { display:inline-flex; align-items:center; gap:.3rem; }
+.seagrass-export { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.8rem; }
+.seagrass-table-wrap { overflow:auto; max-height:23rem; }
+.seagrass-table-wrap table { width:100%; border-collapse:collapse; text-align:left; }
+.seagrass-table-wrap th, .seagrass-table-wrap td { padding:.45rem; border-bottom:1px solid var(--az-edge); }
+.seagrass-table-wrap caption { text-align:left; padding-block:.5rem; }
 </style>
 </head>
 <body class="az-site">
@@ -133,6 +138,15 @@
     <figure class="az-card">
       <div id="seagrass-total-chart"></div>
       <figcaption><strong id="seagrass-total-title"></strong> <span id="seagrass-total-caption"></span></figcaption>
+      <div class="seagrass-export">
+        <button type="button" class="az-button secondary" id="seagrass-total-png">Save PNG</button>
+        <button type="button" class="az-button secondary" id="seagrass-total-csv">Download CSV</button>
+      </div>
+      <p id="seagrass-total-export-status" role="status" hidden></p>
+      <details>
+        <summary>View graph data</summary>
+        <div class="seagrass-table-wrap"><table id="seagrass-total-table"></table></div>
+      </details>
     </figure>
     <figure class="az-card">
       <fieldset>
@@ -141,6 +155,15 @@
       </fieldset>
       <div id="seagrass-taxa-chart"></div>
       <figcaption><strong id="seagrass-taxa-title"></strong> <span id="seagrass-taxa-caption"></span></figcaption>
+      <div class="seagrass-export">
+        <button type="button" class="az-button secondary" id="seagrass-taxa-png">Save PNG</button>
+        <button type="button" class="az-button secondary" id="seagrass-taxa-csv">Download CSV</button>
+      </div>
+      <p id="seagrass-taxa-export-status" role="status" hidden></p>
+      <details>
+        <summary>View graph data</summary>
+        <div class="seagrass-table-wrap"><table id="seagrass-taxa-table"></table></div>
+      </details>
     </figure>
   </section>
   <details>
