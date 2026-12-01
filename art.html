@@ -1,3 +1,5 @@
+---
+---
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where Art Meets Science | ZirzowLab</title><meta name="description" content="Explore connections between art and biology through Amanda Zirzow’s paintings, sea turtle anatomy, and interactive tools for color and contrast."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=lab-navigation-1"></script><link rel="stylesheet" href="/athletics.css?v=community-card-tops"><link rel="stylesheet" href="/art-seeing.css?v=3"><script defer src="/art-seeing.js?v=grayscale-toggle"></script><style>
 #coloring-download-dialog { width:min(28rem, calc(100% - 2rem)); color:var(--az-ink); }
 #coloring-download-dialog::backdrop { background:#071421b3; }
@@ -81,64 +83,7 @@
     </div>
     <a id="coloring-preview-direct" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" hidden>Open the PDF</a>
   </dialog>
-  <dialog id="coloring-download-dialog" class="az-card" aria-labelledby="coloring-download-title">
-    <h3 id="coloring-download-title">Your coloring book</h3>
-    <p id="coloring-download-status" role="status"></p>
-    <p>Elapsed time <span id="coloring-download-time">0:00</span></p>
-    <p>If you’d like to help me make more free art and science resources, you can support my work on Ko-fi.</p>
-    <a class="az-button secondary" href="https://ko-fi.com/zirzow" target="_blank" rel="noopener noreferrer">Support my work on Ko-fi</a>
-    <a id="coloring-download-fallback" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" download hidden>Download PDF directly</a>
-    <form method="dialog"><button type="submit" class="az-button secondary" autofocus>Close</button></form>
-  </dialog>
-  <script>
-  (() => {
-    const link = document.getElementById('coloring-download');
-    const dialog = document.getElementById('coloring-download-dialog');
-    const status = document.getElementById('coloring-download-status');
-    const time = document.getElementById('coloring-download-time');
-    const fallback = document.getElementById('coloring-download-fallback');
-    if (typeof dialog.showModal !== 'function') return;
-    let downloading = false;
-
-    link.addEventListener('click', async event => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (!dialog.open) dialog.showModal();
-      if (downloading) return;
-      downloading = true;
-      fallback.hidden = true;
-      status.textContent = 'Downloading your PDF…';
-      const started = performance.now();
-      function updateTime() {
-        const seconds = Math.floor((performance.now() - started) / 1000);
-        time.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-      }
-      updateTime();
-      const timer = setInterval(updateTime, 250);
-      try {
-        const response = await fetch(link.href);
-        if (!response.ok) throw new Error('PDF unavailable');
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const save = document.createElement('a');
-        save.href = url;
-        save.download = link.download || 'Zirzow-Coloring-Book.pdf';
-        document.body.append(save);
-        save.click();
-        save.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-        status.textContent = 'PDF sent to your browser’s downloads. If it didn’t appear, use the direct link below.';
-      } catch {
-        status.textContent = 'The download couldn’t start. Try the direct link below.';
-      } finally {
-        clearInterval(timer);
-        updateTime();
-        downloading = false;
-        fallback.hidden = false;
-      }
-    });
-  })();
-  </script>
+  {% include coloring-download-modal.html %}
 </section>
 <section class="az-wrap" id="art-analysis">
   <h2><i>Dream Chasers</i></h2>
