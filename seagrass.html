@@ -13,7 +13,8 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-map.js?v=6"></script>
+<script defer src="/seagrass-trends.js?v=1"></script>
+<script defer src="/seagrass-map.js?v=7"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
 .seagrass-hero .az-wrap { padding-block:clamp(2.8rem,7vw,6rem); }
@@ -53,6 +54,17 @@
 .seagrass-map-legend { display:flex; gap:.45rem; align-items:center; margin-bottom:.35rem; }
 .seagrass-map-legend span { display:inline-block; width:1rem; height:1rem; background:#06a76f; border:1px solid #08724e; border-radius:.15rem; }
 #seagrass-layer-note { margin-top:.35rem; }
+.seagrass-satellite { display:inline-flex; align-items:center; gap:.4rem; margin:.3rem 0 .7rem; }
+.leaflet-tooltip.seagrass-site-label { background:#fff; color:#12283b; border:0; padding:0 .2rem; font-size:.68rem; font-weight:750; pointer-events:none; }
+.seagrass-site-label::before { display:none; }
+.seagrass-trends { margin-block:1rem; }
+.seagrass-trends figure { margin:0 0 1rem; padding:clamp(.85rem,2vw,1.5rem); }
+.seagrass-trends figure > div > svg { display:block; width:100%; max-width:850px; margin:auto; }
+.seagrass-trends svg text { fill:var(--az-ink); font:14px system-ui,sans-serif; }
+.seagrass-gridline { stroke:var(--az-edge); }
+.seagrass-trends fieldset { border:1px solid var(--az-edge); border-radius:.5rem; margin:0 0 .75rem; }
+#seagrass-trend-taxa { display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+#seagrass-trend-taxa label { display:inline-flex; align-items:center; gap:.3rem; }
 </style>
 </head>
 <body class="az-site">
@@ -70,7 +82,7 @@
 </div></section>
 <section class="az-wrap" aria-labelledby="seagrass-history-title">
   <h2 id="seagrass-history-title">Seagrass beds over time</h2>
-  <p>Move the year slider to explore field observations from Charlotte Harbor and Estero Bay. Choose a species and select a station for its survey results, or switch to mapped bed extent to explore historical GIS layers.</p>
+  <p>Move the year slider to explore field observations from Charlotte Harbor and Estero Bay. Choose a species and select a labeled station to open its time-series graphs below the map, or switch to mapped bed extent to explore historical GIS layers.</p>
   <p><a href="#seagrass-monitoring-data">Explore the source programs</a></p>
   <div class="az-card seagrass-map-card">
     <div class="seagrass-slider" id="seagrass-slider-controls" hidden>
@@ -105,12 +117,28 @@
       <div class="seagrass-ticks" id="seagrass-year-ticks" aria-hidden="true"></div>
       <div class="seagrass-years" id="seagrass-year-buttons" aria-label="Available years" role="group"></div>
     </div>
+    <label class="seagrass-satellite"><input type="checkbox" id="seagrass-satellite"> Satellite imagery</label>
     <div id="seagrass-map" role="region" aria-label="Interactive seagrass map"></div>
     <p id="seagrass-legend" class="seagrass-map-legend"></p>
     <p id="seagrass-layer-note" class="az-note" role="status"></p>
     <p class="az-note">Survey coverage varies by year. In the field view, a hollow circle indicates a surveyed station with no score for the selected species. A zero score is shown separately.</p>
     <noscript><p>Enable JavaScript to use the slider and interactive map.</p></noscript>
   </div>
+  <section id="seagrass-trends" class="seagrass-trends" aria-labelledby="seagrass-trends-title" hidden>
+    <h3 id="seagrass-trends-title"></h3>
+    <figure class="az-card">
+      <div id="seagrass-total-chart"></div>
+      <figcaption><strong id="seagrass-total-title"></strong> <span id="seagrass-total-caption"></span></figcaption>
+    </figure>
+    <figure class="az-card">
+      <fieldset>
+        <legend>Species and other taxa shown</legend>
+        <div id="seagrass-trend-taxa"></div>
+      </fieldset>
+      <div id="seagrass-taxa-chart"></div>
+      <figcaption><strong id="seagrass-taxa-title"></strong> <span id="seagrass-taxa-caption"></span></figcaption>
+    </figure>
+  </section>
   <details>
     <summary>Map methods and sources</summary>
     <p>Field observations come from Florida SEACAR Programs 570 and 571. For each station, year, and taxon, the map averages the included quadrat-level Braun–Blanquet scores across sampling dates and shows the number of score records. The score is on an ordinal 0–5 scale. The station marker uses the most commonly reported coordinates for that station and year. The total uses rows labeled “Total seagrass.” Presence/absence records, algae, and separate “No grass in quadrat” rows are excluded. Missing scores remain missing. The mapped-bed layers show a separate record of the surveyed bed footprint, and coverage varies by agency and year.</p>

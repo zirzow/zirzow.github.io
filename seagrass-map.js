@@ -14,11 +14,21 @@
   }
 
   const bounds = [[26.49082644330417, -82.91450072423183], [28.261633398985786, -81.71974139635286]];
-  const map = L.map(get('map'), { scrollWheelZoom: false, maxZoom: 13 });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const map = L.map(get('map'), { scrollWheelZoom: true, maxZoom: 17 });
+  const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    maxZoom: 13
+    maxZoom: 17
   }).addTo(map);
+
+  const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics and the GIS User Community',
+    maxZoom: 17
+  });
+  get('satellite').addEventListener('change', event => {
+    const enabled = event.target.checked;
+    (enabled ? street : satellite).remove();
+    (enabled ? satellite : street).addTo(map);
+  });
 
   const bedYears = Object.keys(layers).sort();
   const overlay = L.imageOverlay(layers[bedYears.at(-1)], bounds, { opacity: .83 });
@@ -58,11 +68,16 @@
     scientific.add(scientificOption);
   });
 
+  const showTrends = monitoring && globalThis.createSeagrassTrends({
+    get, taxa: monitoring.species, commonNames, scientificName
+  });
+
   function renderStations(year) {
     stations.clearLayers();
     let surveyed = 0;
     let scored = 0;
-    sites.forEach(([program, station, series]) => {
+    sites.forEach(site => {
+      const [program, station, series] = site;
       if (!series[year]) return;
       surveyed += 1;
       const [lat, lon, metrics] = series[year];
@@ -82,7 +97,10 @@
       const source = document.createElement('a');
       source.href = 'https://data.florida-seacar.org/programs/details/' + program;
       source.textContent = 'SEACAR Program ' + program;
-      popup.append(heading, detail, source);
+      const trendsLink = document.createElement('a');
+      trendsLink.href = '#seagrass-trends';
+      trendsLink.textContent = 'View station graphs';
+      popup.append(heading, detail, source, document.createTextNode(' · '), trendsLink);
       const marker = L.circleMarker([lat, lon], {
         radius: 6 + mean * 2,
         color: score ? '#074937' : '#334155',
@@ -90,6 +108,11 @@
         fillColor: mean > 0 ? '#06a76f' : '#f8fafc',
         fillOpacity: score ? .9 : 0
       }).bindPopup(popup).addTo(stations);
+      const label = document.createElement('span');
+      label.textContent = station;
+      marker.bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -5], className: 'seagrass-site-label' });
+      const selectStation = () => showTrends(site, regions[program], Number(species.value));
+      marker.on('click', selectStation);
       const path = marker.getElement();
       if (path) {
         path.setAttribute('tabindex', '0');
@@ -99,6 +122,7 @@
           if (event.key === 'Enter' || event.key === ' ') {
             L.DomEvent.stop(event);
             marker.openPopup();
+            selectStation();
           }
         });
       }
@@ -172,6 +196,7 @@
 
   function selectView() {
     const field = view.value === 'observations';
+    if (!field) get('trends').hidden = true;
     get('species-filter').style.display = field ? '' : 'none';
     yearButtons.style.display = field ? "none" : "";
     const years = field ? fieldYears : bedYears;
