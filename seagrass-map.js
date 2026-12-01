@@ -118,7 +118,7 @@
       preview.removeAttribute('src');
       return;
     }
-    preview.src = '/assets/seagrass/' + photo.slug + '-preview.webp';
+    preview.src = photo.previewUrl ?? ('/assets/seagrass/' + photo.slug + '-preview.webp');
     openPhoto.setAttribute('aria-label', 'Enlarge photo of ' + commonNames[taxon]);
   }
 
@@ -127,13 +127,13 @@
     const photo = photos[taxon];
     const full = get('photo-full');
     full.alt = commonNames[taxon] + ' (' + taxon + ')';
-    full.src = '/assets/seagrass/' + photo.slug + '.webp';
+    full.src = photo.fullUrl ?? ('/assets/seagrass/' + photo.slug + '.webp');
     get('photo-title').replaceChildren(commonNames[taxon] + ' (', ...scientificName(taxon), ')');
     const source = document.createElement('a');
     source.href = photo.source;
     source.textContent = photo.author;
     const credit = get('photo-credit');
-    credit.replaceChildren('Photo by ', source, ' · ');
+    credit.replaceChildren(photo.creditLabel ?? 'Photo by ', source, ' · ');
     if (photo.licenseUrl) {
       const license = document.createElement('a');
       license.href = photo.licenseUrl;
@@ -142,7 +142,7 @@
     } else {
       credit.append(photo.license);
     }
-    credit.append(' · Resized for the web');
+    if (!photo.fullUrl) credit.append(' · Resized for the web');
     dialog.showModal();
   });
 
