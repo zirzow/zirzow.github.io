@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWK Ranger Field Notes | ZirzowLab</title>
+<meta name="description" content="Explore Calusa Waterkeeper Ranger Kit field observations and sampling sites in Southwest Florida.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<script defer src="/site.js"></script>
+<script defer src="/cwk-ranger-field-notes.js"></script>
+<style>
+.ranger-hero{padding-block:clamp(1.4rem,4vw,3rem)}
+.ranger-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem}
+.ranger-toolbar select{font:inherit;color:var(--az-ink);background:var(--az-card);padding:.5rem;border:1px solid var(--az-edge);border-radius:.5rem}
+.ranger-map{height:clamp(330px,58vh,640px);border:1px solid var(--az-edge);border-radius:1rem;z-index:0}
+.ranger-map img.leaflet-tile{max-width:none!important}
+.ranger-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;align-items:start;margin-block:1rem 2rem}
+.ranger-sites article{margin:0;overflow-wrap:anywhere}
+.ranger-sites button{cursor:pointer}
+.ranger-sites dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .75rem}
+.ranger-sites dd{margin:0;text-align:right}
+</style>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<div data-shared-nav></div>
+<main class="az-wrap" id="main-content">
+<section class="ranger-hero">
+<a href="/calusa-waterkeeper-water-map.html">← CWK monitoring</a>
+<h1>CWK Ranger Field Notes</h1>
+<p>Explore sampling locations and field observations submitted by Calusa Waterkeeper Rangers.</p>
+</section>
+<label for="ranger-days">Sample date</label>
+<div class="ranger-toolbar">
+<select id="ranger-days"><option value="15">Past 15 days</option><option value="30">Past 30 days</option><option value="45" selected>Past 45 days</option><option value="60">Past 60 days</option><option value="90">Past 90 days</option><option value="all">All dates</option></select>
+<button class="az-button secondary" id="ranger-refresh" type="button">Reload map data</button>
+</div>
+<p id="ranger-status" role="status">Loading field observations…</p>
+<div id="ranger-map" class="ranger-map" role="region" aria-label="Map of Ranger Kit sampling locations"></div>
+<p>Readings are ranger-reported field measurements, including test-strip results.</p>
+<section aria-labelledby="ranger-heading">
+<h2 id="ranger-heading">Site observations</h2>
+<div id="ranger-sites" class="ranger-sites"></div>
+</section>
+</main>
+<div data-shared-footer></div>
+</body>
+</html>
