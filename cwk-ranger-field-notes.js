@@ -13,9 +13,12 @@
     document.getElementById('ranger-map').hidden = true;
   }
 
-  const readings = ['Air temperature (°C)', 'Water temperature (°C)', 'Salinity (ppt)',
-    'Free chlorine (ppm)', 'Nitrate (ppm/mg/L)', 'Nitrite (ppm/mg/L)', 'Total hardness (ppm)',
-    'Total alkalinity (ppm/mg/L)', 'pH', 'Sodium chloride (ppm)', 'Ammonia nitrogen (ppm)'];
+  const keyReadings = [[1, 'Water temperature', '°C'], [2, 'Salinity', 'ppt'], [8, 'pH (test strip)', '']];
+  const stripReadings = [[3, 'Free chlorine', 'ppm'], [4, 'Nitrate', 'ppm/mg/L'],
+    [5, 'Nitrite', 'ppm/mg/L'], [6, 'Total hardness', 'ppm'], [7, 'Total alkalinity', 'ppm/mg/L'],
+    [9, 'Sodium chloride', 'ppm'], [10, 'Ammonia nitrogen', 'ppm']];
+  const reported = value => value != null && String(value).trim() !== '';
+  const withUnit = (value, unit) => reported(value) ? [value, unit].filter(part => part !== '').join(' ') : 'Not recorded';
   const localDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
   const displayDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
   let data;
@@ -24,6 +27,20 @@
     const el = document.createElement(tag);
     el.textContent = value;
     return el;
+  }
+
+  function addReadings(parent, heading, rows, className = '') {
+    const section = node('section', '');
+    section.append(node('h4', heading));
+    const readings = node('dl', '');
+    readings.className = className;
+    for (const [label, value] of rows) {
+      const pair = node('div', '');
+      pair.append(node('dt', label), node('dd', value));
+      readings.append(pair);
+    }
+    section.append(readings);
+    parent.append(section);
   }
 
   function render() {
@@ -58,14 +75,29 @@
         const details = node('details', '');
         details.open = i === 0;
         const date = displayDate.format(new Date(row.date + 'Z'));
-        details.append(node('summary', date + ' · ' + row.ranger + ' (' + row.id + ')'));
+        const summary = node('summary', '');
+        summary.append(node('span', date), node('span', row.ranger + ' · ' + row.id));
+        details.append(summary);
         if (row.site !== site) details.append(node('p', row.site));
-        if (row.notes) details.append(node('p', row.notes));
-        const dl = node('dl', '');
-        [['Weather', row.weather], ['Tide / water level', row.tide], ...readings.map((label, j) => [label, row.values[j]])]
-          .filter(([, value]) => value !== null && value !== '')
-          .forEach(([label, value]) => dl.append(node('dt', label), node('dd', value)));
-        if (dl.childElementCount) details.append(dl);
+        addReadings(details, 'Key readings', keyReadings.map(([i, label, unit]) =>
+          [label, withUnit(row.values[i], unit)]), 'ranger-key-readings');
+        if (row.notes) {
+          const note = node('section', '');
+          note.className = 'ranger-observation-note';
+          note.append(node('h4', 'Ranger note'), node('p', row.notes));
+          details.append(note);
+        }
+        addReadings(details, 'Field conditions', [
+          ['Weather', row.weather || 'Not recorded'],
+          ['Tide / water level', row.tide || 'Not recorded'],
+          ['Air temperature', withUnit(row.values[0], '°C')],
+        ]);
+        const strips = node('details', '');
+        strips.className = 'ranger-strips';
+        strips.append(node('summary', 'More test-strip results'));
+        addReadings(strips, 'Reported values', stripReadings.map(([i, label, unit]) =>
+          [label, withUnit(row.values[i], unit)]));
+        details.append(strips);
         card.append(details);
       });
       list.append(card);

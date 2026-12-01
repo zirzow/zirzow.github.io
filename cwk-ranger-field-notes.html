@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
 <script defer src="/site.js"></script>
-<script defer src="/cwk-ranger-field-notes.js"></script>
+<script defer src="/cwk-ranger-field-notes.js?v=readings"></script>
 <style>
 .ranger-hero{padding-block:clamp(1.4rem,4vw,3rem)}
 .ranger-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem}
@@ -19,8 +19,20 @@
 .ranger-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;align-items:start;margin-block:1rem 2rem}
 .ranger-sites article{margin:0;overflow-wrap:anywhere}
 .ranger-sites button{cursor:pointer}
-.ranger-sites dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .75rem}
-.ranger-sites dd{margin:0;text-align:right}
+.ranger-sites h4{font-size:.88rem;margin:1rem 0 .35rem}
+.ranger-sites summary{cursor:pointer}
+.ranger-sites summary span{display:inline-block}
+.ranger-sites summary span + span{display:block;padding-inline-start:1rem;font-size:.85rem}
+.ranger-sites dl{margin:0}
+.ranger-sites dl > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem;padding:.35rem 0;border-bottom:1px solid var(--az-edge);font-size:.92rem}
+.ranger-sites dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ranger-sites .ranger-key-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.ranger-sites .ranger-key-readings > div{display:flex;flex-direction:column;gap:.25rem;padding:.5rem;border:1px solid var(--az-edge);border-radius:.5rem;background:var(--az-soft);font-size:.78rem}
+.ranger-sites .ranger-key-readings dd{text-align:left;font-size:.95rem}
+.ranger-observation-note{margin-top:.8rem;padding:.65rem .8rem;border-inline-start:3px solid var(--az-edge);background:var(--az-soft)}
+.ranger-observation-note h4,.ranger-observation-note p{margin:0}
+.ranger-strips{margin:.8rem 0}
+.ranger-strips summary{font-weight:600}
 </style>
 </head>
 <body class="az-site">
@@ -39,7 +51,7 @@
 </div>
 <p id="ranger-status" role="status">Loading field observations…</p>
 <div id="ranger-map" class="ranger-map" role="region" aria-label="Map of Ranger Kit sampling locations"></div>
-<p>Readings are ranger-reported field measurements, including test-strip results.</p>
+<p>Readings are ranger-reported field measurements, including test-strip results. A displayed zero is a recorded value. Missing readings are marked “Not recorded.”</p>
 <section aria-labelledby="ranger-heading">
 <h2 id="ranger-heading">Site observations</h2>
 <div id="ranger-sites" class="ranger-sites"></div>
