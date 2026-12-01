@@ -92,6 +92,10 @@
     get, taxa: monitoring.species, commonNames, scientificName
   });
 
+  const comparison = sites.length ? globalThis.createSeagrassComparison({
+    get, sites, taxa: monitoring.species, commonNames, stationRegions, scientificName, redrawMap: renderYear
+  }) : null;
+
   function renderStations(year) {
     stations.clearLayers();
     let surveyed = 0;
@@ -124,8 +128,8 @@
       popup.append(heading, detail, source, document.createTextNode(' · '), trendsLink);
       const marker = L.circleMarker([lat, lon], {
         radius: 6 + mean * 2,
-        color: score ? '#074937' : '#334155',
-        weight: 2,
+        color: comparison?.isSelected?.(site) ? '#a542cf' : score ? '#074937' : '#334155',
+        weight: comparison?.isSelected?.(site) ? 4 : 2,
         fillColor: mean > 0 ? '#06a76f' : '#f8fafc',
         fillOpacity: score ? .9 : 0
       }).bindPopup(popup).addTo(stations);
@@ -137,7 +141,14 @@
       marker.on('showcode', () => tooltip.addTo(map));
       marker.on('hidecode remove', () => tooltip.remove());
       if (showLabels.checked) marker.fire('showcode');
-      const selectStation = () => showTrends(site, region, Number(species.value));
+      const selectStation = () => {
+        if (comparison?.isActive()) {
+          marker.closePopup();
+          comparison.toggle(site);
+        } else {
+          showTrends(site, region, Number(species.value));
+        }
+      };
       marker.on('click', selectStation);
       const path = marker.getElement();
       if (path) {
@@ -147,7 +158,7 @@
         L.DomEvent.on(path, 'keydown', event => {
           if (event.key === 'Enter' || event.key === ' ') {
             L.DomEvent.stop(event);
-            marker.openPopup();
+            if (!comparison?.isActive()) marker.openPopup();
             selectStation();
           }
         });
@@ -222,6 +233,8 @@
 
   function selectView() {
     const field = view.value === 'observations';
+    if (field) comparison?.show?.();
+    else comparison?.hide?.();
     get('label-option').hidden = !field;
     if (!field) get('trends').hidden = true;
     get('species-filter').style.display = field ? '' : 'none';
