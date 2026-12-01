@@ -13,7 +13,7 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-trends.js?v=2"></script>
+<script defer src="/seagrass-trends.js?v=3"></script>
 <script defer src="/seagrass-map.js?v=8"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
@@ -140,7 +140,7 @@
       <figcaption><strong id="seagrass-total-title"></strong> <span id="seagrass-total-caption"></span></figcaption>
       <div class="seagrass-export">
         <button type="button" class="az-button secondary" id="seagrass-total-png">Save PNG</button>
-        <button type="button" class="az-button secondary" id="seagrass-total-csv">Download CSV</button>
+        <a class="az-button secondary" id="seagrass-total-source" href="#seagrass-monitoring-data">Get data from Florida SEACAR</a>
       </div>
       <p id="seagrass-total-export-status" role="status" hidden></p>
       <details>
@@ -157,7 +157,7 @@
       <figcaption><strong id="seagrass-taxa-title"></strong> <span id="seagrass-taxa-caption"></span></figcaption>
       <div class="seagrass-export">
         <button type="button" class="az-button secondary" id="seagrass-taxa-png">Save PNG</button>
-        <button type="button" class="az-button secondary" id="seagrass-taxa-csv">Download CSV</button>
+        <a class="az-button secondary" id="seagrass-taxa-source" href="#seagrass-monitoring-data">Get data from Florida SEACAR</a>
       </div>
       <p id="seagrass-taxa-export-status" role="status" hidden></p>
       <details>
@@ -166,12 +166,12 @@
       </details>
     </figure>
   </section>
-  <details>
-    <summary>Map methods and sources</summary>
+  <section aria-labelledby="seagrass-methods">
+    <h3 id="seagrass-methods">Map methods and sources</h3>
     <p>Field observations come from Florida SEACAR Programs 570 and 571. For each station, year, and taxon, the map averages the included quadrat-level Braun–Blanquet scores across sampling dates and shows the number of score records. The score is on an ordinal 0–5 scale. The station marker uses the most commonly reported coordinates for that station and year. The total uses rows labeled “Total seagrass.” Presence/absence records, algae, and separate “No grass in quadrat” rows are excluded. Missing scores remain missing. The mapped-bed layers show a separate record of the surveyed bed footprint, and coverage varies by agency and year.</p>
     <p>The layers use the single-year records from the FWC seagrass layer and the continuous and patchy seagrass classes from the separate 2018 SWFWMD layer in the CHNEP Water Atlas archive. The displayed layers are clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for quick viewing. The original archive is available below for GIS analysis.</p>
     <p>Common names follow the <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses">Florida DEP seagrass guide</a>.</p>
-  </details>
+  </section>
 </section>
 <section class="az-wrap" id="seagrass-monitoring-data" aria-labelledby="seagrass-monitoring-title">
   <h2 id="seagrass-monitoring-title">Species and abundance monitoring data</h2>
@@ -180,7 +180,7 @@
     <article class="az-card">
       <h3>Charlotte Harbor Seagrass Monitoring</h3>
       <p>Annual surveys record species and abundance, including total and species-specific scores, along with shoot counts and blade lengths.</p>
-      <a class="az-button secondary" href="https://data.florida-seacar.org/programs/details/570">Open SEACAR Program 570</a>
+      <a class="az-button secondary" href="https://data.florida-seacar.org/programs/details/570">Get data from SEACAR Program 570</a>
     </article>
     <article class="az-card">
       <h3>Estero Bay Seagrass Monitoring</h3>
@@ -198,11 +198,10 @@
       <a class="az-button" href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/">Visit the official Eyes on Seagrass program</a>
     </article>
     <article class="az-card">
-      <h3>Download the GIS data</h3>
+      <h3>GIS data from the CHNEP Water Atlas</h3>
       <p>The CHNEP Water Atlas archive contains seagrass and monitoring layers in an Esri file geodatabase.</p>
-      <a class="az-button" href="https://maps.wateratlas.usf.edu/downloads/CHNEPSeagrass.zip">Download GIS archive (ZIP, 88 MB)</a>
+      <a class="az-button" href="https://chnep.wateratlas.usf.edu/seagrass/">Get GIS data from the CHNEP Water Atlas</a>
       <p>For other GIS data, contact Ruth Costley, Applications Developer at the Water Institute at USF. <a href="mailto:rcostley@usf.edu">rcostley@usf.edu</a></p>
-      <a href="https://chnep.wateratlas.usf.edu/seagrass/">Explore seagrass on the CHNEP Water Atlas</a>
     </article>
     <article class="az-card">
       <h3>Color Florida wildlife</h3>
