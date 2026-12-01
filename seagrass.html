@@ -14,7 +14,7 @@
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
 <script defer src="/seagrass-trends.js?v=8"></script>
-<script defer src="/seagrass-compare.js?v=2"></script>
+<script defer src="/seagrass-compare.js?v=3"></script>
 <script defer src="/seagrass-map.js?v=11"></script>
 <style>
 .seagrass-hero {
@@ -234,7 +234,8 @@
     </figure>
     <figure class="az-card">
       <label for="seagrass-compare-taxon">Species or taxon to compare</label>
-      <select id="seagrass-compare-taxon"></select>
+      <select id="seagrass-compare-taxon" aria-describedby="seagrass-compare-count-note"></select>
+      <p class="az-note" id="seagrass-compare-count-note">Parentheses show the number of annual points across the selected stations.</p>
       <div id="seagrass-compare-species-chart"></div>
       <ul class="seagrass-compare-legend" id="seagrass-compare-species-legend" aria-label="Station legend"></ul>
       <figcaption><strong id="seagrass-compare-species-title"></strong> <span id="seagrass-compare-species-caption"></span></figcaption>
