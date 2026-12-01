@@ -43,7 +43,22 @@
   const fieldBounds = sites.flatMap(([, , series]) => Object.values(series).map(([lat, lon]) => [lat, lon]));
   const selected = { observations: fieldYears.length - 1, beds: bedYears.length - 1 };
   const yearButtons = get('year-buttons');
-  const regions = { 570: 'Charlotte Harbor', 571: 'Estero Bay' };
+  // Monitoring strata from the Florida DEP 2022 report (Table 5) and the 1999–2016 site map.
+  const stationStrata = {
+    'Estero Bay': 'EB01 EB02 EB03 EB04 EB05',
+    'Gasparilla Sound': 'GAS02 GAS03 GAS04 GAS05 PIS06 PIS07',
+    'Lemon Bay': 'GAS01 ICW01 ICW02 ICW03 ICW04 ICW05',
+    'Lower East Charlotte Harbor': 'MC02 MC03 PIS01 PIS02 PIS03',
+    'Matlacha Pass': 'MP01 MP02 MP03 MP04',
+    'Myakka River': 'MYR01 MYR02 MYR03 MYR04 MYR05',
+    'Peace River': 'MC08 PR01 PR02 PR03 PR04',
+    'Pine Island Sound': 'PI01 PI02 PI03 PI04 PI06 PI07 PI08 PI09 PIS05',
+    'San Carlos Bay': 'MP05 SC01 SC02 SC03',
+    'Tidal Caloosahatchee River': 'CR01 CR02 CR02a CR02b CR03 CR04a CR04b CR05',
+    'Upper West Charlotte Harbor': 'MC01 MC04 MC05 MC06 MC07'
+  };
+  const stationRegions = new Map(Object.entries(stationStrata)
+    .flatMap(([region, codes]) => codes.split(' ').map(code => [code, region])));
   if (!fieldYears.length) {
     view.options[0].disabled = true;
     view.value = 'beds';
@@ -91,7 +106,8 @@
       const mean = score?.[1] ?? 0;
       const popup = document.createElement('div');
       const heading = document.createElement('strong');
-      heading.textContent = regions[program] + ' · ' + station;
+      const region = stationRegions.get(station) ?? '';
+      heading.textContent = region ? region + ' · ' + station : 'Station ' + station;
       const detail = document.createElement('div');
       const taxon = monitoring.species[Number(species.value)];
       detail.append(year + ' · ' + (commonNames[taxon] ?? taxon));
@@ -121,7 +137,7 @@
       marker.on('showcode', () => tooltip.addTo(map));
       marker.on('hidecode remove', () => tooltip.remove());
       if (showLabels.checked) marker.fire('showcode');
-      const selectStation = () => showTrends(site, regions[program], Number(species.value));
+      const selectStation = () => showTrends(site, region, Number(species.value));
       marker.on('click', selectStation);
       const path = marker.getElement();
       if (path) {
