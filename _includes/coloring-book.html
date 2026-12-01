@@ -1,0 +1,32 @@
+<section id="coloring-book" aria-labelledby="coloring-book-title">
+  <div class="az-card coloring-feature">
+    <div class="coloring-cover"><img src="/downloads/zirzow-coloring-cover.webp" width="387" height="500" alt="Coloring Book cover showing two flamingos under a starry sky" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="coloring-book-title">Free Zirzow Coloring Book</h2>
+      {% if page.category == 'Studio Notes' %}
+      <p>Find this painting in the free coloring book, flip through all ten designs, and print your favorites.</p>
+      {% else %}
+      <p>Flip through ten coloring pages inspired by my original paintings, then print your favorites on US Letter paper.</p>
+      {% endif %}
+      <div class="coloring-book-actions">
+        <button type="button" class="az-button" id="coloring-preview-open" aria-haspopup="dialog" hidden>Flip through the book</button>
+        <a class="az-button secondary" id="coloring-download" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" download>Download the free coloring book</a>
+      </div>
+      <p><a href="https://ko-fi.com/zirzow">Support my work on Ko-fi</a></p>
+    </div>
+  </div>
+  <dialog id="coloring-preview" aria-labelledby="coloring-preview-title">
+    <header class="coloring-preview-bar">
+      <h3 id="coloring-preview-title">Zirzow Coloring Book</h3>
+      <form method="dialog"><button type="submit" class="az-button secondary" autofocus>Close</button></form>
+    </header>
+    <div class="coloring-preview-stage" id="coloring-preview-pages"></div>
+    <div class="coloring-preview-bar coloring-page-controls">
+      <button type="button" class="az-button secondary" id="coloring-preview-prev" disabled>← Previous</button>
+      <p id="coloring-preview-status" role="status"></p>
+      <button type="button" class="az-button secondary" id="coloring-preview-next" disabled>Next →</button>
+    </div>
+    <a id="coloring-preview-direct" href="/downloads/Zirzow-Coloring-Book.pdf?v=15" hidden>Open the PDF</a>
+  </dialog>
+  {% include coloring-download-modal.html %}
+</section>

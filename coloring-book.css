@@ -1,0 +1,26 @@
+#coloring-download-dialog { width:min(28rem, calc(100% - 2rem)); color:var(--az-ink); }
+#coloring-download-dialog::backdrop { background:#071421b3; }
+#coloring-download-dialog form { margin-top:.75rem; }
+#coloring-download-fallback:not([hidden]) { display:block; margin-top:.75rem; }
+
+.coloring-feature { display:grid; grid-template-columns:minmax(105px,220px) minmax(0,1fr); align-items:center; gap:clamp(1.25rem,5vw,4rem); background:radial-gradient(ellipse at 0 100%,var(--az-soft),transparent 65%),var(--az-card); padding:clamp(1.25rem,4vw,3rem); }
+.coloring-cover img { display:block; width:100%; height:auto; border-radius:3px 9px 9px 3px; box-shadow:5px 7px 0 -2px #d8deeb, 12px 19px 28px #05122f4d; }
+.coloring-book-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+#coloring-preview-open[hidden] { display:none; }
+#coloring-preview { width:min(960px,calc(100% - 1rem)); max-height:calc(100dvh - 1rem); border:1px solid var(--az-edge); border-radius:18px; background:var(--az-card); color:var(--az-ink); padding:clamp(.55rem,2vw,1.2rem); }
+#coloring-preview::backdrop { background:#06111ddd; }
+.coloring-preview-bar { display:flex; align-items:center; justify-content:space-between; gap:.45rem; }
+.coloring-preview-bar h3,.coloring-preview-bar .az-button { margin:0; }
+.coloring-preview-bar .az-button { cursor:pointer; }
+.coloring-preview-bar button:disabled { opacity:.45; cursor:default; }
+.coloring-preview-stage { display:grid; place-items:center; min-height:12rem; margin:.65rem 0; padding:.45rem; border-radius:12px; background:radial-gradient(ellipse at center,#253e58,#0a1624); overflow:hidden; }
+.coloring-spread { display:flex; justify-content:center; min-width:0; }
+.coloring-spread canvas { display:block; width:auto; height:auto; max-width:100%; max-height:min(61dvh,660px); background:#fff; box-shadow:0 6px 22px #0007; }
+.coloring-spread-pair canvas { max-width:50%; }
+.coloring-spread-pair canvas + canvas { border-left:1px solid #b7bac3; }
+.coloring-page-controls p { margin:.35rem 0; text-align:center; font-size:.9rem; }
+@media (max-width:560px) {
+  .coloring-feature { grid-template-columns:1fr; gap:1.25rem; }
+  .coloring-cover { width:min(48%,160px); }
+  .coloring-page-controls .az-button { padding:.4rem .55rem; font-size:.85rem; }
+}
