@@ -13,7 +13,7 @@
 <script defer src="/seagrass-layers.js?v=1"></script>
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
-<script defer src="/seagrass-trends.js?v=3"></script>
+<script defer src="/seagrass-trends.js?v=4"></script>
 <script defer src="/seagrass-map.js?v=8"></script>
 <style>
 .seagrass-hero { color:#f0fffa; background:linear-gradient(125deg,#102d39 13%,#07594f 100%); }
@@ -140,6 +140,7 @@
       <figcaption><strong id="seagrass-total-title"></strong> <span id="seagrass-total-caption"></span></figcaption>
       <div class="seagrass-export">
         <button type="button" class="az-button secondary" id="seagrass-total-png">Save PNG</button>
+        <button type="button" class="az-button secondary" id="seagrass-total-csv">Download graph CSV</button>
         <a class="az-button secondary" id="seagrass-total-source" href="#seagrass-monitoring-data">Get data from Florida SEACAR</a>
       </div>
       <p id="seagrass-total-export-status" role="status" hidden></p>
@@ -157,6 +158,7 @@
       <figcaption><strong id="seagrass-taxa-title"></strong> <span id="seagrass-taxa-caption"></span></figcaption>
       <div class="seagrass-export">
         <button type="button" class="az-button secondary" id="seagrass-taxa-png">Save PNG</button>
+        <button type="button" class="az-button secondary" id="seagrass-taxa-csv">Download graph CSV</button>
         <a class="az-button secondary" id="seagrass-taxa-source" href="#seagrass-monitoring-data">Get data from Florida SEACAR</a>
       </div>
       <p id="seagrass-taxa-export-status" role="status" hidden></p>
