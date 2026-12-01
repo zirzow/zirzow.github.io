@@ -14,7 +14,8 @@
 <script defer src="/seagrass-monitoring.js?v=1"></script>
 <script defer src="/assets/seagrass/photos.js?v=2"></script>
 <script defer src="/seagrass-trends.js?v=8"></script>
-<script defer src="/seagrass-map.js?v=9"></script>
+<script defer src="/seagrass-compare.js?v=1"></script>
+<script defer src="/seagrass-map.js?v=10"></script>
 <style>
 .seagrass-hero {
   color:#f0fffa;
@@ -101,6 +102,11 @@
 .seagrass-sample-card { padding:clamp(.85rem,2vw,1.5rem); }
 .seagrass-point-options label { display:inline-block; margin-right:1rem; }
 .seagrass-trends svg .seagrass-point-label { font-size:11px; font-weight:700; paint-order:stroke; stroke:var(--az-soft); stroke-width:2px; }
+.seagrass-compare-legend { display:flex; flex-wrap:wrap; gap:.3rem 1rem; list-style:none; padding:0; }
+.seagrass-compare-legend li { display:inline-flex; align-items:center; gap:.3rem; }
+#seagrass-compare-tools { margin-bottom:1rem; }
+#seagrass-compare-selected { display:flex; flex-wrap:wrap; gap:.45rem 1rem; padding-left:1.25rem; }
+#seagrass-compare-tools select,#seagrass-compare-results select { font:inherit; max-width:100%; padding:.4rem; }
 </style>
 </head>
 <body class="az-site">
@@ -158,12 +164,37 @@
       <label><input type="checkbox" id="seagrass-satellite"> Satellite imagery</label>
       <label id="seagrass-label-option"><input type="checkbox" id="seagrass-show-labels" autocomplete="off"> Show station codes</label>
     </div>
+    <button type="button" class="az-button secondary" id="seagrass-compare-toggle" aria-expanded="false" aria-controls="seagrass-compare-tools" hidden>Compare stations</button>
+    <div id="seagrass-compare-tools" hidden>
+      <p>Click markers or choose stations from the list. Select two to eight stations, then click Analyze.</p>
+      <label for="seagrass-compare-station">Find a station</label>
+      <select id="seagrass-compare-station"><option value="">Choose a station</option></select>
+      <button type="button" class="az-button secondary" id="seagrass-compare-add">Add station</button>
+      <ul id="seagrass-compare-selected" aria-label="Selected stations"></ul>
+      <p id="seagrass-compare-status" role="status"></p>
+      <button type="button" class="az-button" id="seagrass-compare-analyze" disabled>Analyze selected stations</button>
+    </div>
     <div id="seagrass-map" role="region" aria-label="Interactive seagrass map"></div>
     <p id="seagrass-legend" class="seagrass-map-legend"></p>
     <p id="seagrass-layer-note" class="az-note" role="status"></p>
     <p class="az-note">Survey coverage varies by year. In the field view, a hollow circle indicates a surveyed station with no score for the selected species. A zero score is shown separately.</p>
     <noscript><p>Enable JavaScript to use the slider and interactive map.</p></noscript>
   </div>
+  <section id="seagrass-compare-results" class="seagrass-trends" tabindex="-1" aria-labelledby="seagrass-compare-heading" hidden>
+    <h3 id="seagrass-compare-heading">Station comparison</h3>
+    <figure class="az-card">
+      <div id="seagrass-compare-total-chart"></div>
+      <ul class="seagrass-compare-legend" id="seagrass-compare-total-legend" aria-label="Station legend"></ul>
+      <figcaption><strong id="seagrass-compare-total-title"></strong> <span id="seagrass-compare-total-caption"></span></figcaption>
+    </figure>
+    <figure class="az-card">
+      <label for="seagrass-compare-taxon">Species or taxon to compare</label>
+      <select id="seagrass-compare-taxon"></select>
+      <div id="seagrass-compare-species-chart"></div>
+      <ul class="seagrass-compare-legend" id="seagrass-compare-species-legend" aria-label="Station legend"></ul>
+      <figcaption><strong id="seagrass-compare-species-title"></strong> <span id="seagrass-compare-species-caption"></span></figcaption>
+    </figure>
+  </section>
   <section id="seagrass-trends" class="seagrass-trends" aria-labelledby="seagrass-trends-title" hidden>
     <h3 id="seagrass-trends-title"></h3>
     <fieldset class="seagrass-point-options">
