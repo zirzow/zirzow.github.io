@@ -22,8 +22,11 @@ globalThis.seagrassPhotos = {
   },
   "Ruppia maritima": {
     "slug": "widgeon-grass",
-    "author": "Gordon Leppig & Andrea J. Pickart / U.S. Fish and Wildlife Service",
-    "source": "https://commons.wikimedia.org/wiki/File:Ruppiamaritima.jpg",
+    "author": "Edward G. Voss / USDA-NRCS PLANTS Database",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ruppia_maritima.jpg/330px-Ruppia_maritima.jpg",
+    "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ruppia_maritima.jpg",
+    "creditLabel": "Illustration by ",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruppia_maritima.jpg",
     "license": "Public domain",
     "licenseUrl": ""
   },
