@@ -2,7 +2,9 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
   const panel = get('trends');
   const toggles = get('trend-taxa');
   const showSd = get('show-sd');
-  showSd.checked = false;
+  const showCount = get('show-count');
+  const showValue = get('show-value');
+  showSd.checked = showCount.checked = showValue.checked = false;
   const palette = ['#168B80', '#C05C0E', '#5D72CF', '#B54589', '#668713', '#B23C49', '#267BAC'];
   const patterns = ['', '8 4', '3 3', '10 3 2 3', '1 4', '12 5', '5 2'];
   const totalId = taxa.indexOf('Total seagrass');
@@ -24,7 +26,9 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
       .filter(score => score.sd !== undefined).map(({ mean, sd }) => [mean - sd, mean + sd])) : [];
     const low = Math.floor(Math.min(0, ...ranges.map(([min]) => min)));
     const high = Math.ceil(Math.max(5, ...ranges.map(([, max]) => max)));
-    const y = score => 207 - (score - low) * 180 / (high - low);
+    const labelsOn = showCount.checked || showValue.checked;
+    const y = score => 207 - (score - low) * (labelsOn ? 155 : 180) / (high - low);
+    const pointLabels = [];
     for (let score = low; score <= high; score += 1) {
       svg.append(
         svgElement('line', { x1: 52, x2: 650, y1: y(score), y2: y(score), class: 'seagrass-gridline' }),
@@ -69,9 +73,19 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
         const dot = svgElement('circle', { cx: point[0], cy: point[1], r: 4, fill: color });
         dot.append(svgElement('title', {}, `${taxa[id]} · ${year} · ${score.mean.toFixed(2)} / 5 · ${score.count} records`));
         svg.append(dot);
+        if (labelsOn) {
+          const parts = [];
+          if (showValue.checked) parts.push(Number(score.mean.toFixed(3)).toString());
+          if (showCount.checked) parts.push('n=' + score.count);
+          const top = showSd.checked && score.sd !== undefined ? y(score.mean + score.sd) : point[1];
+          pointLabels.push(svgElement('text', {
+            x: point[0], y: top - 8, 'text-anchor': 'middle', class: 'seagrass-point-label'
+          }, parts.join(' · ')));
+        }
         previous = point;
       }
     }
+    svg.append(...pointLabels);
     const empty = document.createElement('p');
     empty.className = 'az-note';
     empty.textContent = emptyMessage;
@@ -158,7 +172,7 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     copy.querySelectorAll('text').forEach(node => {
       node.setAttribute('fill', '#142536');
       node.setAttribute('font-family', 'system-ui, sans-serif');
-      node.setAttribute('font-size', '14');
+      node.setAttribute('font-size', node.classList.contains('seagrass-point-label') ? '11' : '14');
     });
     copy.querySelectorAll('.seagrass-gridline').forEach(node => node.setAttribute('stroke', '#c9d4dc'));
     const svg = new XMLSerializer().serializeToString(copy);
@@ -248,6 +262,8 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
           const score = station.scores.get(Number(id)).get(Number(year));
           if (samples.length < 1 || samples.length !== score?.count) throw new Error('Sample counts differ');
           const mean = samples.reduce((sum, [, , value]) => sum + value, 0) / samples.length;
+          if (Math.abs(mean - score.mean) > 0.00051) throw new Error('Annual mean differs');
+          score.mean = mean;
           if (samples.length > 1) {
             score.sd = Math.sqrt(samples.reduce((sum, [, , value]) => sum + (value - mean) ** 2, 0) / (samples.length - 1));
           }
@@ -291,8 +307,10 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
     const { code, region, program, years, scores } = selection;
     const place = `${code}, ${region}`;
     const span = years[0] === years.at(-1) ? String(years[0]) : `${years[0]}–${years.at(-1)}`;
-    const sdNote = showSd.checked && !showSd.disabled ? ' Error bars show ±1 sample SD where at least two records are available.' : '';
-    const method = `Each point is the mean of included quadrat-level Braun–Blanquet cover scores (0–5) for that year. Gaps indicate years without a recorded score. Source: Florida SEACAR Program ${program}.${sdNote}`;
+    const sdNote = showSd.checked && !showSd.disabled ? ' Error bars show ±1 sample SD calculated from the original quadrat scores where at least two records are available.' : '';
+    const labelsNote = (showValue.checked ? ' Value labels give the annual mean, rounded to three decimal places.' : '') +
+      (showCount.checked ? ' The n labels give the number of quadrat score records contributing to each point.' : '');
+    const method = `Each point is the mean of included quadrat-level Braun–Blanquet cover scores (0–5) for that year. Gaps indicate years without a recorded score. Source: Florida SEACAR Program ${program}.${sdNote}${labelsNote}`;
     get('total-title').textContent = `Figure 1. Total seagrass cover at station ${place}, ${span}.`;
     get('total-caption').textContent = `Annual means use the reported total-seagrass scores. ${method}`;
     const totalLine = [{ id: totalId, color: palette[0], dash: '' }];
@@ -320,6 +338,8 @@ globalThis.createSeagrassTrends = ({ get, taxa, commonNames, scientificName }) =
 
   toggles.addEventListener('change', render);
   showSd.addEventListener('change', render);
+  showCount.addEventListener('change', render);
+  showValue.addEventListener('change', render);
   return ([program, code, series], region, selectedTaxon) => {
     if (selection?.program === program && selection.code === code) {
       panel.hidden = false;
