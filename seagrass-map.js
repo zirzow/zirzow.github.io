@@ -126,13 +126,19 @@
       trendsLink.href = '#seagrass-trends';
       trendsLink.textContent = 'View station graphs';
       popup.append(heading, detail, source, document.createTextNode(' · '), trendsLink);
+      const number = comparison?.numberOf(site) ?? 0;
       const marker = L.circleMarker([lat, lon], {
         radius: 6 + mean * 2,
-        color: comparison?.isSelected?.(site) ? '#a542cf' : score ? '#074937' : '#334155',
-        weight: comparison?.isSelected?.(site) ? 4 : 2,
+        color: number ? '#a542cf' : score ? '#074937' : '#334155',
+        weight: number ? 4 : 2,
         fillColor: mean > 0 ? '#06a76f' : '#f8fafc',
         fillOpacity: score ? .9 : 0
       }).bindPopup(popup).addTo(stations);
+      if (number) {
+        const badge = L.tooltip({ permanent: true, direction: 'center', className: 'seagrass-selection-number' })
+          .setLatLng(marker.getLatLng()).setContent(String(number)).addTo(map);
+        marker.on('remove', () => badge.remove());
+      }
       const label = document.createElement('span');
       label.textContent = station;
       // Standalone permanent tooltips can be opened without adding hover behavior to the marker.
@@ -154,7 +160,7 @@
       if (path) {
         path.setAttribute('tabindex', '0');
         path.setAttribute('role', 'button');
-        path.setAttribute('aria-label', heading.textContent + ', ' + detail.textContent);
+        path.setAttribute('aria-label', (number ? 'Selection ' + number + ', ' : '') + heading.textContent + ', ' + detail.textContent);
         L.DomEvent.on(path, 'keydown', event => {
           if (event.key === 'Enter' || event.key === ' ') {
             L.DomEvent.stop(event);
