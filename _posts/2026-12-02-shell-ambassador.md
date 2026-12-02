@@ -31,8 +31,9 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
   <div class="painted-shells-image">
     <img src="/images/journal/shell-ambassador/the-hermit-crab.webp" alt="A purple hermit crab peers out of an orange spiral shell on a sandy seafloor." loading="lazy" decoding="async">
     <button type="button" class="shell-dot" style="--dot-x:49%;--dot-y:29%" aria-label="Identify shell 1" aria-controls="painted-shell-label" aria-pressed="false" data-name="Horse conch–like shell" data-description="The crab’s orange spiral shell has an extended canal, a feature that suggests a horse conch.">1</button>
-    <button type="button" class="shell-dot" style="--dot-x:11%;--dot-y:34%" aria-label="Identify shell 2" aria-controls="painted-shell-label" aria-pressed="false" data-name="Partly hidden shell" data-description="A curved shell sits beneath the purple, tentacle-like forms. Too little of its outline is visible to tell which kind of shell it is.">2</button>
-    <button type="button" class="shell-dot" style="--dot-x:9%;--dot-y:88%" aria-label="Identify shell 3" aria-controls="painted-shell-label" aria-pressed="false" data-name="Rounded snail shell" data-description="The small shell at lower left has a compact spiral. The painting leaves its species open to interpretation.">3</button>
+    <button type="button" class="shell-dot" style="--dot-x:53%;--dot-y:80%" aria-label="Identify shell 2" aria-controls="painted-shell-label" aria-pressed="false" data-name="Florida fighting conch" data-description="Look just below the hermit crab for the Florida fighting conch.">2</button>
+    <button type="button" class="shell-dot" style="--dot-x:9%;--dot-y:88%" aria-label="Identify shell 3" aria-controls="painted-shell-label" aria-pressed="false" data-name="Crown conch" data-description="Look for the crown conch at the lower left of the painting.">3</button>
+    <div class="painted-shell-popover" aria-hidden="true" hidden></div>
   </div>
   <figcaption><em>The Hermit Crab</em> by Amanda Zirzow, 2021.</figcaption>
   <p id="painted-shell-label" aria-live="polite"><strong>Explore the painted shells</strong><br><span>Hover over or select a numbered dot to see the shell’s features.</span></p>
@@ -82,6 +83,23 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
   border-radius: .65rem;
   line-height: 1.5;
 }
+.painted-shell-popover:not([hidden]) {
+  position: absolute;
+  z-index: 2;
+  left: var(--popover-x);
+  top: var(--popover-y);
+  transform: translate(-50%, calc(-100% - 20px));
+  width: max-content;
+  max-width: min(13rem, 80%);
+  padding: .35rem .65rem;
+  border: 1px solid #ffdb80;
+  border-radius: .5rem;
+  background: #092739;
+  color: #fff;
+  font: 700 .85rem/1.35 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
 </style>
 
 <script>
@@ -91,7 +109,29 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
   const description = label.querySelector('span');
   const prompt = { name: title.textContent, description: description.textContent };
   const dots = label.closest('figure').querySelectorAll('.shell-dot');
+  const artwork = label.closest('figure');
+  const popover = artwork.querySelector('.painted-shell-popover');
   let selected = null;
+
+  function select(dot) {
+    selected = dot;
+    for (const marker of dots) marker.setAttribute('aria-pressed', String(marker === dot));
+    popover.hidden = !dot;
+    if (dot) {
+      popover.textContent = dot.dataset.name;
+      const x = dot.style.getPropertyValue('--dot-x');
+      popover.style.setProperty('--popover-x', 'clamp(min(6.5rem, 42%), ' + x + ', max(calc(100% - 6.5rem), 58%))');
+      popover.style.setProperty('--popover-y', dot.style.getPropertyValue('--dot-y'));
+    }
+    show(dot);
+  }
+
+  document.addEventListener('click', event => {
+    if (selected && !artwork.contains(event.target)) select(null);
+  });
+  artwork.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && selected) select(null);
+  });
 
   function show(dot) {
     const text = dot ? dot.dataset : prompt;
@@ -107,9 +147,7 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
     dot.addEventListener('focus', () => show(dot));
     dot.addEventListener('blur', () => show(selected));
     dot.addEventListener('click', () => {
-      selected = selected === dot ? null : dot;
-      for (const marker of dots) marker.setAttribute('aria-pressed', String(marker === selected));
-      show(selected);
+      select(selected === dot ? null : dot);
     });
   }
 })();
