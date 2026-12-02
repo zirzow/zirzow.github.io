@@ -6,6 +6,9 @@ category: "Art & Community"
 author: "Zirzow Gallery"
 description: "For the 2021 Arts for ACT Gala, Amanda Zirzow transformed a mannequin into Girl Before a Mirror, a contemporary response to Pablo Picasso’s well-known composition."
 permalink: "/journal/art-community/girl-before-a-mirror/"
+image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
+hero_image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
+image_alt: "Colorfully painted mannequin standing beside a worktable in the studio"
 tags: ["Art & Community", "Amanda Zirzow", "Zirzow Gallery"]
 ---
 
@@ -17,4 +20,29 @@ The gala moved from its planned in-person setting to a virtual format, and Girl 
 
 The project gave Amanda an opportunity to work beyond a traditional canvas while contributing to a community cause. Zirzow Gallery values this connection between artistic experimentation and support for the organizations serving Southwest Florida.
 
-[View the project video](https://faso.video/embed/123759-14595-video)
+## Watch the painting process
+
+<iframe src="https://www.youtube-nocookie.com/embed/kJvyYbLCmew" title="Girl Before a Mirror painting process by Amanda Zirzow" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+[Watch the painting process on YouTube](https://youtu.be/kJvyYbLCmew)
+
+## From the studio
+
+<figure>
+  <img src="/images/journal/covers/art-community/girl-before-a-mirror.webp" alt="Colorfully painted mannequin standing beside a worktable in the studio" loading="lazy" decoding="async">
+  <figcaption>The painted mannequin in the studio.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/journal/girl-before-a-mirror/painting-the-mannequin.webp" alt="Amanda Zirzow painting the mannequin in her studio" loading="lazy" decoding="async">
+  <figcaption>Painting the design directly onto the mannequin.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/journal/girl-before-a-mirror/painted-mirror-detail.webp" alt="Close-up of the painted mirror with bold curves in blue, green, purple and red" loading="lazy" decoding="async">
+  <figcaption>A detail of the custom-painted mirror.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/journal/girl-before-a-mirror/picasso-quote.webp" alt="Are we to paint what’s on the face, what’s inside the face, or what’s behind it? Attributed to Pablo Picasso." loading="lazy" decoding="async">
+</figure>
