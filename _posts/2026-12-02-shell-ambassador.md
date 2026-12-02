@@ -25,6 +25,13 @@ In the biology classroom, I ask students to look at a structure and think about 
 
 The beach also gives those questions a setting. A shell turns up among seaweed, bits of driftwood, and other finds left along the tide line. If you find a shell with a living animal inside, leave it where you found it and take a photo if you want to look it up later.
 
+A hermit crab gives a discarded snail shell a second life. In this painting, the crab’s legs and claws extend from the opening of the shell it carries for protection.
+
+<figure>
+  <img src="/images/journal/shell-ambassador/the-hermit-crab.webp" alt="A purple hermit crab peers out of an orange spiral shell on a sandy seafloor." loading="lazy" decoding="async">
+  <figcaption><em>The Hermit Crab</em> by Amanda Zirzow, 2021.</figcaption>
+</figure>
+
 ## From the shoreline to the lab
 
 Shell identification is one way into the subject. I’m also interested in what happens when we scan shells in 3D and compare their shapes. Both start with the same habit of looking closely enough to notice a feature you might have walked past.
