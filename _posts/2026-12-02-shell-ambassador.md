@@ -12,11 +12,11 @@ tags: ["Shell Ambassador", "Sanibel Island", "shell identification", "mollusks",
 next_read: /collaborations/esa-4dee-microbial-diversity/
 ---
 
-On Sanibel Island in Southwest Florida, I volunteer with the Bailey-Matthews National Shell Museum & Aquarium as a Shell Ambassador. That means I meet people on the beach, help them identify what they’ve found, and talk with them about the mollusks and other animals that live along the coast.
+Shell Ambassadors are volunteers with the Bailey-Matthews National Shell Museum & Aquarium. On the beaches of Sanibel Island in Southwest Florida, we help visitors identify their finds and learn about the animals that made them.
 
-When I’m on Sanibel’s beaches, I proudly wear my “Ask Me, I Know Shells” shirt. I love meeting people who have traveled from all over the world to visit. Sometimes a conversation starts with a shell someone holds out in their palm. We turn it over together and look for clues to what made it.
+My “Ask Me, I Know Shells” shirt is one I’m proud to wear on Sanibel. It’s an invitation to stop and talk. Meeting people who have traveled from all over the world is one of the joys of volunteering. Sometimes a conversation starts with a shell held out in someone’s palm. We turn it over together and look for clues to what made it.
 
-Every trip to the beach brings something new. The tide leaves a different mix of shells and seaweed, and the people I meet bring questions I might never have thought to ask. Is this shell half of a hinged pair? What can the shape of a spiral tell us about the animal that lived inside? Those are the conversations I look forward to.
+Every trip to the beach brings something new. The tide leaves a different mix of shells and seaweed, and each visitor brings their own questions. Is this shell half of a hinged pair? What can a spiral tell us about the animal that lived inside?
 
 <figure>
   <img src="/images/journal/covers/science-outreach/shell-ambassador.webp" alt="Amanda Zirzow holding a shell identification guide on a Southwest Florida beach." width="887" height="1200" loading="lazy" decoding="async" style="max-width:320px">

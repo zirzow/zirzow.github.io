@@ -13,7 +13,7 @@ image_alt: "Close-up of a Petri dish with pale colonies of different sizes, shap
 hero_caption: "Amanda C. Zirzow · Florida SouthWestern State College"
 ---
 
-I teach biology and microbiology at Florida SouthWestern State College. One question I wanted to bring into those classes was how to help students connect the organisms they observe in the lab with the ecological systems those organisms live in. The Ecological Society of America’s Four-Dimensional Ecology Education framework, or 4DEE, gave me a way to bring those ideas together. A plate with smooth, wrinkled, tiny, and spreading colonies can start the conversation. What can we tell from their appearance, and what would take more evidence to explain?
+In my biology and microbiology classes at Florida SouthWestern State College, students observe organisms in the lab. How can they connect those observations to the ecological systems the organisms live in? The Ecological Society of America’s Four-Dimensional Ecology Education framework, or 4DEE, offers a way to bring those ideas together. A plate with smooth, wrinkled, tiny, and spreading colonies can start the conversation. What can we tell from their appearance, and what would take more evidence to explain?
 
 <figure class="journal-side-portrait">
   <img src="/images/journal/esa-4dee/lab-portrait.webp" width="936" height="1450" alt="Amanda Zirzow wearing safety glasses and a lab coat at a microbiology bench." loading="lazy" decoding="async">
