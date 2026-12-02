@@ -30,13 +30,13 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
 <figure class="painted-shells">
   <div class="painted-shells-image">
     <img src="/images/journal/shell-ambassador/the-hermit-crab.webp" alt="A purple hermit crab peers out of an orange spiral shell on a sandy seafloor." loading="lazy" decoding="async">
-    <button type="button" class="shell-dot" style="--dot-x:49%;--dot-y:29%" aria-label="Identify shell 1" aria-controls="painted-shell-label" aria-pressed="false" data-name="Horse conch" data-description="The hermit crab is carrying the large orange horse conch shell. Look for its long canal extending to the right.">1</button>
-    <button type="button" class="shell-dot" style="--dot-x:53%;--dot-y:80%" aria-label="Identify shell 2" aria-controls="painted-shell-label" aria-pressed="false" data-name="Florida fighting conch" data-description="Look just below the hermit crab for the Florida fighting conch.">2</button>
-    <button type="button" class="shell-dot" style="--dot-x:9%;--dot-y:88%" aria-label="Identify shell 3" aria-controls="painted-shell-label" aria-pressed="false" data-name="Crown conch" data-description="Look for the crown conch at the lower left of the painting.">3</button>
+    <button type="button" class="shell-dot" style="--dot-x:49%;--dot-y:29%" aria-label="Identify shell 1" aria-controls="painted-shell-label" aria-pressed="false" data-name="Horse conch" data-description="A large predatory sea snail that hunts other snails, including lightning whelks and tulip snails. It lives in shallow coastal waters on sand and mud flats and among seagrasses.">1</button>
+    <button type="button" class="shell-dot" style="--dot-x:53%;--dot-y:80%" aria-label="Identify shell 2" aria-controls="painted-shell-label" aria-pressed="false" data-name="Florida fighting conch" data-description="A grazing sea snail that feeds on algae. It typically lives on sandy bottoms and in seagrass flats in shallow coastal waters.">2</button>
+    <button type="button" class="shell-dot" style="--dot-x:9%;--dot-y:88%" aria-label="Identify shell 3" aria-controls="painted-shell-label" aria-pressed="false" data-name="Crown conch" data-description="A predatory sea snail that eats oysters and other mollusks and sometimes scavenges dead animals. It lives in shallow estuaries, often around mudflats, salt marshes, and oyster reefs.">3</button>
     <div class="painted-shell-popover" aria-hidden="true" hidden></div>
   </div>
   <figcaption><em>The Hermit Crab</em> by Amanda Zirzow, 2021.</figcaption>
-  <p id="painted-shell-label" aria-live="polite"><strong>Explore the painted shells</strong><br><span>Hover over or select a numbered dot to see the shell’s features.</span></p>
+  <p id="painted-shell-label" aria-live="polite"><strong>Explore the painted shells</strong><br><span>Hover over or select a numbered dot to learn what each snail eats and where it lives.</span></p>
 </figure>
 
 <style>
