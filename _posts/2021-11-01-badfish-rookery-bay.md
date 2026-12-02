@@ -6,6 +6,9 @@ category: "Exhibitions"
 author: "Zirzow Gallery"
 description: "Amanda Zirzow’s Badfish was selected for the 2021 Natural Selections: Painting Annual Exhibition at Rookery Bay Environmental Learning Center."
 permalink: "/journal/exhibitions/badfish-rookery-bay/"
+image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+hero_image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
 tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
 ---
 
@@ -18,3 +21,25 @@ Badfish approached the theme through the skeletal form of an invasive lionfish. 
 The painting reflects the connection between Amanda’s scientific background and her X-Ray Expressionism style. Biology informs the subject, while visual choices invite viewers to consider its wider story.
 
 Zirzow Gallery welcomed the opportunity to share a work that encourages both close observation and conversation about Florida’s marine environments.
+
+## The painting and a closer look
+
+<figure>
+  <img src="/images/journal/covers/exhibitions/badfish-rookery-bay.webp" alt="Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish" loading="lazy" decoding="async">
+  <figcaption><em>Badfish</em> by Amanda Zirzow, 2021.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/journal/badfish-rookery-bay/lionfish-detail.webp" alt="Close-up of the lionfish skull and its brightly colored fin rays" loading="lazy" decoding="async">
+  <figcaption>A close-up of the lionfish skull and fins.</figcaption>
+</figure>
+
+## In the studio
+
+<figure>
+  <video controls playsinline preload="none" poster="/images/journal/badfish-rookery-bay/lionfish-detail.webp" style="display:block;width:100%;max-width:480px;height:auto" aria-label="Badfish painting progress">
+    <source src="/images/journal/badfish-rookery-bay/painting-progress.mp4" type="video/mp4">
+    <a href="/images/journal/badfish-rookery-bay/painting-progress.mp4">Watch the Badfish studio clip</a>
+  </video>
+  <figcaption>A short studio clip showing <em>Badfish</em> in progress.</figcaption>
+</figure>
