@@ -1,0 +1,76 @@
+{% assign recommendations = '' | split: '|' %}
+{% if page.next_read %}
+  {% assign recommendations = site.posts | where: 'url', page.next_read %}
+{% endif %}
+{% assign seen = recommendations | map: 'url' | push: page.url %}
+{% assign tiers = 'topics|category|recent' | split: '|' %}
+{% for tier in tiers %}
+  {% for candidate in site.posts %}
+    {% if recommendations.size >= 7 %}{% break %}{% endif %}
+    {% if seen contains candidate.url %}{% continue %}{% endif %}
+    {% assign match = false %}
+    {% case tier %}
+      {% when 'topics' %}
+        {% for topic in page.tags %}
+          {% if candidate.tags contains topic %}{% assign match = true %}{% break %}{% endif %}
+        {% endfor %}
+      {% when 'category' %}
+        {% if candidate.category == page.category %}{% assign match = true %}{% endif %}
+      {% when 'recent' %}
+        {% assign match = true %}
+    {% endcase %}
+    {% if match %}
+      {% assign recommendations = recommendations | push: candidate %}
+      {% assign seen = seen | push: candidate.url %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if recommendations.size > 0 %}
+<section class="az-wrap journal-recommendations" aria-labelledby="journal-recommendations-title">
+  <div class="journal-recommendations-header">
+    <h2 id="journal-recommendations-title">Recommended reading</h2>
+    <a href="{{ '/blog.html' | relative_url }}#stories">Browse the Journal</a>
+  </div>
+  <div class="journal-recommendations-controls" hidden>
+    <button type="button" aria-label="Scroll to previous recommendations">←</button>
+    <button type="button" aria-label="Scroll to more recommendations">→</button>
+  </div>
+  <ul class="journal-recommendations-track" tabindex="0" aria-label="Scrollable recommended posts">
+    {% for entry in recommendations %}
+    <li>
+      <a class="journal-recommendation" href="{{ entry.url | relative_url }}">
+        {% if entry.image %}
+        <img src="{{ entry.image | relative_url }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
+        <div class="journal-recommendation-copy">
+          <p class="az-kicker">{% if forloop.first %}Next read · {% endif %}{{ entry.category | escape }}</p>
+          <h3>{{ entry.title | escape }}</h3>
+          <p>{{ entry.description | escape }}</p>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+<script>
+(() => {
+  const section = document.currentScript.previousElementSibling;
+  const track = section.querySelector('.journal-recommendations-track');
+  const controls = section.querySelector('.journal-recommendations-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+
+  function updateControls() {
+    const end = track.scrollWidth - track.clientWidth;
+    controls.hidden = end <= 1;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= end - 1;
+  }
+
+  previous.addEventListener('click', () => track.scrollBy(-track.clientWidth * .8, 0));
+  next.addEventListener('click', () => track.scrollBy(track.clientWidth * .8, 0));
+  track.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
+})();
+</script>
+{% endif %}

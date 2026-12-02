@@ -29,3 +29,98 @@
     margin: .4rem 0 1rem 1.5rem;
   }
 }
+
+.journal-topics {
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding-inline: 1rem;
+}
+.journal-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+}
+.journal-topics a {
+  display: inline-block;
+  padding: .3rem .75rem;
+  border: 1px solid var(--az-edge);
+  border-radius: 1rem;
+  font-size: .9rem;
+}
+.journal-recommendations {
+  clear: both;
+  margin-block: 2.5rem;
+}
+.journal-recommendations-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 1.25rem;
+}
+.journal-recommendations-header h2 { margin: 0; }
+.journal-recommendations-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(14rem, 75%, 20rem);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 5px;
+  list-style: none;
+  padding: 5px 5px 1rem;
+  margin: .75rem 0 0;
+}
+.journal-recommendations-track li {
+  display: flex;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.journal-recommendation {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--az-card);
+  border: 1px solid var(--az-edge);
+  border-radius: 1rem;
+  color: var(--az-ink);
+  overflow: hidden;
+  text-decoration: none;
+}
+.journal-recommendation img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.journal-recommendation-copy { padding: 1rem; }
+.journal-recommendation-copy p { margin: 0; }
+.journal-recommendation-copy h3 {
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin: .45rem 0 .6rem;
+}
+.journal-recommendation:hover h3,
+.journal-recommendation:focus-visible h3 { text-decoration: underline; }
+.journal-recommendations-controls:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+.journal-recommendations-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--az-edge);
+  border-radius: .6rem;
+  background: var(--az-card);
+  color: var(--az-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.journal-recommendations-controls button:disabled {
+  opacity: .5;
+  cursor: default;
+}

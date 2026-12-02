@@ -6,7 +6,7 @@ category: "Holidays"
 author: "Zirzow Gallery"
 description: "On July 4, 1776, the Continental Congress adopted the Declaration of Independence."
 permalink: "/journal/holidays/fourth-of-july-significance/"
-tags: ["Holidays", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["Independence Day", "Declaration of Independence", "bald eagle", "Old Glory"]
 image: "/images/journal/covers/holidays/fourth-of-july-significance.webp"
 image_alt: "A painted bald eagle with spread wings beside a God Bless America panel."
 hero_image: "/images/journal/covers/holidays/fourth-of-july-significance.webp"

@@ -6,7 +6,7 @@ category: "Art & Community"
 author: "Zirzow Gallery"
 description: "Amanda Zirzow joined Artistic Souls Gallery in June 2020, opening another way to share her paintings with collectors beyond Southwest Florida."
 permalink: "/journal/art-community/artistic-souls-gallery/"
-tags: ["Art & Community", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["online art auctions", "The Tortoise and the Hare", "acrylic painting"]
 ---
 
 Amanda Zirzow joined Artistic Souls Gallery in June 2020, opening another way to share her paintings with collectors beyond Southwest Florida.

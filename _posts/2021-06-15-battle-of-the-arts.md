@@ -6,7 +6,7 @@ category: "Live Painting"
 author: "Zirzow Gallery"
 description: "Battle of the Arts brought local artists and audiences together at Bell Tower Shops in 2021 for an evening built around live creativity and community support."
 permalink: "/journal/live-painting/battle-of-the-arts/"
-tags: ["Live Painting", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["live painting", "Bell Tower Shops", "Fort Myers"]
 image: /images/journal/covers/live-painting/battle-of-the-arts.webp
 image_alt: "Battle of the Arts participants display their paintings outdoors."
 hero_image: /images/journal/covers/live-painting/battle-of-the-arts.webp

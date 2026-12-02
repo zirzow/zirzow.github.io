@@ -6,7 +6,7 @@ category: "Live Painting"
 author: "Zirzow Gallery"
 description: "Amanda Zirzow participated in Art Aid Naples’ second annual Quick Draw on November 27, 2021, creating Dolphin Dreaming in Cambier Park during the live painting event."
 permalink: "/journal/live-painting/art-aid-naples-quick-draw/"
-tags: ["Live Painting", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["live painting", "Cambier Park", "Naples", "Dolphin Dreaming"]
 image: "/images/journal/covers/live-painting/art-aid-naples-quick-draw.webp"
 image_alt: "Amanda Zirzow paints at an outdoor easel in Cambier Park."
 hero_image: "/images/journal/covers/live-painting/art-aid-naples-quick-draw.webp"

@@ -6,7 +6,7 @@ category: "Art & Community"
 author: "Zirzow Gallery"
 description: "Fort Myers Art Walk provides a setting for discovering artwork, meeting artists, and seeing the creative process up close."
 permalink: "/journal/art-community/fort-myers-art-walk/"
-tags: ["Art & Community", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["Fort Myers", "live painting", "art collecting"]
 image: /images/journal/covers/art-community/fort-myers-art-walk.webp
 image_alt: "Amanda Zirzow painting a blue tiger during Fort Myers Art Walk."
 hero_image: /images/journal/covers/art-community/fort-myers-art-walk.webp

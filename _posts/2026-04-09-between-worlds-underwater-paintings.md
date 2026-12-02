@@ -4,9 +4,9 @@ title: "Between Worlds: Amanda Zirzow’s Underwater Paintings at SBDAC"
 date: "2026-04-09 00:00:00 -0500"
 category: "Exhibitions"
 author: "Zirzow Gallery"
-description: "Amanda C."
+description: "Amanda Zirzow’s paintings of snook and sheepshead appeared in Between Worlds at the Sidney & Berne Davis Art Center in Fort Myers."
 permalink: "/journal/exhibitions/between-worlds-underwater-paintings/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["sheepshead", "snook", "marine wildlife", "Sidney & Berne Davis Art Center"]
 image: "/images/journal/covers/exhibitions/between-worlds-underwater-paintings.webp"
 image_alt: "Three striped sheepshead swim over green vegetation in blue water."
 hero_image: "/images/journal/covers/exhibitions/between-worlds-underwater-paintings.webp"

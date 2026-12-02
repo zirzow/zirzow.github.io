@@ -4,9 +4,9 @@ title: "Dark Art and Amanda Zirzow’s Development of X-Ray Expressionism"
 date: "2021-10-26 00:00:00 -0500"
 category: "Exhibitions"
 author: "Zirzow Gallery"
-description: "The Dark Art exhibitions at the Sidney & Berne Davis Art Center provided an important setting for Amanda Zirzow to explore the anatomical and symbolic dimensions of…"
+description: "The Dark Art exhibitions at the Sidney & Berne Davis Art Center helped shape Amanda Zirzow’s approach to painting anatomy and symbolism."
 permalink: "/journal/exhibitions/dark-art-x-ray-expressionism/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["X-Ray Expressionism", "skeletal anatomy", "Sidney & Berne Davis Art Center", "Syzygy Collaborative Art Project"]
 ---
 
 The Dark Art exhibitions at the Sidney & Berne Davis Art Center provided an important setting for Amanda Zirzow to explore the anatomical and symbolic dimensions of her painting.

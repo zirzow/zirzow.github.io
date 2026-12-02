@@ -6,7 +6,7 @@ category: "Exhibitions"
 author: "Zirzow Gallery"
 description: "Eternity brought together more than 20 original paintings by Amanda Zirzow at the Sidney & Berne Davis Art Center’s Capital Gallery from October 7–17, 2022."
 permalink: "/journal/exhibitions/eternity-exhibition/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["X-Ray Expressionism", "Sidney & Berne Davis Art Center", "Fort Myers", "solo exhibition"]
 image: "/images/journal/covers/exhibitions/eternity-exhibition.webp"
 image_alt: "Two decorated skeletons embrace among flowers, a moth and a bird."
 hero_image: "/images/journal/covers/exhibitions/eternity-exhibition.webp"

@@ -6,7 +6,7 @@ category: "Exhibitions"
 author: "Zirzow Gallery"
 description: "Amanda Zirzow’s Primavera Eterna was selected for the 36th Annual All Florida Exhibition at the Alliance for the Arts, held March 4–26, 2022."
 permalink: "/journal/exhibitions/primavera-eterna/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["X-Ray Expressionism", "skeletal anatomy", "Sandro Botticelli", "Alliance for the Arts"]
 image: /images/journal/covers/exhibitions/primavera-eterna.webp
 image_alt: "Detail of Primavera Eterna showing a woman beside colorful skeletal figures."
 hero_image: /images/journal/covers/exhibitions/primavera-eterna.webp

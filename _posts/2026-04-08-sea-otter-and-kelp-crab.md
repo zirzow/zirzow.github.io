@@ -6,7 +6,7 @@ category: "Behind the Artwork"
 author: "Zirzow Gallery"
 description: "A sea otter floats among the strands of a kelp forest while a small kelp crab waits to be discovered."
 permalink: "/journal/behind-the-artwork/sea-otter-and-kelp-crab/"
-tags: ["Behind the Artwork", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["sea otter", "kelp crab", "kelp forest", "marine wildlife"]
 image: "/images/journal/covers/behind-the-artwork/sea-otter-and-kelp-crab.webp"
 image_alt: "A sea otter floats beneath a green crab clinging to a strand of kelp."
 hero_image: "/images/journal/covers/behind-the-artwork/sea-otter-and-kelp-crab.webp"

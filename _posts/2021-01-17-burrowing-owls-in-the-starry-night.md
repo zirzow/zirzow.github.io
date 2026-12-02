@@ -10,6 +10,7 @@ image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
 hero_caption: Painting by Amanda C. Zirzow
 tags: ["burrowing owl","Cape Coral","Florida wildlife","urban habitat","burrows"]
 permalink: /studio-notes/burrowing-owls-in-the-starry-night/
+next_read: "/journal/public-art/burrowing-owls-public-art/"
 ---
 Three owls occupy the foreground in three distinct poses. One meets the viewer’s gaze, one tips its head, and one turns away. Their yellow eyes repeat the warm color of the moon and stars, while the bridge fixes the scene in a built landscape.
 

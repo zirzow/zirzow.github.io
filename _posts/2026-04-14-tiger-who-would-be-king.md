@@ -4,9 +4,9 @@ title: "The Tiger Who Would Be King: Amanda Zirzow in Dreamscaping"
 date: "2026-04-14 00:00:00 -0500"
 category: "Exhibitions"
 author: "Zirzow Gallery"
-description: "Amanda C."
+description: "The Tiger Who Would Be King, inspired by encounters at Octagon Wildlife Sanctuary, was selected for Dreamscaping at the Alliance for the Arts."
 permalink: "/journal/exhibitions/tiger-who-would-be-king/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["Dreamscaping", "Octagon Wildlife Sanctuary", "Alliance for the Arts", "wildlife conservation"]
 image: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"
 image_alt: "A tiger reaches toward a gold crown in a landscape populated by other animals."
 hero_image: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"

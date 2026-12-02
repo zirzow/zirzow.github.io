@@ -4,9 +4,9 @@ title: "Zirzow Gallery Opens a Retail Space at The Franklin Shops"
 date: "2022-03-07 00:00:00 -0500"
 category: "Gallery Milestones"
 author: "Zirzow Gallery"
-description: "In March 2022, Zirzow Gallery opened a retail space upstairs at The Franklin Shops in downtown Fort Myers, creating a new setting for visitors to experience Amanda…"
+description: "Zirzow Gallery opened a space at The Franklin Shops in downtown Fort Myers, featuring original paintings, prints, and gifts."
 permalink: "/journal/gallery-milestones/franklin-shops/"
-tags: ["Gallery Milestones", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["Fort Myers", "First Street", "mural", "starry night"]
 ---
 
 In March 2022, Zirzow Gallery opened a retail space upstairs at The Franklin Shops in downtown Fort Myers, creating a new setting for visitors to experience Amanda Zirzow’s work in person.

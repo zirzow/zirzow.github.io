@@ -1,0 +1,9 @@
+{% if page.tags and page.tags.size > 0 %}
+<nav class="journal-topics" aria-label="Post topics">
+  <ul>
+    {% for topic in page.tags %}
+    <li><a rel="tag" href="{{ '/blog.html' | relative_url }}?q={{ topic | url_encode }}#stories">{{ topic | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

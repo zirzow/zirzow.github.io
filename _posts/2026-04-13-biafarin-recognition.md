@@ -4,9 +4,9 @@ title: "Amanda Zirzow Receives Recognition Through Biafarin"
 date: "2026-04-13 00:00:00 -0500"
 category: "Awards & Recognition"
 author: "Zirzow Gallery"
-description: "Zirzow Gallery is pleased to share that Amanda C."
+description: "Amanda Zirzow received a Biafarin promotional badge in April 2026. The badge features Two Tuna in the Water World 2026 exhibition."
 permalink: "/journal/awards-recognition/biafarin-recognition/"
-tags: ["Awards & Recognition", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["Biafarin", "Two Tuna", "Water World 2026", "marine wildlife"]
 image: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
 image_alt: "Water World 2026 artwork badge featuring Amanda Zirzow’s acrylic painting Two Tuna."
 ---

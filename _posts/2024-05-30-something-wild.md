@@ -4,9 +4,9 @@ title: "Something Wild: Amanda Zirzow at DAAS Gallery"
 date: "2024-05-30 00:00:00 -0500"
 category: "Exhibitions"
 author: "Zirzow Gallery"
-description: "Something Wild brought Amanda Zirzow’s interests in wildlife, biology, and expressive painting together at DAAS Co-Op Art Gallery & Gifts on the Alliance for the…"
+description: "Amanda Zirzow’s Something Wild exhibition at DAAS Co-Op connected wildlife painting with biology, biodiversity, and conservation."
 permalink: "/journal/exhibitions/something-wild/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+tags: ["wildlife conservation", "Biosphere 2", "Alliance for the Arts", "DAAS Co-Op"]
 ---
 
 Something Wild brought Amanda Zirzow’s interests in wildlife, biology, and expressive painting together at DAAS Co-Op Art Gallery & Gifts on the Alliance for the Arts campus in June 2024.

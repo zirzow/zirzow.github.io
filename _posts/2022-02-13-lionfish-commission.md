@@ -10,6 +10,7 @@ image_alt: "A lionfish facing forward with its striped fins spread above a rocky
 hero_caption: Painting by Amanda C. Zirzow
 tags: ["lionfish","invasive species","Florida reefs","fin rays","marine art"]
 permalink: /studio-notes/lionfish-commission/
+next_read: "/journal/exhibitions/badfish-rookery-bay/"
 ---
 Seen head-on, the lionfish looks almost symmetrical. Its fins flare across the canvas and its dorsal spines draw the eye upward through the blue strokes. The small differences between the two sides keep that near symmetry from looking rigid.
 

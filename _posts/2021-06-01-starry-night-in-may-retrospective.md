@@ -6,7 +6,8 @@ category: "Exhibitions"
 author: "Zirzow Gallery"
 description: "Amanda Zirzow’s first solo exhibition at Arts for ACT Gallery brought together 23 original paintings in May 2021."
 permalink: "/journal/exhibitions/starry-night-in-may-retrospective/"
-tags: ["Exhibitions", "Amanda Zirzow", "Zirzow Gallery"]
+next_read: "/journal/exhibitions/starry-night-in-may-announcement/"
+tags: ["A Starry Night in May", "Arts for ACT Gallery", "solo exhibition", "Fort Myers"]
 ---
 
 Amanda Zirzow’s first solo exhibition at Arts for ACT Gallery brought together 23 original paintings in May 2021. Eighteen entered private collections, making the show a meaningful beginning for her solo exhibition practice.
