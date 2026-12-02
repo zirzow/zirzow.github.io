@@ -4,7 +4,7 @@ title: "On the Beach as a Shell Ambassador"
 date: "2026-12-02 00:00:00 -0500"
 category: Science & Outreach
 author: Amanda Zirzow
-description: "Amanda Zirzow shares how her Shell Ambassador work on Sanibel connects beach finds to mollusk biology and coastal ecology."
+description: "What does a Shell Ambassador do? Amanda Zirzow shares how she helps Sanibel beachgoers identify their finds and learn about the animals that made them."
 permalink: /journal/science-outreach/shell-ambassador/
 image: /images/journal/covers/science-outreach/shell-ambassador.webp
 image_alt: "Amanda Zirzow on a Southwest Florida beach wearing her Shell Ambassador shirt and holding a shell identification guide."
@@ -12,7 +12,11 @@ tags: ["Shell Ambassador", "Sanibel Island", "shell identification", "mollusks",
 next_read: /collaborations/esa-4dee-microbial-diversity/
 ---
 
-A shell on the beach is an invitation to look closer. Is it one half of a hinged pair? Does it coil around a central axis? Those are the kinds of questions I enjoy exploring with beachgoers as a Shell Ambassador for the Bailey-Matthews National Shell Museum & Aquarium.
+On Sanibel Island in Southwest Florida, I volunteer with the Bailey-Matthews National Shell Museum & Aquarium as a Shell Ambassador. That means I meet people on the beach, help them identify what they’ve found, and talk with them about the mollusks and other animals that live along the coast.
+
+When I’m on Sanibel’s beaches, I proudly wear my “Ask Me, I Know Shells” shirt. I love meeting people who have traveled from all over the world to visit. Sometimes a conversation starts with a shell someone holds out in their palm. We turn it over together and look for clues to what made it.
+
+Every trip to the beach brings something new. The tide leaves a different mix of shells and seaweed, and the people I meet bring questions I might never have thought to ask. Is this shell half of a hinged pair? What can the shape of a spiral tell us about the animal that lived inside? Those are the conversations I look forward to.
 
 <figure>
   <img src="/images/journal/covers/science-outreach/shell-ambassador.webp" alt="Amanda Zirzow holding a shell identification guide on a Southwest Florida beach." width="887" height="1200" loading="lazy" decoding="async" style="max-width:320px">
