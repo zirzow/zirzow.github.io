@@ -10,7 +10,7 @@ next_read: "/journal/exhibitions/starry-night-in-may-retrospective/"
 tags: ["A Starry Night in May", "Arts for ACT Gallery", "solo exhibition", "Fort Myers"]
 ---
 
-A Starry Night in May marked Amanda Zirzow’s first solo exhibition at Arts for ACT Gallery in downtown Fort Myers. The spring 2021 announcement introduced a collection pairing creatures of land and sea with night skies inspired by Vincent van Gogh.
+*A Starry Night in May* was Amanda Zirzow’s first exhibition devoted entirely to her work. Announced for May 2021 at Arts for ACT Gallery in downtown Fort Myers, it brought together Florida wildlife and imagined skies inspired by Vincent van Gogh. The exhibition connected subjects Amanda knew from life with a way of painting the night she wanted to make her own.
 
 The paintings grew from wildlife encounters, scuba diving, and Amanda’s renewed commitment to making art. Bright color, bold outlines, and textured brushwork translated these experiences into imagined environments.
 

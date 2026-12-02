@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["hermit crab","Sanibel Lighthouse","gastropod shell","Florida beach","crustacean"]
 permalink: /studio-notes/the-hermit-crab-in-the-starry-night/
 ---
-The lighthouse sits high in the picture, but the crab is close enough to see its antennae. That change of scale brings the shoreline down to the height of a shell. Pale marks tracing the surf carry the eye from the crab toward the beach and back up to the tower.
+Amanda Zirzow’s *The Hermit Crab in the Starry Night* brings a beach at Sanibel Lighthouse down to the height of a borrowed shell. The lighthouse sits high in the picture, but the crab is close enough to see its antennae. Pale marks tracing the surf carry the eye from the crab toward the beach and back up to the tower.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/the-hermit-crab-in-the-starry-night.webp' | relative_url }}" width="1276" height="1600" alt="A hermit crab at the water’s edge below the Sanibel Lighthouse and a crescent moon." loading="lazy" decoding="async">

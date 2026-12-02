@@ -13,7 +13,7 @@ tags: ["World Sea Turtle Day", "sea turtles", "sea turtle conservation", "Florid
 next_read: /studio-notes/winter-wonderland/
 ---
 
-June 16 is World Sea Turtle Day. To mark it, I’m sharing two paintings that look at sea turtles from different vantage points: the beach at night and the water in daylight. Together they point to something worth remembering about these ocean animals. Their lives also depend on a stretch of dry sand.
+June 16 is World Sea Turtle Day, a chance to look at the animals and the places they need to survive. I’m sharing two of my paintings that show different sides of that story. One takes you to a beach at night, where sea turtles come ashore to nest. The other gives you a view of a turtle in the water in full daylight.
 
 ## Sea Turtles in the Starry Night
 

@@ -12,7 +12,7 @@ tags: ["lionfish","invasive species","Florida reefs","fin rays","marine art"]
 permalink: /studio-notes/lionfish-commission/
 next_read: "/journal/exhibitions/badfish-rookery-bay/"
 ---
-Seen head-on, the lionfish looks almost symmetrical. Its fins flare across the canvas and its dorsal spines draw the eye upward through the blue strokes. The small differences between the two sides keep that near symmetry from looking rigid.
+For this commissioned painting, Amanda Zirzow chose to show a lionfish head-on. The viewpoint puts the fish’s fanlike fins and upright spines in full view, features worth looking at separately when you encounter a lionfish in Florida’s reef waters. The two sides are almost symmetrical, with small differences that keep the pose from feeling rigid.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/lionfish-commission.webp' | relative_url }}" width="1600" height="1199" alt="A lionfish facing forward with its striped fins spread above a rocky reef." loading="lazy" decoding="async">

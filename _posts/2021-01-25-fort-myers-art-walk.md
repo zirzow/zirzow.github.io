@@ -12,7 +12,7 @@ image_alt: "Amanda Zirzow painting a blue tiger during Fort Myers Art Walk."
 hero_image: /images/journal/covers/art-community/fort-myers-art-walk.webp
 ---
 
-Fort Myers Art Walk provides a setting for discovering artwork, meeting artists, and seeing the creative process up close. For Zirzow Gallery, these connections are an important part of sharing Amanda Zirzow’s work.
+At Fort Myers Art Walk, visitors can see finished work in downtown galleries and watch artists make new work in front of them. Amanda Zirzow painted a blue tiger during one of those evenings. Watching the picture take shape gave visitors something to ask about that a finished painting alone could only hint at.
 
 Gallery exhibitions introduce finished collections, while live demonstrations reveal the decisions, adjustments, and experiments involved in making a painting. Both offer visitors a way to understand the work beyond its first impression.
 

@@ -12,7 +12,7 @@ image_alt: "A tiger reaches toward a gold crown in a landscape populated by othe
 hero_image: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"
 ---
 
-Amanda C. Zirzow’s painting The Tiger Who Would Be King was selected for Dreamscaping at the Alliance for the Arts in Fort Myers. On view May 1–30, 2026, the exhibition explored the boundary between reality and imagination through surreal, abstract, and non-objective work.
+*Dreamscaping* was an exhibition at the Alliance for the Arts in Fort Myers that explored what happens when artists loosen their grip on everyday reality. Amanda C. Zirzow’s *The Tiger Who Would Be King* placed a recognizable animal in an imagined scene. The exhibition ran May 1–30, 2026.
 
 The painting grew from a series Amanda began in 2020 following visits to the Octagon Wildlife Sanctuary. Encounters with rescued animals informed both her paintings and a related coloring book project.
 

@@ -9,7 +9,7 @@ permalink: "/journal/exhibitions/something-wild/"
 tags: ["wildlife conservation", "Biosphere 2", "Alliance for the Arts", "DAAS Co-Op"]
 ---
 
-Something Wild brought Amanda Zirzow’s interests in wildlife, biology, and expressive painting together at DAAS Co-Op Art Gallery & Gifts on the Alliance for the Arts campus in June 2024.
+In June 2024, Amanda Zirzow brought together her interests in wildlife, biology, and expressive painting for *Something Wild* at DAAS Co-Op Art Gallery & Gifts. The exhibition, on the Alliance for the Arts campus in Fort Myers, gave visitors a place to talk about the animals behind the paintings and the environments they depend on.
 
 The June 7 opening welcomed visitors, collectors, and fellow artists for conversations about biodiversity, conservation, and the experiences behind the collection.
 

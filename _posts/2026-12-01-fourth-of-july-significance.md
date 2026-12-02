@@ -12,7 +12,7 @@ image_alt: "A painted bald eagle with spread wings beside a God Bless America pa
 hero_image: "/images/journal/covers/holidays/fourth-of-july-significance.webp"
 ---
 
-On July 4, 1776, the Continental Congress adopted the Declaration of Independence. Congress had voted for independence two days earlier, and delegates began signing the parchment copy on August 2. July 4 marks the day the colonies adopted the statement explaining their break with Great Britain.
+Independence Day commemorates the adoption of the Declaration of Independence, the statement explaining why the American colonies were breaking with Great Britain. Congress voted for independence on July 2, 1776, adopted the Declaration on July 4, and began signing the parchment copy on August 2. Those are three different moments in the story the holiday remembers.
 
 The Declaration set out ideals of equality, liberty, and government by consent. Those words remain an invitation to consider who could exercise those rights in 1776 and how later generations have worked to extend them.
 

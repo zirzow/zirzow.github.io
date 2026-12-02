@@ -9,7 +9,7 @@ permalink: "/journal/gallery-milestones/franklin-shops/"
 tags: ["Fort Myers", "First Street", "mural", "starry night"]
 ---
 
-In March 2022, Zirzow Gallery opened a retail space upstairs at The Franklin Shops in downtown Fort Myers, creating a new setting for visitors to experience Amanda Zirzow’s work in person.
+In March 2022, Zirzow Gallery opened a space upstairs at The Franklin Shops, a shared retail venue on First Street in downtown Fort Myers. For people who had only seen Amanda Zirzow’s paintings online, the space offered a chance to see their color, texture, and scale in person.
 
 The display brought together original paintings, prints, greeting cards, and gifts featuring Amanda’s ocean-life and starry-night imagery. The First Street location connected the gallery with residents, travelers, and the surrounding downtown arts community.
 

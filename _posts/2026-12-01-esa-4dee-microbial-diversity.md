@@ -13,7 +13,7 @@ image_alt: "Close-up of a Petri dish with pale colonies of different sizes, shap
 hero_caption: "Amanda C. Zirzow · Florida SouthWestern State College"
 ---
 
-A plate with a mix of smooth, wrinkled, tiny, and spreading colonies can prompt a good ecology question in a microbiology class. What can we learn from the differences we see? What other evidence would we need to explain them? That distinction between observation and inference is one of the reasons I wanted to bring more ecology into the biology and microbiology courses I teach at Florida SouthWestern State College.
+I teach biology and microbiology at Florida SouthWestern State College. One question I wanted to bring into those classes was how to help students connect the organisms they observe in the lab with the ecological systems those organisms live in. The Ecological Society of America’s Four-Dimensional Ecology Education framework, or 4DEE, gave me a way to bring those ideas together. A plate with smooth, wrinkled, tiny, and spreading colonies can start the conversation. What can we tell from their appearance, and what would take more evidence to explain?
 
 <figure class="journal-side-portrait">
   <img src="/images/journal/esa-4dee/lab-portrait.webp" width="936" height="1450" alt="Amanda Zirzow wearing safety glasses and a lab coat at a microbiology bench." loading="lazy" decoding="async">

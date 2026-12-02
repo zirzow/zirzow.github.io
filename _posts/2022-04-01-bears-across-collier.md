@@ -11,7 +11,7 @@ image: /images/journal/covers/art-community/bears-across-collier.webp
 image_alt: "Bears Across Collier silent art auction flyer featuring a black bear."
 ---
 
-Bears Across Collier brought student craftsmanship, local artists, and wildlife conservation together through a collaborative project in 2022.
+Bears Across Collier began with wooden bear forms built by high school students. Local artists turned them into individual works for a 2022 exhibition and auction in Naples, tying the work of the classroom and studio to Florida wildlife conservation.
 
 Students in Palmetto Ridge High School’s Construction Academy built wooden bear sculptures, which 22 local artists transformed into individual works of art. The completed sculptures were displayed at the Norris Center from March 21 through April 16, with an auction benefiting the Florida Wildlife Federation’s Southwest Florida office.
 

@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["sea turtles","jellyfish","marine wildlife","underwater painting","flippers"]
 permalink: /studio-notes/winter-wonderland/
 ---
-Two sea turtles cross a dark blue canvas scattered with translucent jellyfish. The brightest color sits on the shells and flippers, while the thin outlines of the jellies let the dark water show through. Their round bells give the eye smaller shapes to follow between the turtles.
+The title *Winter Wonderland* might bring snow to mind. Amanda Zirzow sets this scene underwater, with two sea turtles moving through a dark blue field of translucent jellyfish. The brightest colors sit on the shells and flippers, while the thin outlines of the jellies let the dark water show through.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/winter-wonderland.webp' | relative_url }}" width="1600" height="1200" alt="Two sea turtles swim among translucent jellyfish in dark blue water." loading="lazy" decoding="async">

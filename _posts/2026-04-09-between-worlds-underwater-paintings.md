@@ -12,7 +12,7 @@ image_alt: "Three striped sheepshead swim over green vegetation in blue water."
 hero_image: "/images/journal/covers/exhibitions/between-worlds-underwater-paintings.webp"
 ---
 
-Amanda C. Zirzow’s underwater paintings were featured in Between Worlds: The Language of Animal Spirits at the Sidney & Berne Davis Art Center’s Capital Gallery in Fort Myers.
+*Between Worlds: The Language of Animal Spirits* was a group exhibition at the Sidney & Berne Davis Art Center in Fort Myers about the way animals figure in human stories and imagination. Amanda Zirzow brought paintings of life below the surface, including fish recognizable from Florida waters.
 
 The group exhibition explored relationships between people and animals through symbolism, storytelling, and imagination. Amanda’s contribution focused on marine life, including snook and sheepshead, interpreted through shifting light, saturated color, and layered compositions.
 

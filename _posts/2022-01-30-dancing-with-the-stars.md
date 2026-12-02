@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["wading birds","herons","wetland wildlife","wings","movement in painting"]
 permalink: /studio-notes/dancing-with-the-stars/
 ---
-Two wading birds face each other, wings open above horizontal bands of reflected light. One wing rises in a broad fan. The other stretches across the picture. The painting reads like a dance because the poses answer each other while leaving a pocket of open sky between the bills.
+In Amanda Zirzow’s *Dancing with the Stars*, two wading birds turn the edge of a wetland into something like a dance floor. One wing rises in a broad fan while the other stretches across the picture. The matching poses leave a pocket of open sky between their bills.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/dancing-with-the-stars.webp' | relative_url }}" width="1600" height="1251" alt="Two wading birds spread their wings beside water under a swirling night sky." loading="lazy" decoding="async">

@@ -12,7 +12,7 @@ image_alt: "Detail of Primavera Eterna showing a woman beside colorful skeletal 
 hero_image: /images/journal/covers/exhibitions/primavera-eterna.webp
 ---
 
-Amanda Zirzow’s Primavera Eterna was selected for the 36th Annual All Florida Exhibition at the Alliance for the Arts, held March 4–26, 2022.
+Amanda Zirzow’s *Primavera Eterna* reimagines a group of figures from Sandro Botticelli’s *Primavera*, a painting also known as *Spring*. In March 2022, the Alliance for the Arts included Amanda’s interpretation in its 36th Annual All Florida Exhibition, which ran March 4–26.
 
 The painting takes inspiration from Sandro Botticelli’s Primavera, with particular attention to the Three Graces. Amanda used these classical references as a foundation for a contemporary interpretation shaped by her X-Ray Expressionism style.
 

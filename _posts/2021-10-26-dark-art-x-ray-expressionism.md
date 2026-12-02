@@ -9,7 +9,7 @@ permalink: "/journal/exhibitions/dark-art-x-ray-expressionism/"
 tags: ["X-Ray Expressionism", "skeletal anatomy", "Sidney & Berne Davis Art Center", "Syzygy Collaborative Art Project"]
 ---
 
-The Dark Art exhibitions at the Sidney & Berne Davis Art Center provided an important setting for Amanda Zirzow to explore the anatomical and symbolic dimensions of her painting.
+In Amanda Zirzow’s X-Ray Expressionism paintings, bones are visible and color helps set the mood. The Dark Art exhibitions at the Sidney & Berne Davis Art Center in Fort Myers gave her a setting to explore what that combination could say about the body, emotion, and transformation.
 
 Presented by the Syzygy Collaborative Art Project, the series brought together artists working with darkness, transformation, and the unfamiliar. Amanda’s contributions helped develop the approach she calls X-Ray Expressionism.
 

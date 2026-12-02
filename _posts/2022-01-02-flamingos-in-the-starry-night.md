@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["American flamingo","Florida birds","carotenoids","filter feeding","wetlands"]
 permalink: /studio-notes/flamingos-in-the-starry-night/
 ---
-The flamingos’ necks make long, bright curves across the cool blues of the water. Dark flight feathers punctuate the pink wings. The crescent moon echoes the rounded shapes above their bills without taking attention away from the birds.
+In *Flamingos in the Starry Night*, Amanda Zirzow uses the birds’ familiar pink color to draw you toward the details that make them recognizable even in silhouette. Their necks make long, bright curves across the cool water. Dark flight feathers punctuate the pink wings, and the crescent moon echoes the shapes above their bills.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/flamingos-in-the-starry-night.webp' | relative_url }}" width="1273" height="1600" alt="Two pink flamingos stand in blue water under a crescent moon." loading="lazy" decoding="async">

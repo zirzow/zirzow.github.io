@@ -11,7 +11,7 @@ image: "/images/journal/covers/awards-recognition/luxembourg-art-prize-2022.webp
 image_alt: "Luxembourg Art Prize 2022 certificate acknowledging Amanda Zirzow’s participation."
 ---
 
-In December 2022, Amanda Zirzow received recognition for her artistic efforts through the Luxembourg Art Prize selection process, organized by the Pinacothèque in Luxembourg.
+The Luxembourg Art Prize is an international art competition organized by the Pinacothèque in Luxembourg. In December 2022, the museum acknowledged Amanda Zirzow’s artistic work with a certificate through the selection process.
 
 The acknowledgment was a meaningful encouragement as Amanda continued developing her X-Ray Expressionism paintings. This body of work combines anatomical imagery, strong contrasts, and expressive color to examine themes connecting biology, emotion, and visual storytelling.
 

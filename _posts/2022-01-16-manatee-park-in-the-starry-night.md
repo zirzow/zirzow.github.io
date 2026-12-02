@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["Florida manatee","Manatee Park","Fort Myers","warm-water refuge","seagrass"]
 permalink: /studio-notes/manatee-park-in-the-starry-night/
 ---
-A crescent moon hangs over the buildings at Manatee Park, while two manatees fill the water below. The split view lets the shore and the animals occupy the same scene. The thin stripe of light at the surface is the meeting point between the place a visitor can see and the world just beneath it.
+At Manatee Park in Fort Myers, visitors can look for Florida manatees when the animals gather in warm water. Amanda Zirzow’s painting lets you see the park in two ways at once. A crescent moon hangs over the buildings, and below a narrow stripe of surface light, two manatees fill the water.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/manatee-park-in-the-starry-night.webp' | relative_url }}" width="1171" height="1600" alt="Two manatees swim below the moonlit shore at Manatee Park." loading="lazy" decoding="async">

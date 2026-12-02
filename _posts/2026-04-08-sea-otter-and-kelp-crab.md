@@ -12,7 +12,7 @@ image_alt: "A sea otter floats beneath a green crab clinging to a strand of kelp
 hero_image: "/images/journal/covers/behind-the-artwork/sea-otter-and-kelp-crab.webp"
 ---
 
-A sea otter floats among the strands of a kelp forest while a small kelp crab waits to be discovered. In Amanda Zirzow’s The Sea Otter and the Kelp Crab, the relationship between these two animals carries the story.
+Amanda Zirzow’s *The Sea Otter and the Kelp Crab* begins with an old story about the help a small animal can offer a much larger one. She moves the action below the surface of a kelp forest. A floating otter catches your eye first, while a small crab is easy to miss until you look closer.
 
 The acrylic painting takes inspiration from Aesop’s The Lion and the Mouse, bringing its lesson into an underwater setting. The composition considers how a small creature—and a seemingly small act—can have lasting importance.
 

@@ -13,7 +13,7 @@ image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by ree
 tags: ["lionfish", "invasive species", "X-Ray Expressionism", "Rookery Bay", "marine wildlife"]
 ---
 
-Amanda Zirzow’s Badfish was selected for the 2021 Natural Selections: Painting Annual Exhibition at Rookery Bay Environmental Learning Center.
+At the 2021 Natural Selections exhibition at Rookery Bay Environmental Learning Center, visitors encountered paintings inspired by Florida’s plants and animals. Amanda Zirzow’s *Badfish* approached the subject through an invasive lionfish. Its showy fins and exposed skeleton ask viewers to sit with a tension between the fish’s appearance and its impact on local marine life.
 
 Presented by Friends of Rookery Bay and the United Arts Council of Collier County, the exhibition ran from November 2, 2021, through January 26, 2022, and explored interpretations of Florida’s native plants and animals.
 

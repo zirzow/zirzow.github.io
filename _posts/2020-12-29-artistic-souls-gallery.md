@@ -9,7 +9,7 @@ permalink: "/journal/art-community/artistic-souls-gallery/"
 tags: ["online art auctions", "The Tortoise and the Hare", "acrylic painting"]
 ---
 
-Amanda Zirzow joined Artistic Souls Gallery in June 2020, opening another way to share her paintings with collectors beyond Southwest Florida.
+In June 2020, Amanda Zirzow joined Artistic Souls Gallery, an online exhibition community where collectors could get to know artists and their work before bidding. For a Southwest Florida painter, it opened up conversations with viewers who might never walk into a local gallery.
 
 The online exhibitions used an auction-style format, with artists sharing works in progress before each show. Viewers could follow a painting’s development and take part in conversations before bidding began.
 

@@ -9,7 +9,7 @@ permalink: "/journal/exhibitions/paradiso-big-arts/"
 tags: ["BIG ARTS", "Sanibel", "Creative Ventures", "juried exhibition"]
 ---
 
-Amanda Zirzow’s Paradiso was selected for the 2022 Creative Ventures Juried Exhibition at BIG ARTS on Sanibel. The exhibition ran January 28–March 13 in the Dunham Family Gallery.
+*Paradiso* was part of Creative Ventures, a 2022 exhibition at BIG ARTS on Sanibel Island that invited artists to explore new ideas, styles, and materials. The show was juried, meaning works were chosen from submissions. Amanda Zirzow’s painting was on display in the Dunham Family Gallery from January 28 to March 13.
 
 The theme encouraged artists to explore new ideas, styles, and materials. Paradiso reflected Amanda’s interest in the immersive possibilities of color and movement, offering a composition that invited viewers to spend time with its visual relationships.
 

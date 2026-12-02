@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["rooster","chicken","Arcade Theatre","Fort Myers","downtown wildlife"]
 permalink: /studio-notes/to-get-to-the-other-side/
 ---
-The rooster stands almost as tall as the marquee in this view of downtown Fort Myers. His red comb echoes the red lettering behind him, and the long blue curves of his tail pull the eye back down to the street. The joke in the title starts with a familiar question. The painting answers it by letting the bird have the whole stage.
+*To Get to the Other Side* puts the old chicken-crossing-the-road joke on a real downtown Fort Myers street, outside the Arcade Theatre. Amanda Zirzow gives the rooster nearly as much height as the marquee. His comb echoes the theater’s red lettering, while the sweep of his tail leads the eye back to the street.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/to-get-to-the-other-side.webp' | relative_url }}" width="1185" height="1600" alt="A rooster stands outside the Arcade Theatre beneath a swirling blue night sky." loading="lazy" decoding="async">

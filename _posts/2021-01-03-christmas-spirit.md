@@ -11,7 +11,7 @@ hero_caption: Painting by Amanda C. Zirzow
 tags: ["blue crab","sea star","crustacean","exoskeleton","marine wildlife"]
 permalink: /studio-notes/christmas-spirit/
 ---
-A yellow sea star sits between the claws of a blue crab. Its five rays give the eye a place to rest amid the crab’s sharper joints, serrated shell edge, and crowded spots of color. In the blue water behind them, small silhouettes make the foreground feel even closer.
+In *Christmas Spirit*, Amanda Zirzow sets a blue crab and a yellow sea star against a rocky underwater backdrop. The two animals make a good study in shape. The sea star’s five rays give the eye a place to rest among the crab’s bent joints, serrated shell, and busy markings. Farther back, small silhouettes make the foreground feel closer.
 
 <figure>
   <img src="{{ '/images/art/studio-notes/christmas-spirit.webp' | relative_url }}" width="1600" height="1257" alt="A vividly colored blue crab and a yellow sea star among underwater rocks." loading="lazy" decoding="async">

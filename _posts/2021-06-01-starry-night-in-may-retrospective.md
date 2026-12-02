@@ -10,7 +10,7 @@ next_read: "/journal/exhibitions/starry-night-in-may-announcement/"
 tags: ["A Starry Night in May", "Arts for ACT Gallery", "solo exhibition", "Fort Myers"]
 ---
 
-Amanda Zirzow’s first solo exhibition at Arts for ACT Gallery brought together 23 original paintings in May 2021. Eighteen entered private collections, making the show a meaningful beginning for her solo exhibition practice.
+In May 2021, Arts for ACT Gallery in downtown Fort Myers devoted an exhibition to Amanda Zirzow’s work for the first time. *A Starry Night in May* brought together 23 original paintings. Eighteen went into private collections. The show gave her wildlife paintings, imagined night skies, and newer experiments a place to be seen together.
 
 Among the featured works was Burrowing Owls in the Starry Night, a 16 × 12 × 0.75-inch acrylic painting. Its wildlife subject and luminous sky reflected the connection between biological observation and imagination that continues through Amanda’s work.
 

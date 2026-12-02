@@ -11,7 +11,7 @@ image: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
 image_alt: "Water World 2026 artwork badge featuring Amanda Zirzow’s acrylic painting Two Tuna."
 ---
 
-Zirzow Gallery is pleased to share that Amanda C. Zirzow received a promotional badge from Biafarin, an international platform for contemporary artists, in April 2026.
+Biafarin is an international platform that helps artists share their work with audiences beyond their local galleries. In April 2026, Amanda C. Zirzow received a promotional artwork badge through the platform featuring her painting *Two Tuna* for Water World 2026.
 
 The recognition offered another opportunity to introduce Amanda’s work to audiences beyond Southwest Florida. Her paintings draw from wildlife encounters, marine environments, and the close observation that connects her work as an artist and biologist.
 
