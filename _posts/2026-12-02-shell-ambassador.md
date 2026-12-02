@@ -27,10 +27,93 @@ The beach also gives those questions a setting. A shell turns up among seaweed, 
 
 A hermit crab gives a discarded snail shell a second life. In this painting, the crab’s legs and claws extend from the opening of the shell it carries for protection.
 
-<figure>
-  <img src="/images/journal/shell-ambassador/the-hermit-crab.webp" alt="A purple hermit crab peers out of an orange spiral shell on a sandy seafloor." loading="lazy" decoding="async">
+<figure class="painted-shells">
+  <div class="painted-shells-image">
+    <img src="/images/journal/shell-ambassador/the-hermit-crab.webp" alt="A purple hermit crab peers out of an orange spiral shell on a sandy seafloor." loading="lazy" decoding="async">
+    <button type="button" class="shell-dot" style="--dot-x:49%;--dot-y:29%" aria-label="Identify shell 1" aria-controls="painted-shell-label" aria-pressed="false" data-name="Horse conch–like shell" data-description="The crab’s orange spiral shell has an extended canal, a feature that suggests a horse conch.">1</button>
+    <button type="button" class="shell-dot" style="--dot-x:11%;--dot-y:34%" aria-label="Identify shell 2" aria-controls="painted-shell-label" aria-pressed="false" data-name="Partly hidden shell" data-description="A curved shell sits beneath the purple, tentacle-like forms. Too little of its outline is visible to tell which kind of shell it is.">2</button>
+    <button type="button" class="shell-dot" style="--dot-x:9%;--dot-y:88%" aria-label="Identify shell 3" aria-controls="painted-shell-label" aria-pressed="false" data-name="Rounded snail shell" data-description="The small shell at lower left has a compact spiral. The painting leaves its species open to interpretation.">3</button>
+  </div>
   <figcaption><em>The Hermit Crab</em> by Amanda Zirzow, 2021.</figcaption>
+  <p id="painted-shell-label" aria-live="polite"><strong>Explore the painted shells</strong><br><span>Hover over or select a numbered dot to see the shell’s features.</span></p>
 </figure>
+
+<style>
+.painted-shells-image { position: relative; }
+.painted-shells-image img { display: block; }
+.shell-dot {
+  position: absolute;
+  left: var(--dot-x);
+  top: var(--dot-y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font: 700 .9rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  isolation: isolate;
+}
+.shell-dot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: rgb(9 39 57 / .68);
+  box-shadow: 0 1px 5px #0009;
+}
+.shell-dot:is(:hover, :focus-visible, [aria-pressed="true"])::before {
+  background: rgb(9 39 57 / .95);
+  border-color: #ffdb80;
+}
+.shell-dot:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+#painted-shell-label {
+  margin: .75rem 0 0;
+  padding: .65rem .9rem;
+  background: var(--az-card);
+  border: 1px solid var(--az-edge);
+  border-radius: .65rem;
+  line-height: 1.5;
+}
+</style>
+
+<script>
+(() => {
+  const label = document.getElementById('painted-shell-label');
+  const title = label.querySelector('strong');
+  const description = label.querySelector('span');
+  const prompt = { name: title.textContent, description: description.textContent };
+  const dots = label.closest('figure').querySelectorAll('.shell-dot');
+  let selected = null;
+
+  function show(dot) {
+    const text = dot ? dot.dataset : prompt;
+    title.textContent = text.name;
+    description.textContent = text.description;
+  }
+
+  for (const dot of dots) {
+    dot.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') show(dot);
+    });
+    dot.addEventListener('pointerleave', () => show(selected));
+    dot.addEventListener('focus', () => show(dot));
+    dot.addEventListener('blur', () => show(selected));
+    dot.addEventListener('click', () => {
+      selected = selected === dot ? null : dot;
+      for (const marker of dots) marker.setAttribute('aria-pressed', String(marker === selected));
+      show(selected);
+    });
+  }
+})();
+</script>
 
 ### Watch the painting take shape
 
