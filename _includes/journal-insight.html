@@ -1,0 +1,23 @@
+{% assign insight_slug = page.path | split: '/' | last | slice: 11, 200 | remove: '.html' | remove: '.md' %}
+{% assign insight = site.data.journal_insights[insight_slug] %}
+{% if insight %}
+<aside class="journal-insight{% if include.standalone %} journal-insight-standalone{% endif %}" aria-labelledby="journal-insight-title" data-journal-quiz data-answer="{{ insight.answer }}">
+  <h2 id="journal-insight-title">A closer look</h2>
+  <p>{{ insight.insight | escape }}</p>
+  <p class="journal-insight-source"><a href="{{ insight.url | escape }}">{{ insight.source | escape }}</a></p>
+  <div hidden data-quiz-interactive>
+    <fieldset>
+      <legend>{{ insight.question | escape }}</legend>
+      {% for option in insight.choices %}
+      <button type="button" data-quiz-choice="{{ forloop.index0 }}" aria-pressed="false">{{ option | escape }}</button>
+      {% endfor %}
+    </fieldset>
+    <p class="journal-insight-feedback" role="status"><span></span><span hidden data-quiz-explanation>{{ insight.feedback | escape }}</span></p>
+  </div>
+  <noscript>
+    <p><strong>{{ insight.question | escape }}</strong></p>
+    <ol>{% for option in insight.choices %}<li>{{ option | escape }}</li>{% endfor %}</ol>
+    <details><summary>Show the answer</summary><p>{{ insight.choices[insight.answer] | escape }}. {{ insight.feedback | escape }}</p></details>
+  </noscript>
+</aside>
+{% endif %}

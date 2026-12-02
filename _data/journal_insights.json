@@ -1,0 +1,562 @@
+{
+  "espiritu": {
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/day-of-the-dead-heritage-00054",
+    "insight": "Día de los Muertos traditions in Indigenous communities in Mexico include laying paths of petals and candles between homes and cemeteries.",
+    "question": "What is one purpose of laying those paths?",
+    "choices": [
+      "To mark the route of a race",
+      "To guide the returning dead",
+      "To identify a family’s crops",
+      "To mark out a dance floor"
+    ],
+    "answer": 1,
+    "feedback": "The paths help welcome and guide the souls being remembered."
+  },
+  "artistic-souls-gallery": {
+    "source": "Library of Congress",
+    "url": "https://www.loc.gov/static/collections/childrens-book-selections/articles-and-essays/aesop/025.html",
+    "insight": "The auction included a painting inspired by an Aesop fable. In one version, a fox serves as the race judge.",
+    "question": "What gives the slow tortoise the chance to pass the hare?",
+    "choices": [
+      "The hare stops for a nap",
+      "The fox moves the finish line",
+      "The tortoise finds a shortcut",
+      "The hare starts after the tortoise"
+    ],
+    "answer": 0,
+    "feedback": "The hare lies down, confident he can catch up. The tortoise keeps going."
+  },
+  "christmas-spirit": {
+    "source": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-intriguing-invertebrates",
+    "insight": "The blue crab’s appendages do different jobs. The legs at the back have a very different shape from the claws.",
+    "question": "Which feature helps a blue crab swim?",
+    "choices": [
+      "Oversized claws",
+      "A serrated shell rim",
+      "Long antennae",
+      "Flattened rear legs"
+    ],
+    "answer": 3,
+    "feedback": "The last pair of legs is shaped like paddles."
+  },
+  "burrowing-owls-in-the-starry-night": {
+    "source": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/conservation/you-conserve/wildlife/burrowing-owls/",
+    "insight": "Florida burrowing owls use underground burrows to nest and roost, even in some landscapes shaped by people.",
+    "question": "Which site best suits a Florida burrowing owl?",
+    "choices": [
+      "A tall, closed-canopy hammock",
+      "A dense mangrove forest",
+      "An open lot with short groundcover",
+      "An offshore sandbar covered at high tide"
+    ],
+    "answer": 2,
+    "feedback": "Short groundcover and open space fit the owl’s ground-dwelling habits."
+  },
+  "fort-myers-art-walk": {
+    "source": "Arts for ACT Gallery",
+    "url": "https://www.artsforactgallery.com/about-us",
+    "insight": "Arts for ACT Gallery has been part of the historic downtown River District since 2002.",
+    "question": "Which Fort Myers neighborhood connects this gallery with the Art Walk story?",
+    "choices": [
+      "The Bell Tower shopping district",
+      "The downtown River District",
+      "The airport district",
+      "The beach pier district"
+    ],
+    "answer": 1,
+    "feedback": "The gallery’s location puts it in the downtown River District."
+  },
+  "starry-night-in-may-announcement": {
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/79802",
+    "insight": "Van Gogh combined what he saw from his window with elements adapted from other views in The Starry Night.",
+    "question": "Which feature could he not see from that window?",
+    "choices": [
+      "The village below the hills",
+      "The sky above the hills",
+      "The distant hills",
+      "The morning star"
+    ],
+    "answer": 0,
+    "feedback": "The village came from other views, making the painting a blend of observation and invention."
+  },
+  "edison-mall-starry-night-planter": {
+    "source": "National Endowment for the Arts",
+    "url": "https://www.arts.gov/sites/default/files/Our-Town-Theory-of-Change.pdf#page=12",
+    "insight": "Public art is often conceived for a particular place or community and made broadly accessible.",
+    "question": "What makes the painted mall planter an example of art in public space?",
+    "choices": [
+      "Its palette has more than one shade of blue",
+      "Its imagery references a famous painter",
+      "Its paint is applied to a curved surface",
+      "Shoppers can encounter it in a shared setting"
+    ],
+    "answer": 3,
+    "feedback": "The planter puts art where people already pass through as part of everyday life."
+  },
+  "starry-night-in-may-retrospective": {
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/79802",
+    "insight": "The Starry Night depicts a nighttime scene, but the time depicted and the time spent painting it were different.",
+    "question": "When did Van Gogh work on the canvas?",
+    "choices": [
+      "Only during evening twilight",
+      "In a single session at midnight",
+      "During several daytime sessions",
+      "Only before sunrise"
+    ],
+    "answer": 2,
+    "feedback": "MoMA notes that Van Gogh painted it in several daytime sessions."
+  },
+  "battle-of-the-arts": {
+    "source": "IDEA art glossary",
+    "url": "https://www.idea.org/words/plein_air",
+    "insight": "Live painting describes making art in front of people. Another term describes working outdoors directly from a subject.",
+    "question": "What is the term for painting outdoors directly from the subject?",
+    "choices": [
+      "Trompe-l’œil",
+      "Plein air",
+      "Chiaroscuro",
+      "Impasto"
+    ],
+    "answer": 1,
+    "feedback": "Plein air refers to working outdoors from the subject. A live demonstration can take place indoors or outdoors."
+  },
+  "dark-art-x-ray-expressionism": {
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/terms/expressionism",
+    "insight": "Expressionist artists often used simplified shapes and heightened colors to convey their own response to a subject.",
+    "question": "Which choice best fits that approach?",
+    "choices": [
+      "Exaggerating colors to intensify a mood",
+      "Matching every color to a reference photograph",
+      "Tracing the outline to preserve exact proportions",
+      "Removing every visible brushmark for an even finish"
+    ],
+    "answer": 0,
+    "feedback": "Expressionism uses choices such as exaggeration and distortion to emphasize feeling."
+  },
+  "girl-before-a-mirror": {
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/78311/",
+    "insight": "In Picasso’s painting, a smooth profile sits beside a brightly colored frontal view in a single face.",
+    "question": "Which pair of viewpoints did Picasso bring together?",
+    "choices": [
+      "An overhead view and a view from below",
+      "A rear view and an overhead view",
+      "Two identical profiles",
+      "A side view and a front view"
+    ],
+    "answer": 3,
+    "feedback": "The side profile and forward-facing view occupy the same face."
+  },
+  "badfish-rookery-bay": {
+    "source": "NOAA National Ocean Service",
+    "url": "https://oceanservice.noaa.gov/facts/lionfish.html",
+    "insight": "Lionfish are established in parts of the western Atlantic, Caribbean, and Gulf, far from their native range.",
+    "question": "Where are lionfish native?",
+    "choices": [
+      "The western Gulf",
+      "The Caribbean",
+      "The Indo-Pacific",
+      "The southeastern United States coast"
+    ],
+    "answer": 2,
+    "feedback": "The Indo-Pacific is their native range. Their western Atlantic populations are introduced."
+  },
+  "art-aid-naples-quick-draw": {
+    "source": "NOAA Fisheries research filing",
+    "url": "https://www.fisheries.noaa.gov/s3/2024-12/VNEOffshoreWind-2024LOA-App-508-OPR1.pdf#page=64",
+    "insight": "Bottlenose dolphins produce brief clicks as well as other sounds. Some clicks help them find prey.",
+    "question": "What information does an echo from a click provide?",
+    "choices": [
+      "The salinity at the surface",
+      "The location of a nearby object",
+      "The direction of the wind above water",
+      "The time of the next tide"
+    ],
+    "answer": 1,
+    "feedback": "Echolocation uses returning sound to detect and locate objects, including prey."
+  },
+  "flamingos-in-the-starry-night": {
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/science-nature/for-some-species-you-really-are-what-you-eat-40747423/",
+    "insight": "Flamingos acquire pigments from what they eat. Those pigments can show up in feathers, legs, and bills.",
+    "question": "Which pigments help give flamingos their pink color?",
+    "choices": [
+      "Carotenoids",
+      "Chlorophylls",
+      "Melanins",
+      "Hemoglobins"
+    ],
+    "answer": 0,
+    "feedback": "Carotenoids ingested through the diet help produce the familiar pink coloration."
+  },
+  "to-get-to-the-other-side": {
+    "source": "Animals journal review",
+    "url": "https://www.mdpi.com/2076-2615/16/22/3656",
+    "insight": "The rooster painted outside the Arcade Theatre belongs to a domesticated lineage with wild relatives in Asia.",
+    "question": "Which wild bird is the principal ancestor of domestic chickens?",
+    "choices": [
+      "Helmeted guineafowl",
+      "Ring-necked pheasant",
+      "Wild turkey",
+      "Red junglefowl"
+    ],
+    "answer": 3,
+    "feedback": "Genetic and archaeological evidence points to red junglefowl as the main ancestor."
+  },
+  "manatee-park-in-the-starry-night": {
+    "source": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/wildlifehabitats/wildlife/manatee/habitat/",
+    "insight": "Manatees in Florida seek warm-water refuges when surrounding water cools below about 68 °F.",
+    "question": "What is a likely response to a cold snap?",
+    "choices": [
+      "Remaining evenly scattered regardless of water temperature",
+      "Moving toward the coldest part of a bay",
+      "Gathering near a warm-water source",
+      "Leaving the water to warm on shore"
+    ],
+    "answer": 2,
+    "feedback": "Warm springs and other warm-water sources give manatees refuge when water temperatures drop."
+  },
+  "the-hermit-crab-in-the-starry-night": {
+    "source": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/land-hermit-crab",
+    "insight": "A hermit crab’s front half has hard armor. Its abdomen is much less protected and fits inside a borrowed shell.",
+    "question": "Which body region benefits most directly from the shell?",
+    "choices": [
+      "The armored claws",
+      "The soft abdomen",
+      "The eye stalks",
+      "The antennae"
+    ],
+    "answer": 1,
+    "feedback": "The crab tucks its soft abdomen into the shell and braces against the interior."
+  },
+  "paradiso-big-arts": {
+    "source": "BIG ARTS Sanibel",
+    "url": "https://bigarts.org/programs/fine-arts/virtual-galleries/",
+    "insight": "BIG ARTS hosts different kinds of exhibitions, including juried shows such as Creative Ventures.",
+    "question": "What makes an art exhibition juried?",
+    "choices": [
+      "A juror or panel selects works from submissions",
+      "Every submission is displayed automatically",
+      "Visitors bid on each work before it can be shown",
+      "Artists must all make their work during the opening"
+    ],
+    "answer": 0,
+    "feedback": "A juried show uses a selection process. A public vote or auction is a separate feature."
+  },
+  "dancing-with-the-stars": {
+    "source": "Cornell Lab of Ornithology",
+    "url": "https://www.allaboutbirds.org/guide/Great_Blue_Heron/lifehistory",
+    "insight": "A great blue heron can move very differently when hunting than when taking flight.",
+    "question": "What is a typical hunting posture in shallow water?",
+    "choices": [
+      "Swimming underwater with wings folded",
+      "Circling constantly with wings spread",
+      "Floating belly-up near the surface",
+      "Standing still and watching for prey"
+    ],
+    "answer": 3,
+    "feedback": "Great blue herons often stand still or wade slowly as they watch for prey."
+  },
+  "winter-wonderland": {
+    "source": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/s3/2023-09/Sea-Turtle-Framework-for-ESA-Sections-7.pdf#page=14",
+    "insight": "The turtles and jellyfish in Winter Wonderland offer a starting point for comparing the diets of real sea turtle species.",
+    "question": "Which sea turtle specializes in soft-bodied prey such as jellyfish as an adult?",
+    "choices": [
+      "Hawksbill",
+      "Green turtle",
+      "Leatherback",
+      "Loggerhead"
+    ],
+    "answer": 2,
+    "feedback": "Leatherbacks commonly eat gelatinous animals. The four species have different feeding habits."
+  },
+  "lionfish-commission": {
+    "source": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://archive.myfwc.com/archive/Saltwater%20Fishing/Lionfish/lionfish-brochure.pdf#page=2",
+    "insight": "A lionfish has 18 venomous spines. The way a spine delivers venom differs from a hollow needle.",
+    "question": "Where is the venom-producing tissue associated with a lionfish spine?",
+    "choices": [
+      "Inside its teeth",
+      "In grooves along the spine",
+      "In the center of its tail fin",
+      "On the surface of its scales"
+    ],
+    "answer": 1,
+    "feedback": "Glandular tissue lies along grooves in the spines."
+  },
+  "a-flower-for-my-lovebird": {
+    "source": "Audubon",
+    "url": "https://media.audubon.org/bird_lore_v8-1906_national_audubon.pdf#page=77",
+    "insight": "Parrots use a toe arrangement known as zygodactyly. It gives them a firm grip when perched.",
+    "question": "What does a zygodactyl foot look like?",
+    "choices": [
+      "Two toes forward and two back",
+      "Three toes forward and one back",
+      "All four toes forward",
+      "One forward and three back"
+    ],
+    "answer": 0,
+    "feedback": "Two toes face each way, giving the foot an opposing grip."
+  },
+  "primavera-eterna": {
+    "source": "Uffizi Galleries",
+    "url": "https://www.uffizi.it/en/artworks/botticelli-spring",
+    "insight": "Botticelli set Primavera in a grove and arranged groups of mythological figures around Venus.",
+    "question": "Which group dances in a circle to the left of Venus?",
+    "choices": [
+      "The Furies",
+      "The Three Fates",
+      "The Muses",
+      "The Three Graces"
+    ],
+    "answer": 3,
+    "feedback": "The Three Graces form the small circle of dancers on the left."
+  },
+  "franklin-shops": {
+    "source": "The Franklin Shops",
+    "url": "https://www.thefranklinshops.com/about-us",
+    "insight": "The Franklin Shops occupy a 1937 downtown Fort Myers building with a history as a retail storefront.",
+    "question": "What originally occupied the building?",
+    "choices": [
+      "A public library",
+      "A movie theater",
+      "A hardware store",
+      "A train station"
+    ],
+    "answer": 2,
+    "feedback": "The building was constructed for Franklin Hardware."
+  },
+  "bears-across-collier": {
+    "source": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/mammals/land/black-bear/",
+    "insight": "Florida black bears can use many habitat types, but dense vegetation at ground level is often valuable cover.",
+    "question": "Which site best matches that preference?",
+    "choices": [
+      "A closely mowed sports field",
+      "A forested wetland with thick undergrowth",
+      "An open parking lot",
+      "An exposed beach dune with little vegetation"
+    ],
+    "answer": 1,
+    "feedback": "Dense understory provides more cover than open ground."
+  },
+  "burrowing-owls-public-art": {
+    "source": "Bayshore Gateway Triangle CRA agenda packet",
+    "url": "https://bayshorecra.com/wp-content/uploads/2022/05/May-10-BGTCRA-Advisory-Board-Meeting-Agenda-Packet.pdf#page=60",
+    "insight": "Downtown Cape Coral displayed work by local artists through an art-wrapped utility box project.",
+    "question": "What surface carried the reproduction of Burrowing Owls in the Starry Night?",
+    "choices": [
+      "A utility cabinet",
+      "A bridge deck",
+      "A bus windshield",
+      "A park bench"
+    ],
+    "answer": 0,
+    "feedback": "The wrap brought a reproduction of the painting onto a utility cabinet along the streetscape."
+  },
+  "eternity-exhibition": {
+    "source": "Sidney & Berne Davis Art Center",
+    "url": "https://www.sbdac.com/sbdac-faq/",
+    "insight": "Eternity took place inside a historic building whose construction materials reflect coastal Florida.",
+    "question": "What material was embedded in the art center’s walls?",
+    "choices": [
+      "Cypress bark",
+      "Granite cobbles",
+      "Reclaimed brick from a railway station",
+      "Coral and seashells"
+    ],
+    "answer": 3,
+    "feedback": "The art center describes coral formations and seashells embedded in the walls."
+  },
+  "luxembourg-art-prize-2022": {
+    "source": "Luxembourg Art Prize Help Center",
+    "url": "https://help.luxembourgartprize.com/en/q085en/",
+    "insight": "The Luxembourg Art Prize distinguishes between recognition through a certificate and selection as a finalist.",
+    "question": "Can a participant receive a Certificate of Artistic Merit without being a finalist?",
+    "choices": [
+      "No, only finalists are eligible",
+      "No, certificates are limited to the prize winners",
+      "Yes, the museum can recognize deserving participants in either group",
+      "Yes, every entrant automatically receives one"
+    ],
+    "answer": 2,
+    "feedback": "The museum awards certificates selectively and can recognize work by participants outside the finalist group."
+  },
+  "something-wild": {
+    "source": "University of Arizona",
+    "url": "https://legacy-snre.cals.arizona.edu/facilities/biosphere-2.html",
+    "insight": "The Biosphere 2 facility, part of Amanda’s background, lets scientists study ecosystems under controlled conditions.",
+    "question": "Why can an enclosed research ecosystem help answer a question?",
+    "choices": [
+      "It prevents organisms from interacting",
+      "Researchers can adjust a condition and track the response",
+      "It makes observations unnecessary",
+      "It guarantees the same outcome in the wild"
+    ],
+    "answer": 1,
+    "feedback": "Changing a condition and measuring the response helps isolate an effect that can be difficult to study outdoors."
+  },
+  "arts-for-act-2025": {
+    "source": "Arts for ACT Gallery",
+    "url": "https://www.artsforactgallery.com/",
+    "insight": "Arts for ACT Gallery operates as part of a nonprofit with a mission beyond presenting visual art.",
+    "question": "Which community work does the gallery support?",
+    "choices": [
+      "Services for survivors of abuse and trafficking",
+      "Restoration of historic rail cars",
+      "Construction of coastal research stations",
+      "Maintenance of municipal sports fields"
+    ],
+    "answer": 0,
+    "feedback": "The gallery supports Abuse Counseling and Treatment, Inc., which serves survivors in Southwest Florida."
+  },
+  "sea-otter-and-kelp-crab": {
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/places/sea-otter.htm",
+    "insight": "A sea otter’s prey varies among individuals and places. Some otters eat crabs, while others specialize in other kelp-forest animals.",
+    "question": "Which kelp-forest animal is also a common sea otter prey item?",
+    "choices": [
+      "Eelgrass",
+      "Giant kelp",
+      "Sea lettuce",
+      "Sea urchin"
+    ],
+    "answer": 3,
+    "feedback": "Sea otters eat sea urchins and a range of other marine invertebrates."
+  },
+  "between-worlds-underwater-paintings": {
+    "source": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/",
+    "insight": "Sheepshead have a mix of tooth shapes suited to a varied diet that often includes crustaceans.",
+    "question": "Which teeth are especially suited to crushing hard prey?",
+    "choices": [
+      "A single pair of tusks",
+      "Needle-like fangs",
+      "Rounded grinding teeth",
+      "Rows of fine bristles"
+    ],
+    "answer": 2,
+    "feedback": "Rounded grinders help break down hard-bodied prey."
+  },
+  "biafarin-recognition": {
+    "source": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/species/pacific-yellowfin-tuna/seafood",
+    "insight": "The Two Tuna badge is a chance to compare painted details with real fish anatomy. Yellowfin tuna have small fins called finlets.",
+    "question": "Where would you look for their bright yellow finlets?",
+    "choices": [
+      "Along the edge of the gill cover",
+      "In rows approaching the tail",
+      "Around the underside of the jaw",
+      "At the front of the pectoral fins"
+    ],
+    "answer": 1,
+    "feedback": "The finlets sit between the larger rear fins and the tail."
+  },
+  "tiger-who-would-be-king": {
+    "source": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/tiger?tab=1",
+    "insight": "Tigers’ black stripes can help researchers studying cats in the wild, including in photographs taken at different times.",
+    "question": "What can a researcher learn from a clear view of the stripes?",
+    "choices": [
+      "Whether two photos show the same individual",
+      "The exact age of the tiger in months",
+      "What the tiger hunted that morning",
+      "The distance the tiger traveled that day"
+    ],
+    "answer": 0,
+    "feedback": "Individual tigers have distinct stripe patterns."
+  },
+  "world-sea-turtle-day": {
+    "source": "Florida State Parks",
+    "url": "https://www.floridastateparks.org/learn/celebrate-world-sea-turtle-day",
+    "insight": "Sea turtle hatchlings can be disoriented by artificial lighting on nesting beaches.",
+    "question": "Which action helps hatchlings make their way toward the water?",
+    "choices": [
+      "Flashing a camera from the water’s edge",
+      "Using a bright phone light to show the way",
+      "Lighting the dunes to mark the nest",
+      "Keeping beach-facing lights off after dark"
+    ],
+    "answer": 3,
+    "feedback": "Keeping the beach dark reduces the artificial light that can draw hatchlings off course."
+  },
+  "eyes-on-seagrass-field-notes": {
+    "source": "UF/IFAS Florida Sea Grant",
+    "url": "https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/",
+    "insight": "Eyes on Seagrass began in upper Charlotte Harbor and Lemon Bay after anglers raised concerns about ecological changes.",
+    "question": "What change prompted those concerns?",
+    "choices": [
+      "A surge in horseshoe crab nesting",
+      "More offshore coral bleaching",
+      "Increasing algae growth",
+      "An increase in freshwater springs"
+    ],
+    "answer": 2,
+    "feedback": "The volunteer program began in response to reports of rising algae growth around Charlotte Harbor."
+  },
+  "bunche-beach-ecology-paddle": {
+    "source": "Florida Museum of Natural History",
+    "url": "https://www.floridamuseum.ufl.edu/southflorida/habitats/mangroves/importance-mangroves/",
+    "insight": "The tangled roots visible on a mangrove paddle help shape the shoreline as well as shelter wildlife.",
+    "question": "How do mangrove roots help limit erosion?",
+    "choices": [
+      "They remove all salt from tidal water",
+      "They trap and stabilize sediment",
+      "They stop the tide from rising",
+      "They accelerate water past the shoreline"
+    ],
+    "answer": 1,
+    "feedback": "The root network holds sediment and helps keep it from washing away."
+  },
+  "esa-4dee-microbial-diversity": {
+    "source": "Ecological Society of America",
+    "url": "https://esa.org/4DEE/framework/",
+    "insight": "The 4DEE framework asks students to connect ecological concepts with what people do and how ecosystems respond.",
+    "question": "Which dimension fits a discussion about how land use can affect microbial communities?",
+    "choices": [
+      "Human–Environment Interactions",
+      "Core Ecological Concepts",
+      "Ecology Practices",
+      "Cross-Cutting Themes"
+    ],
+    "answer": 0,
+    "feedback": "Human–Environment Interactions focuses on links between human activity and ecological systems."
+  },
+  "fourth-of-july-significance": {
+    "source": "National Archives",
+    "url": "https://www.archives.gov/historical-docs/declaration",
+    "insight": "The adoption of the Declaration and the signing of the formal parchment took place on different days.",
+    "question": "When did most delegates sign the parchment copy?",
+    "choices": [
+      "September 17, 1787",
+      "July 4, 1776",
+      "July 2, 1776",
+      "August 2, 1776"
+    ],
+    "answer": 3,
+    "feedback": "Congress adopted the Declaration on July 4. Most delegates signed the engrossed parchment on August 2."
+  },
+  "shell-ambassador": {
+    "source": "Florida Museum of Natural History",
+    "url": "https://www.floridamuseum.ufl.edu/100-years/object/horse-conch/",
+    "insight": "A hermit crab can carry a horse conch shell, but the snail that made it had a very different way of feeding.",
+    "question": "What would a living horse conch most likely hunt?",
+    "choices": [
+      "A drifting jellyfish",
+      "A strand of seagrass",
+      "A lightning whelk",
+      "A patch of diatoms"
+    ],
+    "answer": 2,
+    "feedback": "Horse conchs are predators that feed on other large snails, including lightning whelks and tulip snails."
+  }
+}
