@@ -32,6 +32,12 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
   <figcaption><em>The Hermit Crab</em> by Amanda Zirzow, 2021.</figcaption>
 </figure>
 
+### Watch the painting take shape
+
+<iframe src="https://www.youtube-nocookie.com/embed/nMoPvzEMl88" title="The Hermit Crab painting time-lapse by Amanda Zirzow" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+[Watch the silent painting time-lapse on YouTube](https://youtu.be/nMoPvzEMl88)
+
 ## From the shoreline to the lab
 
 Shell identification is one way into the subject. I’m also interested in what happens when we scan shells in 3D and compare their shapes. Both start with the same habit of looking closely enough to notice a feature you might have walked past.
