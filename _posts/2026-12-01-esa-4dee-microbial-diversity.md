@@ -3,9 +3,10 @@ layout: field-note
 title: "Teaching Microbial Diversity with 4DEE"
 date: 2026-12-01 00:00:00 -0500
 description: "Amanda Zirzow reflects on the ESA 4DEE Education Scholars Faculty Mentoring Network, her peer-reviewed microbial diversity teaching resource, and her ESA Water Cooler Chat."
-category: Collaborations
+category: Science & Outreach
 tags: [ESA, 4DEE, ecology education, microbiology, microbial diversity, faculty mentoring, QUBES]
 permalink: /collaborations/esa-4dee-microbial-diversity/
+next_read: /journal/science-outreach/shell-ambassador/
 image: /images/journal/esa-4dee/colonies.webp
 hero_image: /images/journal/esa-4dee/colonies.webp
 image_alt: "Close-up of a Petri dish with pale colonies of different sizes, shapes, and textures."
