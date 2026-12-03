@@ -4,9 +4,9 @@ const entries = [...document.querySelectorAll('.sanibel-beach-list li[data-lat]'
 if (mapElement && window.L && entries.length) {
   mapElement.hidden = false;
   const map = L.map(mapElement, { scrollWheelZoom: true });
-  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    attribution: 'Tiles &copy; <a href="https://www.arcgis.com/home/item.html?id=3b93337983e9436f8db950e38a8629af">Esri</a> &middot; HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community'
   }).addTo(map);
   const bounds = L.latLngBounds(entries.map(entry => [Number(entry.dataset.lat), Number(entry.dataset.lng)]));
   const reset = () => map.fitBounds(bounds, { padding: [30, 35], maxZoom: 13 });

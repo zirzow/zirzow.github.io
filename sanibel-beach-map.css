@@ -11,3 +11,5 @@
 .sanibel-beach-list summary { cursor: pointer; font-weight: 700; }
 .sanibel-beach-list li { margin-block: .8rem; }
 .sanibel-beach-list li p { margin: .2rem 0; }
+
+#sanibel-beach-map .leaflet-tile { border-radius: 0; }
