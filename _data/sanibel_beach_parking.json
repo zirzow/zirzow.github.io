@@ -50,7 +50,7 @@
     "lng": -82.1541683,
     "parking": "paid",
     "county": true,
-    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The city also lists Lee County parking permits.",
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The city also lists Lee County parking permits. Lee County Annual Parking Pass accepted.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
@@ -59,7 +59,7 @@
     "lng": -82.183445,
     "parking": "paid",
     "county": true,
-    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The city also lists Lee County parking permits. This lot is on the Captiva side of Blind Pass.",
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The city also lists Lee County parking permits. This lot is on the Captiva side of Blind Pass. Lee County Annual Parking Pass accepted.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
@@ -241,5 +241,165 @@
     "county": false,
     "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Bonita Beach Access #1",
+    "lat": 26.33216,
+    "lng": -81.84578,
+    "address": "27890 Hickory Blvd, Bonita Springs, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Parking lot listed closed for construction; check before visiting.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Little Hickory Island Beach Park (Access #10)",
+    "lat": 26.35849,
+    "lng": -81.8588,
+    "address": "26082 Hickory Blvd, Bonita Springs, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Parking lot listed closed for construction; check before visiting.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Bowditch Point Park",
+    "lat": 26.46372,
+    "lng": -81.96675,
+    "address": "50 Estero Blvd, Fort Myers Beach, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Parking lot listed closed for construction; check before visiting.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "San Carlos Bay / Bunche Beach Preserve",
+    "lat": 26.48008,
+    "lng": -81.96467,
+    "address": "18201 John Morris Road, Fort Myers, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Beach and preserve.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Alva Boat Ramp",
+    "lat": 26.71429,
+    "lng": -81.6062,
+    "address": "21580 Pearl Street, Alva, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Davis Boat Ramp",
+    "lat": 26.71154,
+    "lng": -81.75297,
+    "address": "2227 Davis Blvd, Fort Myers, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Imperial River Boat Ramp",
+    "lat": 26.33711,
+    "lng": -81.80632,
+    "address": "27551 S Tamiami Trail, Bonita Springs, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Lavender's Landing Boat Ramp",
+    "lat": 26.6942,
+    "lng": -82.14539,
+    "address": "7290 Barrancas Ave NW, Bokeelia, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Matlacha Boat Ramp",
+    "lat": 26.62938,
+    "lng": -82.07072,
+    "address": "4577 Pine Island Road, Matlacha, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Punta Rassa Boat Ramp",
+    "lat": 26.48609,
+    "lng": -82.00866,
+    "address": "15001 Punta Rassa Road, Fort Myers, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Boat ramp; check maximum stay and access restrictions.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Pine Island Commercial Marina",
+    "lat": 26.59273,
+    "lng": -82.12627,
+    "address": "6001 Maria Drive, St James City, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Recreational access limited to weekends and county-observed holidays; verify hours.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Lakes Regional Park",
+    "lat": 26.53164,
+    "lng": -81.88026,
+    "address": "7330 Gladiolus Drive, Fort Myers, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Park; multiple designated lots.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Six Mile Cypress Slough Preserve",
+    "lat": 26.57528,
+    "lng": -81.795,
+    "address": "7751 Penzance Blvd, Fort Myers, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Preserve.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Manatee Park",
+    "lat": 26.69374,
+    "lng": -81.77788,
+    "address": "10901 Palm Beach Blvd, Fort Myers, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Park.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Hickey Creek Mitigation Park",
+    "lat": 26.70833,
+    "lng": -81.66306,
+    "address": "17980 Palm Beach Blvd, Alva, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Park.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
+  },
+  {
+    "name": "Caloosahatchee Regional Park",
+    "lat": 26.72111,
+    "lng": -81.64417,
+    "address": "19130 N River Road, Alva, FL",
+    "parking": "county",
+    "county": true,
+    "detail": "Lee County Annual Parking Pass accepted. Park; multiple designated lots.",
+    "url": "https://www.leefl.gov/686/Parking-Lots"
   }
 ]
