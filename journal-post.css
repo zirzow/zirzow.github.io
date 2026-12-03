@@ -124,3 +124,11 @@
   opacity: .5;
   cursor: default;
 }
+
+/* Consistent landscape covers; intrinsic image attributes must not set flex height. */
+.journal-recommendation-cover{display:block;position:relative;width:100%;aspect-ratio:16/9;flex:0 0 auto;overflow:hidden;background:var(--az-soft,#dce8eb)}
+.journal-recommendation .journal-recommendation-cover img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;aspect-ratio:auto}
+.journal-recommendation-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,#153b40,#4b755b);color:#fff;text-align:center;padding:1rem}
+.journal-recommendation-placeholder span:first-child{font-weight:800;letter-spacing:.15em;font-size:.78rem}
+.journal-recommendation-placeholder span:last-child{font-weight:700;font-size:1rem}
+.journal-recommendation-copy{flex:1 1 auto;min-width:0}
