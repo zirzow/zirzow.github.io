@@ -114,6 +114,8 @@ if (mapElement && window.L && entries.length) {
     const actions = add('div', '', main, 'actions');
     const print = add('button', 'Print / Save as PDF', actions);
     const scope = add('button', 'Show all locations', actions);
+    const zoomIn = add('button', 'Zoom in +', actions);
+    const zoomOut = add('button', 'Zoom out −', actions);
     const status = add('span', '', actions);
     add('h1', 'Sanibel beaches and Lee County parking');
     const subtitle = add('p', '');
@@ -125,22 +127,25 @@ if (mapElement && window.L && entries.length) {
     add('p', 'Map tiles: Esri, HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community. Closely spaced print symbols may be slightly offset. Parking eligibility and closures may change; check official sources before visiting.', main, 'foot');
     const currentBounds = map.getBounds();
     const all = entries.map(entry => ({name: entry.querySelector('strong').textContent, latlng: L.latLng(Number(entry.dataset.lat), Number(entry.dataset.lng)), type: entry.dataset.parking}));
-    let showAll = false, version = 0;
+    let showAll = false, version = 0, printZoom = 1;
     const NS = 'http://www.w3.org/2000/svg';
     function render() {
       const run = ++version;
       print.disabled = true;
       status.textContent = 'Loading map imagery…';
       sheet.replaceChildren(); index.replaceChildren();
-      const selected = showAll ? all : all.filter(item => currentBounds.contains(item.latlng));
       const extent = showAll ? bounds : currentBounds;
-      subtitle.textContent = selected.length + ' locations • ' + (showAll ? 'All mapped parking locations' : 'Current map area');
       scope.textContent = showAll ? 'Use current map area' : 'Show all locations';
       const W=1120,H=460,X=0,Y=0,MW=W,MH=H;
       const nw = map.project(extent.getNorthWest(), 0), se = map.project(extent.getSouthEast(), 0);
-      const scale = Math.min((MW-28)/Math.max(se.x-nw.x,.000001),(MH-28)/Math.max(se.y-nw.y,.000001));
+      const sx=MW/Math.max(se.x-nw.x,.000001), sy=MH/Math.max(se.y-nw.y,.000001);
+      // Fill the landscape print frame rather than shrinking the entire screen view into it.
+      const scale = (showAll ? Math.min((MW-28)/(se.x-nw.x),(MH-28)/(se.y-nw.y)) : Math.max(sx,sy)) * printZoom;
       const cx=(nw.x+se.x)/2, cy=(nw.y+se.y)/2;
       const project = latlng => { const p=map.project(latlng,0); return {x:X+MW/2+(p.x-cx)*scale,y:Y+MH/2+(p.y-cy)*scale}; };
+      const selected = all.filter(item => { const p=project(item.latlng); return p.x>=10&&p.x<=W-10&&p.y>=10&&p.y<=H-10; });
+      subtitle.textContent = selected.length + ' locations • ' + (showAll && printZoom===1 ? 'All mapped parking locations' : 'Printed map area');
+      zoomIn.disabled=printZoom>=4; zoomOut.disabled=printZoom<=0.5;
       const base=add('div','',sheet,'basemap');
       const z=Math.max(0,Math.min(19,Math.ceil(Math.log2(scale))));
       const factor=scale/Math.pow(2,z), tileSize=256*factor;
@@ -207,7 +212,9 @@ if (mapElement && window.L && entries.length) {
       });
     }
     print.addEventListener('click',()=>preview.print());
-    scope.addEventListener('click',()=>{showAll=!showAll;render();});
+    scope.addEventListener('click',()=>{showAll=!showAll;printZoom=1;render();});
+    zoomIn.addEventListener('click',()=>{printZoom=Math.min(4,printZoom*1.25);render();});
+    zoomOut.addEventListener('click',()=>{printZoom=Math.max(.5,printZoom/1.25);render();});
     render();
   });
 
