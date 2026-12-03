@@ -16,3 +16,11 @@
 
 .sanibel-county { --pin-color: #1765b5; }
 .sanibel-directions { display: inline-block; font-weight: 700; margin-block: .25rem; }
+
+.sanibel-beach-controls select { min-height: 44px; font: inherit; padding: .35rem; border: 1px solid var(--az-edge); border-radius: .5rem; background: var(--az-card); color: var(--az-ink); }
+.sanibel-beach-legend .sanibel-county::before, .sanibel-map-pin.sanibel-county::before { content: 'P'; display: inline-grid; place-items: center; border-radius: 4px; transform: none; color: white; font: bold 14px/1 system-ui, sans-serif; width: 20px; height: 20px; background: var(--pin-color); }
+.sanibel-beach-legend .sanibel-county::before { width: 16px; height: 16px; font-size: 11px; vertical-align: middle; }
+.sanibel-map-panel.is-expanded { position: fixed; inset: 0; z-index: 100000; background: var(--az-card, #fff); color: var(--az-ink, #172536); padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; box-sizing: border-box; overflow: auto; }
+.sanibel-map-panel.is-expanded #sanibel-beach-map:not([hidden]) { flex: 1 1 auto; height: auto; min-height: 180px; }
+.sanibel-map-panel.is-expanded .sanibel-beach-legend { margin-block: .5rem; }
+body.sanibel-map-expanded { overflow: hidden; }
