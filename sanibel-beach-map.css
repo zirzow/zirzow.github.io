@@ -36,3 +36,22 @@ body.sanibel-map-expanded { overflow: hidden; }
 .sanibel-map-panel.is-expanded .sanibel-map-frame #sanibel-beach-map:not([hidden]) { width: 100%; }
 #sanibel-beach-map .leaflet-bottom.leaflet-left { bottom: calc(var(--toolbar-height) + 30px); }
 @media (max-width: 520px) { .sanibel-map-frame .sanibel-beach-controls:not([hidden]) { gap: .25rem .4rem; } .sanibel-beach-controls button { min-height: 40px; } }
+
+/* Give the map a modest breakout beyond the article's reading column.
+   On two-column layouts, extend toward the outer left gutter, not the sidebar. */
+@media (min-width: 840px) and (max-width: 1049px) {
+  .journal-story .sanibel-map-panel:not(.is-expanded) {
+    width: min(920px, calc(100vw - 48px));
+    max-width: none;
+    margin-inline: calc((100% - min(920px, calc(100vw - 48px))) / 2);
+  }
+}
+@media (min-width: 1050px) {
+  .journal-story .sanibel-map-panel:not(.is-expanded) {
+    --map-breakout: clamp(12px, calc((100vw - 1160px) / 2 + 12px), 100px);
+    width: calc(100% + var(--map-breakout) + 12px);
+    max-width: none;
+    margin-inline-start: calc(-1 * var(--map-breakout));
+    margin-inline-end: -12px;
+  }
+}
