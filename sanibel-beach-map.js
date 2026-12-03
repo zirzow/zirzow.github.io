@@ -94,15 +94,16 @@ if (mapElement && window.L && entries.length) {
       main { max-width: 1120px; margin: auto; } h1 { font-size: 22px; margin: 0 0 6px; }
       p { margin: 6px 0; } .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
       button { padding: 8px 14px; font: inherit; cursor: pointer; }
-      .sheet { position: relative; width: 100%; aspect-ratio: 1120 / 680; border: 1px solid #777; overflow: hidden; background: white; }
+      .sheet { position: relative; width: 100%; aspect-ratio: 1120 / 460; border: 1px solid #777; overflow: hidden; background: white; }
       .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .basemap { position: absolute; left: 22.3214286%; top: 2.9411765%; width: 55.3571429%; height: 94.1176471%; overflow: hidden; background: white; }
-      .basemap img { position: absolute; filter: grayscale(1); opacity: .48; }
+      .basemap { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: white; }
+      .basemap img { position: absolute; filter: grayscale(1) brightness(1.12) contrast(.85); opacity: .42; }
+      .index { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px 14px; font-size: 11px; line-height: 1.22; margin: 5px 0; } .index div { break-inside: avoid; } .index-title { font-size: 13px; margin: 5px 0 2px; } .index[hidden], .index-title[hidden] { display:none; }
       .foot { font-size: 11px; overflow-wrap: anywhere; } .legend { font-size: 12px; }
       @page { size: landscape; margin: 9mm; }
       @media print { body { margin: 0; } .actions { display: none; } main { max-width: none; }
         .sheet { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-        h1 { font-size: 18px; } .foot { font-size: 9px; } }
+        h1 { font-size: 17px; margin:0; } p { margin:3px 0; } .index { font-size: 8pt; gap: 1px 9px; } .index-title { font-size: 9pt; margin: 3px 0; } .foot { font-size: 7pt; } .sheet { width: min(100%, 255mm); margin-inline:auto; } .legend { font-size: 8pt; } }
     `;
     doc.head.append(style);
     const main = doc.createElement('main');
@@ -113,29 +114,35 @@ if (mapElement && window.L && entries.length) {
     const actions = add('div', '', main, 'actions');
     const print = add('button', 'Print / Save as PDF', actions);
     const scope = add('button', 'Show all locations', actions);
+    const mode = add('button', 'Use full location names', actions);
     const status = add('span', '', actions);
     add('h1', 'Sanibel beaches and Lee County parking');
     const subtitle = add('p', '');
-    add('p', '○ Hourly visitor parking   □ Sanibel A or B permit   △ Resident A permit only   P Lee County annual pass', main, 'legend');
+    add('p', '○ Hourly visitor parking   □ Sanibel A or B permit   △ Resident A permit only   ▣ Lee County annual pass', main, 'legend');
     const sheet = add('div', '', main, 'sheet');
+    const indexTitle = add('h2','Parking location index',main,'index-title');
+    const index = add('div','',main,'index');
     add('p', 'Printed: ' + new Date().toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'}) + ' • https://zirzowlab.org/journal/science-outreach/shell-ambassador/', main, 'foot');
     add('p', 'Map tiles: Esri, HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community. Parking eligibility and closures may change; check official sources before visiting.', main, 'foot');
     const currentBounds = map.getBounds();
     const all = entries.map(entry => ({name: entry.querySelector('strong').textContent, latlng: L.latLng(Number(entry.dataset.lat), Number(entry.dataset.lng)), type: entry.dataset.parking}));
-    let showAll = false, version = 0;
+    let showAll = false, fullNames = false, version = 0;
     const NS = 'http://www.w3.org/2000/svg';
     function render() {
       const run = ++version;
       print.disabled = true;
       status.textContent = 'Loading map imagery…';
-      sheet.replaceChildren();
+      sheet.replaceChildren(); index.replaceChildren();
+      index.hidden = indexTitle.hidden = fullNames;
+      mode.textContent = fullNames ? 'Use numbered markers' : 'Use full location names';
+      sheet.style.aspectRatio = fullNames ? '1120 / 650' : '1120 / 460';
       const selected = showAll ? all : all.filter(item => currentBounds.contains(item.latlng));
       const extent = showAll ? bounds : currentBounds;
       subtitle.textContent = selected.length + ' locations • ' + (showAll ? 'All mapped parking locations' : 'Current map area');
       scope.textContent = showAll ? 'Use current map area' : 'Show all locations';
-      const W=1120,H=680,X=250,Y=20,MW=620,MH=640;
+      const W=1120,H=fullNames?650:460,X=0,Y=0,MW=W,MH=H;
       const nw = map.project(extent.getNorthWest(), 0), se = map.project(extent.getSouthEast(), 0);
-      const scale = Math.min((MW-20)/Math.max(se.x-nw.x,.000001),(MH-20)/Math.max(se.y-nw.y,.000001));
+      const scale = Math.min((MW-70)/Math.max(se.x-nw.x,.000001),(MH-70)/Math.max(se.y-nw.y,.000001));
       const cx=(nw.x+se.x)/2, cy=(nw.y+se.y)/2;
       const project = latlng => { const p=map.project(latlng,0); return {x:X+MW/2+(p.x-cx)*scale,y:Y+MH/2+(p.y-cy)*scale}; };
       const base=add('div','',sheet,'basemap');
@@ -159,28 +166,51 @@ if (mapElement && window.L && entries.length) {
       function draw(tag,attrs,text,parent=svg){const el=doc.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;parent.append(el);return el;}
       draw('rect',{x:X,y:Y,width:MW,height:MH,fill:'none',stroke:'#aaa'});
       const points=selected.map(item=>({...item,...project(item.latlng)})).sort((a,b)=>a.x-b.x);
-      const half=Math.ceil(points.length/2);
-      const groups=[points.slice(0,half),points.slice(half)];
       const ctx=doc.createElement('canvas').getContext('2d');ctx.font='12px Arial';
-      groups.forEach((group,side)=>{
-        group.sort((a,b)=>a.y-b.y);
-        const gap=27, top=26, bottom=H-26;
-        const ys=group.map((p,i)=>Math.max(top+i*gap,Math.min(p.y,bottom-(group.length-1-i)*gap)));
-        for(let i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+gap);
-        group.forEach((p,i)=>{
-          const y=ys[i], edge=side?X+MW+8:X-8, elbow=side?X+MW+2:X-2;
-          draw('polyline',{points:p.x+','+p.y+' '+elbow+','+y+' '+edge+','+y,fill:'none',stroke:'#555','stroke-width':.75});
-          const attrs={x:side?edge+4:edge-4,y:y+4,'text-anchor':side?'start':'end','font-family':'Arial, sans-serif','font-size':12,fill:'#111'};
-          if(ctx.measureText(p.name).width>230){attrs.textLength=230;attrs.lengthAdjust='spacingAndGlyphs';}
-          draw('text',attrs,p.name);
-        });
+      const occupied=[];
+      const anchors=points.map(p=>({x:p.x,y:p.y}));
+      const overlaps=(a,b)=>a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;
+      const glyph={paid:'○',permit:'□',resident:'△',county:'▣'};
+      points.forEach((p,i)=>{
+        p.number=i+1;
+        const item=add('div','',index);
+        const bold=add('strong',p.number+'. '+(glyph[p.type]||'○')+' ',item);
+        item.append(doc.createTextNode(p.name));
+        const label=fullNames?p.name:String(p.number);
+        const w=fullNames?Math.ceil(ctx.measureText(label).width)+10:24,h=fullNames?18:24;
+        let best=null;
+        const candidates=[{x:p.x-w/2,y:p.y-h/2}];
+        for(let radius=18;radius<=240;radius+=12){
+          const steps=Math.max(8,Math.ceil(2*Math.PI*radius/18));
+          for(let k=0;k<steps;k++){
+            const angle=-Math.PI/2+k*2*Math.PI/steps;
+            candidates.push({x:p.x+radius*Math.cos(angle)-w/2,y:p.y+radius*Math.sin(angle)-h/2});
+          }
+          if(candidates.length>35000)break;
+        }
+        for(const pos of candidates){
+          const box={...pos,w,h};
+          if(box.x<3||box.y<3||box.x+w>W-3||box.y+h>H-3||occupied.some(o=>overlaps(box,o)))continue;
+          if(anchors.some(a=>a!==p && (a.x!==p.x||a.y!==p.y)&&a.x>box.x-3&&a.x<box.x+w+3&&a.y>box.y-3&&a.y<box.y+h+3))continue;
+          best=box;break;
+        }
+        if(!best){for(let y=4;y<H-h&&!best;y+=h+4)for(let x=4;x<W-w;x+=w+4){const b={x,y,w,h};if(!occupied.some(o=>overlaps(b,o))){best=b;break;}}}
+        if(!best)best={x:Math.max(3,Math.min(W-w-3,p.x-w/2)),y:Math.max(3,Math.min(H-h-3,p.y-h/2)),w,h};
+        occupied.push(best);p.box=best;
       });
       points.forEach(p=>{
-        const a={fill:'#fff',stroke:'#111','stroke-width':1.4};
-        if(p.type==='county'){draw('rect',{...a,x:p.x-6,y:p.y-6,width:12,height:12});draw('text',{x:p.x,y:p.y+3.2,'text-anchor':'middle','font-size':9,'font-weight':'bold',fill:'#111'},'P');}
-        else if(p.type==='permit')draw('rect',{...a,x:p.x-4,y:p.y-4,width:8,height:8});
-        else if(p.type==='resident')draw('polygon',{...a,points:p.x+','+(p.y-5)+' '+(p.x-5)+','+(p.y+4)+' '+(p.x+5)+','+(p.y+4)});
-        else draw('circle',{...a,cx:p.x,cy:p.y,r:4});
+        const b=p.box,cx=b.x+b.w/2,cy=b.y+b.h/2;
+        if(Math.hypot(cx-p.x,cy-p.y)>4){draw('line',{x1:p.x,y1:p.y,x2:cx,y2:cy,stroke:'#444','stroke-width':.85});draw('circle',{cx:p.x,cy:p.y,r:2.1,fill:'#111'});}
+      });
+      points.forEach(p=>{
+        const b=p.box,cx=b.x+b.w/2,cy=b.y+b.h/2;
+        const a={fill:'#fff',stroke:'#111','stroke-width':1.2};
+        if(fullNames){draw('rect',{...a,x:b.x,y:b.y,width:b.w,height:b.h,rx:3});}
+        else if(p.type==='county'){draw('rect',{...a,x:b.x,y:b.y,width:b.w,height:b.h,rx:2});draw('rect',{x:b.x+3,y:b.y+3,width:b.w-6,height:b.h-6,fill:'none',stroke:'#111','stroke-width':.7});}
+        else if(p.type==='permit')draw('rect',{...a,x:b.x,y:b.y,width:b.w,height:b.h});
+        else if(p.type==='resident')draw('polygon',{...a,points:cx+','+b.y+' '+(b.x+b.w)+','+(b.y+b.h)+' '+b.x+','+(b.y+b.h)});
+        else draw('circle',{...a,cx,cy,r:12});
+        draw('text',{x:cx,y:cy+(p.type==='resident'&&!fullNames?6:4),'text-anchor':'middle','font-family':'Arial, sans-serif','font-size':fullNames?12:10,'font-weight':fullNames?'normal':'bold',fill:'#111'},fullNames?p.name:String(p.number));
       });
       if(!selected.length) status.textContent='No locations in current view; choose Show all locations.';
       Promise.race([Promise.all(pending),new Promise(resolve=>setTimeout(()=>resolve(null),12000))]).then(results=>{
@@ -191,6 +221,7 @@ if (mapElement && window.L && entries.length) {
     }
     print.addEventListener('click',()=>preview.print());
     scope.addEventListener('click',()=>{showAll=!showAll;render();});
+    mode.addEventListener('click',()=>{fullNames=!fullNames;render();});
     render();
   });
 
