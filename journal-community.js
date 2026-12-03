@@ -6,7 +6,7 @@
  if(list){
   const saved=read();list.replaceChildren();
   for(const [path,title] of Object.entries(saved)){
-   if(!/^\/journal\/[a-z0-9/_-]+\/?$/.test(path))continue;
+   if(!/^\/(?:journal|studio-notes|field-notes|posts|blog)\/[a-z0-9/_-]+(?:\.html)?\/?$/i.test(path))continue;
    const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('button');
    a.href=path;a.textContent=title;b.type='button';b.textContent='Remove';b.onclick=()=>{const next=read();delete next[path];if(write(next)){li.remove();if(!list.children.length)list.textContent='No saved posts yet.'}};
    li.append(a,' ',b);list.append(li);
