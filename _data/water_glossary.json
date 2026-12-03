@@ -1,0 +1,226 @@
+[
+  {
+    "term": "BMAP",
+    "name": "Basin Management Action Plan",
+    "category": "Restoration & policy",
+    "definition": "Florida's adopted framework for implementing pollutant reductions to achieve a TMDL.",
+    "source": "https://floridadep.gov/dear/water-quality-restoration/content/basin-management-action-plans-bmaps",
+    "article": "/journal/water-quality-explained/what-is-a-bmap/"
+  },
+  {
+    "term": "BMP",
+    "name": "Best Management Practice",
+    "category": "Restoration & policy",
+    "definition": "A management practice intended to prevent or reduce pollution.",
+    "source": "https://floridadep.gov/dear/water-quality-restoration/content/basin-management-action-plans-bmaps",
+    "article": null
+  },
+  {
+    "term": "CFU",
+    "name": "Colony-forming unit",
+    "category": "Microbiology",
+    "definition": "An estimate of viable microorganisms capable of forming colonies under specified culture conditions; a colony may originate from more than one cell.",
+    "source": "https://www.epa.gov/cwa-methods",
+    "article": null
+  },
+  {
+    "term": "DO",
+    "name": "Dissolved oxygen",
+    "category": "Water chemistry",
+    "definition": "Oxygen dissolved in water, commonly reported in milligrams per liter; aquatic organisms depend on it.",
+    "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "E. coli",
+    "name": "Escherichia coli",
+    "category": "Microbiology",
+    "definition": "A bacterial species used as an indicator of fecal contamination in certain water quality assessments.",
+    "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
+    "article": null
+  },
+  {
+    "term": "Enterococci",
+    "name": "Enterococci",
+    "category": "Microbiology",
+    "definition": "A group of bacteria used as fecal indicators, particularly in marine recreational waters.",
+    "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
+    "article": null
+  },
+  {
+    "term": "Eutrophication",
+    "name": "Eutrophication",
+    "category": "Ecology",
+    "definition": "Nutrient enrichment that can stimulate excessive plant and algal growth and contribute to oxygen depletion.",
+    "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "FIB",
+    "name": "Fecal indicator bacteria",
+    "category": "Microbiology",
+    "definition": "Bacteria measured as indicators of possible fecal contamination; their presence does not identify every pathogen or its source.",
+    "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
+    "article": null
+  },
+  {
+    "term": "HAB",
+    "name": "Harmful algal bloom",
+    "category": "Ecology",
+    "definition": "A proliferation of algae or cyanobacteria that causes ecological, health or economic harm; not all blooms produce toxins.",
+    "source": "https://www.epa.gov/habs",
+    "article": null
+  },
+  {
+    "term": "HHC",
+    "name": "Human health criteria",
+    "category": "Restoration & policy",
+    "definition": "Water quality criteria intended to protect human health from exposure to pollutants through relevant water and food consumption pathways.",
+    "source": "https://www.epa.gov/wqc/human-health-water-quality-criteria",
+    "article": null
+  },
+  {
+    "term": "Impaired water",
+    "name": "Impaired waterbody",
+    "category": "Restoration & policy",
+    "definition": "A waterbody determined through an applicable assessment process not to meet one or more water quality standards.",
+    "source": "https://floridadep.gov/dear/water-quality-restoration/content/impaired-waters-tmdls-and-basin-management-action-plans",
+    "article": null
+  },
+  {
+    "term": "MFL",
+    "name": "Minimum flows and levels",
+    "category": "Restoration & policy",
+    "definition": "Florida water resource limits below which further withdrawals would be significantly harmful to water resources or ecology.",
+    "source": "https://www.sfwmd.gov/",
+    "article": null
+  },
+  {
+    "term": "MLLW",
+    "name": "Mean lower low water",
+    "category": "Hydrology",
+    "definition": "The average of the lower low water height of each tidal day over a specified tidal datum epoch.",
+    "source": "https://tidesandcurrents.noaa.gov/datum_options.html",
+    "article": null
+  },
+  {
+    "term": "MPN",
+    "name": "Most probable number",
+    "category": "Microbiology",
+    "definition": "A statistical estimate of microorganism concentration based on positive and negative test outcomes.",
+    "source": "https://www.epa.gov/cwa-methods",
+    "article": null
+  },
+  {
+    "term": "NPDES",
+    "name": "National Pollutant Discharge Elimination System",
+    "category": "Restoration & policy",
+    "definition": "A Clean Water Act permitting program regulating certain discharges of pollutants from point sources into waters of the United States.",
+    "source": "https://www.epa.gov/npdes",
+    "article": null
+  },
+  {
+    "term": "NTU",
+    "name": "Nephelometric turbidity unit",
+    "category": "Water chemistry",
+    "definition": "A unit used to report turbidity measured by a specified nephelometric method.",
+    "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "OSTDS",
+    "name": "Onsite sewage treatment and disposal system",
+    "category": "Restoration & policy",
+    "definition": "A system such as a septic system that treats and disposes of wastewater at or near its source.",
+    "source": "https://floridadep.gov/water",
+    "article": null
+  },
+  {
+    "term": "PFAS",
+    "name": "Per- and polyfluoroalkyl substances",
+    "category": "Water chemistry",
+    "definition": "A large class of fluorinated chemicals, many of which persist in the environment.",
+    "source": "https://www.epa.gov/pfas",
+    "article": null
+  },
+  {
+    "term": "pH",
+    "name": "pH",
+    "category": "Water chemistry",
+    "definition": "A logarithmic measure related to hydrogen ion activity; used to describe acidity or alkalinity.",
+    "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "Salinity",
+    "name": "Salinity",
+    "category": "Hydrology",
+    "definition": "The amount of dissolved salts in water, expressed according to the measurement convention used.",
+    "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "TMDL",
+    "name": "Total Maximum Daily Load",
+    "category": "Restoration & policy",
+    "definition": "The allowable pollutant loading needed for a waterbody to meet applicable water quality standards, including a margin of safety.",
+    "source": "https://floridadep.gov/dear/water-quality-restoration/content/impaired-waters-tmdls-and-basin-management-action-plans",
+    "article": "/journal/water-quality-explained/what-is-a-bmap/"
+  },
+  {
+    "term": "TN",
+    "name": "Total nitrogen",
+    "category": "Water chemistry",
+    "definition": "The combined nitrogen measured across the nitrogen forms included by the analytical method.",
+    "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "TP",
+    "name": "Total phosphorus",
+    "category": "Water chemistry",
+    "definition": "The combined phosphorus measured across the phosphorus forms included by the analytical method.",
+    "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "TSS",
+    "name": "Total suspended solids",
+    "category": "Water chemistry",
+    "definition": "The mass concentration of suspended material retained and measured by a specified filtration and drying method.",
+    "source": "https://www.epa.gov/cwa-methods",
+    "article": null
+  },
+  {
+    "term": "Turbidity",
+    "name": "Turbidity",
+    "category": "Water chemistry",
+    "definition": "An optical measure of water cloudiness caused by light scattering from particles and other material.",
+    "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "Watershed",
+    "name": "Watershed or drainage basin",
+    "category": "Hydrology",
+    "definition": "An area of land draining to a common outlet or waterbody.",
+    "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "WBID",
+    "name": "Waterbody identification number",
+    "category": "Restoration & policy",
+    "definition": "An identifier for a Florida DEP waterbody assessment unit.",
+    "source": "https://floridadep.gov/dear/water-quality-restoration/content/impaired-waters-tmdls-and-basin-management-action-plans",
+    "article": "/journal/water-quality-explained/what-is-a-bmap/"
+  },
+  {
+    "term": "WIN",
+    "name": "Watershed Information Network",
+    "category": "Monitoring & data",
+    "definition": "Florida DEP's system for managing and sharing environmental monitoring data.",
+    "source": "https://floridadep.gov/dear",
+    "article": "/win-water-map.html"
+  }
+]
