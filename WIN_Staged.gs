@@ -7,7 +7,7 @@
  */
 const WIN_INDEX_SHEET_ID='18RlmRCj94sIy0zLzfgMzM34jcS946znfObeu6ucmEfQ';
 const WIN_INDEX_PROPERTY='WIN_STATION_SNAPSHOT_V3';
-const WIN_INDEX_AGENCIES=['21FLEECO','21FLCOFM'];
+const WIN_INDEX_AGENCIES=["21FLEECO","21FLCOFM","21FLSCCF","21FLCHAR","CHNEPCHE","CHNEPMP","CHNEPCHP","CHNEPTMR","CHNEPTPR","CHNEPCHW"];
 function winIndexDate(v){
   const s=String(v??'').trim();
   let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/) || null;
