@@ -13,7 +13,7 @@
   </div>
   </div>
   </div>
-  <p>Parking information checked December 2026. Before you go, check the <a href="https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map" target="_blank" rel="noopener">city’s official parking map</a>, <a href="https://www.mysanibel.com/290/Paying-for-Parking-on-Sanibel" target="_blank" rel="noopener">payment instructions</a>, <a href="https://www.mysanibel.com/533/Beach-Parking-Permits" target="_blank" rel="noopener">permit rules</a>, and <a href="https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures" target="_blank" rel="noopener">park closure updates</a>. The Lee County digital annual pass is $60 for 12 months. Check the <a href="https://www.leegov.com/parks/resources/parking" target="_blank" rel="noopener">official annual parking pass locations and rules</a> and <a href="https://www.leefl.gov/686/Parking-Lots" target="_blank" rel="noopener">county parking updates and closures</a> before visiting. County pass eligibility does not guarantee a lot is open. Follow posted signs. County markers indicate approximate facility locations; use directions and posted signs to find the designated lot.</p>
+  <p>Parking reference links checked December 3, 2026. Before you go, check the <a href="https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map" target="_blank" rel="noopener">city’s official parking map</a>, <a href="https://www.mysanibel.com/290/Paying-for-Parking-on-Sanibel" target="_blank" rel="noopener">payment instructions</a>, <a href="https://www.mysanibel.com/533/Beach-Parking-Permits" target="_blank" rel="noopener">permit rules</a>, and <a href="https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures" target="_blank" rel="noopener">park closure updates</a>. The Lee County digital annual pass is $60 for 12 months. Check the <a href="https://www.leefl.gov/470/Parking-Pass" target="_blank" rel="noopener">official annual parking pass locations and rules</a> and <a href="https://www.leefl.gov/686/Parking-Lots" target="_blank" rel="noopener">county parking updates and closures</a> before visiting. County pass eligibility does not guarantee a lot is open. Follow posted signs. County markers indicate approximate facility locations; use directions and posted signs to find the designated lot.</p>
   <details class="sanibel-beach-list">
     <summary>Read the parking list for all {{ site.data.sanibel_beach_parking.size }} locations</summary>
     <ul>
@@ -22,7 +22,7 @@
         <strong>{{ beach.name | escape }}</strong>
         <p>{{ beach.detail | escape }}</p>
         <a href="{{ beach.url | escape }}" target="_blank" rel="noopener">{% if beach.parking == "county" %}Check county parking information{% else %}Check city parking information{% endif %}</a>
-        {% if beach.county and beach.parking != "county" %}<span> · </span><a href="https://www.leegov.com/parks/resources/parking" target="_blank" rel="noopener">Check county pass rules</a>{% endif %}
+        {% if beach.county and beach.parking != "county" %}<span> · </span><a href="https://www.leefl.gov/470/Parking-Pass" target="_blank" rel="noopener">Check county pass rules</a>{% endif %}
         <span> · </span><a class="sanibel-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination={% if beach.address %}{{ beach.address | url_encode }}{% else %}{{ beach.lat }},{{ beach.lng }}{% endif %}&amp;travelmode=driving" target="_blank" rel="noopener">Get directions</a>
       </li>
     {% endfor %}
