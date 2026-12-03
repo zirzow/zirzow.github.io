@@ -103,6 +103,8 @@ if (mapElement && window.L && entries.length) {
       .basemap img { position: absolute; filter: grayscale(1) contrast(1.22) brightness(1.03); opacity: 1; }
       .index { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px 14px; font-size: 11px; line-height: 1.22; margin: 5px 0; } .index div { break-inside: avoid; } .index-title { font-size: 13px; margin: 5px 0 2px; } .index[hidden], .index-title[hidden] { display:none; }
       .foot { font-size: 11px; overflow-wrap: anywhere; } .legend { font-size: 12px; }
+      .location-filter { border:1px solid #bbb;border-radius:6px;padding:8px 12px;margin:0 0 12px; } .location-filter summary { cursor:pointer;font-weight:650; } .location-filter-actions { display:flex;gap:8px;flex-wrap:wrap;margin:8px 0; } .location-filter-actions button { padding:5px 10px; } .location-options { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px 12px;max-height:240px;overflow:auto; } .location-options label { display:flex;align-items:flex-start;gap:6px;font-size:12px;cursor:pointer; } .location-options input { flex:none; }
+      @media print { .location-filter { display:none!important; } }
       @page { size: landscape; margin: 9mm; }
       @media print { body { margin: 0; } .actions { display: none; } main { max-width: none; }
         .sheet { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -122,6 +124,13 @@ if (mapElement && window.L && entries.length) {
     const pad = add('div','',actions,'pan-pad'); pad.setAttribute('role','group');pad.setAttribute('aria-label','Move printed map');
     const panButtons = [['↑','up',0,-1],['←','left',-1,0],['→','right',1,0],['↓','down',0,1]].map(([symbol,name,dx,dy])=>{const b=add('button',symbol,pad,'pan-'+name);b.title='Move view '+name;b.setAttribute('aria-label','Move view '+name);return {b,dx,dy};});
     const status = add('span', '', actions);
+    const filter=add('details','',main,'location-filter');
+    const filterSummary=add('summary','Choose locations to print',filter);
+    const filterActions=add('div','',filter,'location-filter-actions');
+    const selectAll=add('button','Select all',filterActions);
+    const deselectAll=add('button','Uncheck all',filterActions);
+    const selectVisible=add('button','Select only locations in view',filterActions);
+    const options=add('div','',filter,'location-options');
     const header=add('div','',main,'print-header');
     const heading=add('div','',header,'print-heading');
     add('h1', 'Sanibel beaches and Lee County parking',heading);
@@ -135,8 +144,21 @@ if (mapElement && window.L && entries.length) {
     add('p', 'Printed: ' + new Date().toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'}) + ' • https://zirzowlab.org/journal/science-outreach/shell-ambassador/', main, 'foot');
     add('p', 'Map tiles: Esri, HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community. Closely spaced print symbols may be slightly offset. Parking eligibility and closures may change; check official sources before visiting.', main, 'foot');
     const currentBounds = map.getBounds();
-    const all = entries.map(entry => ({name: entry.querySelector('strong').textContent, latlng: L.latLng(Number(entry.dataset.lat), Number(entry.dataset.lng)), type: entry.dataset.parking}));
+    const all = entries.map((entry,id) => ({id,name: entry.querySelector('strong').textContent, latlng: L.latLng(Number(entry.dataset.lat), Number(entry.dataset.lng)), type: entry.dataset.parking}));
     let showAll = false, version = 0, printZoom = 1, panX = 0, panY = 0, activeScale = 1;
+    const included=new Set(all.map(item=>item.id));
+    let inView=[];
+    const checks=all.map(item=>{
+      const label=add('label','',options);
+      const check=doc.createElement('input');check.type='checkbox';check.checked=true;
+      label.append(check,doc.createTextNode(item.name));
+      check.addEventListener('change',()=>{if(check.checked)included.add(item.id);else included.delete(item.id);render();});
+      return {item,check};
+    });
+    function applySelection(ids){included.clear();ids.forEach(id=>included.add(id));checks.forEach(({item,check})=>check.checked=included.has(item.id));render();}
+    selectAll.addEventListener('click',()=>applySelection(all.map(item=>item.id)));
+    deselectAll.addEventListener('click',()=>applySelection([]));
+    selectVisible.addEventListener('click',()=>applySelection(inView.map(item=>item.id)));
     const NS = 'http://www.w3.org/2000/svg';
     function render() {
       const run = ++version;
@@ -153,9 +175,11 @@ if (mapElement && window.L && entries.length) {
       activeScale=scale;
       const cx=(nw.x+se.x)/2+panX, cy=(nw.y+se.y)/2+panY;
       const project = latlng => { const p=map.project(latlng,0); return {x:X+MW/2+(p.x-cx)*scale,y:Y+MH/2+(p.y-cy)*scale}; };
-      const selected = all.filter(item => { const p=project(item.latlng); return p.x>=10&&p.x<=W-10&&p.y>=10&&p.y<=H-10; });
-      subtitle.textContent = selected.length + ' locations • ' + (showAll && printZoom===1 && panX===0 && panY===0 ? 'All mapped parking locations' : 'Printed map area');
-      zoomIn.disabled=printZoom>=4; zoomOut.disabled=printZoom<=0.5;
+      inView = all.filter(item => { const p=project(item.latlng); return p.x>=10&&p.x<=W-10&&p.y>=10&&p.y<=H-10; });
+      const selected=inView.filter(item=>included.has(item.id));
+      filterSummary.textContent='Choose locations to print ('+selected.length+' visible / '+included.size+' checked)';
+      subtitle.textContent = selected.length + ' locations • ' + (showAll && printZoom===1 && panX===0 && panY===0 && included.size===all.length ? 'All mapped parking locations' : 'Printed map area');
+      zoomIn.disabled=printZoom>=32; zoomOut.disabled=printZoom<=0.5;
       const base=add('div','',sheet,'basemap');
       const z=Math.max(0,Math.min(19,Math.ceil(Math.log2(scale))));
       const factor=scale/Math.pow(2,z), tileSize=256*factor;
@@ -214,7 +238,7 @@ if (mapElement && window.L && entries.length) {
         }
         draw('text',{x,y:y+(p.type==='resident'?5:3.4),'text-anchor':'middle','font-family':'Arial, sans-serif','font-size':10,'font-weight':'bold',fill:'#111'},String(p.number));
       });
-      if(!selected.length) status.textContent='No locations in current view; choose Show all locations.';
+      if(!selected.length) status.textContent='No selected locations in view; adjust the map or location checklist.';
       Promise.race([Promise.all(pending),new Promise(resolve=>setTimeout(()=>resolve(null),12000))]).then(results=>{
         if(run!==version||preview.closed)return;
         print.disabled=false;
@@ -223,7 +247,7 @@ if (mapElement && window.L && entries.length) {
     }
     print.addEventListener('click',()=>preview.print());
     scope.addEventListener('click',()=>{showAll=!showAll;printZoom=1;panX=panY=0;render();});
-    zoomIn.addEventListener('click',()=>{printZoom=Math.min(4,printZoom*1.25);render();});
+    zoomIn.addEventListener('click',()=>{printZoom=Math.min(32,printZoom*1.25);render();});
     zoomOut.addEventListener('click',()=>{printZoom=Math.max(.5,printZoom/1.25);render();});
     panButtons.forEach(({b,dx,dy})=>b.addEventListener('click',()=>{panX+=dx*1120*.15/activeScale;panY+=dy*460*.15/activeScale;render();}));
     render();
