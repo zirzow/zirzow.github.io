@@ -97,7 +97,7 @@ if (mapElement && window.L && entries.length) {
       .pan-pad { display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,25px);gap:2px;align-items:center;justify-items:center; } .pan-pad button {padding:0;width:30px;height:25px;line-height:1;font-weight:bold;} .pan-up{grid-area:1/2}.pan-left{grid-area:2/1}.pan-right{grid-area:2/3}.pan-down{grid-area:3/2}
       .print-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5px}.print-heading{flex:1;min-width:0}.print-qr{display:flex;align-items:center;gap:6px;flex:none;font-size:10px;max-width:175px;color:#111;text-decoration:none}.print-qr svg{width:76px;height:76px;flex:none;display:block;background:white;shape-rendering:crispEdges;}
       @media print{.print-qr svg{width:19mm;height:19mm}.print-qr{font-size:7pt;max-width:42mm}.print-header{break-inside:avoid;gap:5mm;margin-bottom:2px}}
-      .sheet { position: relative; width: 100%; aspect-ratio: 1120 / 460; border: 1px solid #777; overflow: hidden; background: white; }
+      .sheet { position: relative; width: 100%; aspect-ratio: 1120 / 600; border: 1px solid #777; overflow: hidden; background: white; }
       .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       .basemap { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: white; }
       .basemap img { position: absolute; filter: grayscale(1) contrast(1.22) brightness(1.03); opacity: 1; }
@@ -105,10 +105,10 @@ if (mapElement && window.L && entries.length) {
       .foot { font-size: 11px; overflow-wrap: anywhere; } .legend { font-size: 12px; }
       .location-filter { border:1px solid #bbb;border-radius:6px;padding:8px 12px;margin:0 0 12px; } .location-filter summary { cursor:pointer;font-weight:650; } .location-filter-actions { display:flex;gap:8px;flex-wrap:wrap;margin:8px 0; } .location-filter-actions button { padding:5px 10px; } .location-options { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px 12px;max-height:240px;overflow:auto; } .location-options label { display:flex;align-items:flex-start;gap:6px;font-size:12px;cursor:pointer; } .location-options input { flex:none; }
       @media print { .location-filter { display:none!important; } }
-      @page { size: landscape; margin: 9mm; }
-      @media print { body { margin: 0; } .actions { display: none; } main { max-width: none; }
+      @page { size: letter landscape; margin: 6mm; }
+      @media print { body { margin: 0; } .actions { display: none; } main { width: 100%; max-width: none; margin: 0; }
         .sheet { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-        h1 { font-size: 17px; margin:0; } p { margin:3px 0; } .index { font-size: 8pt; gap: 1px 9px; } .index-title { font-size: 9pt; margin: 3px 0; } .foot { font-size: 7pt; } .sheet { width: min(100%, 255mm); margin-inline:auto; } .legend { font-size: 8pt; } }
+        h1 { font-size: 17px; margin:0; } p { margin:3px 0; } .index { grid-template-columns: repeat(4,minmax(0,1fr)); font-size: 8pt; line-height: 1.18; gap: 1px 8px; } .index-title { font-size: 9pt; margin: 3px 0; } .foot { font-size: 7pt; } .sheet { width: 100%; max-width: none; margin: 0; aspect-ratio: 1120 / 600; } .legend { font-size: 8pt; } }
     `;
     doc.head.append(style);
     const main = doc.createElement('main');
@@ -167,7 +167,7 @@ if (mapElement && window.L && entries.length) {
       sheet.replaceChildren(); index.replaceChildren();
       const extent = showAll ? bounds : currentBounds;
       scope.textContent = showAll ? 'Use current map area' : 'Show all locations';
-      const W=1120,H=460,X=0,Y=0,MW=W,MH=H;
+      const W=1120,H=600,X=0,Y=0,MW=W,MH=H;
       const nw = map.project(extent.getNorthWest(), 0), se = map.project(extent.getSouthEast(), 0);
       const sx=MW/Math.max(se.x-nw.x,.000001), sy=MH/Math.max(se.y-nw.y,.000001);
       // Fill the landscape print frame rather than shrinking the entire screen view into it.
@@ -249,7 +249,7 @@ if (mapElement && window.L && entries.length) {
     scope.addEventListener('click',()=>{showAll=!showAll;printZoom=1;panX=panY=0;render();});
     zoomIn.addEventListener('click',()=>{printZoom=Math.min(32,printZoom*1.25);render();});
     zoomOut.addEventListener('click',()=>{printZoom=Math.max(.5,printZoom/1.25);render();});
-    panButtons.forEach(({b,dx,dy})=>b.addEventListener('click',()=>{panX+=dx*1120*.15/activeScale;panY+=dy*460*.15/activeScale;render();}));
+    panButtons.forEach(({b,dx,dy})=>b.addEventListener('click',()=>{panX+=dx*1120*.15/activeScale;panY+=dy*600*.15/activeScale;render();}));
     render();
   });
 
