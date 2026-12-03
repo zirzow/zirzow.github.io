@@ -6,6 +6,8 @@ category: Science & Outreach
 author: Amanda Zirzow
 description: "What does a Shell Ambassador do? Amanda Zirzow shares how she helps Sanibel beachgoers identify their finds and learn about the animals that made them."
 permalink: /journal/science-outreach/shell-ambassador/
+hero_video: /images/journal/shell-ambassador/sanibel-hero.mp4
+hero_video_poster: /images/journal/shell-ambassador/sanibel-hero.webp
 image: /images/journal/covers/science-outreach/shell-ambassador.webp
 image_alt: "Amanda Zirzow on a Southwest Florida beach wearing her Shell Ambassador shirt and holding a shell identification guide."
 tags: ["Shell Ambassador", "Sanibel Island", "shell identification", "mollusks", "coastal ecology", "science education"]
