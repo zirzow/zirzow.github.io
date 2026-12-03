@@ -14,18 +14,28 @@ tags: ["Shell Ambassador", "Sanibel Island", "shell identification", "mollusks",
 next_read: /collaborations/esa-4dee-microbial-diversity/
 ---
 
+<style>
+.journal-story figure.shell-ambassador-portrait { float:right; width:clamp(140px,28%,205px); max-width:42%; margin:0 0 .85rem 1.25rem; }
+.journal-story .shell-ambassador-portrait img { display:block; width:100%; height:auto; }
+.journal-story .shell-ambassador-portrait figcaption { font-size:.8rem; line-height:1.4; }
+@media(max-width:520px){ .journal-story figure.shell-ambassador-portrait { width:36%; min-width:110px; margin:0 0 .6rem .85rem; } }
+.shell-ambassador-intro-end { clear:both; }
+</style>
+
+<figure class="shell-ambassador-portrait">
+  <img src="/images/journal/covers/science-outreach/shell-ambassador.webp" alt="Amanda Zirzow holding a shell identification guide on a Southwest Florida beach." width="887" height="1200" loading="lazy" decoding="async">
+  <figcaption>On the beach with my Shell Ambassador identification guide.</figcaption>
+</figure>
+
 Shell Ambassadors are volunteers with the Bailey-Matthews National Shell Museum & Aquarium. On the beaches of Sanibel Island in Southwest Florida, we help visitors identify their finds and learn about the animals that made them.
 
 My “Ask Me, I Know Shells” shirt is one I’m proud to wear on Sanibel beaches. It’s an invitation to stop and talk. Meeting people who have traveled from all over the world is one of the joys of volunteering. Sometimes a conversation starts with a shell held out in someone’s palm. We turn it over together and look for clues to what made it.
 
 Every trip to the beach brings something new. The tide leaves a different mix of shells and seaweed, and each visitor brings their own questions. Is this shell half of a hinged pair? What can a spiral tell us about the animal that lived inside?
 
-<figure>
-  <img src="/images/journal/covers/science-outreach/shell-ambassador.webp" alt="Amanda Zirzow holding a shell identification guide on a Southwest Florida beach." width="887" height="1200" loading="lazy" decoding="async" style="max-width:320px">
-  <figcaption>On the beach with my Shell Ambassador identification guide.</figcaption>
-</figure>
 
-<p><a class="az-button" href="https://shellmuseum.org/learn-and-experience/classes/" target="_blank" rel="noopener">Get Shell Ambassador certification</a></p>
+
+<p class="shell-ambassador-intro-end"><a class="az-button" href="https://shellmuseum.org/learn-and-experience/classes/" target="_blank" rel="noopener">Get Shell Ambassador certification</a></p>
 
 ## Looking at the animal behind the shell
 
