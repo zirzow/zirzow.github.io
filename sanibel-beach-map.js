@@ -12,11 +12,13 @@ if (mapElement && window.L && entries.length) {
     maxZoom: 19,
     attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics and the GIS User Community'
   });
-  const view = document.getElementById('sanibel-beach-view');
-  view.addEventListener('change', () => {
-    if (view.value === 'satellite') { map.removeLayer(tiles); satellite.addTo(map); }
+  const viewButtons = [...document.querySelectorAll('.sanibel-view-toggle button')];
+  viewButtons.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    if (button.dataset.view === 'satellite') { map.removeLayer(tiles); satellite.addTo(map); }
     else { map.removeLayer(satellite); tiles.addTo(map); }
-  });
+    viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  }));
   const panel = document.getElementById('sanibel-map-panel');
   const expand = document.getElementById('sanibel-beach-expand');
   function setExpanded(active) {
@@ -31,7 +33,7 @@ if (mapElement && window.L && entries.length) {
     if (event.key === 'Escape' && panel.classList.contains('is-expanded')) { setExpanded(false); expand.focus(); }
   });
   const bounds = L.latLngBounds(entries.map(entry => [Number(entry.dataset.lat), Number(entry.dataset.lng)]));
-  const reset = () => map.fitBounds(bounds, { padding: [30, 35], maxZoom: 13 });
+  const reset = () => map.fitBounds(bounds, { paddingTopLeft: [30, 35], paddingBottomRight: [30, 35 + (document.querySelector('.sanibel-beach-controls').offsetHeight || 0)], maxZoom: 13 });
   const markers = entries.map(entry => {
     const name = entry.querySelector('strong').textContent;
     const label = document.createElement('span');
@@ -68,6 +70,12 @@ if (mapElement && window.L && entries.length) {
   document.getElementById('sanibel-beach-reset').addEventListener('click', reset);
   map.on('moveend zoomend resize', updateLabels);
   tiles.on('tileerror', () => mapElement.classList.add('sanibel-tiles-unavailable'));
+  const toolbar = document.querySelector('.sanibel-beach-controls');
+  const frame = document.querySelector('.sanibel-map-frame');
+  const resizeToolbar = () => frame.style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px');
+  resizeToolbar();
+  if (window.ResizeObserver) new ResizeObserver(resizeToolbar).observe(toolbar);
+  else window.addEventListener('resize', resizeToolbar);
   reset();
   updateLabels();
 }
