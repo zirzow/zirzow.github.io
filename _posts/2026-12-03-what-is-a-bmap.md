@@ -9,6 +9,7 @@ permalink: /journal/water-quality-explained/what-is-a-bmap/
 image: /images/water/estuary-banner.webp
 image_alt: "Southwest Florida estuary landscape"
 tags: [BMAP, TMDL, WBID, water quality, watershed restoration, Caloosahatchee]
+next_read: /journal/water-quality-explained/what-is-a-tmdl/
 ---
 
 When you hear that a river or estuary is part of a BMAP, what does that actually mean? Florida's water restoration terminology can seem complicated, but each term describes a different part of the process of identifying and addressing pollution.
@@ -35,7 +36,7 @@ A basin is an area of land draining toward a shared waterbody or outlet. Activit
 
 This is a simplified pathway; not every impaired water has an adopted TMDL or BMAP, and other restoration approaches may apply.
 
-A **WBID (waterbody identification number)** identifies a waterbody assessment unit used by Florida DEP. A **TMDL (Total Maximum Daily Load)** establishes the amount of a pollutant a waterbody can receive and still meet applicable water quality standards, including a margin of safety. A **BMAP** describes how reductions will be achieved. A **BMP (best management practice)** is a practice intended to prevent or reduce pollution; it is not the same as a BMAP.
+A **WBID (waterbody identification number)** identifies a waterbody assessment unit used by Florida DEP. A <a href="/journal/water-quality-explained/what-is-a-tmdl/"><strong>TMDL (Total Maximum Daily Load)</strong></a> establishes the amount of a pollutant a waterbody can receive and still meet applicable water quality standards, including a margin of safety. A **BMAP** describes how reductions will be achieved. A **BMP (best management practice)** is a practice intended to prevent or reduce pollution; it is not the same as a BMAP.
 
 ## Explore Florida's official restoration map
 
@@ -57,7 +58,7 @@ When reading a local BMAP, look for the pollutant addressed, the reduction targe
 
 Read the adopted plan and its updates, attend public meetings, ask how progress is measured, and explore monitoring data. Distinguish individual measurements from long-term trends and regulatory assessment decisions.
 
-Continue exploring the <a href="/water-glossary.html">Water Quality Glossary</a> and <a href="/water-map.html">Water Quality Research &amp; Maps</a>.
+Read the companion <a href="/journal/water-quality-explained/what-is-a-tmdl/">What Is a TMDL? The Science Behind Water Pollution Limits</a>. Continue exploring the <a href="/water-glossary.html">Water Quality Glossary</a> and <a href="/water-map.html">Water Quality Research &amp; Maps</a>.
 
 ## References and further reading
 
