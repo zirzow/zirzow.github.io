@@ -250,7 +250,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Parking lot listed closed for construction; check before visiting.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Little Hickory Island Beach Park (Access #10)",
@@ -260,7 +260,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Parking lot listed closed for construction; check before visiting.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Bowditch Point Park",
@@ -270,7 +270,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Parking lot listed closed for construction; check before visiting.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "San Carlos Bay / Bunche Beach Preserve",
@@ -280,7 +280,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Beach and preserve.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Alva Boat Ramp",
@@ -290,7 +290,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Davis Boat Ramp",
@@ -300,7 +300,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Imperial River Boat Ramp",
@@ -310,7 +310,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Lavender's Landing Boat Ramp",
@@ -320,7 +320,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Matlacha Boat Ramp",
@@ -330,7 +330,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Boat ramp.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Punta Rassa Boat Ramp",
@@ -340,7 +340,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Boat ramp; check maximum stay and access restrictions.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Pine Island Commercial Marina",
@@ -350,7 +350,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Recreational access limited to weekends and county-observed holidays; verify hours.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Lakes Regional Park",
@@ -360,7 +360,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Park; multiple designated lots.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Six Mile Cypress Slough Preserve",
@@ -370,7 +370,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Preserve.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Manatee Park",
@@ -380,7 +380,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Park.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Hickey Creek Mitigation Park",
@@ -390,7 +390,7 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Park.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   },
   {
     "name": "Caloosahatchee Regional Park",
@@ -400,6 +400,6 @@
     "parking": "county",
     "county": true,
     "detail": "Lee County Annual Parking Pass accepted. Park; multiple designated lots.",
-    "url": "https://www.leefl.gov/686/Parking-Lots"
+    "url": "https://www.leefl.gov/470/Parking-Pass"
   }
 ]
