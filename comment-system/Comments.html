@@ -1,13 +1,49 @@
 <!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><style>
-:root{color-scheme:light dark}body{font:16px/1.55 system-ui,sans-serif;margin:0;padding:12px;background:transparent;color:CanvasText}body.dark{color-scheme:dark}body.light{color-scheme:light}label{display:block;font-weight:600;margin-top:12px}input,textarea,button{font:inherit;box-sizing:border-box}input,textarea{width:100%;padding:10px;border:1px solid GrayText;border-radius:6px;background:Canvas;color:CanvasText}button{min-height:44px;padding:8px 15px;margin:8px 4px 8px 0;border-radius:6px;border:1px solid GrayText;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1689d0;outline-offset:2px}article{border-top:1px solid GrayText;padding:12px 0;overflow-wrap:anywhere}article p{white-space:pre-wrap;margin:6px 0}.reply{border-left:3px solid #1689d0;padding-left:12px}.trap{position:absolute;left:-9999px}small{display:block}button:disabled{opacity:.65;cursor:default}button[aria-pressed=true]{outline:2px solid #1689d0;background:#175a78;color:white}
-</style></head><body data-page="<?= page ?>"><h2>Join the conversation</h2><p>Share an observation, question or constructive feedback. Comments are reviewed before publication. Do not include personal information or student records.</p><div id="reactions" role="group" aria-label="React to this post"><button type="button" data-reaction="👍" aria-pressed="false">👍 0</button><button type="button" data-reaction="❤️" aria-pressed="false">❤️ 0</button><button type="button" data-reaction="💡" aria-pressed="false">💡 0</button><button type="button" data-reaction="🐚" aria-pressed="false">🐚 0</button></div><p id="reactionStatus" role="status"></p><form id="form"><label for="name">Display name (optional)</label><input id="name" maxlength="60" autocomplete="nickname"><label for="comment">Comment</label><textarea id="comment" required minlength="5" maxlength="2000" rows="4"></textarea><div class="trap" aria-hidden="true"><label for="website">Leave empty</label><input id="website" tabindex="-1" autocomplete="off"></div><p id="replyTo" hidden></p><button type="button" id="cancel" hidden>Cancel reply</button><label><input id="consent" type="checkbox" required style="width:auto"> I understand my approved display name and comment will be public.</label><button id="submit">Submit for review</button><p role="status" id="status" aria-live="polite"></p></form><h3>Community discussion</h3><button id="refresh" type="button">See newest comments</button><div id="comments" aria-live="polite">Loading comments…</div><script>
+:root{color-scheme:light dark}body{font:16px/1.55 system-ui,sans-serif;margin:0;padding:12px;background:transparent;color:CanvasText}body.dark{color-scheme:dark}body.light{color-scheme:light}label{display:block;font-weight:600;margin-top:12px}input,textarea,button{font:inherit;box-sizing:border-box}input,textarea{width:100%;padding:10px;border:1px solid GrayText;border-radius:6px;background:Canvas;color:CanvasText}button{min-height:44px;padding:8px 15px;margin:8px 4px 8px 0;border-radius:6px;border:1px solid GrayText;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1689d0;outline-offset:2px}article{border-top:1px solid GrayText;padding:12px 0;overflow-wrap:anywhere}article p{white-space:pre-wrap;margin:6px 0}.reply{border-left:3px solid #1689d0;padding-left:12px}.trap{position:absolute;left:-9999px}small{display:block}button:disabled{opacity:.65;cursor:default}button[aria-pressed=true]{outline:2px solid #1689d0;background:#175a78;color:white}#reactions button{transition:transform .13s ease,background-color .13s ease;touch-action:manipulation}#reactions button.pop{animation:reaction-pop .3s ease}@keyframes reaction-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){#reactions button{transition:none;animation:none!important}}#reactionStatus{min-height:1.5em;font-size:.85rem;margin:0}
+</style></head><body data-page="<?= page ?>"><h2>Join the conversation</h2><p>Found something fascinating? Have a question or a fresh perspective? Share an observation, question or feedback. Comments are reviewed before publication. Please do not include personal information.</p><div id="reactions" role="group" aria-label="React to this post"><button type="button" data-reaction="👍" aria-pressed="false">👍 0</button><button type="button" data-reaction="❤️" aria-pressed="false">❤️ 0</button><button type="button" data-reaction="💡" aria-pressed="false">💡 0</button><button type="button" data-reaction="🐚" aria-pressed="false">🐚 0</button></div><p id="reactionStatus" role="status"></p><form id="form"><label for="name">Display name (optional)</label><input id="name" maxlength="60" autocomplete="nickname"><label for="comment">Comment</label><textarea id="comment" required minlength="5" maxlength="2000" rows="4"></textarea><div class="trap" aria-hidden="true"><label for="website">Leave empty</label><input id="website" tabindex="-1" autocomplete="off"></div><p id="replyTo" hidden></p><button type="button" id="cancel" hidden>Cancel reply</button><label><input id="consent" type="checkbox" required style="width:auto"> I understand my approved display name and comment will be public.</label><button id="submit">Submit for review</button><p role="status" id="status" aria-live="polite"></p></form><h3>Community discussion</h3><button id="refresh" type="button">See newest comments</button><div id="comments" aria-live="polite">Loading comments…</div><script>
 const $=id=>document.getElementById(id),page=document.body.dataset.page;let parent='',token;
 try{token=localStorage.getItem('az-comment-token');if(!token){token=crypto.randomUUID();localStorage.setItem('az-comment-token',token)}}catch(e){token=crypto.randomUUID()}
-const reactions=[...document.querySelectorAll('[data-reaction]')];let selectedReaction='';
-function showReactions(state){selectedReaction=state.selected;reactions.forEach(b=>{const emoji=b.dataset.reaction;b.textContent=emoji+' '+(state.counts[emoji]||0);b.setAttribute('aria-pressed',String(emoji===selectedReaction));b.disabled=false});$('reactionStatus').textContent=''}
-function reactionFailure(){reactions.forEach(b=>b.disabled=false);$('reactionStatus').textContent='Reactions temporarily unavailable; please try again.'}
-reactions.forEach(b=>{b.disabled=true;b.onclick=()=>{reactions.forEach(x=>x.disabled=true);google.script.run.withSuccessHandler(showReactions).withFailureHandler(reactionFailure).react(page,token,b.dataset.reaction===selectedReaction?'':b.dataset.reaction)}});
-google.script.run.withSuccessHandler(showReactions).withFailureHandler(reactionFailure).reactionState(page,token);
+const reactions=[...document.querySelectorAll('[data-reaction]')];
+let confirmed={selected:'',counts:{}},desired='',ready=false,busy=false,timer=null,nextAllowed=0;
+function paint(){
+ const counts={...confirmed.counts};
+ if(confirmed.selected!==desired){
+  if(confirmed.selected)counts[confirmed.selected]=Math.max(0,(counts[confirmed.selected]||0)-1);
+  if(desired)counts[desired]=(counts[desired]||0)+1;
+ }
+ reactions.forEach(b=>{const emoji=b.dataset.reaction;b.textContent=emoji+' '+(counts[emoji]||0);b.setAttribute('aria-pressed',String(emoji===desired));b.disabled=!ready});
+}
+function flush(){
+ clearTimeout(timer);
+ if(busy||!ready||desired===confirmed.selected)return;
+ const delay=Math.max(0,nextAllowed-Date.now());
+ if(delay){timer=setTimeout(flush,delay);return;}
+ busy=true;
+ const sent=desired;
+ google.script.run.withSuccessHandler(state=>{
+  confirmed=state;busy=false;nextAllowed=Date.now()+3100;
+  paint();$('reactionStatus').textContent=desired===confirmed.selected?'':'Saving your reaction…';flush();
+ }).withFailureHandler(()=>{
+  busy=false;desired=confirmed.selected;paint();
+  $('reactionStatus').textContent='Your reaction could not be saved. Please try again.';
+ }).react(page,token,sent);
+}
+reactions.forEach(b=>{
+ b.disabled=true;
+ b.onclick=()=>{
+  if(!ready)return;
+  desired=desired===b.dataset.reaction?'':b.dataset.reaction;
+  paint();
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  $('reactionStatus').textContent=desired?'Thanks for reacting!':'Reaction removed.';
+  flush();
+ };
+});
+google.script.run.withSuccessHandler(state=>{
+ confirmed=state;desired=state.selected;ready=true;paint();
+}).withFailureHandler(()=>{
+ $('reactionStatus').textContent='Reactions temporarily unavailable. Refresh to try again.';
+}).reactionState(page,token);
 const theme=new URLSearchParams(location.search).get('theme');if(theme==='dark'||theme==='light')document.body.classList.add(theme);
 function resetReply(){parent='';$('replyTo').hidden=true;$('cancel').hidden=true}
 $('cancel').onclick=resetReply;
