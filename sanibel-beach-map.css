@@ -13,3 +13,6 @@
 .sanibel-beach-list li p { margin: .2rem 0; }
 
 #sanibel-beach-map .leaflet-tile { border-radius: 0; }
+
+.sanibel-county { --pin-color: #1765b5; }
+.sanibel-directions { display: inline-block; font-weight: 700; margin-block: .25rem; }
