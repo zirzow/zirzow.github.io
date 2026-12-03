@@ -6,7 +6,7 @@ if (mapElement && window.L && entries.length) {
   const map = L.map(mapElement, { scrollWheelZoom: true });
   const tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
-    attribution: 'Tiles &copy; <a href="https://www.arcgis.com/home/item.html?id=3b93337983e9436f8db950e38a8629af">Esri</a> &middot; HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community'
+    attribution: 'Tiles &copy; <a href="https://www.arcgis.com/home/item.html?id=3b93337983e9436f8db950e38a8629af" target="_blank" rel="noopener">Esri</a> &middot; HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community'
   }).addTo(map);
   const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
@@ -69,6 +69,12 @@ if (mapElement && window.L && entries.length) {
   labels.addEventListener('change', updateLabels);
   document.getElementById('sanibel-beach-reset').addEventListener('click', reset);
   map.on('moveend zoomend resize', updateLabels);
+  const openAttributionSeparately = () => mapElement.querySelectorAll('.leaflet-control-attribution a').forEach(link => {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  });
+  map.on('layeradd layerremove', openAttributionSeparately);
+  openAttributionSeparately();
   tiles.on('tileerror', () => mapElement.classList.add('sanibel-tiles-unavailable'));
   const toolbar = document.querySelector('.sanibel-beach-controls');
   const frame = document.querySelector('.sanibel-map-frame');
