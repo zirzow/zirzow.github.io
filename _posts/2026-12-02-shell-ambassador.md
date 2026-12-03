@@ -25,7 +25,7 @@ Every trip to the beach brings something new. The tide leaves a different mix of
   <figcaption>On the beach with my Shell Ambassador identification guide.</figcaption>
 </figure>
 
-<p><a class="az-button" href="https://shellmuseum.org/learn-and-experience/classes/">Get Shell Ambassador certification</a></p>
+<p><a class="az-button" href="https://shellmuseum.org/learn-and-experience/classes/" target="_blank" rel="noopener">Get Shell Ambassador certification</a></p>
 
 ## Looking at the animal behind the shell
 
@@ -165,7 +165,7 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
 
 <iframe src="https://www.youtube-nocookie.com/embed/nMoPvzEMl88" title="The Hermit Crab painting time-lapse by Amanda Zirzow" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
-[Watch the silent painting time-lapse on YouTube](https://youtu.be/nMoPvzEMl88)
+<a href="https://youtu.be/nMoPvzEMl88" target="_blank" rel="noopener">Watch the silent painting time-lapse on YouTube</a>
 
 {% include sanibel-beach-map.html %}
 
@@ -173,4 +173,4 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
 
 Shell identification is one way into the subject. I’m also interested in what happens when we scan shells in 3D and compare their shapes. Both start with the same habit of looking closely enough to notice a feature you might have walked past.
 
-[Explore the Shell Research Lab](/shells.html#research) · [Bailey-Matthews National Shell Museum & Aquarium](https://shellmuseum.org/)
+<a href="/shells.html#research" target="_blank" rel="noopener">Explore the Shell Research Lab</a> · <a href="https://shellmuseum.org/" target="_blank" rel="noopener">Bailey-Matthews National Shell Museum & Aquarium</a>
