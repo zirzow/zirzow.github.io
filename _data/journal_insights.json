@@ -572,5 +572,19 @@
     ],
     "answer": 1,
     "feedback": "A BMAP coordinates restoration strategies to help achieve an adopted TMDL."
+  },
+  "what-is-a-tmdl": {
+    "source": "U.S. Environmental Protection Agency",
+    "url": "https://www.epa.gov/tmdl/developing-total-maximum-daily-loads-tmdls",
+    "insight": "Pollutant loading depends on both concentration and the volume of water transported over time.",
+    "question": "If concentration remains constant while river discharge doubles, what happens to the daily pollutant load?",
+    "choices": [
+      "It is halved",
+      "It stays the same",
+      "It doubles",
+      "It becomes zero"
+    ],
+    "answer": 2,
+    "feedback": "For constant concentration and flow, load equals concentration multiplied by discharge with the appropriate unit conversion."
   }
 }
