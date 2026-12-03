@@ -1,15 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }} | Amanda Zirzow</title>{% if page.description %}
-<meta name="description" content="{{ page.description | escape }}">
-<link rel="canonical" href="https://zirzowlab.org{{ page.url | relative_url }}">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="ZirzowLab">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title | escape }} | Amanda Zirzow</title>{% assign canonical_url = page.url | relative_url | prepend: 'https://zirzowlab.org' %}
+<link rel="canonical" href="{{ canonical_url | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="Zirzow Lab">
 <meta property="og:title" content="{{ page.title | escape }}">
-<meta property="og:description" content="{{ page.description | escape }}">
-<meta property="og:url" content="https://zirzowlab.org{{ page.url | relative_url }}">
-{% if page.image %}<meta property="og:image" content="https://zirzowlab.org{{ page.image | relative_url }}"><meta property="og:image:alt" content="{{ page.image_alt | escape }}">{% endif %}
-<meta name="twitter:card" content="summary_large_image">
-{% endif %}{% if page.category == 'Studio Notes' %}<link rel="stylesheet" href="{{ '/coloring-book.css' | relative_url }}"><script defer src="/coloring-preview.js?v=1"></script>
-{% endif %}<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/blog.css"><link rel="stylesheet" href="/journal-post.css?v=20261202"><link rel="alternate" type="application/rss+xml" title="The Curious Life" href="/feed.xml"><script defer src="/site.js?v=20261125-journal"></script><style>
+<meta property="og:url" content="{{ canonical_url | escape }}">
+{% if page.description %}<meta property="og:description" content="{{ page.description | escape }}"><meta name="twitter:description" content="{{ page.description | escape }}">{% endif %}
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
+{% if page.image %}{% assign social_image = page.image | relative_url | prepend: 'https://zirzowlab.org' %}<meta property="og:image" content="{{ social_image | escape }}"><meta property="og:image:alt" content="{{ page.image_alt | escape }}"><meta name="twitter:image" content="{{ social_image | escape }}">{% endif %}
+{% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{% if page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+{% if page.category %}<meta property="article:section" content="{{ page.category | escape }}">{% endif %}
+{% for tag in page.tags %}<meta property="article:tag" content="{{ tag | escape }}">{% endfor %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":{{ canonical_url | append: '#article' | jsonify }},"headline":{{ page.title | jsonify }},"url":{{ canonical_url | jsonify }},"mainEntityOfPage":{{ canonical_url | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"dateModified":{{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},"description":{{ page.description | default: page.title | jsonify }},"author":{"@type":"Person","@id":"https://zirzowlab.org/#amanda","name":{{ page.author | default: 'Amanda C. Zirzow' | jsonify }},"url":"https://zirzowlab.org/about.html"},"publisher":{"@type":"Person","@id":"https://zirzowlab.org/#amanda","name":"Amanda C. Zirzow"}{% if page.image %},"image":{{ social_image | jsonify }}{% endif %}{% if page.category %},"articleSection":{{ page.category | jsonify }}{% endif %}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zirzowlab.org/"},{"@type":"ListItem","position":2,"name":"Field Journal","item":"https://zirzowlab.org/blog.html"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ canonical_url | jsonify }} }]}]}
+</script>{% endif %}
+{% if page.category == 'Studio Notes' %}<link rel="stylesheet" href="{{ '/coloring-book.css' | relative_url }}"><script defer src="/coloring-preview.js?v=1"></script>
+{% endif %}<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/blog.css"><link rel="stylesheet" href="/journal-post.css?v=20261202"><link rel="alternate" type="application/rss+xml" title="Zirzow Lab Field Journal" href="/feed.xml"><script defer src="/site.js?v=20261125-journal"></script><style>
 .field-note-photo-hero{position:relative;isolation:isolate;overflow:hidden;background:#102a34;padding-block:clamp(2rem,7vw,6rem)}
 .field-note-photo-hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 54%}
 .field-note-photo-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#081827f2 0%,#081827cc 42%,#08182724 100%)}

@@ -4,8 +4,43 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zirzowlab.org/</loc></url>
+  <url><loc>https://zirzowlab.org/about.html</loc></url>
+  <url><loc>https://zirzowlab.org/art.html</loc></url>
+  <url><loc>https://zirzowlab.org/artist-cv.html</loc></url>
+  <url><loc>https://zirzowlab.org/science.html</loc></url>
   <url><loc>https://zirzowlab.org/blog.html</loc></url>
-  {% for post in site.posts %}
-  <url><loc>https://zirzowlab.org{{ post.url | relative_url | xml_escape }}</loc></url>
-  {% endfor %}
+  <url><loc>https://zirzowlab.org/water-map.html</loc></url>
+  <url><loc>https://zirzowlab.org/water-glossary.html</loc></url>
+  <url><loc>https://zirzowlab.org/water-research.html</loc></url>
+  <url><loc>https://zirzowlab.org/win-water-map.html</loc></url>
+  <url><loc>https://zirzowlab.org/calusa-waterkeeper-water-map.html</loc></url>
+  <url><loc>https://zirzowlab.org/water-current-conditions.html</loc></url>
+  <url><loc>https://zirzowlab.org/shells.html</loc></url>
+  <url><loc>https://zirzowlab.org/shell-research.html</loc></url>
+  <url><loc>https://zirzowlab.org/shell-morphometrics.html</loc></url>
+  <url><loc>https://zirzowlab.org/shell-dendrograms.html</loc></url>
+  <url><loc>https://zirzowlab.org/shell-phylogenetics.html</loc></url>
+  <url><loc>https://zirzowlab.org/models.html</loc></url>
+  <url><loc>https://zirzowlab.org/games.html</loc></url>
+  <url><loc>https://zirzowlab.org/biology-i-vocab.html</loc></url>
+  <url><loc>https://zirzowlab.org/biology-ii-vocab.html</loc></url>
+  <url><loc>https://zirzowlab.org/microbiology-vocab.html</loc></url>
+  <url><loc>https://zirzowlab.org/caloosa-riders.html</loc></url>
+  <url><loc>https://zirzowlab.org/calusa-waterkeeper.html</loc></url>
+  <url><loc>https://zirzowlab.org/cwk-ranger-field-notes.html</loc></url>
+  <url><loc>https://zirzowlab.org/cycling.html</loc></url>
+  <url><loc>https://zirzowlab.org/diving.html</loc></url>
+  <url><loc>https://zirzowlab.org/nature.html</loc></url>
+  <url><loc>https://zirzowlab.org/seagrass.html</loc></url>
+  <url><loc>https://zirzowlab.org/support.html</loc></url>
+  <url><loc>https://zirzowlab.org/newsletter-privacy.html</loc></url>
+  <url><loc>https://zirzowlab.org/subscribe.html</loc></url>
+  <url><loc>https://zirzowlab.org/games/cell-cycle-quest/</loc></url>
+  <url><loc>https://zirzowlab.org/games/genetics-quest-2/</loc></url>
+  <url><loc>https://zirzowlab.org/games/genetics-quest/</loc></url>
+  <url><loc>https://zirzowlab.org/games/nix-command/</loc></url>
+  <url><loc>https://zirzowlab.org/games/tidebreak/</loc></url>
+  {% for post in site.posts %}{% unless post.noindex %}
+  <url><loc>https://zirzowlab.org{{ post.url | relative_url | xml_escape }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+  {% endunless %}{% endfor %}
 </urlset>
