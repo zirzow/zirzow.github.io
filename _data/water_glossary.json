@@ -164,8 +164,8 @@
     "name": "Total Maximum Daily Load",
     "category": "Restoration & policy",
     "definition": "The allowable pollutant loading needed for a waterbody to meet applicable water quality standards, including a margin of safety.",
-    "source": "https://floridadep.gov/dear/water-quality-restoration/content/impaired-waters-tmdls-and-basin-management-action-plans",
-    "article": "/journal/water-quality-explained/what-is-a-bmap/"
+    "source": "https://www.epa.gov/tmdl/developing-total-maximum-daily-loads-tmdls",
+    "article": "/journal/water-quality-explained/what-is-a-tmdl/"
   },
   {
     "term": "TN",
