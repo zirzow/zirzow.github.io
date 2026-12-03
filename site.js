@@ -155,6 +155,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 
 /* Moderated comments: opt-in editorial pages, inert until owner deploys endpoint. */
 (async()=>{
+ if(document.querySelector('[data-journal-community]'))return;
  const page=location.pathname;
  if(!/^\/(?:science|shells|shell-morphometrics|models|nature|diving|cycling|caloosa-riders|art|calusa-waterkeeper|calusa-waterkeeper-water-map|cwk-water-map|win-water-map|water-research|water-map|blog)\.html$/.test(page)&&!/^\/(?:blog|posts|field-notes|journal)\/[a-z0-9/_-]+(?:\.html|\/)?$/.test(page))return;
  const main=document.querySelector('main');if(!main)return;
