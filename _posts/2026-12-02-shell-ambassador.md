@@ -8,8 +8,8 @@ description: "What does a Shell Ambassador do? Amanda Zirzow shares how she help
 permalink: /journal/science-outreach/shell-ambassador/
 hero_video: /images/journal/shell-ambassador/sanibel-hero.mp4
 hero_video_poster: /images/journal/shell-ambassador/sanibel-hero.webp
-image: /images/journal/covers/science-outreach/shell-ambassador.webp
-image_alt: "Amanda Zirzow on a Southwest Florida beach wearing her Shell Ambassador shirt and holding a shell identification guide."
+image: /images/journal/covers/science-outreach/sanibel-lighthouse.webp
+image_alt: "Aerial view of Sanibel Lighthouse, the beach, and the surrounding blue water."
 tags: ["Shell Ambassador", "Sanibel Island", "shell identification", "mollusks", "coastal ecology", "science education"]
 next_read: /collaborations/esa-4dee-microbial-diversity/
 ---
