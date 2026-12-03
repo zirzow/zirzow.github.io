@@ -1,27 +1,29 @@
 <section class="sanibel-beaches" aria-labelledby="sanibel-beaches-title">
-  <h2 id="sanibel-beaches-title">Sanibel beaches and where to park</h2>
-  <p>Choose a pin to see where you can park before heading out to look for shells. Pins mark the parking areas from the city’s map, including small neighborhood access points and Turner Beach on the Captiva side of Blind Pass.</p>
+  <h2 id="sanibel-beaches-title">Sanibel beaches and Lee County parking</h2>
+  <p>Choose a pin to see where you can park before heading out to look for shells. Explore Sanibel beach access and county annual-pass destinations, including beaches, boat ramps, parks and preserves. Blue pins identify Lee County Annual Parking Pass locations.</p>
   <div class="sanibel-beach-controls" hidden>
-    <label><input type="checkbox" id="sanibel-beach-names" checked> Show beach names</label>
+    <label><input type="checkbox" id="sanibel-beach-names" checked> Show location names</label>
     <button type="button" id="sanibel-beach-reset">Reset map view</button>
   </div>
-  <p class="sanibel-beach-legend"><span class="sanibel-paid">Hourly visitor parking</span><span class="sanibel-permit">Sanibel A or B permit</span><span class="sanibel-resident">Resident A permit only</span></p>
-  <div id="sanibel-beach-map" role="region" aria-label="Interactive map of Sanibel beach parking" hidden></div>
-  <p>Parking information checked December 2026. Before you go, check the <a href="https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map">city’s official parking map</a>, <a href="https://www.mysanibel.com/290/Paying-for-Parking-on-Sanibel">payment instructions</a>, <a href="https://www.mysanibel.com/533/Beach-Parking-Permits">permit rules</a>, and <a href="https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures">park closure updates</a>. Follow posted signs at the lot.</p>
+  <p class="sanibel-beach-legend"><span class="sanibel-paid">Hourly visitor parking</span><span class="sanibel-permit">Sanibel A or B permit</span><span class="sanibel-resident">Resident A permit only</span><span class="sanibel-county">Lee County annual pass accepted</span></p>
+  <div id="sanibel-beach-map" role="region" aria-label="Interactive map of Sanibel and Lee County parking" hidden></div>
+  <p>Parking information checked December 2026. Before you go, check the <a href="https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map">city’s official parking map</a>, <a href="https://www.mysanibel.com/290/Paying-for-Parking-on-Sanibel">payment instructions</a>, <a href="https://www.mysanibel.com/533/Beach-Parking-Permits">permit rules</a>, and <a href="https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures">park closure updates</a>. The Lee County digital annual pass is $60 for 12 months. Check the <a href="https://www.leegov.com/parks/resources/parking">official annual parking pass locations and rules</a> and <a href="https://www.leefl.gov/686/Parking-Lots">county parking updates and closures</a> before visiting. County pass eligibility does not guarantee a lot is open. Follow posted signs. County markers indicate approximate facility locations; use directions and posted signs to find the designated lot.</p>
   <details class="sanibel-beach-list">
-    <summary>Read the parking list for all 27 locations</summary>
+    <summary>Read the parking list for all {{ site.data.sanibel_beach_parking.size }} locations</summary>
     <ul>
     {% for beach in site.data.sanibel_beach_parking %}
-      <li data-lat="{{ beach.lat }}" data-lng="{{ beach.lng }}" data-parking="{{ beach.parking }}">
+      <li data-lat="{{ beach.lat }}" data-lng="{{ beach.lng }}" data-parking="{% if beach.county %}county{% else %}{{ beach.parking }}{% endif %}">
         <strong>{{ beach.name | escape }}</strong>
         <p>{{ beach.detail | escape }}</p>
-        <a href="{{ beach.url | escape }}">Check city parking information</a>
+        <a href="{{ beach.url | escape }}">{% if beach.parking == "county" %}Check county parking information{% else %}Check city parking information{% endif %}</a>
+        {% if beach.county and beach.parking != "county" %}<span> · </span><a href="https://www.leegov.com/parks/resources/parking">Check county pass rules</a>{% endif %}
+        <span> · </span><a class="sanibel-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination={% if beach.address %}{{ beach.address | url_encode }}{% else %}{{ beach.lat }},{{ beach.lng }}{% endif %}&amp;travelmode=driving" target="_blank" rel="noopener">Get directions</a>
       </li>
     {% endfor %}
     </ul>
   </details>
 </section>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/sanibel-beach-map.css?v=2">
+<link rel="stylesheet" href="/sanibel-beach-map.css?v=3">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-<script defer src="/sanibel-beach-map.js?v=2"></script>
+<script defer src="/sanibel-beach-map.js?v=3"></script>
