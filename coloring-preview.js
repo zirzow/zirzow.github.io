@@ -1,7 +1,7 @@
 (() => {
   const dialog = document.getElementById('coloring-preview');
   const opener = document.getElementById('coloring-preview-open');
-  if (typeof dialog.showModal !== 'function') return;
+  if (!dialog || !opener || typeof dialog.showModal !== 'function') return;
   const status = document.getElementById('coloring-preview-status');
   const pages = document.getElementById('coloring-preview-pages');
   const prev = document.getElementById('coloring-preview-prev');
@@ -15,6 +15,7 @@
   let pdf;
   let page = 1;
   let revision = 0;
+  const pageCache = new Map();
 
   function loadBook() {
     documentPromise ??= import(cdn + 'pdf.min.mjs').then(engine => {
@@ -32,6 +33,7 @@
   }
 
   async function drawPage(number) {
+    if (pageCache.has(number)) return copyCanvas(pageCache.get(number));
     const source = await pdf.getPage(number);
     const original = source.getViewport({ scale: 1 });
     const viewport = source.getViewport({ scale: 1024 / Math.max(original.width, original.height) });
@@ -41,7 +43,44 @@
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', number === 1 ? 'Coloring book front cover' : 'Coloring book page ' + number);
     await source.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    pageCache.set(number, canvas);
+    return copyCanvas(canvas);
+  }
+
+  function copyCanvas(source) {
+    const canvas = source.cloneNode(false);
+    canvas.getContext('2d').drawImage(source, 0, 0);
     return canvas;
+  }
+
+  async function flip(oldSpread, spread, direction) {
+    const old = [...oldSpread.querySelectorAll('canvas')];
+    const incoming = [...spread.querySelectorAll('canvas')];
+    const forward = direction > 0;
+    const outgoing = forward ? old.at(-1) : old[0];
+    if (old.length !== 2 || incoming.length !== 2) {
+      const animation = outgoing.animate([{transform:'perspective(1400px) rotateY(0deg)'},{transform:'perspective(1400px) rotateY('+(forward?-88:88)+'deg)',opacity:.15}],{duration:230,easing:'ease-in',fill:'forwards'});
+      outgoing.style.transformOrigin=forward?'left center':'right center';
+      await animation.finished.catch(()=>{});
+      animation.cancel();
+      outgoing.style.transformOrigin='';
+      return;
+    }
+    const rect=outgoing.getBoundingClientRect(),base=oldSpread.getBoundingClientRect();
+    const leaf=document.createElement('div');
+    leaf.className='coloring-turn-leaf';
+    leaf.setAttribute('aria-hidden','true');
+    leaf.style.cssText='position:absolute;z-index:5;pointer-events:none;left:'+(rect.left-base.left)+'px;top:'+(rect.top-base.top)+'px;width:'+rect.width+'px;height:'+rect.height+'px;transform-style:preserve-3d;transform-origin:'+(forward?'left':'right')+' center;';
+    const front=copyCanvas(outgoing),back=copyCanvas(forward?incoming[0]:incoming[1]);
+    for(const face of [front,back])face.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;backface-visibility:hidden;border:0;box-shadow:0 2px 12px #0004;';
+    back.style.transform='rotateY(180deg)';
+    leaf.append(front,back);
+    oldSpread.style.position='relative';
+    oldSpread.style.perspective='1600px';
+    outgoing.replaceWith(copyCanvas(forward?incoming[1]:incoming[0]));
+    oldSpread.append(leaf);
+    const animation=leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(forward?-180:180)+'deg)'}],{duration:650,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    await animation.finished.catch(()=>{});
   }
 
   async function render(direction = 0) {
@@ -59,15 +98,12 @@
       spread.className = 'coloring-spread';
       if (canvases.length === 2) spread.classList.add('coloring-spread-pair');
       spread.append(...canvases);
-      pages.replaceChildren(spread);
-      if (direction && !motion.matches && !document.documentElement.hasAttribute('data-az-motion-paused')) {
-        const leaf = direction > 0 ? canvases.at(-1) : canvases[0];
-        const origin = direction > 0 ? 'left center' : 'right center';
-        leaf.animate([
-          { transform: 'perspective(1000px) rotateY(' + (direction * 54) + 'deg)', opacity: .45, transformOrigin: origin },
-          { transform: 'perspective(1000px) rotateY(0deg)', opacity: 1, transformOrigin: origin }
-        ], { duration: 480, easing: 'ease-out' });
+      const oldSpread = pages.querySelector('.coloring-spread');
+      if (oldSpread && direction && !motion.matches && !document.documentElement.hasAttribute('data-az-motion-paused')) {
+        await flip(oldSpread, spread, direction);
       }
+      if (token !== revision || !dialog.open) return;
+      pages.replaceChildren(spread);
       status.textContent = (numbers.length === 1 ? 'Page ' + page : 'Pages ' + page + '–' + numbers[1]) + ' of ' + pdf.numPages;
       prev.disabled = page === 1;
       next.disabled = numbers.at(-1) >= pdf.numPages;
@@ -81,7 +117,7 @@
   function turn(direction) {
     if (!pdf || (direction < 0 ? prev.disabled : next.disabled)) return;
     if (direction > 0) page = visiblePages().at(-1) + 1;
-    else page = Math.max(1, page - (narrow.matches || page === 2 ? 1 : 2));
+    else page = narrow.matches || page === 2 ? Math.max(1,page-1) : Math.max(1,page-2);
     render(direction);
   }
 
