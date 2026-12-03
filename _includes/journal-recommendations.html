@@ -40,7 +40,7 @@
     <li>
       <a class="journal-recommendation" href="{{ entry.url | relative_url }}">
         {% if entry.image %}
-        <img src="{{ entry.image | relative_url }}" alt="" loading="lazy" decoding="async">
+        {% assign thumb = site.data.optimized_images[entry.image] %}<img src="{{ thumb.large | default: entry.image | relative_url }}" {% if thumb %}srcset="{{ thumb.small | relative_url }} 480w, {{ thumb.large | relative_url }} 960w" sizes="(max-width: 640px) 92vw, 340px"{% endif %} alt="{{ entry.image_alt | default: '' | escape }}" width="960" height="540" loading="lazy" decoding="async" style="aspect-ratio:16/9;object-fit:cover">
         {% endif %}
         <div class="journal-recommendation-copy">
           <p class="az-kicker">{% if forloop.first %}Next read · {% endif %}{{ entry.category | escape }}</p>
