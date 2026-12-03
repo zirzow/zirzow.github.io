@@ -17,10 +17,22 @@
 .sanibel-county { --pin-color: #1765b5; }
 .sanibel-directions { display: inline-block; font-weight: 700; margin-block: .25rem; }
 
-.sanibel-beach-controls select { min-height: 44px; font: inherit; padding: .35rem; border: 1px solid var(--az-edge); border-radius: .5rem; background: var(--az-card); color: var(--az-ink); }
 .sanibel-beach-legend .sanibel-county::before, .sanibel-map-pin.sanibel-county::before { content: 'P'; display: inline-grid; place-items: center; border-radius: 4px; transform: none; color: white; font: bold 14px/1 system-ui, sans-serif; width: 20px; height: 20px; background: var(--pin-color); }
 .sanibel-beach-legend .sanibel-county::before { width: 16px; height: 16px; font-size: 11px; vertical-align: middle; }
 .sanibel-map-panel.is-expanded { position: fixed; inset: 0; z-index: 100000; background: var(--az-card, #fff); color: var(--az-ink, #172536); padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; box-sizing: border-box; overflow: auto; }
 .sanibel-map-panel.is-expanded #sanibel-beach-map:not([hidden]) { flex: 1 1 auto; height: auto; min-height: 180px; }
 .sanibel-map-panel.is-expanded .sanibel-beach-legend { margin-block: .5rem; }
 body.sanibel-map-expanded { overflow: hidden; }
+
+.sanibel-map-frame { position: relative; min-width: 0; --toolbar-height: 48px; }
+.sanibel-map-frame .sanibel-beach-controls:not([hidden]) { position: absolute; z-index: 1000; bottom: 24px; left: 8px; right: 8px; padding: .4rem; margin: 0; gap: .3rem .55rem; justify-content: center; border: 1px solid var(--az-edge); border-radius: .55rem; background: var(--az-card, #fff); color: var(--az-ink, #172536); box-shadow: 0 2px 8px #0003; }
+.sanibel-beach-controls button { min-height: 36px; font-size: .85rem; }
+.sanibel-beach-controls label { font-size: .85rem; }
+.sanibel-view-toggle { display: inline-flex; border: 1px solid var(--az-edge); border-radius: .45rem; overflow: hidden; }
+.sanibel-view-toggle button { border: 0; border-radius: 0; padding: .35rem .65rem; }
+.sanibel-view-toggle button[aria-pressed="true"] { background: #1765b5; color: #fff; }
+.sanibel-view-toggle button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sanibel-map-panel.is-expanded .sanibel-map-frame { flex: 1 1 auto; min-height: 180px; display: flex; }
+.sanibel-map-panel.is-expanded .sanibel-map-frame #sanibel-beach-map:not([hidden]) { width: 100%; }
+#sanibel-beach-map .leaflet-bottom.leaflet-left { bottom: calc(var(--toolbar-height) + 30px); }
+@media (max-width: 520px) { .sanibel-map-frame .sanibel-beach-controls:not([hidden]) { gap: .25rem .4rem; } .sanibel-beach-controls button { min-height: 40px; } }
