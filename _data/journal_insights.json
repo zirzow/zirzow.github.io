@@ -558,5 +558,19 @@
     ],
     "answer": 2,
     "feedback": "Horse conchs are predators that feed on other large snails, including lightning whelks and tulip snails."
+  },
+  "what-is-a-bmap": {
+    "source": "Florida Department of Environmental Protection",
+    "url": "https://floridadep.gov/dear/water-quality-restoration/content/basin-management-action-plans-bmaps",
+    "insight": "A TMDL establishes a pollutant loading target; a BMAP describes how the needed reductions will be achieved.",
+    "question": "Which document identifies strategies and responsibilities for achieving pollutant reductions?",
+    "choices": [
+      "A waterbody identification number",
+      "A Basin Management Action Plan",
+      "A single water sample",
+      "A tidal datum"
+    ],
+    "answer": 1,
+    "feedback": "A BMAP coordinates restoration strategies to help achieve an adopted TMDL."
   }
 }
