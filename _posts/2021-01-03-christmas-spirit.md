@@ -4,8 +4,8 @@ title: "Christmas Spirit"
 description: "Amanda Zirzow’s underwater painting pairs a blue crab and sea star to explore claws, swimming paddles, and marine silhouettes."
 date: 2021-01-03 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/christmas-spirit.webp
-image: /images/art/studio-notes/christmas-spirit.webp
+hero_image: /images/art/studio-notes/winter-wonderland.webp
+image: /images/art/studio-notes/winter-wonderland.webp
 image_alt: "A vividly colored blue crab and a yellow sea star among underwater rocks."
 hero_caption: Painting by Amanda C. Zirzow
 tags: ["blue crab","sea star","crustacean","exoskeleton","marine wildlife"]
@@ -14,7 +14,7 @@ permalink: /studio-notes/christmas-spirit/
 In *Christmas Spirit*, Amanda Zirzow sets a blue crab and a yellow sea star against a rocky underwater backdrop. The two animals make a good study in shape. The sea star’s five rays give the eye a place to rest among the crab’s bent joints, serrated shell, and busy markings. Farther back, small silhouettes make the foreground feel closer.
 
 <figure>
-  <img src="{{ '/images/art/studio-notes/christmas-spirit.webp' | relative_url }}" width="1600" height="1257" alt="A vividly colored blue crab and a yellow sea star among underwater rocks." loading="lazy" decoding="async">
+  <img src="{{ '/images/art/studio-notes/winter-wonderland.webp' | relative_url }}" style="width:100%;height:auto" alt="A vividly colored blue crab and a yellow sea star among underwater rocks." loading="lazy" decoding="async">
   <figcaption>Full painting by Amanda C. Zirzow.</figcaption>
 </figure>
 
