@@ -1,12 +1,16 @@
 <section class="sanibel-beaches" aria-labelledby="sanibel-beaches-title">
   <h2 id="sanibel-beaches-title">Sanibel beaches and Lee County parking</h2>
-  <p>Choose a pin to see where you can park before heading out to look for shells. Explore Sanibel beach access and county annual-pass destinations, including beaches, boat ramps, parks and preserves. Blue pins identify Lee County Annual Parking Pass locations.</p>
+  <p>Choose a pin to see where you can park before heading out to look for shells. Explore Sanibel beach access and county annual-pass destinations, including beaches, boat ramps, parks and preserves. Blue square P symbols identify Lee County Annual Parking Pass locations.</p>
+  <div id="sanibel-map-panel" class="sanibel-map-panel">
   <div class="sanibel-beach-controls" hidden>
     <label><input type="checkbox" id="sanibel-beach-names" checked> Show location names</label>
+    <label>Map view <select id="sanibel-beach-view"><option value="street">Street</option><option value="satellite">Satellite</option></select></label>
+    <button type="button" id="sanibel-beach-expand" aria-expanded="false" aria-controls="sanibel-map-panel">⛶ Expand map</button>
     <button type="button" id="sanibel-beach-reset">Reset map view</button>
   </div>
   <p class="sanibel-beach-legend"><span class="sanibel-paid">Hourly visitor parking</span><span class="sanibel-permit">Sanibel A or B permit</span><span class="sanibel-resident">Resident A permit only</span><span class="sanibel-county">Lee County annual pass accepted</span></p>
   <div id="sanibel-beach-map" role="region" aria-label="Interactive map of Sanibel and Lee County parking" hidden></div>
+  </div>
   <p>Parking information checked December 2026. Before you go, check the <a href="https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map">city’s official parking map</a>, <a href="https://www.mysanibel.com/290/Paying-for-Parking-on-Sanibel">payment instructions</a>, <a href="https://www.mysanibel.com/533/Beach-Parking-Permits">permit rules</a>, and <a href="https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures">park closure updates</a>. The Lee County digital annual pass is $60 for 12 months. Check the <a href="https://www.leegov.com/parks/resources/parking">official annual parking pass locations and rules</a> and <a href="https://www.leefl.gov/686/Parking-Lots">county parking updates and closures</a> before visiting. County pass eligibility does not guarantee a lot is open. Follow posted signs. County markers indicate approximate facility locations; use directions and posted signs to find the designated lot.</p>
   <details class="sanibel-beach-list">
     <summary>Read the parking list for all {{ site.data.sanibel_beach_parking.size }} locations</summary>
@@ -24,6 +28,6 @@
   </details>
 </section>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/sanibel-beach-map.css?v=3">
+<link rel="stylesheet" href="/sanibel-beach-map.css?v=4">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
-<script defer src="/sanibel-beach-map.js?v=3"></script>
+<script defer src="/sanibel-beach-map.js?v=4"></script>
