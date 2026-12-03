@@ -23,6 +23,8 @@ Every trip to the beach brings something new. The tide leaves a different mix of
   <figcaption>On the beach with my Shell Ambassador identification guide.</figcaption>
 </figure>
 
+<p><a class="az-button" href="https://shellmuseum.org/learn-and-experience/classes/">Get Shell Ambassador certification</a></p>
+
 ## Looking at the animal behind the shell
 
 In the biology classroom, I ask students to look at a structure and think about what it lets an animal do. On the beach, an empty shell makes that question tangible. On a clam shell, the hinge gives you a place to start. On a snail shell, look at the opening where the animal could extend its foot. A name helps you look up the species, and a closer look at the shape gives you a question to take with you.
