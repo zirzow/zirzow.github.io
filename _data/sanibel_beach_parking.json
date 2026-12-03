@@ -66,63 +66,63 @@
     "name": "Bock Peace Park Beach Access",
     "lat": 26.4671582,
     "lng": -82.0560936,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
     "name": "Bailey Road Beach Access",
     "lat": 26.4544167,
     "lng": -82.0379954,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
     "name": "Beach Road Beach Access",
     "lat": 26.439926,
     "lng": -82.0397469,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
     "name": "Nerita Street Beach Access",
     "lat": 26.4362187,
     "lng": -82.0431948,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
     "name": "Donax Street Beach Access",
     "lat": 26.4353494,
     "lng": -82.0447831,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
     "name": "Fulgur Street Beach Access",
     "lat": 26.4343719,
     "lng": -82.0465507,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
     "name": "Sanctuary Overlook Beach Access",
     "lat": 26.4920212,
     "lng": -82.1701283,
-    "parking": "resident",
+    "parking": "permit",
     "county": false,
-    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "detail": "Sanibel A (resident) or B (non-resident) permit required. Hourly visitor parking is unavailable at this lot.",
     "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
   },
   {
