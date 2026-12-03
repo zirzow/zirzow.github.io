@@ -163,6 +163,8 @@ A hermit crab gives a discarded snail shell a second life. In this painting, the
 
 [Watch the silent painting time-lapse on YouTube](https://youtu.be/nMoPvzEMl88)
 
+{% include sanibel-beach-map.html %}
+
 ## From the shoreline to the lab
 
 Shell identification is one way into the subject. I’m also interested in what happens when we scan shells in 3D and compare their shapes. Both start with the same habit of looking closely enough to notice a feature you might have walked past.

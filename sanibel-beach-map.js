@@ -1,0 +1,51 @@
+const mapElement = document.getElementById('sanibel-beach-map');
+const entries = [...document.querySelectorAll('.sanibel-beach-list li[data-lat]')];
+
+if (mapElement && window.L && entries.length) {
+  mapElement.hidden = false;
+  const map = L.map(mapElement, { scrollWheelZoom: false });
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  const bounds = L.latLngBounds(entries.map(entry => [Number(entry.dataset.lat), Number(entry.dataset.lng)]));
+  const reset = () => map.fitBounds(bounds, { padding: [30, 35], maxZoom: 13 });
+  const markers = entries.map(entry => {
+    const name = entry.querySelector('strong').textContent;
+    const label = document.createElement('span');
+    label.textContent = name;
+    const popup = document.createElement('div');
+    popup.append(...[...entry.children].map(node => node.cloneNode(true)));
+    const marker = L.marker([Number(entry.dataset.lat), Number(entry.dataset.lng)], {
+      title: name,
+      alt: name,
+      icon: L.divIcon({ className: 'sanibel-map-pin sanibel-' + entry.dataset.parking, iconSize: [20, 20], iconAnchor: [10, 18], popupAnchor: [0, -15], tooltipAnchor: [0, -17] })
+    }).addTo(map).bindPopup(popup);
+    marker.bindTooltip(label, { permanent: true, direction: 'top', className: 'sanibel-map-name' });
+    return marker;
+  });
+  const labels = document.getElementById('sanibel-beach-names');
+
+  function updateLabels() {
+    const shown = [];
+    for (const marker of markers) {
+      const element = marker.getTooltip().getElement();
+      if (!element) continue;
+      element.style.visibility = 'hidden';
+      if (!labels.checked) continue;
+      const rect = element.getBoundingClientRect();
+      if (shown.some(other => rect.left < other.right + 3 && rect.right > other.left - 3 &&
+          rect.top < other.bottom + 3 && rect.bottom > other.top - 3)) continue;
+      element.style.visibility = '';
+      shown.push(rect);
+    }
+  }
+
+  document.querySelector('.sanibel-beach-controls').hidden = false;
+  labels.addEventListener('change', updateLabels);
+  document.getElementById('sanibel-beach-reset').addEventListener('click', reset);
+  map.on('moveend zoomend resize', updateLabels);
+  tiles.on('tileerror', () => mapElement.classList.add('sanibel-tiles-unavailable'));
+  reset();
+  updateLabels();
+}

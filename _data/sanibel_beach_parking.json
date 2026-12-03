@@ -1,0 +1,245 @@
+[
+  {
+    "name": "Causeway Beach Park",
+    "lat": 26.4526813,
+    "lng": -82.0356207,
+    "parking": "paid",
+    "county": false,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Lighthouse Beach Park",
+    "lat": 26.4511476,
+    "lng": -82.0166862,
+    "parking": "paid",
+    "county": false,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The pin marks the Gulfside lot. The city also lists fishing pier and bayside parking.",
+    "url": "https://www.mysanibel.com/543/Lighthouse-Beach-Park-Information"
+  },
+  {
+    "name": "Gulfside City Beach Park (Algiers)",
+    "lat": 26.4255192,
+    "lng": -82.0658718,
+    "parking": "paid",
+    "county": false,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Tarpon Bay Road Beach Park",
+    "lat": 26.4252187,
+    "lng": -82.0796231,
+    "parking": "paid",
+    "county": false,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The pin marks Trost Lot, about a quarter mile north of the beach.",
+    "url": "https://www.mysanibel.com/545/Tarpon-Bay-Road-Beach-Park-Information"
+  },
+  {
+    "name": "Blind Pass Beach Park",
+    "lat": 26.4820992,
+    "lng": -82.1814793,
+    "parking": "paid",
+    "county": false,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Bowman's Beach Park",
+    "lat": 26.4614489,
+    "lng": -82.1541683,
+    "parking": "paid",
+    "county": true,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The city also lists Lee County parking permits.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Turner Beach Park",
+    "lat": 26.4830211,
+    "lng": -82.183445,
+    "parking": "paid",
+    "county": true,
+    "detail": "$5 per hour for visitors, enforced 24/7. Sanibel A and B permits accepted. The city also lists Lee County parking permits. This lot is on the Captiva side of Blind Pass.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Bock Peace Park Beach Access",
+    "lat": 26.4671582,
+    "lng": -82.0560936,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Bailey Road Beach Access",
+    "lat": 26.4544167,
+    "lng": -82.0379954,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Beach Road Beach Access",
+    "lat": 26.439926,
+    "lng": -82.0397469,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Nerita Street Beach Access",
+    "lat": 26.4362187,
+    "lng": -82.0431948,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Donax Street Beach Access",
+    "lat": 26.4353494,
+    "lng": -82.0447831,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Fulgur Street Beach Access",
+    "lat": 26.4343719,
+    "lng": -82.0465507,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Sanctuary Overlook Beach Access",
+    "lat": 26.4920212,
+    "lng": -82.1701283,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Bay Drive Beach Access",
+    "lat": 26.462165,
+    "lng": -82.0480272,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Buttonwood Lane Bayside Beach Access",
+    "lat": 26.4524325,
+    "lng": -82.0234799,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Seagrape Lane Bayside Beach Access",
+    "lat": 26.4524805,
+    "lng": -82.022407,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Seagrape Lane Gulfside Beach Access",
+    "lat": 26.4485854,
+    "lng": -82.0215307,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "Buttonwood Lane Gulfside Beach Access",
+    "lat": 26.4479943,
+    "lng": -82.022505,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "East Gulf Drive Beach Access",
+    "lat": 26.4475111,
+    "lng": -82.0248384,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #1",
+    "lat": 26.4314017,
+    "lng": -82.1117222,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #2",
+    "lat": 26.4329111,
+    "lng": -82.1152228,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #3",
+    "lat": 26.4340047,
+    "lng": -82.1174314,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #4",
+    "lat": 26.4348942,
+    "lng": -82.1198583,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #5",
+    "lat": 26.4356215,
+    "lng": -82.1222234,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #6",
+    "lat": 26.4362916,
+    "lng": -82.1237715,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  },
+  {
+    "name": "West Gulf Drive Beach Access #7",
+    "lat": 26.4370454,
+    "lng": -82.1255337,
+    "parking": "resident",
+    "county": false,
+    "detail": "Sanibel resident A permit required. Hourly visitor parking and non-resident B permits are unavailable at this lot.",
+    "url": "https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map"
+  }
+]

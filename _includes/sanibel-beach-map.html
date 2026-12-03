@@ -1,0 +1,27 @@
+<section class="sanibel-beaches" aria-labelledby="sanibel-beaches-title">
+  <h2 id="sanibel-beaches-title">Sanibel beaches and where to park</h2>
+  <p>Choose a pin to see where you can park before heading out to look for shells. Pins mark the parking areas from the city’s map, including small neighborhood access points and Turner Beach on the Captiva side of Blind Pass.</p>
+  <div class="sanibel-beach-controls" hidden>
+    <label><input type="checkbox" id="sanibel-beach-names" checked> Show beach names</label>
+    <button type="button" id="sanibel-beach-reset">Reset map view</button>
+  </div>
+  <p class="sanibel-beach-legend"><span class="sanibel-paid">Hourly visitor parking</span><span class="sanibel-permit">Sanibel A or B permit</span><span class="sanibel-resident">Resident A permit only</span></p>
+  <div id="sanibel-beach-map" role="region" aria-label="Interactive map of Sanibel beach parking" hidden></div>
+  <p>Parking information checked December 2026. Before you go, check the <a href="https://www.mysanibel.com/589/Sanibel---Beach-Parking-Zone-Map">city’s official parking map</a>, <a href="https://www.mysanibel.com/290/Paying-for-Parking-on-Sanibel">payment instructions</a>, <a href="https://www.mysanibel.com/533/Beach-Parking-Permits">permit rules</a>, and <a href="https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures">park closure updates</a>. Follow posted signs at the lot.</p>
+  <details class="sanibel-beach-list">
+    <summary>Read the parking list for all 27 locations</summary>
+    <ul>
+    {% for beach in site.data.sanibel_beach_parking %}
+      <li data-lat="{{ beach.lat }}" data-lng="{{ beach.lng }}" data-parking="{{ beach.parking }}">
+        <strong>{{ beach.name | escape }}</strong>
+        <p>{{ beach.detail | escape }}</p>
+        <a href="{{ beach.url | escape }}">Check city parking information</a>
+      </li>
+    {% endfor %}
+    </ul>
+  </details>
+</section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/sanibel-beach-map.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<script defer src="/sanibel-beach-map.js"></script>

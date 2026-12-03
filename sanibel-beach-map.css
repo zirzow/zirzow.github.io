@@ -1,0 +1,13 @@
+#sanibel-beach-map:not([hidden]) { height: clamp(350px, 60vw, 500px); border: 1px solid var(--az-edge); border-radius: .8rem; background: #dbe9ed; }
+.sanibel-beaches { margin-block: 2rem; }
+.sanibel-beach-controls:not([hidden]), .sanibel-beach-legend { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
+.sanibel-beach-controls button { min-height: 44px; padding: .35rem .65rem; font: inherit; border: 1px solid var(--az-edge); border-radius: .5rem; background: var(--az-card); color: var(--az-ink); cursor: pointer; }
+.sanibel-paid { --pin-color: #08756a; }
+.sanibel-permit { --pin-color: #925900; }
+.sanibel-resident { --pin-color: #69399a; }
+.sanibel-beach-legend span::before { content: ''; display: inline-block; width: .72rem; height: .72rem; margin-inline-end: .35rem; border-radius: 50%; background: var(--pin-color); }
+.sanibel-map-pin::before { content: ''; display: block; width: 16px; height: 16px; background: var(--pin-color); border: 2px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 1px 4px #0008; }
+.sanibel-map-name.leaflet-tooltip { padding: .15rem .35rem; font-weight: 700; color: #172536; }
+.sanibel-beach-list summary { cursor: pointer; font-weight: 700; }
+.sanibel-beach-list li { margin-block: .8rem; }
+.sanibel-beach-list li p { margin: .2rem 0; }
