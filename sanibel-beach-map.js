@@ -82,6 +82,118 @@ if (mapElement && window.L && entries.length) {
   resizeToolbar();
   if (window.ResizeObserver) new ResizeObserver(resizeToolbar).observe(toolbar);
   else window.addEventListener('resize', resizeToolbar);
+
+  document.getElementById('sanibel-beach-print').addEventListener('click', () => {
+    const preview = window.open('', '_blank');
+    if (!preview) { alert('Please allow pop-ups to open the print view.'); return; }
+    const doc = preview.document;
+    doc.title = 'Printable Sanibel and Lee County parking map';
+    const style = doc.createElement('style');
+    style.textContent = `
+      * { box-sizing: border-box; } body { margin: 16px; color: #111; background: white; font: 14px system-ui, sans-serif; }
+      main { max-width: 1120px; margin: auto; } h1 { font-size: 22px; margin: 0 0 6px; }
+      p { margin: 6px 0; } .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+      button { padding: 8px 14px; font: inherit; cursor: pointer; }
+      .sheet { position: relative; width: 100%; aspect-ratio: 1120 / 680; border: 1px solid #777; overflow: hidden; background: white; }
+      .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .basemap { position: absolute; left: 22.3214286%; top: 2.9411765%; width: 55.3571429%; height: 94.1176471%; overflow: hidden; background: white; }
+      .basemap img { position: absolute; filter: grayscale(1); opacity: .48; }
+      .foot { font-size: 11px; overflow-wrap: anywhere; } .legend { font-size: 12px; }
+      @page { size: landscape; margin: 9mm; }
+      @media print { body { margin: 0; } .actions { display: none; } main { max-width: none; }
+        .sheet { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        h1 { font-size: 18px; } .foot { font-size: 9px; } }
+    `;
+    doc.head.append(style);
+    const main = doc.createElement('main');
+    doc.body.replaceChildren(main);
+    const add = (tag, text, parent = main, className = '') => {
+      const el = doc.createElement(tag); el.textContent = text; el.className = className; parent.append(el); return el;
+    };
+    const actions = add('div', '', main, 'actions');
+    const print = add('button', 'Print / Save as PDF', actions);
+    const scope = add('button', 'Show all locations', actions);
+    const status = add('span', '', actions);
+    add('h1', 'Sanibel beaches and Lee County parking');
+    const subtitle = add('p', '');
+    add('p', '○ Hourly visitor parking   □ Sanibel A or B permit   △ Resident A permit only   P Lee County annual pass', main, 'legend');
+    const sheet = add('div', '', main, 'sheet');
+    add('p', 'Printed: ' + new Date().toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'}) + ' • https://zirzowlab.org/journal/science-outreach/shell-ambassador/', main, 'foot');
+    add('p', 'Map tiles: Esri, HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community. Parking eligibility and closures may change; check official sources before visiting.', main, 'foot');
+    const currentBounds = map.getBounds();
+    const all = entries.map(entry => ({name: entry.querySelector('strong').textContent, latlng: L.latLng(Number(entry.dataset.lat), Number(entry.dataset.lng)), type: entry.dataset.parking}));
+    let showAll = false, version = 0;
+    const NS = 'http://www.w3.org/2000/svg';
+    function render() {
+      const run = ++version;
+      print.disabled = true;
+      status.textContent = 'Loading map imagery…';
+      sheet.replaceChildren();
+      const selected = showAll ? all : all.filter(item => currentBounds.contains(item.latlng));
+      const extent = showAll ? bounds : currentBounds;
+      subtitle.textContent = selected.length + ' locations • ' + (showAll ? 'All mapped parking locations' : 'Current map area');
+      scope.textContent = showAll ? 'Use current map area' : 'Show all locations';
+      const W=1120,H=680,X=250,Y=20,MW=620,MH=640;
+      const nw = map.project(extent.getNorthWest(), 0), se = map.project(extent.getSouthEast(), 0);
+      const scale = Math.min((MW-20)/Math.max(se.x-nw.x,.000001),(MH-20)/Math.max(se.y-nw.y,.000001));
+      const cx=(nw.x+se.x)/2, cy=(nw.y+se.y)/2;
+      const project = latlng => { const p=map.project(latlng,0); return {x:X+MW/2+(p.x-cx)*scale,y:Y+MH/2+(p.y-cy)*scale}; };
+      const base=add('div','',sheet,'basemap');
+      const z=Math.max(0,Math.min(19,Math.ceil(Math.log2(scale))));
+      const factor=scale/Math.pow(2,z), tileSize=256*factor;
+      const ox=cx*Math.pow(2,z)-MW/(2*factor), oy=cy*Math.pow(2,z)-MH/(2*factor);
+      const pending=[];
+      for(let ty=Math.floor(oy/256);ty<=Math.floor((oy+MH/factor)/256);ty++){
+        for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+MW/factor)/256);tx++){
+          if(ty<0||ty>=Math.pow(2,z))continue;
+          const img=doc.createElement('img'); img.alt='';
+          img.style.left=((tx*256-ox)*factor/MW*100)+'%';
+          img.style.top=((ty*256-oy)*factor/MH*100)+'%';
+          img.style.width=(tileSize/MW*100)+'%';img.style.height=(tileSize/MH*100)+'%';
+          pending.push(new Promise(resolve=>{img.onload=()=>resolve(true);img.onerror=()=>resolve(false);}));
+          img.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/'+z+'/'+ty+'/'+((tx+Math.pow(2,z))%Math.pow(2,z));
+          base.append(img);
+        }
+      }
+      const svg=doc.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);sheet.append(svg);
+      function draw(tag,attrs,text,parent=svg){const el=doc.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;parent.append(el);return el;}
+      draw('rect',{x:X,y:Y,width:MW,height:MH,fill:'none',stroke:'#aaa'});
+      const points=selected.map(item=>({...item,...project(item.latlng)})).sort((a,b)=>a.x-b.x);
+      const half=Math.ceil(points.length/2);
+      const groups=[points.slice(0,half),points.slice(half)];
+      const ctx=doc.createElement('canvas').getContext('2d');ctx.font='12px Arial';
+      groups.forEach((group,side)=>{
+        group.sort((a,b)=>a.y-b.y);
+        const gap=27, top=26, bottom=H-26;
+        const ys=group.map((p,i)=>Math.max(top+i*gap,Math.min(p.y,bottom-(group.length-1-i)*gap)));
+        for(let i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+gap);
+        group.forEach((p,i)=>{
+          const y=ys[i], edge=side?X+MW+8:X-8, elbow=side?X+MW+2:X-2;
+          draw('polyline',{points:p.x+','+p.y+' '+elbow+','+y+' '+edge+','+y,fill:'none',stroke:'#555','stroke-width':.75});
+          const attrs={x:side?edge+4:edge-4,y:y+4,'text-anchor':side?'start':'end','font-family':'Arial, sans-serif','font-size':12,fill:'#111'};
+          if(ctx.measureText(p.name).width>230){attrs.textLength=230;attrs.lengthAdjust='spacingAndGlyphs';}
+          draw('text',attrs,p.name);
+        });
+      });
+      points.forEach(p=>{
+        const a={fill:'#fff',stroke:'#111','stroke-width':1.4};
+        if(p.type==='county'){draw('rect',{...a,x:p.x-6,y:p.y-6,width:12,height:12});draw('text',{x:p.x,y:p.y+3.2,'text-anchor':'middle','font-size':9,'font-weight':'bold',fill:'#111'},'P');}
+        else if(p.type==='permit')draw('rect',{...a,x:p.x-4,y:p.y-4,width:8,height:8});
+        else if(p.type==='resident')draw('polygon',{...a,points:p.x+','+(p.y-5)+' '+(p.x-5)+','+(p.y+4)+' '+(p.x+5)+','+(p.y+4)});
+        else draw('circle',{...a,cx:p.x,cy:p.y,r:4});
+      });
+      if(!selected.length) status.textContent='No locations in current view; choose Show all locations.';
+      Promise.race([Promise.all(pending),new Promise(resolve=>setTimeout(()=>resolve(null),12000))]).then(results=>{
+        if(run!==version||preview.closed)return;
+        print.disabled=false;
+        status.textContent=!selected.length?'No locations in current view; choose Show all locations.':results&&results.every(Boolean)?'Ready to print.':'Some map imagery may be missing; location labels remain available.';
+      });
+    }
+    print.addEventListener('click',()=>preview.print());
+    scope.addEventListener('click',()=>{showAll=!showAll;render();});
+    render();
+  });
+
   reset();
   updateLabels();
 }
