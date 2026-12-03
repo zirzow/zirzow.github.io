@@ -14,7 +14,7 @@ next_read: /collaborations/esa-4dee-microbial-diversity/
 
 Shell Ambassadors are volunteers with the Bailey-Matthews National Shell Museum & Aquarium. On the beaches of Sanibel Island in Southwest Florida, we help visitors identify their finds and learn about the animals that made them.
 
-My “Ask Me, I Know Shells” shirt is one I’m proud to wear on Sanibel. It’s an invitation to stop and talk. Meeting people who have traveled from all over the world is one of the joys of volunteering. Sometimes a conversation starts with a shell held out in someone’s palm. We turn it over together and look for clues to what made it.
+My “Ask Me, I Know Shells” shirt is one I’m proud to wear on Sanibel beaches. It’s an invitation to stop and talk. Meeting people who have traveled from all over the world is one of the joys of volunteering. Sometimes a conversation starts with a shell held out in someone’s palm. We turn it over together and look for clues to what made it.
 
 Every trip to the beach brings something new. The tide leaves a different mix of shells and seaweed, and each visitor brings their own questions. Is this shell half of a hinged pair? What can a spiral tell us about the animal that lived inside?
 
