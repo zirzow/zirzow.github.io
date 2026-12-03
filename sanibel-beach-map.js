@@ -3,7 +3,7 @@ const entries = [...document.querySelectorAll('.sanibel-beach-list li[data-lat]'
 
 if (mapElement && window.L && entries.length) {
   mapElement.hidden = false;
-  const map = L.map(mapElement, { scrollWheelZoom: false });
+  const map = L.map(mapElement, { scrollWheelZoom: true });
   const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
