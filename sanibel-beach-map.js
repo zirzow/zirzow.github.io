@@ -8,6 +8,28 @@ if (mapElement && window.L && entries.length) {
     maxZoom: 19,
     attribution: 'Tiles &copy; <a href="https://www.arcgis.com/home/item.html?id=3b93337983e9436f8db950e38a8629af">Esri</a> &middot; HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community'
   }).addTo(map);
+  const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics and the GIS User Community'
+  });
+  const view = document.getElementById('sanibel-beach-view');
+  view.addEventListener('change', () => {
+    if (view.value === 'satellite') { map.removeLayer(tiles); satellite.addTo(map); }
+    else { map.removeLayer(satellite); tiles.addTo(map); }
+  });
+  const panel = document.getElementById('sanibel-map-panel');
+  const expand = document.getElementById('sanibel-beach-expand');
+  function setExpanded(active) {
+    panel.classList.toggle('is-expanded', active);
+    document.body.classList.toggle('sanibel-map-expanded', active);
+    expand.setAttribute('aria-expanded', String(active));
+    expand.textContent = active ? '⛶ Exit expanded map' : '⛶ Expand map';
+    requestAnimationFrame(() => { map.invalidateSize({pan: false}); updateLabels(); });
+  }
+  expand.addEventListener('click', () => setExpanded(!panel.classList.contains('is-expanded')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.classList.contains('is-expanded')) { setExpanded(false); expand.focus(); }
+  });
   const bounds = L.latLngBounds(entries.map(entry => [Number(entry.dataset.lat), Number(entry.dataset.lng)]));
   const reset = () => map.fitBounds(bounds, { padding: [30, 35], maxZoom: 13 });
   const markers = entries.map(entry => {
@@ -19,7 +41,7 @@ if (mapElement && window.L && entries.length) {
     const marker = L.marker([Number(entry.dataset.lat), Number(entry.dataset.lng)], {
       title: name,
       alt: name,
-      icon: L.divIcon({ className: 'sanibel-map-pin sanibel-' + entry.dataset.parking, iconSize: [20, 20], iconAnchor: [10, 18], popupAnchor: [0, -15], tooltipAnchor: [0, -17] })
+      icon: L.divIcon({ className: 'sanibel-map-pin sanibel-' + entry.dataset.parking, iconSize: entry.dataset.parking === 'county' ? [24, 24] : [20, 20], iconAnchor: entry.dataset.parking === 'county' ? [12, 12] : [10, 18], popupAnchor: [0, -15], tooltipAnchor: [0, -17] })
     }).addTo(map).bindPopup(popup);
     marker.bindTooltip(label, { permanent: true, direction: 'top', className: 'sanibel-map-name' });
     return marker;
