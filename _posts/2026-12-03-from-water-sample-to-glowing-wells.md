@@ -18,7 +18,7 @@ Calusa Waterkeeper Rangers contribute to **citizen science**, also called commun
 
 This article follows that sample from the waterway to the laboratory and explains what the numbers on a monitoring map mean. It is a learning resource, not a laboratory operating procedure.
 
-<link rel="stylesheet" href="/fib-education.css?v=1">
+<link rel="stylesheet" href="/fib-education.css?v=2">
 
 ## 1. Why these bacteria?
 
@@ -61,13 +61,13 @@ A Quanti-Tray/2000 has 49 large and 48 small wells. Larger wells are more likely
 
 <div class="fib-lab" id="fib-lab">
 <h3>Virtual bacteria testing laboratory</h3>
-<div class="fib-controls"><label>Test <select id="fib-test"><option value="entero">Enterolert</option><option value="coli">Colilert — E. coli</option></select></label><label><input id="fib-uv" type="checkbox" checked> Simulated UV light</label><button type="button" id="fib-resample">Randomize sample</button></div>
+<div class="fib-controls"><label>Test <select id="fib-test"><option value="entero">Enterolert</option><option value="coli" class="fib-scientific-option">Colilert — E. coli</option></select></label><label><input id="fib-uv" type="checkbox" checked> Simulated UV light</label><button type="button" id="fib-resample">Randomize sample</button></div>
 <label for="fib-density">Simulated concentration: <output id="fib-density-value">350</output> per 100 mL</label>
 <input type="range" id="fib-density" min="0" max="10000" step="10" value="350">
 <div id="fib-tray" role="img" aria-label="Simulated positive and negative tray wells"></div>
 <div class="fib-pair"><p>Large positive wells: <strong id="fib-large">—</strong> / 49</p><p>Small positive wells: <strong id="fib-small">—</strong> / 48</p></div>
 <p id="fib-interpret" role="status"></p>
-<p class="fib-note">Educational simulation using random well occupancy and approximate relative volumes, not a validated IDEXX lookup table or an actual sample result. The Colilert mode illustrates E. coli only, not other coliform reactions.</p>
+<p class="fib-note">Educational simulation using random well occupancy and approximate relative volumes, not a validated IDEXX lookup table or an actual sample result. The Colilert mode illustrates <em>E. coli</em> only, not other coliform reactions.</p>
 </div>
 
 ## 5. What does MPN mean?
@@ -102,7 +102,7 @@ Method approval does not automatically certify a laboratory or establish that an
 
 The EPA 2012 recommendations include a geometric mean (GM) and statistical threshold value (STV), evaluated together over a 30-day interval. The supplemental Beach Action Value (BAV) is a precautionary screening tool for beach notification, not a standalone compliance criterion.
 
-<div class="fib-lab"><h3>Illustrative monitoring graph</h3><label>Indicator <select id="fib-indicator"><option value="entero">Enterococci</option><option value="coli">E. coli (freshwater)</option></select></label><label><input type="checkbox" id="fib-bav" checked> Show BAV reference</label><div id="fib-graph"></div><p id="fib-graph-note"></p></div>
+<div class="fib-lab"><h3>Illustrative monitoring graph</h3><label>Indicator <select id="fib-indicator"><option value="entero">Enterococci</option><option value="coli" class="fib-scientific-option">E. coli (freshwater)</option></select></label><label><input type="checkbox" id="fib-bav" checked> Show BAV reference</label><div id="fib-graph"></div><p id="fib-graph-note"></p></div>
 
 | Indicator | GM | STV | BAV |
 |---|---:|---:|---:|
@@ -135,4 +135,4 @@ Citizen science is powerful because careful, repeated observations can reveal pa
 <li id="fib-ref-6">Florida Administrative Code. <a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-302-530" target="_blank" rel="noopener">62-302.530, Surface Water Quality Criteria</a>.</li>
 </ol>
 
-<script defer src="/fib-education.js?v=1"></script>
+<script defer src="/fib-education.js?v=2"></script>
