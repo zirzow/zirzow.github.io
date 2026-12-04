@@ -152,7 +152,8 @@
     "category": "Public health",
     "definition": "The U.S. federal public health agency.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
-    "article": null
+    "article": null,
+    "additional_source": "https://www.cdc.gov/"
   },
   {
     "term": "Cell equivalent (ce)",
