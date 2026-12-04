@@ -96,6 +96,14 @@
     "article": null
   },
   {
+    "term": "Censored data",
+    "name": "Censored data",
+    "category": "Quality assurance & accreditation",
+    "definition": "Results known only relative to a reporting boundary, such as below detection or above the measurable range. Preserve the boundary and qualifier.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
     "term": "CFU",
     "name": "Colony-forming unit",
     "category": "Microbiology",
@@ -105,12 +113,28 @@
     "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
   },
   {
+    "term": "Chain of custody",
+    "name": "Sample chain of custody",
+    "category": "Quality assurance & accreditation",
+    "definition": "Documentation tracing possession, transfer and handling of samples.",
+    "source": "https://floridadep.gov/dear/quality-assurance/content/dep-sops",
+    "article": null
+  },
+  {
     "term": "CI",
     "name": "Confidence interval",
     "category": "Statistics & epidemiology",
     "definition": "An interval estimate calculated using a statistical procedure with a specified confidence level.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
+  },
+  {
+    "term": "Colilert",
+    "name": "Defined substrate test",
+    "category": "Laboratory methods",
+    "definition": "Detects total coliforms and E. coli through enzyme-dependent color and fluorescence reactions.",
+    "source": "https://www.idexx.com/en/water/water-products-services/colilert/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
   },
   {
     "term": "Coliphages",
@@ -177,11 +201,131 @@
     "article": null
   },
   {
+    "term": "Data qualifier",
+    "name": "Data qualifier",
+    "category": "Quality assurance & accreditation",
+    "definition": "A code describing detection status, sampling circumstances or analytical limitations. Interpret using the applicable agency rule and accompanying comments; not every flag invalidates a result.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
     "term": "Defined substrate method",
     "name": "Defined substrate method",
     "category": "Microbiology",
     "definition": "A culture-based approach that detects microbial substrate utilization and can estimate concentration using most probable number calculations.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier ? (rejected)",
+    "name": "Rejected result",
+    "category": "Data qualifiers",
+    "definition": "Data are rejected and should not be used. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier B",
+    "name": "Colony count outside acceptable range",
+    "category": "Data qualifiers",
+    "definition": "Applies to specified membrane filtration counts outside the method's ideal range. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier G",
+    "name": "Field blank contamination",
+    "category": "Data qualifiers",
+    "definition": "Target detected in sample and associated field, equipment or trip blank at specified levels; consult rule and blank results. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier I",
+    "name": "Detected below quantitation limit",
+    "category": "Data qualifiers",
+    "definition": "Detected at or above MDL but below PQL. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier J",
+    "name": "Estimated result",
+    "category": "Data qualifiers",
+    "definition": "Reported value is an estimate; consult the documented reason and direction of uncertainty. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier N",
+    "name": "Presumptive detection",
+    "category": "Data qualifiers",
+    "definition": "Evidence of presence without required confirmation. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier O",
+    "name": "Analysis unavailable",
+    "category": "Data qualifiers",
+    "definition": "Sample collected but analysis lost or not performed. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier Q",
+    "name": "Holding time exceeded",
+    "category": "Data qualifiers",
+    "definition": "Preparation or analysis occurred after the allowed holding time. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier R",
+    "name": "Recent significant rainfall",
+    "category": "Data qualifiers",
+    "definition": "Field flag indicating recent rainfall may influence the result. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier T",
+    "name": "Below MDL",
+    "category": "Data qualifiers",
+    "definition": "Informational result below the method detection limit; the Florida rule excludes it from statistical analysis. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier U",
+    "name": "Nondetection",
+    "category": "Data qualifiers",
+    "definition": "The analyte was not detected; the accompanying number represents the applicable detection or reporting limit, not a measured concentration. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier V",
+    "name": "Method blank contamination",
+    "category": "Data qualifiers",
+    "definition": "Associated method blank indicates contamination under applicable criteria; for microbiological tests, target growth in both sample and method blank triggers this flag. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier Y",
+    "name": "Improper preservation",
+    "category": "Data qualifiers",
+    "definition": "Sample preservation did not meet requirements; accuracy may be affected. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "DEP qualifier Z",
+    "name": "Above enumeration capacity",
+    "category": "Data qualifiers",
+    "definition": "For the 2026 rule, includes all-positive enzymatic substrate trays at every tested dilution: report the tray upper limit times the highest dilution with Z. Also applies to specified membrane-filtration overcrowding conditions. The numeric boundary is not an exact concentration. Florida-specific code; consult the rule version applicable to the sample date.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
     "article": null
   },
   {
@@ -191,6 +335,14 @@
     "definition": "A use assigned to a waterbody under water quality standards, such as primary contact recreation, which applicable criteria are intended to protect.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=2",
     "article": null
+  },
+  {
+    "term": "Dilution factor",
+    "name": "Dilution factor",
+    "category": "Laboratory methods",
+    "definition": "The ratio of final diluted volume to original sample volume used to account for dilution when calculating concentration.",
+    "source": "https://www.idexx.com/en/water/water-products-services/quanti-tray-system/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
   },
   {
     "term": "DNA",
@@ -232,6 +384,22 @@
     "definition": "A group of bacteria used as fecal indicators, particularly in marine recreational waters.",
     "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
     "article": null
+  },
+  {
+    "term": "Enterolert",
+    "name": "Defined substrate test",
+    "category": "Laboratory methods",
+    "definition": "Detects enterococci through a fluorogenic enzyme-substrate reaction.",
+    "source": "https://www.idexx.com/en/water/water-products-services/enterolert/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
+  },
+  {
+    "term": "Enterolert/QT",
+    "name": "Enterolert with Quanti-Tray",
+    "category": "Laboratory methods",
+    "definition": "A reported WIN method label indicating Enterolert and Quanti-Tray enumeration. It does not identify the exact tray model.",
+    "source": "https://www.idexx.com/en/water/water-products-services/quanti-tray-system/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
   },
   {
     "term": "Enumeration",
@@ -323,6 +491,14 @@
     "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
   },
   {
+    "term": "Field blank",
+    "name": "Field blank",
+    "category": "Quality assurance & accreditation",
+    "definition": "Quality control sample used to investigate contamination associated with field activities.",
+    "source": "https://floridadep.gov/dear/quality-assurance/content/dep-sops",
+    "article": null
+  },
+  {
     "term": "GI",
     "name": "Gastrointestinal",
     "category": "Public health",
@@ -371,6 +547,14 @@
     "article": null
   },
   {
+    "term": "Holding time",
+    "name": "Sample holding time",
+    "category": "Quality assurance & accreditation",
+    "definition": "Maximum permitted elapsed time before a specified preparation or analytical step.",
+    "source": "https://floridadep.gov/dear/quality-assurance/content/holding-time-calculations",
+    "article": null
+  },
+  {
     "term": "Illness rate",
     "name": "Illness rate",
     "category": "Public health",
@@ -395,12 +579,52 @@
     "article": null
   },
   {
+    "term": "Laboratory accreditation",
+    "name": "Laboratory accreditation",
+    "category": "Quality assurance & accreditation",
+    "definition": "Formal recognition of competence for a defined scope of testing; verify specific methods, matrices and analytes.",
+    "source": "https://nelac-institute.org/",
+    "article": null
+  },
+  {
+    "term": "LOD",
+    "name": "Limit of detection",
+    "category": "Quality assurance & accreditation",
+    "definition": "Lowest level distinguishable from background at a defined confidence level. Florida DEP treats LOD and MDL as equivalent for data usability evaluation under its cited TNI framework.",
+    "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-160-120",
+    "article": null
+  },
+  {
+    "term": "LOQ",
+    "name": "Limit of quantitation",
+    "category": "Quality assurance & accreditation",
+    "definition": "Lowest level that can be quantified with specified performance; Florida DEP treats LOQ and PQL as equivalent for its data usability evaluation.",
+    "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-160-120",
+    "article": null
+  },
+  {
+    "term": "MDL",
+    "name": "Method detection limit",
+    "category": "Quality assurance & accreditation",
+    "definition": "Method-specific lower detection boundary established with defined statistical confidence; consult the applicable method, matrix and reporting requirements.",
+    "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-160-120",
+    "article": null
+  },
+  {
     "term": "Membrane filtration",
     "name": "Membrane filtration",
     "category": "Microbiology",
     "definition": "A culture method in which bacteria retained on a membrane are grown and resulting colonies counted relative to the volume filtered.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
     "article": null
+  },
+  {
+    "term": "Method equivalency",
+    "name": "Analytical method equivalency",
+    "category": "Laboratory methods",
+    "definition": "Documented comparability or regulatory recognition of analytical methods for a particular application; matching units alone do not establish equivalency.",
+    "source": "https://floridadep.gov/dear/quality-assurance",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
   },
   {
     "term": "MFL",
@@ -452,6 +676,22 @@
     "article": null
   },
   {
+    "term": "NELAC",
+    "name": "National Environmental Laboratory Accreditation Conference",
+    "category": "Quality assurance & accreditation",
+    "definition": "Historical environmental laboratory accreditation framework; a reported NELAC label does not independently establish current certification or scope.",
+    "source": "https://nelac-institute.org/",
+    "article": null
+  },
+  {
+    "term": "NELAP",
+    "name": "National Environmental Laboratory Accreditation Program",
+    "category": "Quality assurance & accreditation",
+    "definition": "Program for recognition of environmental laboratory accreditation bodies and accreditation within defined testing scopes.",
+    "source": "https://nelac-institute.org/content/NELAP/",
+    "article": null
+  },
+  {
     "term": "NGI",
     "name": "NEEAR-GI illness",
     "category": "Public health",
@@ -465,6 +705,14 @@
     "category": "Public health",
     "definition": "The highest tested exposure level at which no adverse effect is observed under the study conditions.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Nondetect",
+    "name": "Nondetection",
+    "category": "Quality assurance & accreditation",
+    "definition": "Target not detected within the method's capability; does not establish an actual concentration of zero.",
+    "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-160-120",
     "article": null
   },
   {
@@ -573,6 +821,14 @@
     "article": null
   },
   {
+    "term": "PQL",
+    "name": "Practical quantitation limit",
+    "category": "Quality assurance & accreditation",
+    "definition": "Lowest level routinely quantifiable with specified analytical accuracy and precision under laboratory operating conditions.",
+    "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-160-120",
+    "article": null
+  },
+  {
     "term": "Prediction interval",
     "name": "Prediction interval",
     "category": "Statistics & epidemiology",
@@ -594,6 +850,30 @@
     "category": "Restoration & policy",
     "definition": "Activities involving substantial water contact and likely immersion or ingestion, such as swimming, surfing and water skiing.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=12",
+    "article": null
+  },
+  {
+    "term": "QA",
+    "name": "Quality assurance",
+    "category": "Quality assurance & accreditation",
+    "definition": "Planned activities that establish and document the quality and fitness for use of environmental measurements.",
+    "source": "https://floridadep.gov/dear/quality-assurance",
+    "article": null
+  },
+  {
+    "term": "QAPP",
+    "name": "Quality assurance project plan",
+    "category": "Quality assurance & accreditation",
+    "definition": "Project-specific document defining data quality goals, procedures and assessment requirements.",
+    "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-160-120",
+    "article": null
+  },
+  {
+    "term": "QC",
+    "name": "Quality control",
+    "category": "Quality assurance & accreditation",
+    "definition": "Operational checks used to evaluate whether measurements meet established performance requirements.",
+    "source": "https://floridadep.gov/dear/quality-assurance/content/dep-sops",
     "article": null
   },
   {
@@ -619,6 +899,22 @@
     "definition": "Processes that reduce measured quantities below expected values, for example inhibition of polymerase or substances interfering with DNA binding.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=17",
     "article": null
+  },
+  {
+    "term": "QT",
+    "name": "Quanti-Tray",
+    "category": "Laboratory methods",
+    "definition": "A multiwell enumeration system for estimating bacterial abundance using MPN.",
+    "source": "https://www.idexx.com/en/water/water-products-services/quanti-tray-system/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
+  },
+  {
+    "term": "Quanti-Tray/2000",
+    "name": "97-well enumeration system",
+    "category": "Laboratory methods",
+    "definition": "A system containing 49 large and 48 small wells for estimating bacterial concentration statistically from positive and negative reactions.",
+    "source": "https://www.idexx.com/en/water/water-products-services/quanti-tray-system/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
   },
   {
     "term": "Rainfall threshold",
@@ -701,6 +997,46 @@
     "article": null
   },
   {
+    "term": "SM",
+    "name": "Standard Methods for the Examination of Water and Wastewater",
+    "category": "Laboratory methods",
+    "definition": "A reference collection of analytical procedures for water and wastewater testing.",
+    "source": "https://www.standardmethods.org/",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
+  },
+  {
+    "term": "SM 9223 B",
+    "name": "Enzyme substrate test",
+    "category": "Laboratory methods",
+    "definition": "A defined-substrate procedure for coliforms and E. coli; includes multiple commercial formulations. A method code alone does not identify the exact reagent.",
+    "source": "https://www.idexx.com/files/5L-v4water-regulatory-article.pdf",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
+  },
+  {
+    "term": "SM 9223 B/QT",
+    "name": "Enzyme substrate test with Quanti-Tray",
+    "category": "Laboratory methods",
+    "definition": "A reported WIN method label for enzyme substrate coliform enumeration using Quanti-Tray. It is consistent with Colilert-type testing but does not establish the exact reagent.",
+    "source": "https://www.idexx.com/files/5L-v4water-regulatory-article.pdf",
+    "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
+  },
+  {
+    "term": "SOP",
+    "name": "Standard operating procedure",
+    "category": "Quality assurance & accreditation",
+    "definition": "Documented instructions for consistently performing a defined activity.",
+    "source": "https://floridadep.gov/dear/quality-assurance/content/dep-sops",
+    "article": null
+  },
+  {
+    "term": "Split sample",
+    "name": "Split sample",
+    "category": "Quality assurance & accreditation",
+    "definition": "Portions of the same sample analyzed separately to investigate analytical agreement.",
+    "source": "https://floridadep.gov/dear/quality-assurance",
+    "article": null
+  },
+  {
     "term": "SSM",
     "name": "Single sample maximum",
     "category": "Monitoring & data",
@@ -739,6 +1075,22 @@
     "category": "Water chemistry",
     "definition": "The combined nitrogen measured across the nitrogen forms included by the analytical method.",
     "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "TNI",
+    "name": "The NELAC Institute",
+    "category": "Quality assurance & accreditation",
+    "definition": "Organization developing environmental measurement quality and accreditation standards.",
+    "source": "https://nelac-institute.org/",
+    "article": null
+  },
+  {
+    "term": "TNTC",
+    "name": "Too numerous to count",
+    "category": "Quality assurance & accreditation",
+    "definition": "Historical description of colony counts beyond accurate enumeration; see Florida DEP qualifier Z for applicable reporting conditions.",
+    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
     "article": null
   },
   {
