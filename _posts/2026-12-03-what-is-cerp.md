@@ -89,7 +89,7 @@ Florida has five water management districts: Northwest Florida, Suwannee River, 
 
 Monitoring can include discharge, water levels, hydroperiod, salinity, nutrients, dissolved oxygen, vegetation, wildlife and ecological responses. Long-term observations and modeling help distinguish restoration effects from climate and operational variability. No single indicator captures the health of an entire ecosystem.
 
-Explore the <a href="/water-map.html">Water Quality Lab</a>, <a href="/win-water-map.html">WIN explorer</a> and <a href="/water-glossary.html">Water Quality Glossary</a> for related monitoring tools and terminology.
+Explore the <a href="/water-map.html">Water Quality Lab</a>, <a href="/water-research.html">Research Lab</a> and <a href="/water-glossary.html">Water Quality Glossary</a> for related monitoring tools and terminology.
 
 ## References and further reading
 

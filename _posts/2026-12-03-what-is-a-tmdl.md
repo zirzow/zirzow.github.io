@@ -121,7 +121,7 @@ A TMDL sets the pollution budget. A <a href="/journal/water-quality-explained/wh
 | Seagrass coverage | Area or % cover | Ecological response |
 | Macroinvertebrates | Biological indices | Long-term ecosystem condition |
 
-Not every monitored parameter has a statewide numeric criterion or adopted TMDL. Measurements may characterize background conditions, explain ecological responses or modify the interpretation of toxicity. Explore local data through the <a href="/win-water-map.html">WIN explorer</a> and <a href="/water-map.html">Water Quality Lab</a>.
+Not every monitored parameter has a statewide numeric criterion or adopted TMDL. Measurements may characterize background conditions, explain ecological responses or modify the interpretation of toxicity. Explore local data through the <a href="/water-research.html">Research Lab</a> and <a href="/water-map.html">Water Quality Lab</a>.
 
 ## 6. What are the allowable limits in Florida?
 
