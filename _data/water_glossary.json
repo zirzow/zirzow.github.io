@@ -220,112 +220,202 @@
     "term": "DEP qualifier ? (rejected)",
     "name": "Rejected result",
     "category": "Data qualifiers",
-    "definition": "Data are rejected and should not be used. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory or field: unusable data; failed QC prevents determining presence or absence, or continuous meter malfunction or invalid deployment. Do not use in analysis. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
+  },
+  {
+    "term": "DEP qualifier A",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Arithmetic mean",
+    "definition": "Laboratory: average of independently processed separate samples, not replicate readings of one aliquot. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
   },
   {
     "term": "DEP qualifier B",
     "name": "Colony count outside acceptable range",
     "category": "Data qualifiers",
-    "definition": "Applies to specified membrane filtration counts outside the method's ideal range. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: membrane filtration counts outside method-specific ideal range; not used merely because a full 100 mL filtered sample has a low colony count. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
+  },
+  {
+    "term": "DEP qualifier C",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Corrected instrument drift or fouling",
+    "definition": "Field: correction of continuous measurements under FT 1900, part FT 1920. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
+  },
+  {
+    "term": "DEP qualifier D",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Field measurement",
+    "definition": "Field: approved in-situ analysis, except routine parameters expressly excluded by Table 1 (including pH, dissolved oxygen, temperature and salinity). Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
+  },
+  {
+    "term": "DEP qualifier E",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Extra composite-station samples",
+    "definition": "Field: additional samples taken at composite stations. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
+  },
+  {
+    "term": "DEP qualifier F",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Female specimen",
+    "definition": "Laboratory: identifies female sex in species reporting. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
   },
   {
     "term": "DEP qualifier G",
     "name": "Field blank contamination",
     "category": "Data qualifiers",
-    "definition": "Target detected in sample and associated field, equipment or trip blank at specified levels; consult rule and blank results. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Field: sample and associated field, equipment or trip blank both reach MDL, and blank exceeds 10% of sample result. Do not subtract blank from sample. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
+  },
+  {
+    "term": "DEP qualifier H",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Unapproved field screening",
+    "definition": "Field: screening method or instrument not recognized by DEP as equivalent to laboratory procedure; accuracy may be uncertain. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
   },
   {
     "term": "DEP qualifier I",
     "name": "Detected below quantitation limit",
     "category": "Data qualifiers",
-    "definition": "Detected at or above MDL but below PQL. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: MDL ≤ result < PQL; detection is supported but quantitative precision is limited. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
     "term": "DEP qualifier J",
     "name": "Estimated result",
     "category": "Data qualifiers",
-    "definition": "Reported value is an estimate; consult the documented reason and direction of uncertainty. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory or field: document the reason and, where possible, whether the true value is expected above or below the estimate. Examples include calibration or QC failures, matrix interference and procedural problems. J cannot replace specified mandatory flags (G, K, L, M, S, T, V, Y). Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
+  },
+  {
+    "term": "DEP qualifier K",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Off-scale low",
+    "definition": "Laboratory: actual value below reported boundary under specified calibration-curve conditions; not for microbiology, BOD, field quantitative bracketing, or results below MDL/PQL. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
+  },
+  {
+    "term": "DEP qualifier L",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Off-scale high",
+    "definition": "Laboratory: concentration beyond acceptable quantitation range; not for microbiology, BOD or field tests requiring quantitative bracketing. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
+  },
+  {
+    "term": "DEP qualifier M",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Detected but not quantified",
+    "definition": "Laboratory chemistry: detection at or above MDL but accurate quantification unavailable; report PQL as the upper boundary. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
   },
   {
     "term": "DEP qualifier N",
     "name": "Presumptive detection",
     "category": "Data qualifiers",
-    "definition": "Evidence of presence without required confirmation. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: tentative identification by mass spectral library or detection without required confirmation QC. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
     "term": "DEP qualifier O",
     "name": "Analysis unavailable",
     "category": "Data qualifiers",
-    "definition": "Sample collected but analysis lost or not performed. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: sample collected but analysis lost or not performed; not a zero result. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
     "term": "DEP qualifier Q",
     "name": "Holding time exceeded",
     "category": "Data qualifiers",
-    "definition": "Preparation or analysis occurred after the allowed holding time. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
-    "article": null
+    "definition": "Laboratory: preparation or analysis began beyond its applicable maximum holding time; also applies to calculated results if any component exceeded its limit. For ambient-water E. coli and enterococci, 40 CFR 136.3 Table II (Table IH bacterial tests, note 22) specifies incubation must begin within 8 hours of collection. Example: collection at 9:20 AM requires incubation by 5:20 PM that day. Arrival at the laboratory does not stop the clock. DEP FS 1000 tables specify analyte-specific limits; no extra grace period. Holding time is distinct from incubation duration. Delay can alter bacterial abundance; assess usability rather than automatically treating the value as zero or valid. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
+    "article": null,
+    "additional_source": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol25/xhtml/CFR-2025-title40-vol25-part136.html"
   },
   {
     "term": "DEP qualifier R",
     "name": "Recent significant rainfall",
     "category": "Data qualifiers",
-    "definition": "Field qualifier under Florida Administrative Code 62-160.700. Significant rainfall typically means more than 0.5 inch (12.7 mm) during the 48 hours preceding sampling. Apply R when rainfall could cause the measured value to be higher or lower than usual. The rainfall amount is a typical guideline, not an unconditional cutoff. Rainfall can mobilize contaminants or dilute concentrations; this qualifier does not by itself invalidate a measurement. Consult the rule version applicable to the sampling date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Field: typically more than 0.5 inch (12.7 mm) within 48 hours before sampling, when rainfall may affect the result upward or downward. This is a typical guideline, not an unconditional threshold. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
-    "term": "DEP qualifier T",
-    "name": "Below MDL",
+    "term": "DEP qualifier S",
     "category": "Data qualifiers",
-    "definition": "Informational result below the method detection limit; the Florida rule excludes it from statistical analysis. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null,
+    "name": "Secchi disk visible at bottom",
+    "definition": "Field: reported transparency value is the water depth because the disk remains visible at the bottom. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
+  },
+  {
+    "term": "DEP qualifier T",
+    "name": "Below method detection limit",
+    "category": "Data qualifiers",
+    "definition": "Laboratory: informational value below MDL, only rarely and at client request; not permitted in statistical analysis under the rule. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
     "term": "DEP qualifier U",
     "name": "Nondetection",
     "category": "Data qualifiers",
-    "definition": "The analyte was not detected; the accompanying number represents the applicable detection or reporting limit, not a measured concentration. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: report MDL or applicable test-specific reporting limit under 62-160.340(3)(c), including microbiological tests. Not an exact concentration or zero. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
     "term": "DEP qualifier V",
     "name": "Method blank contamination",
     "category": "Data qualifiers",
-    "definition": "Associated method blank indicates contamination under applicable criteria; for microbiological tests, target growth in both sample and method blank triggers this flag. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: sample and method blank at or above MDL, with blank exceeding 10% of sample; 10% rule does not apply to BOD or microbiology. For microbiology, target growth in both sample and method blank triggers V; for BOD, use method-specific maximum blank oxygen depletion. Do not subtract blank unless method specifies. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
+  },
+  {
+    "term": "DEP qualifier X",
+    "category": "Data qualifiers",
+    "article": null,
+    "name": "Insufficient stream-condition organisms",
+    "definition": "Laboratory: SCI 1000 sample has fewer than 280 organisms available for identification, potentially reflecting severe stress or sampling error. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700"
   },
   {
     "term": "DEP qualifier Y",
     "name": "Improper preservation",
     "category": "Data qualifiers",
-    "definition": "Sample preservation did not meet requirements; accuracy may be affected. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
-    "article": null
+    "definition": "Laboratory: preservation failed applicable requirements, so accuracy may be compromised. For ambient-water bacteria, 40 CFR 136.3 Table II lists cooling below 10°C and sodium thiosulfate as applicable under note 5; consult FS 1000 and the method for container and preservation requirements. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
+    "article": null,
+    "additional_source": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol25/xhtml/CFR-2025-title40-vol25-part136.html"
   },
   {
     "term": "DEP qualifier Z",
     "name": "Above enumeration capacity",
     "category": "Data qualifiers",
-    "definition": "For the 2026 rule, includes all-positive enzymatic substrate trays at every tested dilution: report the tray upper limit times the highest dilution with Z. Also applies to specified membrane-filtration overcrowding conditions. The numeric boundary is not an exact concentration. Florida-specific code; consult the rule version applicable to the sample date.",
-    "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "definition": "Laboratory: membrane filtration exceeds 200 total colonies at every tested dilution, or all wells positive at every tested dilution in enzymatic substrate tests. For the latter, report tray upper limit multiplied by highest tested dilution with Z. For example, Quanti-Tray/2000 at tenfold dilution: 24,196 MPN/100 mL is a lower bound on an above-range concentration, not an exact value. Membrane filtration may require No Result when interference prevents estimation. Reference: 62-160.700 Table 1, effective May 20, 2026; use the version applicable to historical records.",
+    "source": "https://flrules.org/gateway/ruleno.asp?Section=0&id=62-160.700",
     "article": null
   },
   {
@@ -550,9 +640,10 @@
     "term": "Holding time",
     "name": "Sample holding time",
     "category": "Quality assurance & accreditation",
-    "definition": "Maximum permitted elapsed time before a specified preparation or analytical step.",
+    "definition": "Maximum interval from collection to the required preparation or analytical step. DEP FS 1000 tables establish analyte-specific limits; under 40 CFR 136.3 Table II, ambient-water E. coli and enterococci incubation begins no later than 8 hours after collection. A sample collected at 9:20 AM must enter incubation by 5:20 PM. Hours are 60 minutes and days 24 hours; no grace period. A late step requires Q under 62-160.700, including late component analyses in calculated results. This is not the subsequent incubation duration.",
     "source": "https://floridadep.gov/dear/quality-assurance/content/holding-time-calculations",
-    "article": null
+    "article": null,
+    "additional_source": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol25/xhtml/CFR-2025-title40-vol25-part136.html"
   },
   {
     "term": "Illness rate",
