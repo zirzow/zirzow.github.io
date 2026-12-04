@@ -1,10 +1,34 @@
 [
   {
+    "term": "30-day interval",
+    "name": "30-day interval",
+    "category": "Monitoring & data",
+    "definition": "The evaluation period in EPA's 2012 recommended recreational criteria for both geometric mean and statistical threshold value.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=49",
+    "article": null
+  },
+  {
+    "term": "Alternative indicator",
+    "name": "Alternative indicator",
+    "category": "Microbiology",
+    "definition": "A microorganism or other indicator considered in place of a recommended fecal indicator; its use requires scientific support for the intended application.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=58",
+    "article": null
+  },
+  {
+    "term": "Ambient water",
+    "name": "Ambient water",
+    "category": "Monitoring & data",
+    "definition": "Water in the receiving environment rather than wastewater sampled at a treatment facility or discharge point.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=11",
+    "article": null
+  },
+  {
     "term": "BAV",
     "name": "Beach action value",
     "category": "Monitoring & data",
-    "definition": "A recreational-water screening value used to inform beach notification decisions.",
-    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "definition": "A precautionary beach notification tool approximating the 75th percentile of the relevant water quality distribution. It is supplemental, not a component of EPA's recommended 2012 criteria. At 36 NGI per 1,000 recreators, Table 5 lists 70 CFU/100 mL for enterococci (fresh and marine) and 235 CFU/100 mL for E. coli (freshwater). At 32 NGI, the corresponding values are 60 and 190.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=50",
     "article": null
   },
   {
@@ -13,6 +37,14 @@
     "category": "Restoration & policy",
     "definition": "The name associated with the BEACH Act and coastal recreational-water monitoring and public notification.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Beach notification",
+    "name": "Beach notification",
+    "category": "Public health",
+    "definition": "Communication to recreational water users about potential risks, including advisories based on monitoring or precautionary screening values.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=50",
     "article": null
   },
   {
@@ -32,6 +64,14 @@
     "article": null
   },
   {
+    "term": "Case definition",
+    "name": "Case definition",
+    "category": "Statistics & epidemiology",
+    "definition": "Specified symptoms and timing used to classify an illness in a study; changing the definition can change the measured illness rate.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=20",
+    "article": null
+  },
+  {
     "term": "cce",
     "name": "Calibrator cell equivalent",
     "category": "Microbiology",
@@ -45,6 +85,14 @@
     "category": "Public health",
     "definition": "The U.S. federal public health agency.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Cell equivalent (ce)",
+    "name": "Cell equivalent (ce)",
+    "category": "Microbiology",
+    "definition": "An abbreviated term used in some NEEAR publications for calibrator cell equivalent (cce); EPA treats the two as synonymous in that study context.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
     "article": null
   },
   {
@@ -65,6 +113,38 @@
     "article": null
   },
   {
+    "term": "Coliphages",
+    "name": "Coliphages",
+    "category": "Microbiology",
+    "definition": "Viruses that infect coliform bacteria, discussed as possible alternative fecal indicators.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=58",
+    "article": null
+  },
+  {
+    "term": "Covariate",
+    "name": "Covariate",
+    "category": "Statistics & epidemiology",
+    "definition": "An additional variable considered in a statistical model to account for other factors associated with the outcome.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=30",
+    "article": null
+  },
+  {
+    "term": "Criteria duration",
+    "name": "Criteria duration",
+    "category": "Restoration & policy",
+    "definition": "The time interval over which a criterion is evaluated; the 2012 recommended GM and STV are evaluated over a 30-day interval.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=49",
+    "article": null
+  },
+  {
+    "term": "Criteria magnitude",
+    "name": "Criteria magnitude",
+    "category": "Restoration & policy",
+    "definition": "The numerical level of a criterion, considered together with duration and frequency.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=49",
+    "article": null
+  },
+  {
     "term": "CSO",
     "name": "Combined sewer overflow",
     "category": "Restoration & policy",
@@ -81,11 +161,35 @@
     "article": null
   },
   {
+    "term": "Culturable bacteria",
+    "name": "Culturable bacteria",
+    "category": "Microbiology",
+    "definition": "Bacteria capable of growing under the specified culture conditions; this subset may differ from the total number of cells present.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
     "term": "CWA",
     "name": "Clean Water Act",
     "category": "Restoration & policy",
     "definition": "The principal U.S. federal law governing water pollution control.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Defined substrate method",
+    "name": "Defined substrate method",
+    "category": "Microbiology",
+    "definition": "A culture-based approach that detects microbial substrate utilization and can estimate concentration using most probable number calculations.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
+    "term": "Designated use",
+    "name": "Designated use",
+    "category": "Restoration & policy",
+    "definition": "A use assigned to a waterbody under water quality standards, such as primary contact recreation, which applicable criteria are intended to protect.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=2",
     "article": null
   },
   {
@@ -130,6 +234,14 @@
     "article": null
   },
   {
+    "term": "Enumeration",
+    "name": "Enumeration",
+    "category": "Microbiology",
+    "definition": "Measuring the abundance of a target microorganism using a specified analytical method.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
     "term": "EPA",
     "name": "Environmental Protection Agency",
     "category": "Restoration & policy",
@@ -138,11 +250,67 @@
     "article": null
   },
   {
+    "term": "EPA Method 1600",
+    "name": "EPA Method 1600",
+    "category": "Microbiology",
+    "definition": "Culture-based method for enumerating enterococci, referenced in the 2012 criteria.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=12",
+    "article": null
+  },
+  {
+    "term": "EPA Method 1603",
+    "name": "EPA Method 1603",
+    "category": "Microbiology",
+    "definition": "Culture-based method for enumerating E. coli, referenced in the 2012 criteria.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=12",
+    "article": null
+  },
+  {
+    "term": "EPA Method 1611",
+    "name": "EPA Method 1611",
+    "category": "Microbiology",
+    "definition": "Rapid qPCR method for Enterococcus spp. discussed as supplemental information; EPA recommends site-specific evaluation of performance.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=50",
+    "article": null
+  },
+  {
+    "term": "Epidemiological study",
+    "name": "Epidemiological study",
+    "category": "Statistics & epidemiology",
+    "definition": "A study of health outcomes and their relationship to exposure in populations, such as swimming exposure and gastrointestinal illness.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=21",
+    "article": null
+  },
+  {
     "term": "Eutrophication",
     "name": "Eutrophication",
     "category": "Ecology",
     "definition": "Nutrient enrichment that can stimulate excessive plant and algal growth and contribute to oxygen depletion.",
     "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "Exceedance",
+    "name": "Exceedance",
+    "category": "Monitoring & data",
+    "definition": "A measurement above a specified reference value; an individual exceedance does not necessarily establish failure of a standard expressed over a longer interval.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=50",
+    "article": null
+  },
+  {
+    "term": "Excursion frequency",
+    "name": "Excursion frequency",
+    "category": "Statistics & epidemiology",
+    "definition": "The permitted frequency of measurements above a criterion magnitude; EPA recommends no more than 10% above the STV in the same 30-day interval.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=49",
+    "article": null
+  },
+  {
+    "term": "Fecal coliforms",
+    "name": "Fecal coliforms",
+    "category": "Microbiology",
+    "definition": "A group of bacteria historically used to indicate fecal contamination; EPA's 2012 recreational recommendations favor enterococci and E. coli in their applicable waters.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=18",
     "article": null
   },
   {
@@ -166,8 +334,8 @@
     "term": "GM",
     "name": "Geometric mean",
     "category": "Statistics & epidemiology",
-    "definition": "A measure of central tendency calculated as the nth root of the product of n positive values.",
-    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "definition": "The nth root of the product of n positive values. EPA's 2012 recommended recreational criteria pair a GM magnitude with an STV at the same illness rate, evaluated over a 30-day interval.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=49",
     "article": null
   },
   {
@@ -187,11 +355,27 @@
     "article": null
   },
   {
+    "term": "Health endpoint",
+    "name": "Health endpoint",
+    "category": "Public health",
+    "definition": "A defined health outcome assessed in a study, such as gastrointestinal illness.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=20",
+    "article": null
+  },
+  {
     "term": "HHC",
     "name": "Human health criteria",
     "category": "Restoration & policy",
     "definition": "Water quality criteria intended to protect human health from exposure to pollutants through relevant water and food consumption pathways.",
     "source": "https://www.epa.gov/wqc/human-health-water-quality-criteria",
+    "article": null
+  },
+  {
+    "term": "Illness rate",
+    "name": "Illness rate",
+    "category": "Public health",
+    "definition": "The estimated occurrence of illness in an exposed population. EPA presents criteria sets associated with 32 or 36 NGI cases per 1,000 primary contact recreators.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=12",
     "article": null
   },
   {
@@ -203,11 +387,35 @@
     "article": null
   },
   {
+    "term": "Indicator/method combination",
+    "name": "Indicator/method combination",
+    "category": "Microbiology",
+    "definition": "The pairing of a target indicator and its analytical method. Results from different methods may reflect different biological properties and are not automatically interchangeable.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
+    "term": "Membrane filtration",
+    "name": "Membrane filtration",
+    "category": "Microbiology",
+    "definition": "A culture method in which bacteria retained on a membrane are grown and resulting colonies counted relative to the volume filtered.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
     "term": "MFL",
     "name": "Minimum flows and levels",
     "category": "Restoration & policy",
     "definition": "Florida water resource limits below which further withdrawals would be significantly harmful to water resources or ecology.",
     "source": "https://www.sfwmd.gov/",
+    "article": null
+  },
+  {
+    "term": "Microbial source tracking",
+    "name": "Microbial source tracking",
+    "category": "Microbiology",
+    "definition": "Methods used to investigate the origins of fecal contamination, including molecular markers associated with particular hosts.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=53",
     "article": null
   },
   {
@@ -260,6 +468,14 @@
     "article": null
   },
   {
+    "term": "Nonpoint source",
+    "name": "Nonpoint source",
+    "category": "Restoration & policy",
+    "definition": "Diffuse pollution inputs, such as runoff from land, rather than a single identifiable discharge outlet.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=41",
+    "article": null
+  },
+  {
     "term": "NPDES",
     "name": "National Pollutant Discharge Elimination System",
     "category": "Restoration & policy",
@@ -277,11 +493,35 @@
     "article": null
   },
   {
+    "term": "Odds ratio",
+    "name": "Odds ratio",
+    "category": "Statistics & epidemiology",
+    "definition": "A ratio comparing the odds of an outcome between groups; the EPA document uses adjusted odds ratios to examine swimming-associated illness.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=34",
+    "article": null
+  },
+  {
     "term": "OSTDS",
     "name": "Onsite sewage treatment and disposal system",
     "category": "Restoration & policy",
     "definition": "A system such as a septic system that treats and disposes of wastewater at or near its source.",
     "source": "https://floridadep.gov/water",
+    "article": null
+  },
+  {
+    "term": "Pathogen",
+    "name": "Pathogen",
+    "category": "Microbiology",
+    "definition": "An organism or infectious agent capable of causing disease; fecal indicator bacteria are not necessarily pathogens.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=15",
+    "article": null
+  },
+  {
+    "term": "Pathogen indicator",
+    "name": "Pathogen indicator",
+    "category": "Microbiology",
+    "definition": "A substance indicating the potential for human infectious disease, as defined in the Clean Water Act. Fecal indicators can indirectly signal the potential presence of pathogens.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=15",
     "article": null
   },
   {
@@ -301,6 +541,14 @@
     "article": null
   },
   {
+    "term": "Percentile",
+    "name": "Percentile",
+    "category": "Statistics & epidemiology",
+    "definition": "A value marking a position in a distribution; the 2012 BAV approximates the 75th percentile and STV the 90th percentile of the relevant water quality distribution.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=10",
+    "article": null
+  },
+  {
     "term": "PFAS",
     "name": "Per- and polyfluoroalkyl substances",
     "category": "Water chemistry",
@@ -314,6 +562,38 @@
     "category": "Water chemistry",
     "definition": "A logarithmic measure related to hydrogen ion activity; used to describe acidity or alkalinity.",
     "source": "https://www.usgs.gov/special-topics/water-science-school",
+    "article": null
+  },
+  {
+    "term": "Point source",
+    "name": "Point source",
+    "category": "Restoration & policy",
+    "definition": "A discrete source of pollution, such as a discharge outlet.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=41",
+    "article": null
+  },
+  {
+    "term": "Prediction interval",
+    "name": "Prediction interval",
+    "category": "Statistics & epidemiology",
+    "definition": "An interval reflecting uncertainty about an individual future observation or data point under a statistical model.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=30",
+    "article": null
+  },
+  {
+    "term": "Predictive model",
+    "name": "Predictive model",
+    "category": "Monitoring & data",
+    "definition": "A site-specific tool using environmental conditions and monitoring data to estimate water quality and supplement timely beach notification.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=54",
+    "article": null
+  },
+  {
+    "term": "Primary contact recreation",
+    "name": "Primary contact recreation",
+    "category": "Restoration & policy",
+    "definition": "Activities involving substantial water contact and likely immersion or ingestion, such as swimming, surfing and water skiing.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=12",
     "article": null
   },
   {
@@ -333,11 +613,43 @@
     "article": null
   },
   {
+    "term": "qPCR interference",
+    "name": "qPCR interference",
+    "category": "Microbiology",
+    "definition": "Processes that reduce measured quantities below expected values, for example inhibition of polymerase or substances interfering with DNA binding.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=17",
+    "article": null
+  },
+  {
+    "term": "Rainfall threshold",
+    "name": "Rainfall threshold",
+    "category": "Monitoring & data",
+    "definition": "A site-specific precipitation trigger used in a notification protocol to identify potentially elevated contamination risk.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=54",
+    "article": null
+  },
+  {
     "term": "RCT",
     "name": "Randomized control trial",
     "category": "Statistics & epidemiology",
     "definition": "A study in which participants are randomly assigned to comparison groups; also called a randomized controlled trial.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Regression analysis",
+    "name": "Regression analysis",
+    "category": "Statistics & epidemiology",
+    "definition": "A statistical approach for estimating relationships between variables, such as bacterial indicator density and illness rate.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=30",
+    "article": null
+  },
+  {
+    "term": "Resuspension",
+    "name": "Resuspension",
+    "category": "Hydrology",
+    "definition": "The return of material from sediment into the water column, potentially including fecal indicator bacteria.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=41",
     "article": null
   },
   {
@@ -365,6 +677,14 @@
     "article": null
   },
   {
+    "term": "Sanitary survey",
+    "name": "Sanitary survey",
+    "category": "Monitoring & data",
+    "definition": "A structured assessment of local pollution sources, watershed land use, physical features and other conditions affecting recreational water quality.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=53",
+    "article": null
+  },
+  {
     "term": "SCCWRP",
     "name": "Southern California Coastal Water Research Project",
     "category": "Monitoring & data",
@@ -373,11 +693,19 @@
     "article": null
   },
   {
+    "term": "Site-specific criteria",
+    "name": "Site-specific criteria",
+    "category": "Restoration & policy",
+    "definition": "Criteria tailored to a particular waterbody or area that must remain scientifically defensible and protective of its designated use.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=52",
+    "article": null
+  },
+  {
     "term": "SSM",
     "name": "Single sample maximum",
     "category": "Monitoring & data",
-    "definition": "A reference value for an individual water sample, used in certain recreational-water criteria frameworks.",
-    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "definition": "Single sample maximum: a component of EPA's 1986 recreational criteria based on the upper percentiles of the water quality distribution. It is distinct from the 2012 BAV and STV.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=19",
     "article": null
   },
   {
@@ -392,8 +720,8 @@
     "term": "STV",
     "name": "Statistical threshold value",
     "category": "Statistics & epidemiology",
-    "definition": "A concentration representing an upper percentile of a distribution used in EPA recreational-water criteria.",
-    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "definition": "The statistical threshold value approximates the 90th percentile of the relevant water quality distribution. EPA recommends no more than 10% of samples exceed the selected STV in the same 30-day interval used for the GM.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=49",
     "article": null
   },
   {
@@ -411,6 +739,14 @@
     "category": "Water chemistry",
     "definition": "The combined nitrogen measured across the nitrogen forms included by the analytical method.",
     "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "Total coliforms",
+    "name": "Total coliforms",
+    "category": "Microbiology",
+    "definition": "A broader bacterial indicator group used in earlier recreational water studies; not the recommended indicator in the 2012 RWQC.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=18",
     "article": null
   },
   {
@@ -451,6 +787,14 @@
     "category": "Restoration & policy",
     "definition": "The United States of America.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Use attainment",
+    "name": "Use attainment",
+    "category": "Restoration & policy",
+    "definition": "Whether a waterbody supports its designated use under the applicable assessment framework. EPA does not recommend using the BAV to determine attainment.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=9",
     "article": null
   },
   {
@@ -523,6 +867,14 @@
     "category": "Restoration & policy",
     "definition": "A facility that treats wastewater before discharge or reuse.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Zoonotic pathogen",
+    "name": "Zoonotic pathogen",
+    "category": "Microbiology",
+    "definition": "A pathogen capable of infecting humans and other animal species.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=42",
     "article": null
   }
 ]
