@@ -1,5 +1,21 @@
 [
   {
+    "term": "BAV",
+    "name": "Beach action value",
+    "category": "Monitoring & data",
+    "definition": "A recreational-water screening value used to inform beach notification decisions.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "BEACH",
+    "name": "Beaches Environmental Assessment and Coastal Health",
+    "category": "Restoration & policy",
+    "definition": "The name associated with the BEACH Act and coastal recreational-water monitoring and public notification.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "BMAP",
     "name": "Basin Management Action Plan",
     "category": "Restoration & policy",
@@ -16,11 +32,68 @@
     "article": null
   },
   {
+    "term": "cce",
+    "name": "Calibrator cell equivalent",
+    "category": "Microbiology",
+    "definition": "A qPCR measurement unit expressing a target signal relative to a calibrated number of cells.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "CDC",
+    "name": "U.S. Centers for Disease Control and Prevention",
+    "category": "Public health",
+    "definition": "The U.S. federal public health agency.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "CFU",
     "name": "Colony-forming unit",
     "category": "Microbiology",
     "definition": "An estimate of viable microorganisms capable of forming colonies under specified culture conditions; a colony may originate from more than one cell.",
     "source": "https://www.epa.gov/cwa-methods",
+    "article": null,
+    "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
+  },
+  {
+    "term": "CI",
+    "name": "Confidence interval",
+    "category": "Statistics & epidemiology",
+    "definition": "An interval estimate calculated using a statistical procedure with a specified confidence level.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "CSO",
+    "name": "Combined sewer overflow",
+    "category": "Restoration & policy",
+    "definition": "A discharge from a combined sanitary sewage and stormwater system when its capacity is exceeded.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Ct",
+    "name": "Cycle threshold",
+    "category": "Microbiology",
+    "definition": "The PCR cycle at which fluorescence crosses a specified detection threshold.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "CWA",
+    "name": "Clean Water Act",
+    "category": "Restoration & policy",
+    "definition": "The principal U.S. federal law governing water pollution control.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "DNA",
+    "name": "Deoxyribonucleic acid",
+    "category": "Microbiology",
+    "definition": "The molecule carrying genetic information.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -37,6 +110,15 @@
     "category": "Microbiology",
     "definition": "A bacterial species used as an indicator of fecal contamination in certain water quality assessments.",
     "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
+    "article": null,
+    "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
+  },
+  {
+    "term": "E.U.",
+    "name": "European Union",
+    "category": "Restoration & policy",
+    "definition": "A union of European member states.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -45,6 +127,14 @@
     "category": "Microbiology",
     "definition": "A group of bacteria used as fecal indicators, particularly in marine recreational waters.",
     "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
+    "article": null
+  },
+  {
+    "term": "EPA",
+    "name": "Environmental Protection Agency",
+    "category": "Restoration & policy",
+    "definition": "The U.S. federal environmental protection agency.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -59,8 +149,25 @@
     "term": "FIB",
     "name": "Fecal indicator bacteria",
     "category": "Microbiology",
-    "definition": "Bacteria measured as indicators of possible fecal contamination; their presence does not identify every pathogen or its source.",
+    "definition": "Bacteria measured as indicators of possible fecal contamination; their presence does not identify every pathogen or its source. Examples include fecal coliforms, E. coli and enterococci.",
     "source": "https://www.epa.gov/wqc/recreational-water-quality-criteria-and-methods",
+    "article": null,
+    "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
+  },
+  {
+    "term": "GI",
+    "name": "Gastrointestinal",
+    "category": "Public health",
+    "definition": "Relating to the stomach and intestines.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "GM",
+    "name": "Geometric mean",
+    "category": "Statistics & epidemiology",
+    "definition": "A measure of central tendency calculated as the nth root of the product of n positive values.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -69,6 +176,14 @@
     "category": "Ecology",
     "definition": "A proliferation of algae or cyanobacteria that causes ecological, health or economic harm; not all blooms produce toxins.",
     "source": "https://www.epa.gov/habs",
+    "article": null
+  },
+  {
+    "term": "HCGI",
+    "name": "Highly credible gastrointestinal illness",
+    "category": "Public health",
+    "definition": "A gastrointestinal illness case definition used in recreational-water epidemiology.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -96,6 +211,14 @@
     "article": null
   },
   {
+    "term": "mL",
+    "name": "Milliliters",
+    "category": "Monitoring & data",
+    "definition": "A unit of volume equal to one thousandth of a liter.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "MLLW",
     "name": "Mean lower low water",
     "category": "Hydrology",
@@ -109,6 +232,31 @@
     "category": "Microbiology",
     "definition": "A statistical estimate of microorganism concentration based on positive and negative test outcomes.",
     "source": "https://www.epa.gov/cwa-methods",
+    "article": null,
+    "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
+  },
+  {
+    "term": "NEEAR",
+    "name": "National Epidemiological and Environmental Assessment of Recreational Water",
+    "category": "Statistics & epidemiology",
+    "definition": "A study program investigating recreational-water exposure and illness.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "NGI",
+    "name": "NEEAR-GI illness",
+    "category": "Public health",
+    "definition": "The gastrointestinal illness case definition used in the NEEAR studies.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "NOAEL",
+    "name": "No observed adverse effect level",
+    "category": "Public health",
+    "definition": "The highest tested exposure level at which no adverse effect is observed under the study conditions.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -117,7 +265,8 @@
     "category": "Restoration & policy",
     "definition": "A Clean Water Act permitting program regulating certain discharges of pollutants from point sources into waters of the United States.",
     "source": "https://www.epa.gov/npdes",
-    "article": null
+    "article": null,
+    "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
   },
   {
     "term": "NTU",
@@ -133,6 +282,22 @@
     "category": "Restoration & policy",
     "definition": "A system such as a septic system that treats and disposes of wastewater at or near its source.",
     "source": "https://floridadep.gov/water",
+    "article": null
+  },
+  {
+    "term": "PC",
+    "name": "Prospective cohort",
+    "category": "Statistics & epidemiology",
+    "definition": "A study design that follows participants forward in time to observe outcomes.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "PCR",
+    "name": "Polymerase chain reaction",
+    "category": "Microbiology",
+    "definition": "A method for amplifying specific DNA sequences.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -152,6 +317,46 @@
     "article": null
   },
   {
+    "term": "QMRA",
+    "name": "Quantitative microbial risk assessment",
+    "category": "Statistics & epidemiology",
+    "definition": "A framework for estimating health risks associated with microbial exposure.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "qPCR",
+    "name": "Quantitative polymerase chain reaction",
+    "category": "Microbiology",
+    "definition": "A PCR method that monitors amplification to estimate target nucleic acid quantity.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "RCT",
+    "name": "Randomized control trial",
+    "category": "Statistics & epidemiology",
+    "definition": "A study in which participants are randomly assigned to comparison groups; also called a randomized controlled trial.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "RT",
+    "name": "Reverse transcriptase",
+    "category": "Microbiology",
+    "definition": "An enzyme that synthesizes DNA from an RNA template.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "RWQC",
+    "name": "Recreational water quality criteria",
+    "category": "Restoration & policy",
+    "definition": "Water quality criteria intended to protect people during recreational water contact.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "Salinity",
     "name": "Salinity",
     "category": "Hydrology",
@@ -160,12 +365,45 @@
     "article": null
   },
   {
+    "term": "SCCWRP",
+    "name": "Southern California Coastal Water Research Project",
+    "category": "Monitoring & data",
+    "definition": "A research organization focused on aquatic environmental science.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "SSM",
+    "name": "Single sample maximum",
+    "category": "Monitoring & data",
+    "definition": "A reference value for an individual water sample, used in certain recreational-water criteria frameworks.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "States",
+    "name": "States, tribes, and territories of the United States",
+    "category": "Restoration & policy",
+    "definition": "Collective term used in the EPA recreational-water criteria document.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "STV",
+    "name": "Statistical threshold value",
+    "category": "Statistics & epidemiology",
+    "definition": "A concentration representing an upper percentile of a distribution used in EPA recreational-water criteria.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "TMDL",
     "name": "Total Maximum Daily Load",
     "category": "Restoration & policy",
     "definition": "The allowable pollutant loading needed for a waterbody to meet applicable water quality standards, including a margin of safety.",
     "source": "https://www.epa.gov/tmdl/developing-total-maximum-daily-loads-tmdls",
-    "article": "/journal/water-quality-explained/what-is-a-tmdl/"
+    "article": "/journal/water-quality-explained/what-is-a-tmdl/",
+    "additional_source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf"
   },
   {
     "term": "TN",
@@ -181,6 +419,14 @@
     "category": "Water chemistry",
     "definition": "The combined phosphorus measured across the phosphorus forms included by the analytical method.",
     "source": "https://www.epa.gov/nutrientpollution",
+    "article": null
+  },
+  {
+    "term": "TSM",
+    "name": "Technical support material",
+    "category": "Monitoring & data",
+    "definition": "Supporting technical documentation for criteria or methods.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
     "article": null
   },
   {
@@ -200,6 +446,14 @@
     "article": null
   },
   {
+    "term": "U.S.",
+    "name": "United States",
+    "category": "Restoration & policy",
+    "definition": "The United States of America.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "Watershed",
     "name": "Watershed or drainage basin",
     "category": "Hydrology",
@@ -216,11 +470,59 @@
     "article": "/journal/water-quality-explained/what-is-a-bmap/"
   },
   {
+    "term": "WERF",
+    "name": "Water Environment Research Foundation",
+    "category": "Monitoring & data",
+    "definition": "The organization named in the 2012 EPA source document.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "WHO",
+    "name": "World Health Organization (United Nations)",
+    "category": "Public health",
+    "definition": "The United Nations specialized agency for international health.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
     "term": "WIN",
     "name": "Watershed Information Network",
     "category": "Monitoring & data",
     "definition": "Florida DEP's system for managing and sharing environmental monitoring data.",
     "source": "https://floridadep.gov/dear",
-    "article": "/win-water-map.html"
+    "article": "/water-research.html"
+  },
+  {
+    "term": "WQBEL",
+    "name": "Water quality-based effluent limits",
+    "category": "Restoration & policy",
+    "definition": "Discharge permit limits derived to protect applicable water quality standards.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "WQC",
+    "name": "Water quality criteria",
+    "category": "Restoration & policy",
+    "definition": "Numeric or narrative conditions intended to protect designated water uses.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "WQS",
+    "name": "Water quality standard(s)",
+    "category": "Restoration & policy",
+    "definition": "A regulatory framework that includes designated uses, criteria and antidegradation requirements.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "WWTP",
+    "name": "Wastewater treatment plant",
+    "category": "Restoration & policy",
+    "definition": "A facility that treats wastewater before discharge or reuse.",
+    "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
   }
 ]
