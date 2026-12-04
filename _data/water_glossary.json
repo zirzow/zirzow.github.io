@@ -8,6 +8,31 @@
     "article": null
   },
   {
+    "term": "A2LA",
+    "name": "American Association for Laboratory Accreditation",
+    "category": "Quality assurance & accreditation",
+    "definition": "Independent nonprofit accreditation body assessing laboratories and other conformity assessment bodies. Its environmental testing program includes ISO/IEC 17025 and applicable program-specific requirements.",
+    "source": "https://a2la.org/about/",
+    "article": null,
+    "additional_source": "https://a2la.org/accreditation/environmental-testing/"
+  },
+  {
+    "term": "Accreditation assessor",
+    "name": "Accreditation assessor",
+    "category": "Quality assurance & accreditation",
+    "definition": "Person evaluating evidence of competence and conformity to applicable accreditation requirements, often including technical demonstrations and document review.",
+    "source": "https://a2la.org/get-involved/assessor/",
+    "article": null
+  },
+  {
+    "term": "Accreditation body (AB)",
+    "name": "Accreditation body",
+    "category": "Quality assurance & accreditation",
+    "definition": "Organization that formally evaluates and recognizes the competence of conformity assessment bodies within defined scopes.",
+    "source": "https://a2la.org/what-is-laboratory-accreditation/",
+    "article": null
+  },
+  {
     "term": "Alternative indicator",
     "name": "Alternative indicator",
     "category": "Microbiology",
@@ -21,6 +46,40 @@
     "category": "Monitoring & data",
     "definition": "Water in the receiving environment rather than wastewater sampled at a treatment facility or discharge point.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=11",
+    "article": null
+  },
+  {
+    "term": "ANAB",
+    "name": "ANSI National Accreditation Board",
+    "category": "Quality assurance & accreditation",
+    "definition": "Accreditation body and wholly owned subsidiary of ANSI. It evaluates conformity assessment bodies, including testing laboratories and certification bodies, against applicable standards and scopes.",
+    "source": "https://anab.ansi.org/About%20ANAB/",
+    "article": null,
+    "additional_source": "https://anab.ansi.org/about-anab/faq/"
+  },
+  {
+    "term": "ANSI",
+    "name": "American National Standards Institute",
+    "category": "Quality assurance & accreditation",
+    "definition": "Private nonprofit coordinating the US voluntary standards and conformity assessment system. It approves American National Standards and accredits standards developers' procedures; its subsidiary ANAB performs conformity assessment body accreditation.",
+    "source": "https://www.ansi.org/about/introduction",
+    "article": null,
+    "additional_source": "https://www.ansi.org/standards-faqs"
+  },
+  {
+    "term": "ASQ",
+    "name": "American Society for Quality",
+    "category": "Quality assurance & accreditation",
+    "definition": "Professional quality organization associated historically with the creation of the Registrar Accreditation Board in 1989.",
+    "source": "https://anab.ansi.org/about-anab/faq/",
+    "article": null
+  },
+  {
+    "term": "Auditor",
+    "name": "Management system auditor",
+    "category": "Quality assurance & accreditation",
+    "definition": "Person who systematically evaluates evidence against audit criteria. Management system auditing and technical laboratory assessment have distinct competence requirements.",
+    "source": "https://www.iso.org/standard/19011",
     "article": null
   },
   {
@@ -64,6 +123,14 @@
     "article": null
   },
   {
+    "term": "CAB",
+    "name": "Conformity assessment body",
+    "category": "Quality assurance & accreditation",
+    "definition": "Organization performing conformity assessment activities such as testing, inspection or certification. A laboratory may be a CAB.",
+    "source": "https://committee.iso.org/bodies.html",
+    "article": null
+  },
+  {
     "term": "Case definition",
     "name": "Case definition",
     "category": "Statistics & epidemiology",
@@ -101,6 +168,14 @@
     "category": "Quality assurance & accreditation",
     "definition": "Results known only relative to a reporting boundary, such as below detection or above the measurable range. Preserve the boundary and qualifier.",
     "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
+    "article": null
+  },
+  {
+    "term": "Certification body (CB)",
+    "name": "Certification body",
+    "category": "Quality assurance & accreditation",
+    "definition": "Third-party organization that evaluates conformity to applicable certification requirements and issues certification where warranted; distinct from an accreditation body.",
+    "source": "https://anab.ansi.org/about-anab/faq/how-to-seek-certification-to-a-management-systems-standard/",
     "article": null
   },
   {
@@ -142,6 +217,14 @@
     "category": "Microbiology",
     "definition": "Viruses that infect coliform bacteria, discussed as possible alternative fecal indicators.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=58",
+    "article": null
+  },
+  {
+    "term": "Conformity assessment",
+    "name": "Conformity assessment",
+    "category": "Quality assurance & accreditation",
+    "definition": "Activities demonstrating whether specified requirements are met, such as testing, inspection, certification and accreditation.",
+    "source": "https://www.iso.org/standard/73029.html",
     "article": null
   },
   {
@@ -451,6 +534,24 @@
     "article": null
   },
   {
+    "term": "Drinking water certification officer",
+    "name": "State or EPA laboratory certification officer",
+    "category": "Quality assurance & accreditation",
+    "definition": "Qualified personnel who evaluate drinking-water laboratories under applicable certification program requirements. EPA provides chemistry and microbiology certification officer training; technical review must cover the disciplines being evaluated.",
+    "source": "https://www.epa.gov/dwlabcert/learn-about-laboratory-certification-drinking-water",
+    "article": null,
+    "additional_source": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30006MXP.TXT"
+  },
+  {
+    "term": "Drinking water laboratory certification",
+    "name": "EPA and state drinking water laboratory certification",
+    "category": "Quality assurance & accreditation",
+    "definition": "Program under which EPA or authorized states certify laboratories for applicable drinking-water compliance analyses. Certification is specific to approved testing activities and differs from general ISO accreditation.",
+    "source": "https://www.epa.gov/dwlabcert/learn-about-laboratory-certification-drinking-water",
+    "article": null,
+    "additional_source": "https://www.epa.gov/dwlabcert/laboratory-certification-manual-drinking-water"
+  },
+  {
     "term": "E. coli",
     "name": "Escherichia coli",
     "category": "Microbiology",
@@ -646,6 +747,14 @@
     "additional_source": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol25/xhtml/CFR-2025-title40-vol25-part136.html"
   },
   {
+    "term": "IEC",
+    "name": "International Electrotechnical Commission",
+    "category": "Quality assurance & accreditation",
+    "definition": "International standards organization that works jointly with ISO on conformity assessment standards, including laboratory competence and certification bodies.",
+    "source": "https://committee.iso.org/bodies.html",
+    "article": null
+  },
+  {
     "term": "Illness rate",
     "name": "Illness rate",
     "category": "Public health",
@@ -667,6 +776,88 @@
     "category": "Microbiology",
     "definition": "The pairing of a target indicator and its analytical method. Results from different methods may reflect different biological properties and are not automatically interchangeable.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=16",
+    "article": null
+  },
+  {
+    "term": "Inorganic chemistry",
+    "name": "Inorganic contaminant testing",
+    "category": "Quality assurance & accreditation",
+    "definition": "Laboratory discipline covering drinking-water constituents such as metals and inorganic ions. Certification assessments address the specific analytical procedures and quality controls involved.",
+    "source": "https://www.epa.gov/dwlabcert/laboratory-certification-manual-drinking-water",
+    "article": null
+  },
+  {
+    "term": "ISO",
+    "name": "International Organization for Standardization",
+    "category": "Quality assurance & accreditation",
+    "definition": "Independent international standards organization. ISO develops standards but does not itself certify or accredit laboratories.",
+    "source": "https://www.iso.org/certification.html",
+    "article": null
+  },
+  {
+    "term": "ISO 19011",
+    "name": "Guidelines for auditing management systems",
+    "category": "Quality assurance & accreditation",
+    "definition": "The 2026 edition provides guidance on audit principles, audit programs, audit conduct and auditor competence. It is guidance, not a laboratory accreditation or auditor certification credential.",
+    "source": "https://www.iso.org/standard/19011",
+    "article": null
+  },
+  {
+    "term": "ISO 9000",
+    "name": "Quality management — Fundamentals and vocabulary",
+    "category": "Quality assurance & accreditation",
+    "definition": "Defines quality management concepts, principles and terminology. The 2026 edition updates the vocabulary; ISO 9000 is also commonly used to refer to the broader family of quality management standards. ISO 9001, rather than ISO 9000 itself, supplies certifiable quality management system requirements.",
+    "source": "https://www.iso.org/standard/9000",
+    "article": null,
+    "additional_source": "https://www.iso.org/standards/popular/iso-9000-family"
+  },
+  {
+    "term": "ISO 9001",
+    "name": "Quality management systems — Requirements",
+    "category": "Quality assurance & accreditation",
+    "definition": "Specifies requirements for an organization's quality management system. Certification does not by itself establish laboratory technical competence for a particular analytical method; ISO/IEC 17025 accreditation addresses that distinct issue.",
+    "source": "https://www.iso.org/standard/9001",
+    "article": null
+  },
+  {
+    "term": "ISO/IEC 17000",
+    "name": "Conformity assessment — Vocabulary and general principles",
+    "category": "Quality assurance & accreditation",
+    "definition": "The 2020 standard supplies terminology and principles for activities that demonstrate whether specified requirements are fulfilled.",
+    "source": "https://www.iso.org/standard/73029.html",
+    "article": null
+  },
+  {
+    "term": "ISO/IEC 17011",
+    "name": "Requirements for accreditation bodies",
+    "category": "Quality assurance & accreditation",
+    "definition": "The 2017 standard addresses competence, impartiality and consistent operation of bodies accrediting conformity assessment bodies.",
+    "source": "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso-iec%3A17011%3Aed-2%3Av1%3Aen",
+    "article": null
+  },
+  {
+    "term": "ISO/IEC 17021-1",
+    "name": "Requirements for management system certification bodies",
+    "category": "Quality assurance & accreditation",
+    "definition": "The 2015 standard addresses competence, impartiality and consistent operation of bodies that audit and certify management systems.",
+    "source": "https://www.iso.org/standard/61651.html",
+    "article": null
+  },
+  {
+    "term": "ISO/IEC 17025",
+    "name": "General requirements for the competence of testing and calibration laboratories",
+    "category": "Quality assurance & accreditation",
+    "definition": "The 2017 edition addresses laboratory competence, impartiality and consistent operation. Accreditation evaluates technical activities within a defined scope, including personnel, methods, equipment, traceability and validity of results. It is not blanket approval of every test a laboratory offers.",
+    "source": "https://www.iso.org/standard/17025",
+    "article": null,
+    "additional_source": "https://a2la.org/what-is-laboratory-accreditation/"
+  },
+  {
+    "term": "ISO/IEC 17065",
+    "name": "Requirements for bodies certifying products, processes and services",
+    "category": "Quality assurance & accreditation",
+    "definition": "The 2012 standard addresses competent, impartial and consistent operation of third-party product, process and service certification bodies. It applies to certification bodies rather than directly establishing testing laboratory competence.",
+    "source": "https://www.iso.org/standard/46568.html",
     "article": null
   },
   {
@@ -731,6 +922,14 @@
     "category": "Microbiology",
     "definition": "Methods used to investigate the origins of fecal contamination, including molecular markers associated with particular hosts.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=53",
+    "article": null
+  },
+  {
+    "term": "Microbiology laboratory certification",
+    "name": "Microbiology laboratory certification",
+    "category": "Quality assurance & accreditation",
+    "definition": "Evaluation of laboratory competence for specified microbial tests, including applicable methods, personnel, facilities and quality controls. Drinking-water certification is distinct from ambient-water testing eligibility.",
+    "source": "https://www.epa.gov/dwlabcert/laboratory-certification-manual-drinking-water",
     "article": null
   },
   {
@@ -837,6 +1036,14 @@
     "category": "Statistics & epidemiology",
     "definition": "A ratio comparing the odds of an outcome between groups; the EPA document uses adjusted odds ratios to examine swimming-associated illness.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf#page=34",
+    "article": null
+  },
+  {
+    "term": "Organic chemistry",
+    "name": "Organic contaminant testing",
+    "category": "Quality assurance & accreditation",
+    "definition": "Laboratory discipline covering organic drinking-water contaminants, including applicable volatile and synthetic organic chemicals. Certification is method- and analyte-specific.",
+    "source": "https://www.epa.gov/dwlabcert/laboratory-certification-manual-drinking-water",
     "article": null
   },
   {
@@ -976,6 +1183,14 @@
     "article": null
   },
   {
+    "term": "QMS",
+    "name": "Quality management system",
+    "category": "Quality assurance & accreditation",
+    "definition": "Organizational arrangements and processes for managing quality and consistently meeting applicable requirements.",
+    "source": "https://www.iso.org/standard/9000",
+    "article": null
+  },
+  {
     "term": "qPCR",
     "name": "Quantitative polymerase chain reaction",
     "category": "Microbiology",
@@ -1006,6 +1221,24 @@
     "definition": "A system containing 49 large and 48 small wells for estimating bacterial concentration statistically from positive and negative reactions.",
     "source": "https://www.idexx.com/en/water/water-products-services/quanti-tray-system/",
     "article": "/journal/water-quality-explained/from-water-sample-to-glowing-wells/"
+  },
+  {
+    "term": "RAB",
+    "name": "Registrar Accreditation Board",
+    "category": "Quality assurance & accreditation",
+    "definition": "Historical organization established in 1989 by ASQ. Its accreditation operations evolved into ANAB. Historically RAB also offered quality-system auditor certification and accreditation of auditor training courses.",
+    "source": "https://anab.ansi.org/about-anab/faq/",
+    "article": null,
+    "additional_source": "https://asq.org/quality-resources/articles/registrar-accreditation-board-working-to-serve-us-business-and-industry?id=67ec804e077a43fd90dc3b2c8b27a16a"
+  },
+  {
+    "term": "RAB ASQ/ANSI registered auditor",
+    "name": "Historical quality-system auditor credential",
+    "category": "Quality assurance & accreditation",
+    "definition": "Historical description of auditor registration or certification associated with RAB and the ASQ/ANSI quality infrastructure. Such credentials concerned competence to audit quality systems, including ISO 9000-series requirements; the description alone does not establish current credential status, exact issuing program or laboratory accreditation.",
+    "source": "https://asq.org/quality-resources/articles/registrar-accreditation-board-working-to-serve-us-business-and-industry?id=67ec804e077a43fd90dc3b2c8b27a16a",
+    "article": null,
+    "additional_source": "https://anab.ansi.org/about-anab/faq/"
   },
   {
     "term": "Rainfall threshold",
@@ -1077,6 +1310,22 @@
     "category": "Monitoring & data",
     "definition": "A research organization focused on aquatic environmental science.",
     "source": "https://www.epa.gov/sites/default/files/2015-10/documents/rwqc2012.pdf",
+    "article": null
+  },
+  {
+    "term": "Scope of accreditation",
+    "name": "Scope of accreditation",
+    "category": "Quality assurance & accreditation",
+    "definition": "Defined activities for which competence has been recognized, such as specified analytical methods, analytes and matrices. Check the actual scope rather than relying on a logo or general accreditation claim.",
+    "source": "https://a2la.org/faq/",
+    "article": null
+  },
+  {
+    "term": "SDWA",
+    "name": "Safe Drinking Water Act",
+    "category": "Quality assurance & accreditation",
+    "definition": "US federal drinking-water law underlying public water system standards and associated laboratory certification programs. Drinking-water certification does not automatically establish eligibility for ambient surface-water regulatory testing.",
+    "source": "https://www.epa.gov/dwlabcert/contact-information-certification-programs-and-certified-laboratories-drinking-water",
     "article": null
   },
   {
