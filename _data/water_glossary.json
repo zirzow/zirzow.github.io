@@ -284,7 +284,7 @@
     "term": "DEP qualifier R",
     "name": "Recent significant rainfall",
     "category": "Data qualifiers",
-    "definition": "Field flag indicating recent rainfall may influence the result. Florida-specific code; consult the rule version applicable to the sample date.",
+    "definition": "Field qualifier under Florida Administrative Code 62-160.700. Significant rainfall typically means more than 0.5 inch (12.7 mm) during the 48 hours preceding sampling. Apply R when rainfall could cause the measured value to be higher or lower than usual. The rainfall amount is a typical guideline, not an unconditional cutoff. Rainfall can mobilize contaminants or dilute concentrations; this qualifier does not by itself invalidate a measurement. Consult the rule version applicable to the sampling date.",
     "source": "https://flrules.org/gateway/RuleNo.asp?id=62-160.700",
     "article": null
   },
