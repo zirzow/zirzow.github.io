@@ -23,6 +23,8 @@ for post in sorted((ROOT / "_posts").glob("*")):
     if not source.is_file():
         print("Missing image:", url)
         continue
+    if source.suffix.lower() == ".svg":
+        continue
     with Image.open(source) as im:
         im = ImageOps.exif_transpose(im).convert("RGB")
         key = hashlib.sha256(url.encode()).hexdigest()[:12]
