@@ -14,7 +14,7 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 ---
 <link rel="stylesheet" href="/assets/measles/leaflet.css">
 <link rel="stylesheet" href="/assets/measles/article.css">
-<link rel="stylesheet" href="/assets/measles/figure-controls.css?v=20261205-map-export">
+<link rel="stylesheet" href="/assets/measles/figure-controls.css?v=20261205-csv-layout">
 <div class="measles-post">
 
 <p><small><a href="https://wwwn.cdc.gov/phil/details.aspx?pid=7498">Cover photo source: CDC Public Health Image Library, image 7498.</a></small></p>
@@ -47,17 +47,23 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 <div class="range-years" aria-hidden="true"><span>2022</span><span>Latest week</span></div>
 <button type="button" id="reset">Reset week range</button>
 </fieldset>
-<div class="panels">
-<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4></div><div class="panel-actions" role="group" aria-label="Map controls"><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button><button type="button" id="print-measles-map">Print map</button><button type="button" id="save-measles-map">Save map as PNG</button><p id="measles-map-status" role="status" hidden></p></div><div id="map" class="map" aria-labelledby="map-title"></div><div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></div></section>
+<div class="measles-stack">
 <section id="measles-chart-panel"><div class="panel-heading"><h4 id="measles-chart-title">Weekly confirmed U.S. measles cases by rash onset</h4></div><div class="panel-actions" role="group" aria-label="Chart controls"><button type="button" data-expand-panel="measles-chart-panel" aria-haspopup="dialog">Expand chart</button><label><input type="checkbox" id="measles-month-lines"> Show month lines</label><button type="button" id="print-measles-chart">Print chart</button><button type="button" id="save-measles-chart">Save chart as PNG</button><p id="measles-export-status" role="status" hidden></p></div><canvas class="chart" id="chart" role="img" aria-label="Weekly confirmed U.S. measles cases by rash onset. Exact counts are available in the table below."></canvas><p class="figure-stat" id="chart-detail" aria-live="polite"></p><p id="measles-chart-dates" hidden></p></section>
+<section class="measles-data-table" aria-labelledby="measles-weekly-table-title">
+<div class="panel-heading"><h4 id="measles-weekly-table-title">Weekly chart data</h4><button type="button" id="download-measles-weekly">Download chart CSV</button></div>
+<div class="table-scroll" tabindex="0" aria-labelledby="measles-weekly-table-title"><table><thead><tr><th scope="col">Week beginning</th><th scope="col">Week ending</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="weeks-table"></tbody></table></div>
+</section>
+<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4></div><div class="panel-actions" role="group" aria-label="Map controls"><label for="measles-map-year">Map year <select id="measles-map-year"><option>2024</option><option>2025</option><option selected>2026</option></select></label><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button><button type="button" id="print-measles-map">Print map</button><button type="button" id="save-measles-map">Save map as PNG</button><p id="measles-map-status" role="status" hidden></p></div><div id="map" class="map" aria-labelledby="map-title"></div><div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></div></section>
+<section class="measles-data-table" aria-labelledby="measles-map-table-title">
+<div class="panel-heading"><h4 id="measles-map-table-title">Jurisdiction map data</h4><button type="button" id="download-measles-map">Download map CSV</button></div>
+<div class="table-scroll" tabindex="0" aria-labelledby="measles-map-table-title"><table><thead><tr><th scope="col">Reporting jurisdiction</th><th scope="col">Year</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="map-table"></tbody></table></div>
+</section>
 </div>
 <dialog id="measles-expanded" aria-labelledby="expanded-title">
 <div class="panel-heading"><h3 id="expanded-title">Expanded view</h3><button type="button" id="close-expanded" autofocus>Close</button></div>
 <div id="expanded-content"></div>
 </dialog>
 <figcaption id="figure-caption"><span id="caption-text" aria-live="polite"></span> Data from CDC’s <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json">national weekly case dataset</a> and <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesMap.json">jurisdiction case dataset</a>, both dated December 3, 2026. <a href="https://www.cdc.gov/measles/data-research/">Latest CDC surveillance</a>.</figcaption>
-<details><summary>View weekly chart data as a table</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Week beginning</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="weeks-table"></tbody></table></div></details>
-<details><summary>View jurisdiction map data as a table</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Reporting jurisdiction</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="map-table"></tbody></table></div></details>
 <noscript><p>JavaScript is required for the interactive figure. The two CDC datasets linked above provide the underlying numbers.</p></noscript>
 </figure>
 
@@ -90,7 +96,7 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 </ol>
 <details><summary>Developer notes and data sources</summary>
 <p>The figure embeds the December 3, 2026 snapshots of CDC’s <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json">weekly rash-onset JSON</a> and <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesMap.json">jurisdiction counts JSON</a>. CDC’s <a href="https://www.cdc.gov/measles/data-research/">surveillance page</a> describes reporting scope and updates. The figure displays confirmed case counts, including outbreak-associated and other cases. Counts are provisional. The most recent week may be incomplete and may change as reports arrive.</p>
-<p>Sliders use the source’s week start dates. The chart includes both selected endpoints and shows CDC’s national counts without redistribution across dates or jurisdictions. The map uses the calendar year of the selected ending week’s start date. Map years before 2024 show a no-data state. The choropleth displays the source’s reporting jurisdictions, with New York City shown separately. No weekly state-level estimates or population rates are calculated. National and jurisdictional series can differ in reporting scope.</p>
+<p>Sliders use the source’s week start dates. The chart includes both selected endpoints and shows CDC’s national counts without redistribution across dates or jurisdictions. The map has an independent calendar-year selector for the years available in the CDC jurisdiction dataset. Each CSV contains the records shown in its corresponding table. The choropleth displays the source’s reporting jurisdictions, with New York City shown separately. No weekly state-level estimates or population rates are calculated. National and jurisdictional series can differ in reporting scope.</p>
 <p>Leaflet 1.9.4 (BSD-2-Clause) and topojson-client 3.1.0 (ISC) render state boundaries from <a href="https://github.com/topojson/us-atlas">U.S. Atlas</a>, derived from Census cartographic boundaries. Data, web-sized public-domain photos, and map assets are embedded so the figure works without a live data connection. Source and license links for <a href="https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE">Leaflet</a> and <a href="https://github.com/topojson/topojson-client/blob/v3.1.0/LICENSE">topojson-client</a>.</p>
 <details><summary>Third-party license text</summary><pre style="white-space:pre-wrap">BSD 2-Clause License
 
@@ -137,5 +143,5 @@ THIS SOFTWARE.</pre></details>
 </div>
 <script defer src="/assets/measles/leaflet.js"></script>
 <script defer src="/assets/measles/topojson.js"></script>
-<script defer src="/assets/measles/surveillance.js?v=20261205-month-lines"></script>
+<script defer src="/assets/measles/surveillance.js?v=20261205-csv-layout"></script>
 <script defer src="/assets/measles/figure-controls.js?v=20261205-map-export"></script>

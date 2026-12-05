@@ -144,29 +144,74 @@ function renderChart(canvas,w,h,ratio){
   c.restore();
   drawDateTicks(c,left,right,bottom,slot,months);
 }
+const mapYear = el('measles-map-year');
+
+function weeklyRows(){
+  return selection.map(([start,end,count])=>[start,end,count]);
+}
+
+function jurisdictionRows(year){
+  return Object.entries(annual[year]).map(([name,count])=>[name,year,count]);
+}
+
+function updateCaption(){
+  const year=mapYear.value;
+  el('caption-text').textContent='The chart and its table show national weekly confirmed cases by rash onset for the selected weeks. The map and its table show '+year+' '+(year==='2026'?'year-to-date':'calendar-year')+' jurisdiction totals. Counts are provisional. The latest week may be incomplete.';
+}
+
+function updateMap(){
+  const year=mapYear.value;
+  displayedYear=year;
+  const title=year+' confirmed measles cases by reporting jurisdiction'+(year==='2026'?' (year to date)':'');
+  el('map-title').textContent=title;
+  if(el('measles-expanded').open && el('expanded-content').contains(el('measles-map-panel'))){
+    el('expanded-title').textContent=title;
+  }
+  polygon.setStyle(feature=>({weight:1,color:'#476a61',fillColor:palette(annual[year][feature.properties.name]),fillOpacity:1}));
+  fillTable('map-table',jurisdictionRows(year).map(([name,reportingYear,count])=>[name,reportingYear,num(count)]));
+  if(selectedPlace) showPlace(selectedPlace);
+  updateCaption();
+}
+
 function update(){
   selection=weekly.slice(Number(from.value),Number(to.value)+1);
   const first=selection[0], last=selection.at(-1);
-  const year=last[0].slice(0,4);
   el('from-label').textContent=date(first[0]);
   el('to-label').textContent=date(last[0]);
   from.setAttribute('aria-valuetext',date(first[0]));
   to.setAttribute('aria-valuetext',date(last[0]));
   el('figure-title').textContent='CDC measles surveillance · '+date(first[0])+' to '+date(last[1]);
   el('measles-chart-dates').textContent=date(first[0])+' to '+date(last[1]);
-  el('map-title').textContent=year+' cases by reporting jurisdiction'+(year==='2026'?' (year to date)':'');
-  el('caption-text').textContent='The chart shows national weekly confirmed cases by rash onset for the selected weeks. '+(annual[year] ? 'The map shows CDC’s '+year+' '+(year==='2026'?'year-to-date':'calendar-year')+' jurisdiction totals, so changing weeks within that year changes the chart only. ' : 'CDC’s jurisdiction file starts in 2024. No map values are available for '+year+'. ')+'Counts are provisional. The latest week may be incomplete.';
   el('chart-detail').textContent=num(selection.reduce((sum,row)=>sum+row[2],0))+' confirmed cases across '+selection.length+(selection.length===1?' selected week.':' selected weeks.');
-  if(year!==displayedYear){
-    displayedYear=year;
-    polygon.setStyle(feature=>({weight:1,color:'#476a61',fillColor:palette(annual[year]?.[feature.properties.name]),fillOpacity:1}));
-    if(annual[year]){if(!map.hasLayer(nyc)) nyc.addTo(map);}else if(map.hasLayer(nyc)) map.removeLayer(nyc);
-    fillTable('map-table',annual[year] ? Object.entries(annual[year]).map(([name,count])=>[name,num(count)]) : [['No CDC jurisdiction data for '+year,'—']]);
-    if(selectedPlace) showPlace(selectedPlace);
-  }
-  fillTable('weeks-table',selection.map(row=>[date(row[0]),num(row[2])]));
+  fillTable('weeks-table',weeklyRows().map(([start,end,count])=>[date(start),date(end),num(count)]));
+  updateCaption();
   drawChart();
 }
+
+function downloadCsv(filename,header,rows){
+  const csv=[header,...rows].map(row=>row.map(value=>{
+    const text=String(value);
+    return /[",\r\n]/.test(text) ? '"'+text.replaceAll('"','""')+'"' : text;
+  }).join(',')).join('\r\n')+'\r\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+mapYear.addEventListener('change',updateMap);
+el('download-measles-weekly').addEventListener('click',()=>{
+  downloadCsv('us-measles-weekly-'+selection[0][0]+'-to-'+selection.at(-1)[1]+'.csv',
+    ['week_start','week_end','confirmed_cases'],weeklyRows());
+});
+el('download-measles-map').addEventListener('click',()=>{
+  const year=mapYear.value;
+  downloadCsv('us-measles-jurisdictions-'+year+'.csv',
+    ['reporting_jurisdiction','year','confirmed_cases'],jurisdictionRows(year));
+});
+
 for(const [label,color] of [...bins.map((b,i)=>[b,colors[i]]),['No data','#c4cad0']]){
   const item=document.createElement('span'), box=document.createElement('i');
   box.className='swatch';box.style.backgroundColor=color;
@@ -185,4 +230,5 @@ function reset(){from.value=initial;to.value=initialEnd;update();}
 el('reset').addEventListener('click',reset);
 monthLines.addEventListener('change',drawChart);
 new ResizeObserver(drawChart).observe(chart);
+updateMap();
 reset();
