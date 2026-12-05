@@ -49,3 +49,7 @@
 .measles-post .measles-data-table .table-scroll{border:1px solid var(--border);border-radius:.4rem}
 .measles-post .measles-data-table thead th{position:sticky;top:0;background:#eef6f2;color:#16302e}
 .measles-post .panel-actions select{font:inherit;color:inherit;background:#fff;padding:.2rem}
+
+#measles-trend-panel[hidden]{display:none}
+#measles-trend-title{scroll-margin-top:5rem}
+.measles-post .measles-jurisdiction{background:none;border:none;color:#155c52;padding:0;text-decoration:underline;text-underline-offset:.15em}

@@ -14,7 +14,7 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 ---
 <link rel="stylesheet" href="/assets/measles/leaflet.css">
 <link rel="stylesheet" href="/assets/measles/article.css">
-<link rel="stylesheet" href="/assets/measles/figure-controls.css?v=20261205-csv-layout">
+<link rel="stylesheet" href="/assets/measles/figure-controls.css?v=20261205-jurisdiction-trend">
 <div class="measles-post">
 
 <p><small><a href="https://wwwn.cdc.gov/phil/details.aspx?pid=7498">Cover photo source: CDC Public Health Image Library, image 7498.</a></small></p>
@@ -53,7 +53,14 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 <div class="panel-heading"><h4 id="measles-weekly-table-title">Weekly chart data</h4><button type="button" id="download-measles-weekly">Download chart CSV</button></div>
 <div class="table-scroll" tabindex="0" aria-labelledby="measles-weekly-table-title"><table><thead><tr><th scope="col">Week beginning</th><th scope="col">Week ending</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="weeks-table"></tbody></table></div>
 </section>
-<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4></div><div class="panel-actions" role="group" aria-label="Map controls"><label for="measles-map-year">Map year <select id="measles-map-year"><option>2024</option><option>2025</option><option selected>2026</option></select></label><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button><button type="button" id="print-measles-map">Print map</button><button type="button" id="save-measles-map">Save map as PNG</button><p id="measles-map-status" role="status" hidden></p></div><div id="map" class="map" aria-labelledby="map-title"></div><div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></div></section>
+<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4></div><div class="panel-actions" role="group" aria-label="Map controls"><label for="measles-map-year">Map year <select id="measles-map-year"><option>2024</option><option>2025</option><option selected>2026</option></select></label><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button><button type="button" id="print-measles-map">Print map</button><button type="button" id="save-measles-map">Save map as PNG</button><p id="measles-map-status" role="status" hidden></p></div><div id="map" class="map" aria-labelledby="map-title"></div><div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker to see its trend over time.</p></div></section>
+<section id="measles-trend-panel" class="measles-data-table" aria-labelledby="measles-trend-title" hidden>
+<div class="panel-heading"><h4 id="measles-trend-title" tabindex="-1">Measles cases by year</h4></div>
+<p id="measles-trend-note">CDC reported full calendar-year totals for 2024 and 2025. The 2026 count is year to date as of December 3, 2026.</p>
+<div class="panel-actions" role="group" aria-label="Jurisdiction trend exports"><button type="button" id="print-measles-trend">Print trend</button><button type="button" id="save-measles-trend">Save trend as PNG</button><button type="button" id="download-measles-trend">Download trend CSV</button><p id="measles-trend-status" role="status" hidden></p></div>
+<canvas class="chart" id="measles-trend-chart" role="img" aria-labelledby="measles-trend-title" aria-describedby="measles-trend-note"></canvas>
+<div class="table-scroll" tabindex="0" aria-labelledby="measles-trend-title"><table><thead><tr><th scope="col">Reporting year</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="measles-trend-table"></tbody></table></div>
+</section>
 <section class="measles-data-table" aria-labelledby="measles-map-table-title">
 <div class="panel-heading"><h4 id="measles-map-table-title">Jurisdiction map data</h4><button type="button" id="download-measles-map">Download map CSV</button></div>
 <div class="table-scroll" tabindex="0" aria-labelledby="measles-map-table-title"><table><thead><tr><th scope="col">Reporting jurisdiction</th><th scope="col">Year</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="map-table"></tbody></table></div>
@@ -143,5 +150,5 @@ THIS SOFTWARE.</pre></details>
 </div>
 <script defer src="/assets/measles/leaflet.js"></script>
 <script defer src="/assets/measles/topojson.js"></script>
-<script defer src="/assets/measles/surveillance.js?v=20261205-csv-layout"></script>
-<script defer src="/assets/measles/figure-controls.js?v=20261205-map-export"></script>
+<script defer src="/assets/measles/surveillance.js?v=20261205-jurisdiction-trend"></script>
+<script defer src="/assets/measles/figure-controls.js?v=20261205-jurisdiction-trend"></script>

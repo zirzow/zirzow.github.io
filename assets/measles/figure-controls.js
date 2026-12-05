@@ -128,6 +128,18 @@
         ctx.drawImage(plot,40,102,1120,510);
       }
     },
+    trend:{
+      title:()=>elById('measles-trend-title').textContent,
+      subtitle:()=>'2024–2025 calendar-year totals · 2026 year to date as of December 3, 2026',
+      dataset:'MeaslesCasesMap.json',
+      file:()=> 'us-measles-trend-'+selectedPlace.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',
+      status:'measles-trend-status',
+      draw(ctx){
+        const plot=document.createElement('canvas');
+        renderTrend(plot,1120,510,2);
+        ctx.drawImage(plot,40,102,1120,510);
+      }
+    },
     map:{
       title:()=>'Confirmed U.S. measles cases by reporting jurisdiction',
       subtitle:()=>elById('map-title').textContent+' · CDC snapshot dated December 3, 2026',
@@ -170,7 +182,7 @@
     elById('save-measles-'+type).addEventListener('click',()=>{
       const link=document.createElement('a');
       link.href=renderExport(config);
-      link.download=config.file;
+      link.download=typeof config.file==='function'?config.file():config.file;
       link.click();
     });
     elById('print-measles-'+type).addEventListener('click',()=>{

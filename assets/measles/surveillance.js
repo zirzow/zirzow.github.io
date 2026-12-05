@@ -19,24 +19,103 @@ const polygon = L.geoJSON(features,{
   onEachFeature(feature,layer){
     const name=feature.properties.name;
     layer.bindTooltip(name);
-    layer.on('click',()=>showPlace(name));
-    layer.on('keypress',event=>{if(event.originalEvent.key==='Enter') showPlace(name);});
+    layer.on('click',()=>selectPlace(name));
+
   }
 }).addTo(map);
 map.fitBounds([[24,-125],[50,-66]],{padding:[12,12],animate:false});
 const nyc=L.circleMarker([40.71,-74.01],{radius:6,color:'#fff',weight:2,fillColor:'#953e11',fillOpacity:1}).addTo(map);
 nyc.bindTooltip('New York City');
-nyc.on('click',()=>showPlace('New York City'));
+nyc.on('click',()=>selectPlace('New York City'));
 let displayedYear, selectedPlace, selection=[];
 function showPlace(name){
   selectedPlace=name;
   const count=annual[displayedYear]?.[name];
   el('map-detail').textContent=count===undefined ? name+' · No CDC jurisdiction count for '+displayedYear : name+' · '+num(count)+' confirmed cases, '+displayedYear+(displayedYear==='2026'?' year to date':'');
 }
+const trendChart = el('measles-trend-chart');
+let trendRows = [];
+
+function selectPlace(name){
+  showPlace(name);
+  trendRows = Object.entries(annual)
+    .filter(([,counts])=>Object.hasOwn(counts,name))
+    .map(([year,counts])=>[year,counts[name]]);
+  const panel=el('measles-trend-panel');
+  panel.hidden=!trendRows.length;
+  if(!trendRows.length)return;
+  const title=el('measles-trend-title');
+  title.textContent=name+' · Confirmed measles cases by year';
+  fillTable('measles-trend-table',trendRows.map(([year,count])=>[year+(year==='2026'?' (year to date)':''),num(count)]));
+  const reveal=()=>requestAnimationFrame(()=>{
+    drawTrend();
+    title.focus();
+    panel.scrollIntoView({block:'start'});
+  });
+  const dialog=el('measles-expanded');
+  if(dialog.open){
+    dialog.addEventListener('close',reveal,{once:true});
+    dialog.close();
+  }else{
+    reveal();
+  }
+}
+
+function drawTrend(){
+  renderTrend(trendChart,trendChart.clientWidth,trendChart.clientHeight,window.devicePixelRatio||1);
+}
+
+function renderTrend(canvas,width,height,ratio){
+  if(!trendRows.length || width<100 || height<100)return;
+  canvas.width=width*ratio;
+  canvas.height=height*ratio;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const left=55,right=width-14,top=33,bottom=height-40;
+  const max=Math.max(...trendRows.map(([,count])=>count),4);
+  const step=Math.ceil(max/4);
+  const slot=(right-left)/trendRows.length;
+  const barWidth=Math.min(84,slot*.52);
+  ctx.font='12px system-ui';
+  ctx.fillStyle='#16302e';
+  ctx.fillText('Confirmed cases',10,17);
+  ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const y=bottom-i*(bottom-top)/4;
+    ctx.strokeStyle='#c4d4cd';
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+    ctx.fillText(num(i*step),left-7,y+4);
+  }
+  ctx.textAlign='center';
+  trendRows.forEach(([year,count],i)=>{
+    const x=left+slot*(i+.5);
+    const y=bottom-count/(step*4)*(bottom-top);
+    ctx.fillStyle=year==='2026'?'#846326':'#207968';
+    ctx.fillRect(x-barWidth/2,y,barWidth,bottom-y);
+    ctx.fillStyle='#16302e';
+    ctx.fillText(num(count),x,y-7);
+    ctx.fillText(year+(year==='2026'?' YTD':''),x,bottom+22);
+  });
+}
+
+new ResizeObserver(drawTrend).observe(trendChart);
+
 function fillTable(id,rows){
   el(id).replaceChildren(...rows.map(values=>{
     const row=document.createElement('tr');
-    for(const value of values){const cell=row.insertCell();cell.textContent=value;}
+    for(const [index,value] of values.entries()){
+      const cell=row.insertCell();
+      if(id==='map-table' && index===0){
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='measles-jurisdiction';
+        button.textContent=value;
+        button.addEventListener('click',()=>selectPlace(value));
+        cell.append(button);
+      }else{
+        cell.textContent=value;
+      }
+    }
     return row;
   }));
 }
@@ -205,6 +284,11 @@ mapYear.addEventListener('change',updateMap);
 el('download-measles-weekly').addEventListener('click',()=>{
   downloadCsv('us-measles-weekly-'+selection[0][0]+'-to-'+selection.at(-1)[1]+'.csv',
     ['week_start','week_end','confirmed_cases'],weeklyRows());
+});
+el('download-measles-trend').addEventListener('click',()=>{
+  downloadCsv('us-measles-trend-'+selectedPlace.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.csv',
+    ['reporting_jurisdiction','year','confirmed_cases','period'],
+    trendRows.map(([year,count])=>[selectedPlace,year,count,year==='2026'?'year to date through 2026-12-03':'full calendar year']));
 });
 el('download-measles-map').addEventListener('click',()=>{
   const year=mapYear.value;
