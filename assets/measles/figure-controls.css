@@ -1,0 +1,27 @@
+.measles-period{margin:0 0 1rem;padding:.7rem .9rem .9rem;min-width:0;border:1px solid #cfddd3;border-radius:.65rem}
+.measles-period legend{font-weight:700;padding:0 .35rem}
+.measles-period .range-help{margin:0 0 .65rem;font-size:.86rem}
+.range-dates,.range-years,.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.range-dates label{display:flex;flex-direction:column;font-size:.82rem}
+.range-dates label:last-child{text-align:right;margin-left:auto}
+.range-dates output{font-weight:700;font-size:1rem}
+.range-years{font-size:.8rem;margin-bottom:.65rem}
+.range-track{--start:0%;--end:100%;position:relative;height:2.35rem;cursor:pointer;touch-action:pan-y}
+.range-fill{position:absolute;inset:50% .65rem auto;height:.46rem;transform:translateY(-50%);border-radius:1rem;background:linear-gradient(to right,#d8e4df var(--start),#176555 var(--start),#176555 var(--end),#d8e4df var(--end));pointer-events:none}
+.range-track input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;pointer-events:none;outline:none}
+.range-track input:focus{z-index:2}
+.range-track input::-webkit-slider-runnable-track{background:transparent}
+.range-track input::-moz-range-track{background:transparent}
+.range-track input::-webkit-slider-thumb{appearance:none;width:1.3rem;height:1.3rem;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #155c52;background:#155c52;cursor:grab;pointer-events:auto}
+.range-track input::-moz-range-thumb{box-sizing:border-box;width:1.3rem;height:1.3rem;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #155c52;background:#155c52;cursor:grab;pointer-events:auto}
+.range-track input:focus-visible::-webkit-slider-thumb{outline:3px solid #9a480e}
+.range-track input:focus-visible::-moz-range-thumb{outline:3px solid #9a480e}
+.range-track input[data-endpoint="start"]::-webkit-slider-thumb{background:#fff;border-color:#155c52}
+.range-track input[data-endpoint="start"]::-moz-range-thumb{background:#fff;border-color:#155c52}
+.panel-heading{margin-bottom:.45rem}
+.panel-heading button,.measles-period button{padding:.3rem .6rem;border:1px solid #688c81;border-radius:.4rem;background:#f1f8f4;color:#16302e;font-size:.88rem}
+#measles-expanded{width:min(94vw,76rem);max-width:none;max-height:92dvh;padding:clamp(.7rem,2vw,1.5rem);border:1px solid #688c81;border-radius:.75rem;background:#fff;color:#16302e;overflow:auto}
+#measles-expanded::backdrop{background:#122723b8}
+#measles-expanded .map,#measles-expanded .chart{height:min(65dvh,44rem);min-height:12rem}
+#measles-expanded h3,#measles-expanded h4{color:inherit;margin:.2rem 0}
+#measles-expanded [data-expand-panel]{display:none}

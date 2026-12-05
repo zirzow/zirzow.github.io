@@ -14,6 +14,7 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 ---
 <link rel="stylesheet" href="/assets/measles/leaflet.css">
 <link rel="stylesheet" href="/assets/measles/article.css">
+<link rel="stylesheet" href="/assets/measles/figure-controls.css">
 <div class="measles-post">
 
 <p><small><a href="https://wwwn.cdc.gov/phil/details.aspx?pid=7498">Cover photo source: CDC Public Health Image Library, image 7498.</a></small></p>
@@ -31,15 +32,29 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 <p>Use the sliders to see how many new confirmed cases CDC recorded nationally by the week the rash began. The map gives geographic context from CDC’s separate jurisdiction totals. The chart shows <strong>weekly incident case counts</strong>, meaning new cases recorded each week. A population rate would require a denominator such as cases per 100,000 people. Prevalence would answer a different question about how many people had measles at a given time. <a href="#cdc-data">CDC measles surveillance</a></p>
 <figure class="dashboard" aria-labelledby="figure-title" aria-describedby="figure-caption">
 <h3 id="figure-title" aria-live="polite">U.S. measles surveillance</h3>
-<div class="controls">
-<label for="from">First week <output id="from-label" for="from"></output><input id="from" type="range" min="0" step="1"></label>
-<label for="to">Last week <output id="to-label" for="to"></output><input id="to" type="range" min="0" step="1"></label>
+<fieldset class="measles-period">
+<legend>Select weeks</legend>
+<p class="range-help" id="range-help">Drag either handle or click the timeline to move the nearest handle. Use the arrow keys to adjust a focused handle.</p>
+<div class="range-dates">
+<label for="from">Start week <output id="from-label" for="from"></output></label>
+<label for="to">End week <output id="to-label" for="to"></output></label>
 </div>
+<div class="range-track" id="range-track">
+<div class="range-fill" aria-hidden="true"></div>
+<input id="from" type="range" min="0" step="1" aria-describedby="range-help">
+<input id="to" type="range" min="0" step="1" aria-describedby="range-help">
+</div>
+<div class="range-years" aria-hidden="true"><span>2022</span><span>Latest week</span></div>
 <button type="button" id="reset">Reset week range</button>
+</fieldset>
 <div class="panels">
-<section><h4 id="map-title">Cases by reporting jurisdiction</h4><div id="map" class="map" aria-labelledby="map-title"></div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></section>
-<section><h4>National weekly cases by rash onset</h4><canvas class="chart" id="chart" role="img" aria-label="National weekly measles case chart. Exact counts are available in the table below."></canvas><p class="figure-stat" id="chart-detail" aria-live="polite"></p></section>
+<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button></div><div id="map" class="map" aria-labelledby="map-title"></div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></section>
+<section id="measles-chart-panel"><div class="panel-heading"><h4>National weekly cases by rash onset</h4><button type="button" data-expand-panel="measles-chart-panel" aria-haspopup="dialog">Expand chart</button></div><canvas class="chart" id="chart" role="img" aria-label="National weekly measles case chart. Exact counts are available in the table below."></canvas><p class="figure-stat" id="chart-detail" aria-live="polite"></p></section>
 </div>
+<dialog id="measles-expanded" aria-labelledby="expanded-title">
+<div class="panel-heading"><h3 id="expanded-title">Expanded view</h3><button type="button" id="close-expanded" autofocus>Close</button></div>
+<div id="expanded-content"></div>
+</dialog>
 <figcaption id="figure-caption"><span id="caption-text" aria-live="polite"></span> Data from CDC’s <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json">national weekly case dataset</a> and <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesMap.json">jurisdiction case dataset</a>, both dated December 3, 2026. <a href="https://www.cdc.gov/measles/data-research/">Latest CDC surveillance</a>.</figcaption>
 <details><summary>View weekly chart data as a table</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Week beginning</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="weeks-table"></tbody></table></div></details>
 <details><summary>View jurisdiction map data as a table</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Reporting jurisdiction</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="map-table"></tbody></table></div></details>
@@ -123,3 +138,4 @@ THIS SOFTWARE.</pre></details>
 <script defer src="/assets/measles/leaflet.js"></script>
 <script defer src="/assets/measles/topojson.js"></script>
 <script defer src="/assets/measles/surveillance.js"></script>
+<script defer src="/assets/measles/figure-controls.js"></script>
