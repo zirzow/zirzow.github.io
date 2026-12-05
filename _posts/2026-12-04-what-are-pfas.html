@@ -50,6 +50,7 @@ next_read: /journal/water-quality-explained/florida-human-health-criteria/
 <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
 <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
 <button type="button" id="pfas-reset">Reset view</button>
+<button type="button" id="pfas-save-png">Save model as PNG</button>
 </div>
 <canvas id="pfas-model" tabindex="0" aria-label="Rotatable PFOA molecular model" aria-describedby="pfas-model-help"></canvas>
 <p id="pfas-model-help"><small>Drag to rotate. Scroll over the model or use + and − to zoom. Click an atom to inspect it. Use the arrow keys when the model has focus to rotate.</small></p>
@@ -271,6 +272,55 @@ function updateMode(){
 mode.addEventListener('change',updateMode);
 style.addEventListener('change',drawModel);
 viewer.querySelector('#pfas-reset').addEventListener('click',resetModel);
+function saveModelPng(){
+  drawModel();
+  if(!canvas.width||!canvas.height)return;
+  const image=document.createElement('canvas');
+  const width=1200,padding=32,modelTop=102;
+  const modelWidth=width-2*padding;
+  const modelHeight=Math.round(modelWidth*canvas.height/canvas.width);
+  image.width=width;
+  image.height=modelTop+modelHeight+124;
+  const ctx=image.getContext('2d');
+  ctx.fillStyle='#fff';
+  ctx.fillRect(0,0,image.width,image.height);
+  ctx.fillStyle='#f8fcf9';
+  ctx.fillRect(padding,modelTop,modelWidth,modelHeight);
+  ctx.drawImage(canvas,padding,modelTop,modelWidth,modelHeight);
+  ctx.strokeStyle='#91b6a6';
+  ctx.strokeRect(padding,modelTop,modelWidth,modelHeight);
+
+  const compound=compounds[picker.value];
+  ctx.fillStyle='#172d2b';
+  ctx.font='bold 32px system-ui';
+  ctx.fillText(picker.value+' · '+compound.name,padding,46,modelWidth);
+  ctx.font='20px system-ui';
+  ctx.fillText(compound.formula+' · '+(style.value==='space'?'Space filling':'Ball and stick')+' · Neutral acid form',padding,78,modelWidth);
+
+  const pageUrl=document.querySelector('link[rel="canonical"]')?.href ||
+    location.origin+location.pathname;
+  const accessed=new Date().toLocaleString('en-US',{
+    year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',
+    second:'2-digit',timeZoneName:'short'
+  });
+  const footer=modelTop+modelHeight;
+  ctx.font='18px system-ui';
+  ctx.fillText('Article: '+pageUrl,padding,footer+31,modelWidth);
+  ctx.fillText('Model source: https://pubchem.ncbi.nlm.nih.gov/compound/'+models[picker.value].cid,padding,footer+58,modelWidth);
+  ctx.fillText('Accessed: '+accessed,padding,footer+85,modelWidth);
+
+  const filename=picker.value.toLowerCase()+'-3d-model.png';
+  image.toBlob(blob=>{
+    if(!blob)return;
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=filename;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },'image/png');
+}
+viewer.querySelector('#pfas-save-png').addEventListener('click',saveModelPng);
 for(const button of viewer.querySelectorAll('[data-zoom]')){
   button.addEventListener('click',()=>changeZoom(Number(button.dataset.zoom)));
 }
