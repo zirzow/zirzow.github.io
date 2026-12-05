@@ -12,7 +12,7 @@ const from = el('from'), to = el('to'), chart = el('chart');
 const initial = weekly.findIndex(row => row[0] === '2022-02-06');
 const initialEnd = weekly.findIndex(row => row[1] === '2026-12-05');
 from.max = to.max = weekly.length - 1;
-const map = L.map('map',{scrollWheelZoom:false, attributionControl:true, minZoom:2,maxZoom:8}).setView([38,-97],3);
+const map = L.map('map',{scrollWheelZoom:false, attributionControl:true, minZoom:1,maxZoom:8,zoomSnap:0.25}).setView([38,-97],3);
 const features = topojson.feature(boundaries,boundaries.objects.states);
 const palette = value => value === undefined ? '#c4cad0' : colors[value === 0 ? 0 : value < 50 ? 1 : value < 100 ? 2 : value < 500 ? 3 : 4];
 const polygon = L.geoJSON(features,{
@@ -23,6 +23,7 @@ const polygon = L.geoJSON(features,{
     layer.on('keypress',event=>{if(event.originalEvent.key==='Enter') showPlace(name);});
   }
 }).addTo(map);
+map.fitBounds([[24,-125],[50,-66]],{padding:[12,12],animate:false});
 const nyc=L.circleMarker([40.71,-74.01],{radius:6,color:'#fff',weight:2,fillColor:'#953e11',fillOpacity:1}).addTo(map);
 nyc.bindTooltip('New York City');
 nyc.on('click',()=>showPlace('New York City'));

@@ -25,3 +25,19 @@
 #measles-expanded .map,#measles-expanded .chart{height:min(65dvh,44rem);min-height:12rem}
 #measles-expanded h3,#measles-expanded h4{color:inherit;margin:.2rem 0}
 #measles-expanded [data-expand-panel]{display:none}
+
+.measles-post .dashboard{container-type:inline-size}
+.measles-post .panels{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.measles-post .panels .map,.measles-post .panels .chart{width:100%;height:clamp(17rem,48vw,23rem)}
+.measles-post .figure-stat{min-height:0;margin:.4rem 0}
+.measles-post .panel-heading{margin:0}
+.measles-post .panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.35rem 0 .6rem}
+.measles-post .panel-actions button{padding:.3rem .55rem;border:1px solid #688c81;border-radius:.4rem;background:#f1f8f4;color:#16302e;font-size:.84rem}
+.measles-post .panel-heading h4{margin:0}
+.measles-post .key{margin:.4rem 0}
+@container (min-width: 690px){
+  .measles-post .panels{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:.2rem 1rem}
+  .measles-post .panels>section{display:grid;grid-template-rows:subgrid;grid-row:1 / span 4}
+}
+#measles-expanded:not([open]){display:none}
+#measles-expanded #expanded-content .panel-heading{display:none}

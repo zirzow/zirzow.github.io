@@ -32,7 +32,7 @@
   let expandedPanel, placeholder, opener;
   function resizeFigure() {
     requestAnimationFrame(() => {
-      map.invalidateSize({pan:false});
+      map.invalidateSize({animate:false});
       drawChart();
     });
   }
@@ -43,7 +43,7 @@
       placeholder = document.createElement('div');
       expandedPanel.before(placeholder);
       outlet.append(expandedPanel);
-      document.getElementById('expanded-title').textContent = button.textContent === 'Expand map' ? 'U.S. measles cases by reporting jurisdiction' : 'Weekly confirmed U.S. measles cases by rash onset';
+      document.getElementById('expanded-title').textContent = button.textContent === 'Expand map' ? 'U.S. measles · ' + document.getElementById('map-title').textContent : 'Weekly confirmed U.S. measles cases by rash onset';
       dialog.showModal();
       resizeFigure();
     });
@@ -57,68 +57,144 @@
 })();
 
 (() => {
-  const status = document.getElementById('measles-export-status');
-  const sourceUrl = 'https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json';
+  function drawMap(ctx) {
+    const size = map.getSize();
+    const scale = Math.min(1120 / size.x, 470 / size.y);
+    const table = annual[displayedYear];
+    ctx.save();
+    ctx.translate(40+(1120-size.x*scale)/2,102+(470-size.y*scale)/2);
+    ctx.scale(scale,scale);
+    ctx.beginPath();
+    ctx.rect(0,0,size.x,size.y);
+    ctx.clip();
+    ctx.fillStyle='#e8f3f4';
+    ctx.fillRect(0,0,size.x,size.y);
+    ctx.strokeStyle='#476a61';
+    ctx.lineWidth=1;
+    for(const feature of features.features){
+      const {type,coordinates}=feature.geometry;
+      const polygons=type==='Polygon'?[coordinates]:coordinates;
+      ctx.beginPath();
+      for(const rings of polygons){
+        for(const ring of rings){
+          ring.forEach(([lng,lat],i)=>{
+            const point=map.latLngToContainerPoint([lat,lng]);
+            if(i===0)ctx.moveTo(point.x,point.y);
+            else ctx.lineTo(point.x,point.y);
+          });
+          ctx.closePath();
+        }
+      }
+      ctx.fillStyle=palette(table?.[feature.properties.name]);
+      ctx.fill('evenodd');
+      ctx.stroke();
+    }
+    if(table){
+      const point=map.latLngToContainerPoint(nyc.getLatLng());
+      ctx.beginPath();
+      ctx.arc(point.x,point.y,6,0,2*Math.PI);
+      ctx.fillStyle='#953e11';
+      ctx.fill();
+      ctx.strokeStyle='#fff';
+      ctx.stroke();
+    }
+    ctx.restore();
+    const keys=[...bins.map((label,i)=>[label,colors[i]]),['No data','#c4cad0']];
+    if(table)keys.push(['New York City','#953e11']);
+    ctx.font='15px system-ui';
+    let x=40;
+    for(const [label,color] of keys){
+      ctx.fillStyle=color;
+      ctx.fillRect(x,595,14,14);
+      ctx.strokeStyle='#476a61';
+      ctx.strokeRect(x,595,14,14);
+      ctx.fillStyle='#16302e';
+      ctx.fillText(label,x+21,607);
+      x+=ctx.measureText(label).width+38;
+    }
+  }
 
-  function renderExport() {
-    const plot = document.createElement('canvas');
-    renderChart(plot, 1120, 510, 2);
+  const elById=id=>document.getElementById(id);
+  const exportsByType={
+    chart:{
+      title:()=>elById('measles-chart-title').textContent,
+      subtitle:()=>elById('measles-chart-dates').textContent+' · '+elById('chart-detail').textContent,
+      dataset:'MeaslesCasesWeekly.json',
+      file:'us-weekly-confirmed-measles-cases.png',
+      status:'measles-export-status',
+      draw(ctx){
+        const plot=document.createElement('canvas');
+        renderChart(plot,1120,510,2);
+        ctx.drawImage(plot,40,102,1120,510);
+      }
+    },
+    map:{
+      title:()=>'Confirmed U.S. measles cases by reporting jurisdiction',
+      subtitle:()=>elById('map-title').textContent+' · CDC snapshot dated December 3, 2026',
+      dataset:'MeaslesCasesMap.json',
+      file:'us-measles-cases-by-jurisdiction.png',
+      status:'measles-map-status',
+      draw:drawMap
+    }
+  };
 
-    const report = document.createElement('canvas');
-    report.width = 2400;
-    report.height = 1440;
-    const ctx = report.getContext('2d');
-    ctx.scale(2, 2);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, 1200, 720);
-    ctx.fillStyle = '#16302e';
-    ctx.font = 'bold 29px system-ui';
-    ctx.fillText(document.getElementById('measles-chart-title').textContent, 40, 53);
-    ctx.font = '17px system-ui';
-    ctx.fillText(document.getElementById('measles-chart-dates').textContent + ' · ' +
-      document.getElementById('chart-detail').textContent, 40, 83);
-    ctx.drawImage(plot, 40, 102, 1120, 510);
+  function renderExport(config){
+    const report=document.createElement('canvas');
+    report.width=2400;
+    report.height=1440;
+    const ctx=report.getContext('2d');
+    ctx.scale(2,2);
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,1200,720);
+    ctx.fillStyle='#16302e';
+    ctx.font='bold 29px system-ui';
+    ctx.fillText(config.title(),40,53);
+    ctx.font='17px system-ui';
+    ctx.fillText(config.subtitle(),40,83);
+    config.draw(ctx);
 
-    const pageUrl = document.querySelector('link[rel="canonical"]')?.href ||
-      location.origin + location.pathname;
-    const accessed = new Date().toLocaleString('en-US', {
-      year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit',
-      second:'2-digit', timeZoneName:'short'
+    const pageUrl=document.querySelector('link[rel="canonical"]')?.href || location.origin+location.pathname;
+    const accessed=new Date().toLocaleString('en-US',{
+      year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',
+      second:'2-digit',timeZoneName:'short'
     });
-    ctx.font = '15px system-ui';
-    ctx.fillText('Source: ' + sourceUrl, 40, 640);
-    ctx.fillText('Page: ' + pageUrl, 40, 667);
-    ctx.fillText('Accessed: ' + accessed, 40, 694);
+    ctx.fillStyle='#16302e';
+    ctx.font='15px system-ui';
+    ctx.fillText('Source: https://www.cdc.gov/wcms/vizdata/measles/'+config.dataset,40,640);
+    ctx.fillText('Page: '+pageUrl,40,667);
+    ctx.fillText('Accessed: '+accessed,40,694);
     return report.toDataURL('image/png');
   }
 
-  document.getElementById('save-measles-chart').addEventListener('click', () => {
-    const link = document.createElement('a');
-    link.href = renderExport();
-    link.download = 'us-weekly-confirmed-measles-cases.png';
-    link.click();
-  });
-
-  document.getElementById('print-measles-chart').addEventListener('click', () => {
-    const printWindow = window.open('', '_blank', 'popup');
-    if (!printWindow) {
-      status.hidden = false;
-      status.textContent = 'Allow pop-ups to print the chart, or save it as a PNG.';
-      return;
-    }
-    printWindow.opener = null;
-    const doc = printWindow.document;
-    doc.title = 'Weekly confirmed U.S. measles cases by rash onset';
-    const style = doc.createElement('style');
-    style.textContent = '@page{size:landscape;margin:12mm}body{margin:0}img{display:block;width:100%;height:auto}';
-    doc.head.append(style);
-    const image = doc.createElement('img');
-    image.alt = doc.title;
-    image.addEventListener('load', () => {
-      printWindow.focus();
-      printWindow.print();
-    }, {once:true});
-    doc.body.append(image);
-    image.src = renderExport();
-  });
+  for(const [type,config] of Object.entries(exportsByType)){
+    elById('save-measles-'+type).addEventListener('click',()=>{
+      const link=document.createElement('a');
+      link.href=renderExport(config);
+      link.download=config.file;
+      link.click();
+    });
+    elById('print-measles-'+type).addEventListener('click',()=>{
+      const printWindow=window.open('','_blank','popup');
+      if(!printWindow){
+        const status=elById(config.status);
+        status.hidden=false;
+        status.textContent='Allow pop-ups to print the '+type+', or save it as a PNG.';
+        return;
+      }
+      printWindow.opener=null;
+      const doc=printWindow.document;
+      doc.title=config.title();
+      const style=doc.createElement('style');
+      style.textContent='@page{size:landscape;margin:12mm}body{margin:0}img{display:block;width:100%;height:auto}';
+      doc.head.append(style);
+      const image=doc.createElement('img');
+      image.alt=doc.title;
+      image.addEventListener('load',()=>{
+        printWindow.focus();
+        printWindow.print();
+      },{once:true});
+      doc.body.append(image);
+      image.src=renderExport(config);
+    });
+  }
 })();

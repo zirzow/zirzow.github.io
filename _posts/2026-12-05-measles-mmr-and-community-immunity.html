@@ -14,7 +14,7 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 ---
 <link rel="stylesheet" href="/assets/measles/leaflet.css">
 <link rel="stylesheet" href="/assets/measles/article.css">
-<link rel="stylesheet" href="/assets/measles/figure-controls.css">
+<link rel="stylesheet" href="/assets/measles/figure-controls.css?v=20261205-map-export">
 <div class="measles-post">
 
 <p><small><a href="https://wwwn.cdc.gov/phil/details.aspx?pid=7498">Cover photo source: CDC Public Health Image Library, image 7498.</a></small></p>
@@ -48,8 +48,8 @@ tags: [measles, microbiology, vaccination, MMR, public health]
 <button type="button" id="reset">Reset week range</button>
 </fieldset>
 <div class="panels">
-<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button></div><div id="map" class="map" aria-labelledby="map-title"></div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></section>
-<section id="measles-chart-panel"><div class="panel-heading"><h4 id="measles-chart-title">Weekly confirmed U.S. measles cases by rash onset</h4><button type="button" data-expand-panel="measles-chart-panel" aria-haspopup="dialog">Expand chart</button></div><p id="measles-chart-dates"></p><div class="panel-heading" role="group" aria-label="Export measles case chart"><button type="button" id="print-measles-chart">Print chart</button><button type="button" id="save-measles-chart">Save chart as PNG</button></div><p id="measles-export-status" role="status" hidden></p><canvas class="chart" id="chart" role="img" aria-label="Weekly confirmed U.S. measles cases by rash onset. Exact counts are available in the table below."></canvas><p class="figure-stat" id="chart-detail" aria-live="polite"></p></section>
+<section id="measles-map-panel"><div class="panel-heading"><h4 id="map-title">Cases by reporting jurisdiction</h4></div><div class="panel-actions" role="group" aria-label="Map controls"><button type="button" data-expand-panel="measles-map-panel" aria-haspopup="dialog">Expand map</button><button type="button" id="print-measles-map">Print map</button><button type="button" id="save-measles-map">Save map as PNG</button><p id="measles-map-status" role="status" hidden></p></div><div id="map" class="map" aria-labelledby="map-title"></div><div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></div></section>
+<section id="measles-chart-panel"><div class="panel-heading"><h4 id="measles-chart-title">Weekly confirmed U.S. measles cases by rash onset</h4></div><div class="panel-actions" role="group" aria-label="Chart controls"><button type="button" data-expand-panel="measles-chart-panel" aria-haspopup="dialog">Expand chart</button><button type="button" id="print-measles-chart">Print chart</button><button type="button" id="save-measles-chart">Save chart as PNG</button><p id="measles-export-status" role="status" hidden></p></div><canvas class="chart" id="chart" role="img" aria-label="Weekly confirmed U.S. measles cases by rash onset. Exact counts are available in the table below."></canvas><p class="figure-stat" id="chart-detail" aria-live="polite"></p><p id="measles-chart-dates" hidden></p></section>
 </div>
 <dialog id="measles-expanded" aria-labelledby="expanded-title">
 <div class="panel-heading"><h3 id="expanded-title">Expanded view</h3><button type="button" id="close-expanded" autofocus>Close</button></div>
@@ -138,5 +138,5 @@ THIS SOFTWARE.</pre></details>
 </div>
 <script defer src="/assets/measles/leaflet.js"></script>
 <script defer src="/assets/measles/topojson.js"></script>
-<script defer src="/assets/measles/surveillance.js?v=20261205-chart-export"></script>
-<script defer src="/assets/measles/figure-controls.js?v=20261205-chart-export"></script>
+<script defer src="/assets/measles/surveillance.js?v=20261205-map-export"></script>
+<script defer src="/assets/measles/figure-controls.js?v=20261205-map-export"></script>
