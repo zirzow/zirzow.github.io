@@ -19,6 +19,13 @@ next_read: /journal/water-quality-explained/florida-human-health-criteria/
 <p>Many familiar PFAS have a carbon chain lined with fluorine atoms. The bonds between carbon and fluorine are especially hard to break. Some PFAS can change into other compounds while leaving much of that fluorinated chain intact. That helps explain both their persistence and why a lab may find different compounds downstream from where the original chemicals entered the water.<sup><a href="#ref2">[2]</a> <a href="#ref5">[5]</a></sup></p>
 <style>
 .pfas-viewer { background: #e3f0e8; color: #172d2b; border: 1px solid #91b6a6; border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); margin: 2rem 0; }
+.pfas-viewer [hidden] { display:none; }
+.pfas-viewer .model-tools { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.65rem 0; }
+.pfas-viewer .model-tools button { font:inherit; padding:.25rem .55rem; color:#172d2b; background:#fff; border:1px solid #547a70; border-radius:.4rem; cursor:pointer; }
+.pfas-viewer canvas { width:100%; height:clamp(14rem,42vw,22rem); display:block; background:#f8fcf9; border:1px solid #91b6a6; border-radius:.6rem; cursor:grab; touch-action:none; }
+.pfas-viewer canvas:active { cursor:grabbing; }
+.pfas-viewer .atom-key { display:flex; flex-wrap:wrap; gap:.25rem .75rem; font-size:.85rem; }
+.pfas-viewer .atom-key i { display:inline-block; margin-right:.3rem; width:.7rem; height:.7rem; border:1px solid #4b605b; border-radius:50%; }
 .pfas-viewer h2 { margin-top: 0; color: inherit; }
 .pfas-viewer .controls { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; align-items: center; }
 .pfas-viewer select { font: inherit; background: #fff; color: #172d2b; border: 1px solid #547a70; border-radius: .4rem; padding: .35rem; }
@@ -29,15 +36,27 @@ next_read: /journal/water-quality-explained/florida-human-health-criteria/
 .pfas-viewer .highlight .tail { background: #205d50; color: #fff; }
 </style>
 
-<section class="pfas-viewer" aria-labelledby="viewer-title">
+<section id="pfas-molecule-viewer" class="pfas-viewer" aria-labelledby="viewer-title">
 <h2 id="viewer-title">Explore three PFAS molecules</h2>
-<div class="controls"><label>Compound <select id="compound"><option>PFOA</option><option>PFOS</option><option>PFBA</option></select></label><label><input type="checkbox" id="highlight" checked> Highlight fluorinated chain</label></div>
+<div class="controls"><label>Compound <select id="compound"><option>PFOA</option><option>PFOS</option><option>PFBA</option></select></label><label>View <select id="pfas-mode"><option value="2d">Condensed 2D</option><option value="3d">Interactive 3D</option></select></label><label><input type="checkbox" id="highlight" checked> Highlight fluorinated chain</label></div>
 <div id="readout" aria-live="polite">
 <p><strong id="name">Perfluorooctanoic acid</strong> · <span id="formula">C₈HF₁₅O₂</span></p>
 <div id="structure" class="structure highlight" role="img" aria-label="CF3, six CF2 groups, then COOH"></div>
 <p id="explanation">PFOA has seven fluorinated carbons followed by a carboxylic acid group. The carbon in that end group brings the total to eight.</p>
 </div>
-<small>Each box groups atoms around a carbon or shows the end group. These are condensed 2D diagrams of the linear acid forms. In typical water conditions, the acid groups are predominantly negatively charged. <a href="#ref2">Structure reference</a></small>
+<div id="pfas-model-panel" hidden>
+<div class="model-tools" role="group" aria-label="Molecule display controls">
+<label>Style <select id="pfas-style"><option value="ball">Ball and stick</option><option value="space">Space filling</option></select></label>
+<button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+<button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+<button type="button" id="pfas-reset">Reset view</button>
+</div>
+<canvas id="pfas-model" tabindex="0" aria-label="Rotatable PFOA molecular model" aria-describedby="pfas-model-help"></canvas>
+<p id="pfas-model-help"><small>Drag to rotate or use the arrow keys when the model has focus. Use + and − to zoom.</small></p>
+<div class="atom-key" aria-label="Atom colors"><span><i style="background:#36434a"></i>Carbon</span><span><i style="background:#68b742"></i>Fluorine</span><span><i style="background:#d4433e"></i>Oxygen</span><span><i style="background:#eab542"></i>Sulfur</span><span><i style="background:#f3f6fa"></i>Hydrogen</span></div>
+<p><small>One computed PubChem conformer of the neutral acid form. <a id="pfas-pubchem" href="https://pubchem.ncbi.nlm.nih.gov/compound/9554">PFOA on PubChem</a>.</small></p>
+</div>
+<small>In the condensed 2D view, each box groups atoms around a carbon or shows the end group. Both views depict linear acid forms. In typical water conditions, the acid groups are predominantly negatively charged. <a href="#ref2">Structure reference</a></small>
 <noscript><p>PFOA = CF₃–(CF₂)₆–COOH. PFOS acid form = CF₃–(CF₂)₇–SO₃H. PFBA = CF₃–(CF₂)₂–COOH.</p></noscript>
 </section>
 <p>Switch from PFOA to PFBA and count the boxes in the fluorinated chain. PFBA has the same type of end group and a much shorter chain. Switch to PFOS and you’ll see a different end group. Both differences can matter when you try to capture these chemicals in water.<sup><a href="#ref2">[2]</a> <a href="#ref3">[3]</a></sup></p>
@@ -66,6 +85,7 @@ next_read: /journal/water-quality-explained/florida-human-health-criteria/
 
 <script>(() => {
 const viewer = document.querySelector('.pfas-viewer');
+const models = {"PFOA":{"cid":9554,"atoms":[["F",-1.0539,1.9481,-0.2014],["F",0.5434,1.2581,-1.5025],["F",1.2215,1.6487,1.0783],["F",-0.3328,0.2934,1.7581],["F",-1.8211,0.1669,-2.1654],["F",-0.4525,-1.3197,-1.355],["F",2.0673,-0.7623,1.9165],["F",0.8055,-1.7942,0.487],["F",-2.9835,-1.7149,-0.6823],["F",-1.6932,-1.3046,1.0212],["F",2.1054,-0.612,-1.6013],["F",3.3419,-1.7554,-0.2365],["F",-3.9677,0.8422,-0.5956],["F",-2.6826,1.3007,1.1093],["F",-4.1728,-0.274,1.2669],["O",4.5699,0.3287,0.6742],["O",3.3666,1.6773,-0.7043],["C",-0.2911,0.8598,-0.5112],["C",0.5314,0.5262,0.7274],["C",-1.2138,-0.2391,-1.0209],["C",1.5064,-0.6431,0.6776],["C",-2.285,-0.7254,-0.0556],["C",2.6302,-0.5967,-0.3477],["C",-3.2786,0.3,0.4302],["C",3.5392,0.5913,-0.1672],["H",5.1534,1.1082,0.793]],"bonds":[[0,17,1],[1,17,1],[2,18,1],[3,18,1],[4,19,1],[5,19,1],[6,20,1],[7,20,1],[8,21,1],[9,21,1],[10,22,1],[11,22,1],[12,23,1],[13,23,1],[14,23,1],[15,24,1],[15,25,1],[16,24,2],[17,18,1],[17,19,1],[18,20,1],[19,21,1],[20,22,1],[21,23,1],[22,24,1]]},"PFOS":{"cid":74483,"atoms":[["S",4.0648,-0.7532,-0.1711],["F",-0.7643,-1.6952,-0.7284],["F",0.7968,-1.5705,0.7752],["F",0.0706,0.6514,-1.8617],["F",1.5933,-0.8909,-1.7402],["F",-0.093,0.7402,1.7189],["F",-1.5262,-0.8886,1.7439],["F",2.4932,1.6088,-1.3767],["F",1.1532,1.8949,0.3098],["F",-2.5577,1.5579,1.3769],["F",-1.3218,1.912,-0.3685],["F",2.3124,-0.1781,1.6239],["F",3.6393,1.4559,1.1071],["F",-2.4929,-0.1642,-1.6914],["F",-3.8366,1.3767,-0.9589],["F",-4.593,-0.2286,1.1402],["F",-3.1914,-1.7562,0.4834],["F",-4.8397,-1.1642,-0.8158],["O",5.1118,-0.8385,1.0758],["O",4.7402,-0.126,-1.2879],["O",3.3965,-2.0318,-0.2984],["C",-0.0079,-0.8157,-0.0245],["C",0.8628,-0.0192,-0.988],["C",-0.9004,-0.0084,0.9109],["C",1.8654,0.9436,-0.3627],["C",-1.9509,0.9259,0.3289],["C",2.9441,0.4199,0.5714],["C",-3.0396,0.3439,-0.5589],["C",-3.9291,-0.702,0.0669],["H",4.7723,-1.289,1.8846]],"bonds":[[0,18,1],[0,19,2],[0,20,2],[0,26,1],[1,21,1],[2,21,1],[3,22,1],[4,22,1],[5,23,1],[6,23,1],[7,24,1],[8,24,1],[9,25,1],[10,25,1],[11,26,1],[12,26,1],[13,27,1],[14,27,1],[15,28,1],[16,28,1],[17,28,1],[18,29,1],[21,22,1],[21,23,1],[22,24,1],[23,25,1],[24,26,1],[25,27,1],[27,28,1]]},"PFBA":{"cid":9777,"atoms":[["F",-0.3199,0.7868,1.5989],["F",-1.0853,1.8198,-0.1561],["F",0.6859,0.4768,-1.7457],["F",1.5836,1.6504,-0.152],["F",-0.9741,-1.6476,0.4849],["F",-1.6905,-0.6354,-1.3049],["F",-2.6497,-0.2559,0.6164],["O",2.3845,-0.4092,1.1533],["O",1.5528,-1.797,-0.4487],["C",-0.5037,0.6636,0.255],["C",0.863,0.5213,-0.3948],["C",-1.4607,-0.4794,0.0179],["C",1.6142,-0.6942,0.0756],["H",2.8836,-1.1941,1.4651]],"bonds":[[0,9,1],[1,9,1],[2,10,1],[3,10,1],[4,11,1],[5,11,1],[6,11,1],[7,12,1],[7,13,1],[8,12,2],[9,10,1],[9,11,1],[10,12,1]]}};
 
 const compounds = {
   PFOA: {name:'Perfluorooctanoic acid', formula:'C₈HF₁₅O₂', repeats:6, head:'COOH',
@@ -93,9 +113,147 @@ function render() {
     structure.append(group);
   });
   structure.setAttribute('aria-label', chain.join(' bonded to '));
+  const link = viewer.querySelector('#pfas-pubchem');
+  link.href = 'https://pubchem.ncbi.nlm.nih.gov/compound/'+models[picker.value].cid;
+  link.textContent = picker.value+' on PubChem';
+  canvas.setAttribute('aria-label','Rotatable '+picker.value+' molecular model');
+  resetModel();
 }
-picker.addEventListener('change', render);
-highlight.addEventListener('change', () => structure.classList.toggle('highlight', highlight.checked));
-render();
+const mode = viewer.querySelector('#pfas-mode');
+const panel = viewer.querySelector('#pfas-model-panel');
+const canvas = viewer.querySelector('#pfas-model');
+const style = viewer.querySelector('#pfas-style');
+const colors = {C:'#36434a',F:'#68b742',O:'#d4433e',S:'#eab542',H:'#f3f6fa'};
+const atomicRadii = {C:1.70,F:1.47,O:1.52,S:1.80,H:1.20};
+let yaw, pitch, zoom, drag;
 
+function resetModel(){
+  yaw=-0.28;
+  pitch=0.35;
+  zoom=1;
+  drawModel();
+}
+
+function drawModel(){
+  if(panel.hidden)return;
+  const width=canvas.clientWidth,height=canvas.clientHeight;
+  if(!width||!height)return;
+  const ratio=window.devicePixelRatio||1;
+  canvas.width=width*ratio;
+  canvas.height=height*ratio;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+
+  const {atoms,bonds}=models[picker.value];
+  const center=[1,2,3].map(axis=>atoms.reduce((sum,atom)=>sum+atom[axis],0)/atoms.length);
+  const extent=Math.max(...atoms.map(([,x,y,z])=>Math.hypot(x-center[0],y-center[1],z-center[2])));
+  const scale=Math.min(width,height)*.46*zoom/(extent+1.8);
+  const spaceFilling=style.value==='space';
+  const fluorinated=new Set();
+  for(const [a,b] of bonds){
+    if(atoms[a][0]==='F' && atoms[b][0]==='C')fluorinated.add(b);
+    if(atoms[b][0]==='F' && atoms[a][0]==='C')fluorinated.add(a);
+  }
+  const points=atoms.map(([element,x,y,z],i)=>{
+    x-=center[0];y-=center[1];z-=center[2];
+    const rotatedX=x*Math.cos(yaw)+z*Math.sin(yaw);
+    const rotatedZ=z*Math.cos(yaw)-x*Math.sin(yaw);
+    return {
+      element,x:width/2+rotatedX*scale,
+      y:height/2-(y*Math.cos(pitch)-rotatedZ*Math.sin(pitch))*scale,
+      depth:y*Math.sin(pitch)+rotatedZ*Math.cos(pitch),
+      radius:atomicRadii[element]*scale*(spaceFilling?1:.35),
+      highlighted:highlight.checked && fluorinated.has(i)
+    };
+  });
+  const marks=points.map(point=>({depth:point.depth,point}));
+  if(!spaceFilling){
+    for(const [a,b,order] of bonds){
+      const p=points[a],q=points[b];
+      const middle={x:(p.x+q.x)/2,y:(p.y+q.y)/2,depth:(p.depth+q.depth)/2};
+      for(const start of [p,q]){
+        marks.push({depth:(start.depth+middle.depth)/2,start,end:middle,order});
+      }
+    }
+  }
+  marks.sort((a,b)=>a.depth-b.depth);
+  for(const mark of marks){
+    if(mark.point){
+      const {x,y,radius,element,highlighted}=mark.point;
+      const shade=ctx.createRadialGradient(x-radius*.32,y-radius*.37,radius*.05,x,y,radius);
+      shade.addColorStop(0,'#fff');
+      shade.addColorStop(.46,colors[element]);
+      shade.addColorStop(1,colors[element]);
+      ctx.beginPath();
+      ctx.arc(x,y,radius,0,Math.PI*2);
+      ctx.fillStyle=shade;
+      ctx.fill();
+      ctx.strokeStyle=highlighted?'#167c79':'#426058';
+      ctx.lineWidth=highlighted?2.8:0.8;
+      ctx.stroke();
+    }else{
+      const {start,end,order}=mark;
+      const length=Math.hypot(end.x-start.x,end.y-start.y)||1;
+      const nx=(end.y-start.y)/length,ny=(start.x-end.x)/length;
+      ctx.lineWidth=Math.max(1.4,scale*.09);
+      ctx.strokeStyle=colors[start.element];
+      for(const offset of order===2?[-2.1,2.1]:[0]){
+        ctx.beginPath();
+        ctx.moveTo(start.x+nx*offset,start.y+ny*offset);
+        ctx.lineTo(end.x+nx*offset,end.y+ny*offset);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function changeZoom(direction){
+  zoom=Math.max(.55,Math.min(3,zoom*(direction>0?1.2:1/1.2)));
+  drawModel();
+}
+
+picker.addEventListener('change',render);
+highlight.addEventListener('change',()=>{
+  structure.classList.toggle('highlight',highlight.checked);
+  drawModel();
+});
+mode.addEventListener('change',()=>{
+  panel.hidden=mode.value!=='3d';
+  structure.hidden=!panel.hidden;
+  drawModel();
+});
+style.addEventListener('change',drawModel);
+viewer.querySelector('#pfas-reset').addEventListener('click',resetModel);
+for(const button of viewer.querySelectorAll('[data-zoom]')){
+  button.addEventListener('click',()=>changeZoom(Number(button.dataset.zoom)));
+}
+canvas.addEventListener('pointerdown',event=>{
+  if(event.button!==0 || drag)return;
+  canvas.setPointerCapture(event.pointerId);
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+canvas.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId)return;
+  yaw+=(event.clientX-drag.x)*.012;
+  pitch+=(event.clientY-drag.y)*.012;
+  drag.x=event.clientX;
+  drag.y=event.clientY;
+  drawModel();
+});
+canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+canvas.addEventListener('keydown',event=>{
+  switch(event.key){
+    case 'ArrowLeft': yaw-=.15; break;
+    case 'ArrowRight': yaw+=.15; break;
+    case 'ArrowUp': pitch-=.15; break;
+    case 'ArrowDown': pitch+=.15; break;
+    case '+': case '=': changeZoom(1); break;
+    case '-': changeZoom(-1); break;
+    default:return;
+  }
+  event.preventDefault();
+  drawModel();
+});
+new ResizeObserver(drawModel).observe(canvas);
+render();
 })();</script>
