@@ -42,6 +42,62 @@ function fillTable(id,rows){
 }
 const chartLeft = 72;
 const chartRight = 12;
+const monthLines = el('measles-month-lines');
+const monthLabel = new Intl.DateTimeFormat('en-US',{
+  month:'short',year:'numeric',timeZone:'UTC'
+});
+const shortDateLabel = new Intl.DateTimeFormat('en-US',{
+  month:'short',day:'numeric',timeZone:'UTC'
+});
+const weekMillis = 7*24*60*60*1000;
+
+function monthBoundaries(first,last){
+  const start = new Date(first);
+  const endTime = Date.parse(last)+24*60*60*1000;
+  let month = new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth(),1));
+  if(month<start) month.setUTCMonth(month.getUTCMonth()+1);
+  const boundaries = [];
+  while(month.getTime()<endTime){
+    boundaries.push({week:(month-start)/weekMillis,label:monthLabel.format(month)});
+    month.setUTCMonth(month.getUTCMonth()+1);
+  }
+  return boundaries;
+}
+
+function drawDateTicks(ctx,left,right,bottom,slot,months){
+  const first = date(selection[0][0]);
+  const last = date(selection.at(-1)[0]);
+  const firstWidth = ctx.measureText(first).width;
+  const lastWidth = ctx.measureText(last).width;
+  const showLast = selection.length>1 && firstWidth+lastWidth+10<=right-left;
+  ctx.textAlign='left';
+  ctx.fillText(first,left,bottom+19);
+  if(showLast){
+    ctx.textAlign='right';
+    ctx.fillText(last,right,bottom+19);
+  }
+  const candidates = selection.length>12 ? months : selection.slice(1,-1).map((row,i)=>({
+    week:i+1,label:shortDateLabel.format(new Date(row[0]))
+  }));
+  const stride = Math.max(1,Math.ceil(candidates.length*86/(right-left)));
+  let previousEdge = left+firstWidth+12;
+  const lastEdge = showLast ? right-lastWidth-12 : right;
+  ctx.textAlign='center';
+  candidates.forEach(({week,label},i)=>{
+    if(i%stride!==0)return;
+    const x = left+week*slot;
+    const halfWidth = ctx.measureText(label).width/2;
+    if(x-halfWidth<previousEdge || x+halfWidth>lastEdge)return;
+    ctx.beginPath();
+    ctx.moveTo(x,bottom);
+    ctx.lineTo(x,bottom+4);
+    ctx.stroke();
+    ctx.fillText(label,x,bottom+19);
+    previousEdge=x+halfWidth+12;
+  });
+  ctx.fillText('Week beginning',(left+right)/2,bottom+39);
+}
+
 function drawChart(){
   renderChart(chart, chart.clientWidth, chart.clientHeight, window.devicePixelRatio || 1);
 }
@@ -62,6 +118,19 @@ function renderChart(canvas,w,h,ratio){
     c.fillStyle='#16302e';c.fillText(num(i*step),left-5,y+4);
   }
   const slot=(right-left)/selection.length;
+  const months=monthBoundaries(selection[0][0],selection.at(-1)[1]);
+  if(monthLines.checked){
+    c.strokeStyle='#adc3ba';
+    c.setLineDash([3,3]);
+    c.beginPath();
+    for(const {week} of months){
+      const x=left+week*slot;
+      c.moveTo(x,top);
+      c.lineTo(x,bottom);
+    }
+    c.stroke();
+    c.setLineDash([]);
+  }
   selection.forEach((row,i)=>{
     const y=bottom-(bottom-top)*row[2]/peak;
     c.fillStyle='#207968'; c.fillRect(left+i*slot,y,Math.max(1,slot*.82),bottom-y);
@@ -73,10 +142,7 @@ function renderChart(canvas,w,h,ratio){
   c.textAlign='center';c.textBaseline='middle';
   c.fillText('Confirmed measles cases',0,0);
   c.restore();
-  c.textAlign='left';
-  c.fillText(date(selection[0][0]),left,bottom+19);
-  if(selection.length>1){c.textAlign='right';c.fillText(date(selection.at(-1)[0]),right,bottom+19);}
-  c.textAlign='center';c.fillText('Week beginning', (left+right)/2,bottom+39);
+  drawDateTicks(c,left,right,bottom,slot,months);
 }
 function update(){
   selection=weekly.slice(Number(from.value),Number(to.value)+1);
@@ -117,5 +183,6 @@ chart.addEventListener('mousemove',event=>{
 });
 function reset(){from.value=initial;to.value=initialEnd;update();}
 el('reset').addEventListener('click',reset);
+monthLines.addEventListener('change',drawChart);
 new ResizeObserver(drawChart).observe(chart);
 reset();
