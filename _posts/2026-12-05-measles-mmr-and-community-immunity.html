@@ -1,0 +1,125 @@
+---
+layout: field-note
+title: "Measles Can Spread Before the Rash. Here’s Why MMR Matters."
+date: "2026-12-05 00:00:00 -0500"
+category: Science & Outreach
+author: Amanda C. Zirzow
+description: "What measles does, how MMR helps protect people who cannot be vaccinated, and what CDC’s U.S. case data show."
+permalink: /journal/science-outreach/measles-mmr-and-community-immunity/
+image: /assets/measles/cdc-phil-7498.jpg
+hero_image: /assets/measles/cdc-phil-7498.jpg
+image_alt: "Historic spotted measles vaccination campaign vehicle"
+hero_caption: "Historic vaccination campaign vehicle · CDC Public Health Image Library, image 7498 (public domain)"
+tags: [measles, microbiology, vaccination, MMR, public health]
+---
+<link rel="stylesheet" href="/assets/measles/leaflet.css">
+<link rel="stylesheet" href="/assets/measles/article.css">
+<div class="measles-post">
+
+<p><small><a href="https://wwwn.cdc.gov/phil/details.aspx?pid=7498">Cover photo source: CDC Public Health Image Library, image 7498.</a></small></p>
+<p>By the time a measles rash appears, an infected person may already have been contagious for four days. In an indoor space, the virus can remain infectious in the air for up to two hours after that person leaves. You can share an exposure with someone you never saw. Vaccination gives your immune system a chance to prepare before that exposure. <a href="#cdc-advisory">CDC health advisory</a></p>
+<p>On December 4, 2026, CDC issued a health advisory on ongoing transmission in the United States. As of December 3, CDC reported <strong>6,943 confirmed cases in 2026</strong>, the highest annual count since 1991. The Pan American Health Organization had already determined that a chain of measles transmission persisted in the United States for more than 12 months, ending the country’s measles elimination status. Elimination means sustained local transmission has been interrupted in a defined area. Imported cases can still occur during elimination. <a href="#cdc-advisory">CDC advisory</a> · <a href="#paho">PAHO determination</a></p>
+
+<h2>What is measles?</h2>
+<p>Measles, also called <em>rubeola</em>, is a highly contagious viral infection. It typically starts with high fever, cough, a runny nose, and red, watery eyes. Tiny white spots can appear inside the cheeks. A few days after the first symptoms, the rash usually starts at the face or hairline and spreads down the body. People with measles are generally contagious from four days before through four days after the rash begins. CDC estimates that up to nine in ten susceptible people who are close to an infectious person can become infected. <a href="#cdc-symptoms">CDC symptoms and complications</a> · <a href="#cdc-advisory">CDC advisory</a></p>
+<p>Complications can include pneumonia and encephalitis, or swelling of the brain. CDC estimates that about one in five unvaccinated people in the United States who get measles are hospitalized and about one in 1,000 children with measles develops encephalitis. Measles can also cause a rare, fatal neurological condition called SSPE years after the initial infection. Young children, pregnant people, and people with weakened immune systems are among those at higher risk of complications. <a href="#cdc-symptoms">CDC symptoms and complications</a></p>
+<aside><h3>For microbiology students · Recognizing the illness</h3>
+<p>The term <em>maculopapular</em> describes a rash with both flat discolored areas and raised bumps. <em>Koplik spots</em> are small whitish lesions on the inner cheek that may appear before the skin rash. Clinicians use the symptom pattern and exposure history together and coordinate laboratory confirmation with public health. <a href="#cdc-advisory">CDC clinical and reporting guidance</a></p>
+<figure><img loading="lazy" src="/assets/measles/cdc-phil-16298.jpg" alt="Clinical photograph of a measles rash on a child's torso"><figcaption>Measles rash on a child’s torso, 1966. <a href="https://wwwn.cdc.gov/phil/Details.aspx?pid=16298">CDC/Dr. Philip Nader, PHIL image 16298, public domain.</a></figcaption></figure></aside>
+
+<h2>What CDC’s measles surveillance shows</h2>
+<p>Use the sliders to see how many new confirmed cases CDC recorded nationally by the week the rash began. The map gives geographic context from CDC’s separate jurisdiction totals. The chart shows <strong>weekly incident case counts</strong>, meaning new cases recorded each week. A population rate would require a denominator such as cases per 100,000 people. Prevalence would answer a different question about how many people had measles at a given time. <a href="#cdc-data">CDC measles surveillance</a></p>
+<figure class="dashboard" aria-labelledby="figure-title" aria-describedby="figure-caption">
+<h3 id="figure-title" aria-live="polite">U.S. measles surveillance</h3>
+<div class="controls">
+<label for="from">First week <output id="from-label" for="from"></output><input id="from" type="range" min="0" step="1"></label>
+<label for="to">Last week <output id="to-label" for="to"></output><input id="to" type="range" min="0" step="1"></label>
+</div>
+<button type="button" id="reset">Reset week range</button>
+<div class="panels">
+<section><h4 id="map-title">Cases by reporting jurisdiction</h4><div id="map" class="map" aria-labelledby="map-title"></div><div class="key" id="legend" aria-label="Map color key"></div><p class="figure-stat" id="map-detail">Select a state or city marker for its case count.</p></section>
+<section><h4>National weekly cases by rash onset</h4><canvas class="chart" id="chart" role="img" aria-label="National weekly measles case chart. Exact counts are available in the table below."></canvas><p class="figure-stat" id="chart-detail" aria-live="polite"></p></section>
+</div>
+<figcaption id="figure-caption"><span id="caption-text" aria-live="polite"></span> Data from CDC’s <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json">national weekly case dataset</a> and <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesMap.json">jurisdiction case dataset</a>, both dated December 3, 2026. <a href="https://www.cdc.gov/measles/data-research/">Latest CDC surveillance</a>.</figcaption>
+<details><summary>View weekly chart data as a table</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Week beginning</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="weeks-table"></tbody></table></div></details>
+<details><summary>View jurisdiction map data as a table</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Reporting jurisdiction</th><th scope="col">Confirmed cases</th></tr></thead><tbody id="map-table"></tbody></table></div></details>
+<noscript><p>JavaScript is required for the interactive figure. The two CDC datasets linked above provide the underlying numbers.</p></noscript>
+</figure>
+
+<h2>Why MMR is worth getting</h2>
+<p>MMR stands for measles, mumps, and rubella. The measles component uses a weakened virus to train immune defenses. CDC estimates that <strong>one dose is about 93% effective against measles and two doses are about 97% effective</strong>. The second dose gives people who did not develop protection from the first another chance to respond. Common reactions include a sore arm, fever, and sometimes a mild rash. A brief seizure associated with fever is a rare side effect in young children. <a href="#cdc-vaccine">CDC vaccine guidance</a> · <a href="#cdc-safety">CDC vaccine safety</a> · <a href="#cdc-pink">CDC Pink Book</a></p>
+<p>Before measles vaccination began in 1963, CDC estimates that 3 to 4 million people in the United States got measles each year. Those are estimated infections from the pre-vaccine era. The modern figures above count confirmed reports. The history shows how common childhood exposure once was and why the vaccine campaign mattered. <a href="#cdc-history">CDC history of measles</a></p>
+<figure><img loading="lazy" src="/assets/measles/cdc-phil-27249.jpg" alt="A schoolboy receives a measles vaccination at an Atlanta elementary school"><figcaption>A schoolboy receives a measles vaccination at Fernbank Elementary School in Atlanta, 1962, before U.S. vaccine licensure in 1963. <a href="https://wwwn.cdc.gov/phil/Details.aspx?pid=27249">CDC/Graham Heid, PHIL image 27249, public domain.</a></figcaption></figure>
+<aside><h3>For microbiology students · Immune amnesia</h3><p>Measles can infect immune cells, including cells that help maintain immune memory. In a 2019 <em>Science</em> study, Mina and colleagues compared blood samples collected before and after measles in 77 unvaccinated children. Using an assay that tracks which targets their antibodies recognize, the researchers found that individual children lost recognition of 11% to 73% of their previously recognized antibody targets. The study helps explain why measles can matter after the fever and rash resolve. The percentage describes loss of recognition in that assay. It does not specify an individual child’s risk of another infection. <a href="#mina">Mina et al., 2019</a> · <a href="#cdc-clinical">CDC clinical questions</a></p></aside>
+
+<h2>When someone can’t get MMR</h2>
+<p>Infants younger than six months are too young to receive MMR. People who are pregnant should wait until after pregnancy, and people with severe immune suppression should generally avoid this live, weakened vaccine. A healthcare provider can assess individual circumstances. Each immune person makes it harder for measles to find its next host. When enough people around someone are immune, that reduces the chance the virus reaches them. That’s <strong>community immunity</strong>, also called <strong>herd immunity</strong>. Protection depends on who lives, studies, works, and gathers together, so pockets of low vaccination coverage can still sustain outbreaks. <a href="#cdc-pink">CDC Pink Book</a> · <a href="#cdc-advisory">CDC health advisory</a></p>
+
+<h2>Check your records before you need them</h2>
+<p>CDC routinely recommends two doses for children, the first at 12–15 months and the second at 4–6 years. Most adults without evidence of immunity need at least one documented dose. College students, healthcare workers, and international travelers without other evidence of immunity generally need two. Advice can differ during an outbreak, for travel, and for infants aged 6–11 months. Ask your healthcare provider which guidance applies to you. <a href="#cdc-advisory">CDC recommendations</a> · <a href="#cdc-vaccine">CDC vaccine guidance</a></p>
+<p class="notice"><strong>If you suspect measles or a recent exposure, call your healthcare provider promptly before going in person.</strong> Calling ahead helps the clinic protect others in the waiting room, and some options after exposure are time-sensitive. <a href="#cdc-advisory">CDC health advisory</a></p>
+<p><em>This article is for educational purposes and does not provide medical advice. Always consult your healthcare provider about your or your child’s vaccination history, eligibility for MMR, symptoms, or a possible exposure.</em></p>
+
+<h2>References</h2>
+<ol>
+<li id="cdc-advisory"><a href="https://www.cdc.gov/han/php/notices/han00534.html">CDC. Ongoing Measles Transmission in the United States. Health Alert Network advisory 00534, December 4, 2026.</a></li>
+<li id="cdc-data"><a href="https://www.cdc.gov/measles/data-research/">CDC. Measles Cases and Outbreaks.</a></li>
+<li id="paho"><a href="https://www.paho.org/en/news/17-11-2026-paho-urges-countries-step-efforts-stop-measles-outbreaks-and-move-towards">PAHO. Measles elimination status and outbreaks in the Americas, November 17, 2026.</a></li>
+<li id="cdc-symptoms"><a href="https://www.cdc.gov/measles/signs-symptoms/index.html">CDC. Measles Symptoms and Complications.</a></li>
+<li id="cdc-vaccine"><a href="https://www.cdc.gov/measles/vaccines/index.html">CDC. Measles Vaccination.</a></li>
+<li id="cdc-safety"><a href="https://www.cdc.gov/vaccine-safety/vaccines/mmr.html">CDC. Measles, Mumps, Rubella (MMR) Vaccine Safety.</a></li>
+<li id="cdc-pink"><a href="https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html">CDC. Pink Book, Chapter 13. Measles.</a></li>
+<li id="cdc-history"><a href="https://www.cdc.gov/measles/about/history-of-measles.html">CDC. History of Measles.</a></li>
+<li id="mina"><a href="https://pubmed.ncbi.nlm.nih.gov/31672891/">Mina et al. (2019). Measles virus infection diminishes preexisting antibodies that offer protection from other pathogens. <em>Science</em>.</a></li>
+<li id="cdc-clinical"><a href="https://www.cdc.gov/measles/hcp/clinical-overview/questions.html">CDC. Clinical Questions about Measles.</a></li>
+</ol>
+<details><summary>Developer notes and data sources</summary>
+<p>The figure embeds the December 3, 2026 snapshots of CDC’s <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json">weekly rash-onset JSON</a> and <a href="https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesMap.json">jurisdiction counts JSON</a>. CDC’s <a href="https://www.cdc.gov/measles/data-research/">surveillance page</a> describes reporting scope and updates. The figure displays confirmed case counts, including outbreak-associated and other cases. Counts are provisional. The most recent week may be incomplete and may change as reports arrive.</p>
+<p>Sliders use the source’s week start dates. The chart includes both selected endpoints and shows CDC’s national counts without redistribution across dates or jurisdictions. The map uses the calendar year of the selected ending week’s start date. Map years before 2024 show a no-data state. The choropleth displays the source’s reporting jurisdictions, with New York City shown separately. No weekly state-level estimates or population rates are calculated. National and jurisdictional series can differ in reporting scope.</p>
+<p>Leaflet 1.9.4 (BSD-2-Clause) and topojson-client 3.1.0 (ISC) render state boundaries from <a href="https://github.com/topojson/us-atlas">U.S. Atlas</a>, derived from Census cartographic boundaries. Data, web-sized public-domain photos, and map assets are embedded so the figure works without a live data connection. Source and license links for <a href="https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE">Leaflet</a> and <a href="https://github.com/topojson/topojson-client/blob/v3.1.0/LICENSE">topojson-client</a>.</p>
+<details><summary>Third-party license text</summary><pre style="white-space:pre-wrap">BSD 2-Clause License
+
+Copyright (c) 2010-2023, Volodymyr Agafonkin
+Copyright (c) 2010-2011, CloudMade
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Copyright 2012-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.</pre></details>
+</details>
+
+</div>
+<script defer src="/assets/measles/leaflet.js"></script>
+<script defer src="/assets/measles/topojson.js"></script>
+<script defer src="/assets/measles/surveillance.js"></script>
