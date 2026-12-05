@@ -38,7 +38,7 @@ next_read: /journal/water-quality-explained/florida-human-health-criteria/
 
 <section id="pfas-molecule-viewer" class="pfas-viewer" aria-labelledby="viewer-title">
 <h2 id="viewer-title">Explore three PFAS molecules</h2>
-<div class="controls"><label>Compound <select id="compound"><option>PFOA</option><option>PFOS</option><option>PFBA</option></select></label><label>View <select id="pfas-mode"><option value="2d">Condensed 2D</option><option value="3d">Interactive 3D</option></select></label><label><input type="checkbox" id="highlight" checked> Highlight fluorinated chain</label></div>
+<div class="controls"><label>Compound <select id="compound"><option>PFOA</option><option>PFOS</option><option>PFBA</option></select></label><label>View <select id="pfas-mode"><option value="2d">Condensed 2D</option><option value="3d" selected>Interactive 3D</option></select></label><label><input type="checkbox" id="highlight" checked> Highlight fluorinated chain</label></div>
 <div id="readout" aria-live="polite">
 <p><strong id="name">Perfluorooctanoic acid</strong> · <span id="formula">C₈HF₁₅O₂</span></p>
 <div id="structure" class="structure highlight" role="img" aria-label="CF3, six CF2 groups, then COOH"></div>
@@ -52,7 +52,9 @@ next_read: /journal/water-quality-explained/florida-human-health-criteria/
 <button type="button" id="pfas-reset">Reset view</button>
 </div>
 <canvas id="pfas-model" tabindex="0" aria-label="Rotatable PFOA molecular model" aria-describedby="pfas-model-help"></canvas>
-<p id="pfas-model-help"><small>Drag to rotate or use the arrow keys when the model has focus. Use + and − to zoom.</small></p>
+<p id="pfas-model-help"><small>Drag to rotate. Scroll over the model or use + and − to zoom. Click an atom to inspect it. Use the arrow keys when the model has focus to rotate.</small></p>
+<div class="model-tools"><label>Inspect atom <select id="pfas-atom-picker"><option value="">Choose an atom</option></select></label></div>
+<p id="pfas-atom-details" aria-live="polite" aria-atomic="true">Select an atom to see its element and bonds.</p>
 <div class="atom-key" aria-label="Atom colors"><span><i style="background:#36434a"></i>Carbon</span><span><i style="background:#68b742"></i>Fluorine</span><span><i style="background:#d4433e"></i>Oxygen</span><span><i style="background:#eab542"></i>Sulfur</span><span><i style="background:#f3f6fa"></i>Hydrogen</span></div>
 <p><small>One computed PubChem conformer of the neutral acid form. <a id="pfas-pubchem" href="https://pubchem.ncbi.nlm.nih.gov/compound/9554">PFOA on PubChem</a>.</small></p>
 </div>
@@ -117,6 +119,7 @@ function render() {
   link.href = 'https://pubchem.ncbi.nlm.nih.gov/compound/'+models[picker.value].cid;
   link.textContent = picker.value+' on PubChem';
   canvas.setAttribute('aria-label','Rotatable '+picker.value+' molecular model');
+  populateAtomPicker();
   resetModel();
 }
 const mode = viewer.querySelector('#pfas-mode');
@@ -125,7 +128,50 @@ const canvas = viewer.querySelector('#pfas-model');
 const style = viewer.querySelector('#pfas-style');
 const colors = {C:'#36434a',F:'#68b742',O:'#d4433e',S:'#eab542',H:'#f3f6fa'};
 const atomicRadii = {C:1.70,F:1.47,O:1.52,S:1.80,H:1.20};
-let yaw, pitch, zoom, drag;
+const elements = {
+  C:{name:'Carbon',number:6},F:{name:'Fluorine',number:9},
+  O:{name:'Oxygen',number:8},S:{name:'Sulfur',number:16},
+  H:{name:'Hydrogen',number:1}
+};
+const atomPicker = viewer.querySelector('#pfas-atom-picker');
+const atomDetails = viewer.querySelector('#pfas-atom-details');
+let yaw, pitch, zoom, drag, selectedAtom, hitTargets=[];
+
+function populateAtomPicker(){
+  const {atoms}=models[picker.value];
+  const placeholder=document.createElement('option');
+  placeholder.value='';
+  placeholder.textContent='Choose an atom';
+  atomPicker.replaceChildren(placeholder,...atoms.map(([symbol],index)=>{
+    const option=document.createElement('option');
+    option.value=String(index);
+    option.textContent=(index+1)+' · '+elements[symbol].name+' ('+symbol+')';
+    return option;
+  }));
+  selectAtom(null);
+}
+
+function selectAtom(index){
+  selectedAtom=index;
+  atomPicker.value=index===null?'':String(index);
+  if(index===null){
+    atomDetails.textContent='Select an atom to see its element and bonds.';
+    return;
+  }
+  const {atoms,bonds}=models[picker.value];
+  const symbol=atoms[index][0],element=elements[symbol];
+  const neighbors=bonds.filter(([a,b])=>a===index||b===index).map(([a,b,order])=>{
+    const neighbor=a===index?b:a;
+    return elements[atoms[neighbor][0]].name+' '+(neighbor+1)+' ('+(order===2?'double':'single')+' bond)';
+  });
+  atomDetails.textContent='Atom '+(index+1)+' · '+element.name+' ('+symbol+'), atomic number '+element.number+
+    '. Bonded to '+neighbors.join(', ')+'.';
+}
+
+atomPicker.addEventListener('change',()=>{
+  selectAtom(atomPicker.value===''?null:Number(atomPicker.value));
+  drawModel();
+});
 
 function resetModel(){
   yaw=-0.28;
@@ -159,7 +205,7 @@ function drawModel(){
     const rotatedX=x*Math.cos(yaw)+z*Math.sin(yaw);
     const rotatedZ=z*Math.cos(yaw)-x*Math.sin(yaw);
     return {
-      element,x:width/2+rotatedX*scale,
+      index:i,element,x:width/2+rotatedX*scale,
       y:height/2-(y*Math.cos(pitch)-rotatedZ*Math.sin(pitch))*scale,
       depth:y*Math.sin(pitch)+rotatedZ*Math.cos(pitch),
       radius:atomicRadii[element]*scale*(spaceFilling?1:.35),
@@ -177,9 +223,10 @@ function drawModel(){
     }
   }
   marks.sort((a,b)=>a.depth-b.depth);
+  hitTargets=marks.filter(mark=>mark.point).map(mark=>mark.point).reverse();
   for(const mark of marks){
     if(mark.point){
-      const {x,y,radius,element,highlighted}=mark.point;
+      const {index,x,y,radius,element,highlighted}=mark.point;
       const shade=ctx.createRadialGradient(x-radius*.32,y-radius*.37,radius*.05,x,y,radius);
       shade.addColorStop(0,'#fff');
       shade.addColorStop(.46,colors[element]);
@@ -188,8 +235,8 @@ function drawModel(){
       ctx.arc(x,y,radius,0,Math.PI*2);
       ctx.fillStyle=shade;
       ctx.fill();
-      ctx.strokeStyle=highlighted?'#167c79':'#426058';
-      ctx.lineWidth=highlighted?2.8:0.8;
+      ctx.strokeStyle=index===selectedAtom?'#9b4a0a':highlighted?'#167c79':'#426058';
+      ctx.lineWidth=index===selectedAtom?4:highlighted?2.8:0.8;
       ctx.stroke();
     }else{
       const {start,end,order}=mark;
@@ -217,28 +264,47 @@ highlight.addEventListener('change',()=>{
   structure.classList.toggle('highlight',highlight.checked);
   drawModel();
 });
-mode.addEventListener('change',()=>{
+function updateMode(){
   panel.hidden=mode.value!=='3d';
-  structure.hidden=!panel.hidden;
   drawModel();
-});
+}
+mode.addEventListener('change',updateMode);
 style.addEventListener('change',drawModel);
 viewer.querySelector('#pfas-reset').addEventListener('click',resetModel);
 for(const button of viewer.querySelectorAll('[data-zoom]')){
   button.addEventListener('click',()=>changeZoom(Number(button.dataset.zoom)));
 }
+canvas.addEventListener('wheel',event=>{
+  if(!event.deltaY)return;
+  event.preventDefault();
+  changeZoom(event.deltaY<0?1:-1);
+},{passive:false});
 canvas.addEventListener('pointerdown',event=>{
   if(event.button!==0 || drag)return;
   canvas.setPointerCapture(event.pointerId);
-  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
 });
 canvas.addEventListener('pointermove',event=>{
   if(drag?.id!==event.pointerId)return;
-  yaw+=(event.clientX-drag.x)*.012;
-  pitch+=(event.clientY-drag.y)*.012;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(!drag.moved && Math.hypot(dx,dy)<5)return;
+  drag.moved=true;
+  yaw+=dx*.012;
+  pitch+=dy*.012;
   drag.x=event.clientX;
   drag.y=event.clientY;
   drawModel();
+});
+canvas.addEventListener('pointerup',event=>{
+  if(drag?.id!==event.pointerId)return;
+  if(!drag.moved && Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<5){
+    const rect=canvas.getBoundingClientRect();
+    const x=event.clientX-rect.left-canvas.clientLeft,y=event.clientY-rect.top-canvas.clientTop;
+    const hit=hitTargets.find(point=>Math.hypot(point.x-x,point.y-y)<=point.radius);
+    selectAtom(hit?.index??null);
+    drawModel();
+  }
+  drag=null;
 });
 canvas.addEventListener('lostpointercapture',()=>{drag=null;});
 canvas.addEventListener('keydown',event=>{
@@ -256,4 +322,5 @@ canvas.addEventListener('keydown',event=>{
 });
 new ResizeObserver(drawModel).observe(canvas);
 render();
+updateMode();
 })();</script>
