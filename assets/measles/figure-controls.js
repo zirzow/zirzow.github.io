@@ -43,7 +43,7 @@
       placeholder = document.createElement('div');
       expandedPanel.before(placeholder);
       outlet.append(expandedPanel);
-      document.getElementById('expanded-title').textContent = button.textContent === 'Expand map' ? 'Expanded map' : 'Expanded chart';
+      document.getElementById('expanded-title').textContent = button.textContent === 'Expand map' ? 'U.S. measles cases by reporting jurisdiction' : 'Weekly confirmed U.S. measles cases by rash onset';
       dialog.showModal();
       resizeFigure();
     });
@@ -53,5 +53,72 @@
     placeholder.replaceWith(expandedPanel);
     resizeFigure();
     opener.focus({preventScroll:true});
+  });
+})();
+
+(() => {
+  const status = document.getElementById('measles-export-status');
+  const sourceUrl = 'https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json';
+
+  function renderExport() {
+    const plot = document.createElement('canvas');
+    renderChart(plot, 1120, 510, 2);
+
+    const report = document.createElement('canvas');
+    report.width = 2400;
+    report.height = 1440;
+    const ctx = report.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, 1200, 720);
+    ctx.fillStyle = '#16302e';
+    ctx.font = 'bold 29px system-ui';
+    ctx.fillText(document.getElementById('measles-chart-title').textContent, 40, 53);
+    ctx.font = '17px system-ui';
+    ctx.fillText(document.getElementById('measles-chart-dates').textContent + ' · ' +
+      document.getElementById('chart-detail').textContent, 40, 83);
+    ctx.drawImage(plot, 40, 102, 1120, 510);
+
+    const pageUrl = document.querySelector('link[rel="canonical"]')?.href ||
+      location.origin + location.pathname;
+    const accessed = new Date().toLocaleString('en-US', {
+      year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit',
+      second:'2-digit', timeZoneName:'short'
+    });
+    ctx.font = '15px system-ui';
+    ctx.fillText('Source: ' + sourceUrl, 40, 640);
+    ctx.fillText('Page: ' + pageUrl, 40, 667);
+    ctx.fillText('Accessed: ' + accessed, 40, 694);
+    return report.toDataURL('image/png');
+  }
+
+  document.getElementById('save-measles-chart').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = renderExport();
+    link.download = 'us-weekly-confirmed-measles-cases.png';
+    link.click();
+  });
+
+  document.getElementById('print-measles-chart').addEventListener('click', () => {
+    const printWindow = window.open('', '_blank', 'popup');
+    if (!printWindow) {
+      status.hidden = false;
+      status.textContent = 'Allow pop-ups to print the chart, or save it as a PNG.';
+      return;
+    }
+    printWindow.opener = null;
+    const doc = printWindow.document;
+    doc.title = 'Weekly confirmed U.S. measles cases by rash onset';
+    const style = doc.createElement('style');
+    style.textContent = '@page{size:landscape;margin:12mm}body{margin:0}img{display:block;width:100%;height:auto}';
+    doc.head.append(style);
+    const image = doc.createElement('img');
+    image.alt = doc.title;
+    image.addEventListener('load', () => {
+      printWindow.focus();
+      printWindow.print();
+    }, {once:true});
+    doc.body.append(image);
+    image.src = renderExport();
   });
 })();
