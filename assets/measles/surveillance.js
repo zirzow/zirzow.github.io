@@ -9,7 +9,8 @@ const fmtDate = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',yea
 const date = iso => fmtDate.format(new Date(iso));
 const num = n => n.toLocaleString('en-US');
 const from = el('from'), to = el('to'), chart = el('chart');
-const initial = weekly.findIndex(row => row[0] >= '2026-01-01');
+const initial = weekly.findIndex(row => row[0] === '2022-02-06');
+const initialEnd = weekly.findIndex(row => row[1] === '2026-12-05');
 from.max = to.max = weekly.length - 1;
 const map = L.map('map',{scrollWheelZoom:false, attributionControl:true, minZoom:2,maxZoom:8}).setView([38,-97],3);
 const features = topojson.feature(boundaries,boundaries.objects.states);
@@ -101,7 +102,7 @@ chart.addEventListener('mousemove',event=>{
   const row=selection[Math.floor(pos*selection.length)];
   chart.title=date(row[0])+': '+num(row[2])+' cases';
 });
-function reset(){from.value=initial;to.value=weekly.length-1;update();}
+function reset(){from.value=initial;to.value=initialEnd;update();}
 el('reset').addEventListener('click',reset);
 new ResizeObserver(drawChart).observe(chart);
 reset();
