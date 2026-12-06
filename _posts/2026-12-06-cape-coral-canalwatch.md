@@ -68,3 +68,13 @@ A single reading captures one place at one time. Repeated sampling helps reveal 
 **Nitrogen and phosphorus** are nutrients. Their measurements tell us how much of each was in the sample. **Chlorophyll a** helps estimate how much algae is in the water. **Secchi depth** measures how far down a black-and-white disk remains visible. Algae, suspended sediment, and the natural color of the water can all affect that visibility. The map’s color scale describes relative readings. For example, a higher Secchi depth means the disk remained visible deeper in the water. [CHNEP Water Atlas program profile](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
 
 Interested in volunteering with the City’s program? Ask Canalwatch coordinator Harry Phillips about volunteer opportunities at [hphillips@capecoral.gov](mailto:hphillips@capecoral.gov) or (239) 574-0785, ext. 1742. [CHNEP Water Atlas volunteer information](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
+
+<details id="canalwatch-developer-notes">
+  <summary>Developer notes and data sources</summary>
+  <ul>
+    <li><strong>Station map.</strong> Leaflet displays the CHNEP Water Atlas station inventory over OpenStreetMap tiles. The station locations, active status, and latest-reading summaries use the December 6, 2026 snapshot. The map’s sample-date filters count back from that snapshot date.</li>
+    <li><strong>Marker colors.</strong> The map calculates the 25th, 50th, and 75th percentiles of the latest readings that match the selected measurement, unit, and date filter. These cutoffs can change when the selection changes. Gray marks stations without a matching reading in the display.</li>
+    <li><strong>Station charts.</strong> Selecting a station requests its available history from the Water Atlas Data Download API for the City of Cape Coral’s <code>CANALWATCH_WQ</code> dataset. The chart uses the API’s date-level averages and connects available dates across gaps. The map CSV exports the displayed station summaries. Use the Water Atlas download tool for individual sample results.</li>
+  </ul>
+  <p><a href="https://chnep.wateratlas.usf.edu/programs/canalwatch/">Canalwatch program and station data</a> · <a href="https://chnep.wateratlas.usf.edu/data-download/">Water Atlas data download</a> · <a href="https://api.wateratlas.usf.edu/Docs">Water Atlas API documentation</a></p>
+</details>
