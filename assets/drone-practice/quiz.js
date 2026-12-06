@@ -6,6 +6,109 @@
   const next = $('next');
   const feedback = $('feedback');
   const letters = ['A', 'B', 'C'];
+  const definitions = {
+    ACS: 'Airman Certification Standards. The FAA’s outline of the knowledge and skills assessed for a certificate or rating.',
+    AGL: 'Above Ground Level. Height above the terrain directly below the aircraft.',
+    AIM: 'Aeronautical Information Manual. The FAA’s guide to flight information and operating practices.',
+    ATC: 'Air Traffic Control. The service that manages aircraft traffic and issues applicable airspace authorizations.',
+    BR: 'Mist. In a METAR, BR indicates mist reducing visibility.',
+    CFR: 'Code of Federal Regulations. Title 14 contains federal aviation regulations.',
+    CTAF: 'Common Traffic Advisory Frequency. A radio frequency for local airport traffic advisories and position reports.',
+    FAA: 'Federal Aviation Administration. The U.S. agency responsible for regulating civil aviation.',
+    FM: 'From. In a TAF, FM introduces a new set of forecast conditions beginning at the stated UTC date and time.',
+    FRIA: 'FAA-Recognized Identification Area. A defined area where eligible drone operations can take place without Remote ID equipment under specified conditions.',
+    GPS: 'Global Positioning System. Satellite navigation used to determine position and support drone features such as return to home.',
+    ID: 'Identification. Remote ID is the broadcast of drone identification and location information.',
+    KT: 'Knots. One knot is one nautical mile per hour.',
+    LAANC: 'Low Altitude Authorization and Notification Capability. An FAA system used to request drone access to eligible controlled airspace.',
+    METAR: 'Aviation Routine Weather Report. An observation of current weather at or near an airport.',
+    MSL: 'Mean Sea Level. The reference used for many charted elevations and airspace limits.',
+    NOTAM: 'Notice to Airmen. An aviation notice about a time-sensitive condition, restriction, or hazard.',
+    PIREP: 'Pilot Report. A report of weather or flight conditions observed by a pilot.',
+    RPM: 'Revolutions Per Minute. The number of rotations a propeller or motor completes in one minute.',
+    SM: 'Statute Miles. The visibility unit used in U.S. METARs and the Part 107 flight visibility rule.',
+    TAF: 'Terminal Aerodrome Forecast. An aviation weather forecast for an airport and its immediate vicinity.',
+    TFR: 'Temporary Flight Restriction. A time-limited restriction on flight in a defined area.',
+    UA: 'Unmanned Aircraft. In a source citation, UA also identifies the FAA Remote Pilot ACS knowledge codes.',
+    UAG: 'Unmanned Aircraft General – Small. The FAA test code for the initial Part 107 knowledge exam.',
+    UAS: 'Unmanned Aircraft System. An unmanned aircraft and the equipment needed to operate it.',
+    UTC: 'Coordinated Universal Time. The time reference used in aviation weather reports and forecasts.',
+    VRB: 'Variable. In a METAR wind group, the wind direction is variable.',
+    mph: 'Miles Per Hour. Here, miles are statute miles.',
+    ft: 'Feet. A unit used for aircraft altitude, obstacle height, and cloud separation.',
+    lb: 'Pound. A unit used for aircraft and payload weight.',
+    '09012G20KT': 'METAR wind group. Wind from 090° true at 12 knots, gusting to 20 knots.',
+    'BKN018': 'Broken clouds at 1,800 feet above ground level. A broken layer covers five to seven eighths of the sky.',
+    'OVC040': 'Overcast clouds at 4,000 feet above ground level. Overcast covers the entire sky.',
+    'VRB03KT': 'METAR wind group. Variable wind direction at 3 knots.',
+    'FM071400': 'TAF change group. New forecast conditions begin on the 7th day of the month at 14:00 UTC.',
+    '22015G28KT': 'METAR wind group. Wind from 220° true at 15 knots, gusting to 28 knots.'
+  };
+  const terms = new RegExp('\\b(' + Object.keys(definitions).sort((a, b) => b.length - a.length).join('|') + ')(s)?\\b', 'gi');
+  const definition = $('acronym-definition');
+  const termTitle = $('acronym-term');
+  const termBody = $('acronym-body');
+  let trigger;
+
+  function closeDefinition(restoreFocus = false) {
+    if (definition.matches(':popover-open')) definition.hidePopover();
+    if (restoreFocus) trigger?.focus();
+  }
+
+  definition.addEventListener('beforetoggle', event => {
+    if (event.newState === 'closed') trigger?.setAttribute('aria-expanded', 'false');
+  });
+  definition.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeDefinition(true);
+    }
+  });
+  $('acronym-close').addEventListener('click', () => closeDefinition(true));
+
+  function glossaryText(text) {
+    const fragment = document.createDocumentFragment();
+    let offset = 0;
+    for (const match of text.matchAll(terms)) {
+      const term = Object.keys(definitions).find(key => key.toLowerCase() === match[1].toLowerCase());
+      // Match uppercase abbreviations, with lowercase variants for ordinary measurement units.
+      if (!term || (match[1] !== term && !(term === 'KT' && match[1] === 'kt'))) continue;
+      fragment.append(text.slice(offset, match.index));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'uag-acronym';
+      button.textContent = match[0];
+      button.setAttribute('aria-label', match[0] + ', show definition');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', 'acronym-definition');
+      button.addEventListener('click', () => {
+        const alreadyOpen = trigger === button && definition.matches(':popover-open');
+        closeDefinition();
+        if (alreadyOpen) return;
+        trigger = button;
+        termTitle.textContent = match[0];
+        termBody.textContent = definitions[term];
+        definition.showPopover();
+        button.setAttribute('aria-expanded', 'true');
+        const rect = button.getBoundingClientRect();
+        const width = definition.offsetWidth;
+        const height = definition.offsetHeight;
+        definition.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)) + 'px';
+        definition.style.top = Math.max(8, rect.bottom + 8 + height < window.innerHeight ?
+          rect.bottom + 8 : rect.top - height - 8) + 'px';
+        $('acronym-close').focus({ preventScroll: true });
+      });
+      fragment.append(button);
+      offset = match.index + match[0].length;
+    }
+    fragment.append(text.slice(offset));
+    return fragment;
+  }
+
+  for (const element of document.querySelectorAll('[data-uag-glossary]')) {
+    element.replaceChildren(glossaryText(element.textContent));
+  }
+
   let questions;
   let index = 0;
   let responses = [];
@@ -13,10 +116,11 @@
 
   function renderQuestion(focus) {
     const question = questions[index];
+    closeDefinition();
     checked = false;
     $('position').textContent = 'Question ' + (index + 1) + ' of ' + questions.length + ' · ' + question.topic;
     $('score').textContent = responses.filter(Boolean).length + ' correct of ' + responses.length + ' answered';
-    $('prompt').textContent = question.prompt;
+    $('prompt').replaceChildren(glossaryText(question.prompt));
     $('choices').disabled = false;
     feedback.hidden = true;
     feedback.replaceChildren();
@@ -25,14 +129,18 @@
     next.hidden = true;
     next.textContent = index === questions.length - 1 ? 'See results' : 'Next question';
     options.replaceChildren(...question.options.map((text, choice) => {
-      const label = document.createElement('label');
+      const label = document.createElement('div');
       label.className = 'uag-option';
       const radio = document.createElement('input');
       radio.type = 'radio';
       radio.name = 'answer';
       radio.value = String(choice);
       const caption = document.createElement('span');
-      caption.textContent = letters[choice] + '. ' + text;
+      radio.setAttribute('aria-label', letters[choice] + '. ' + text);
+      caption.append(glossaryText(letters[choice] + '. ' + text));
+      label.addEventListener('click', event => {
+        if (!checked && !event.target.closest('button, input')) radio.click();
+      });
       label.append(radio, caption);
       return label;
     }));
@@ -51,15 +159,15 @@
     responses.push(correct);
     $('progress').value = responses.length;
     $('score').textContent = responses.filter(Boolean).length + ' correct of ' + responses.length + ' answered';
-    $('choices').disabled = true;
+    for (const radio of options.querySelectorAll('input')) radio.disabled = true;
     options.children[question.answer].classList.add('is-correct');
     if (!correct) options.children[chosen].classList.add('is-incorrect');
     feedback.classList.toggle('incorrect', !correct);
     const result = document.createElement('strong');
-    result.textContent = (correct ? 'Correct. ' : 'Incorrect. Correct answer: ') +
-      letters[question.answer] + '. ' + question.options[question.answer];
+    result.append(glossaryText((correct ? 'Correct. ' : 'Incorrect. Correct answer: ') +
+      letters[question.answer] + '. ' + question.options[question.answer]));
     const explanation = document.createElement('p');
-    explanation.textContent = question.explanation;
+    explanation.append(glossaryText(question.explanation));
     feedback.hidden = false;
     const citations = document.createElement('ul');
     citations.className = 'uag-citations';

@@ -7,7 +7,7 @@
 <meta name="description" content="Practice for the FAA Part 107 UAG knowledge test with 60 questions and immediate explanations.">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/site.js"></script>
-<script defer src="/assets/drone-practice/quiz.js?v=2"></script>
+<script defer src="/assets/drone-practice/quiz.js?v=3"></script>
 <style>
 .uag-nav {padding:1rem 0 0}
 .uag-shell {max-width:54rem;margin:0 auto;padding:1.5rem 1rem 3rem}
@@ -22,6 +22,11 @@
 .uag-option:focus-within {outline:2px solid currentColor;outline-offset:2px}
 .uag-option.is-correct {border:2px solid #177d67}
 .uag-option.is-incorrect {border:2px solid #ba3c37}
+.uag-acronym {display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:.18em;cursor:help}
+.uag-acronym:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.uag-definition {position:fixed;inset:auto;margin:0;max-width:min(23rem,calc(100vw - 16px));padding:.8rem 1rem;color:var(--az-ink);background:var(--az-card);border:1px solid var(--az-edge);border-radius:.55rem;box-shadow:0 .25rem 1.25rem #0004}
+.uag-definition p {margin:.25rem 0 0}
+.uag-definition button {float:right;margin-left:1rem}
 .uag-feedback {border-inline-start:4px solid #177d67;padding:.2rem .8rem;margin:1rem 0}
 .uag-feedback.incorrect {border-color:#ba3c37}
 .uag-feedback p {margin:.4rem 0}
@@ -36,7 +41,7 @@
 <header class="az-wrap uag-nav"><a href="/games.html">← Games</a> <button class="az-theme" type="button">Color theme</button></header>
 <main class="uag-shell">
 <h1>Part 107 Drone Practice Quiz</h1>
-<p>Practice for the FAA Unmanned Aircraft General – Small (UAG) knowledge test. This untimed quiz has 60 original questions. Check each answer to see the correct choice and why it applies.</p>
+<p><span data-uag-glossary>Practice for the FAA Unmanned Aircraft General – Small (UAG) knowledge test.</span> This untimed quiz has 60 original questions. Check each answer to see the correct choice and why it applies.</p>
 <div class="uag-card">
 <p id="load-status" role="status">Loading questions…</p>
 <noscript><p>Enable JavaScript to use the interactive quiz.</p></noscript>
@@ -61,7 +66,7 @@
 </div>
 <details class="uag-sources">
 <summary>FAA study resources</summary>
-<p>Use the official testing supplement to practice with sectional charts and other figures. The FAA UAG exam allows 120 minutes and requires a score of 70%.</p>
+<p>Use the official testing supplement to practice with sectional charts and other figures. <span data-uag-glossary>The FAA UAG exam allows 120 minutes and requires a score of 70%.</span></p>
 <ul>
 <li><a href="https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf">Remote Pilot Airman Certification Standards</a> · <a href="/assets/drone-practice/references/uas_acs.pdf">Archived copy (PDF)</a></li>
 <li><a href="https://www.faa.gov/training_testing/testing/testing_matrix">FAA Airman Knowledge Testing Matrix</a></li>
@@ -70,6 +75,11 @@
 <li><a href="https://www.faa.gov/uas/getting_started/remote_id">FAA Remote ID guidance</a></li>
 </ul>
 </details>
+<aside id="acronym-definition" class="uag-definition" popover aria-labelledby="acronym-term">
+<button type="button" id="acronym-close" aria-label="Close definition">×</button>
+<strong id="acronym-term"></strong>
+<p id="acronym-body"></p>
+</aside>
 </main>
 </body>
 </html>
