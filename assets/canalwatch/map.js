@@ -16,7 +16,7 @@
     return;
   }
 
-  const map = L.map(byId('map'), { scrollWheelZoom: false }).setView([26.64, -82.01], 11);
+  const map = L.map(byId('map'), { scrollWheelZoom: true }).setView([26.64, -82.01], 11);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
   }).addTo(map);
