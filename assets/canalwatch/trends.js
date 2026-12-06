@@ -20,7 +20,8 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
       signal: AbortSignal.timeout(20000)
     });
     if (!response.ok) throw new Error('Water Atlas returned ' + response.status);
-    return response.json();
+    const payload = await response.text();
+    return payload.trim() ? JSON.parse(payload) : null;
   }
 
   function cached(cache, key, load) {
