@@ -53,7 +53,7 @@ Start by finding a canal near you. Choose a measurement and select a station to 
   <figcaption>Source: <a href="https://chnep.wateratlas.usf.edu/programs/canalwatch/">CHNEP Water Atlas Canalwatch</a>, station inventory and sample summaries retrieved December 6, 2026. Sample dates vary by site. The newest measurement in this snapshot is from December 3, 2025. Color shows where a value falls among the displayed readings for that measurement. Use the <a href="https://chnep.wateratlas.usf.edu/data-download/">Water Atlas Data Download tool</a> for individual samples and time series.</figcaption>
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=2"></script>
 <script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=2"></script>
 
 ## What can a water sample tell us?
