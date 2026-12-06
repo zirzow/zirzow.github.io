@@ -1,0 +1,142 @@
+(() => {
+  const figure = document.getElementById('canalwatch');
+  if (!figure) return;
+  const byId = id => document.getElementById('cw-' + id);
+  const parameter = byId('parameter');
+  const recency = byId('recency');
+  const history = byId('history');
+  const selector = byId('station');
+  const details = byId('details');
+  const legend = byId('legend');
+  const exportButton = byId('export');
+  if (!window.L) {
+    details.textContent = 'The station map could not load. Open the source in the caption to browse stations.';
+    return;
+  }
+
+  const map = L.map(byId('map'), { scrollWheelZoom: false }).setView([26.64, -82.01], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  const markers = L.layerGroup().addTo(map);
+  const colors = ['#16A34A', '#EAB308', '#DC2626', '#8B0000'];
+  const gray = '#89949a';
+  const number = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 8 });
+  const readingKey = reading => reading.key + '|' + reading.unit;
+  let rows = [];
+  let displayed = [];
+  let bounds;
+  let stationMarkers = new Map();
+
+  function describe(station, reading) {
+    details.replaceChildren();
+    const title = document.createElement('strong');
+    title.textContent = station.name + ' · Station ' + station.id + '. ';
+    details.append(title);
+    if (reading) {
+      const range = reading.min == null || reading.max == null ? '' :
+        ' Summary range: ' + number.format(reading.min) + '–' + number.format(reading.max) + ' ' + reading.unit + '.';
+      details.append('Latest result: ' + number.format(reading.value) + ' ' + reading.unit + ' on ' +
+        (reading.date || 'an unlisted date') + (reading.qualifier ? ' (qualifier: ' + reading.qualifier + ')' : '') +
+        '.' + range + (reading.count == null ? '' : ' Samples in summary: ' + reading.count + '.'));
+    } else {
+      details.append(station.active ? 'No matching reading in this snapshot.' : 'Historical station.');
+    }
+    const link = document.createElement('a');
+    link.href = 'https://chnep.wateratlas.usf.edu/data-download/?stations=' + encodeURIComponent('CANALWATCH_WQ|' + station.id);
+    link.textContent = 'Open station data in the Water Atlas';
+    details.append(' ', link, '.');
+  }
+
+  function redraw() {
+    const cutoff = new Date(Date.UTC(2026, 11, 6) - Number(recency.value) * 86400000).toISOString().slice(0, 10);
+    displayed = rows.filter(station => station.active || history.checked).map(station => ({
+      station, reading: station.readings?.find(item =>
+        readingKey(item) === parameter.value && (recency.value === '0' || item.date >= cutoff))
+    }));
+    const values = displayed.flatMap(({reading}) => reading ? [reading.value] : []).sort((a,b) => a-b);
+    const cutoffs = [.25, .5, .75].map(fraction => values[Math.ceil(values.length * fraction) - 1]);
+    const selected = selector.value;
+    const options = [new Option('Select a station', '')];
+    markers.clearLayers();
+    stationMarkers = new Map();
+    for (const {station, reading} of displayed) {
+      const bucket = reading ? cutoffs.filter(value => reading.value > value).length : -1;
+      const marker = L.circleMarker([station.lat, station.lon], {
+        radius: reading ? 7 : 5, color: '#17362e', weight: 1,
+        fillColor: colors[bucket] ?? gray, fillOpacity: .9
+      }).addTo(markers);
+      const tooltip = document.createElement('span');
+      tooltip.textContent = station.name + ' · ' + station.id;
+      marker.bindTooltip(tooltip);
+      marker.on('click', () => { selector.value = station.id; describe(station, reading); });
+      stationMarkers.set(station.id, marker);
+      options.push(new Option(station.name + ' · ' + station.id, station.id));
+    }
+    selector.replaceChildren(...options);
+    selector.value = stationMarkers.has(selected) ? selected : '';
+    const match = displayed.find(({station}) => station.id === selector.value);
+    if (match) describe(match.station, match.reading);
+    else details.textContent = 'Select a station to see its available data.';
+    legend.replaceChildren();
+    const labels = values.length ? cutoffs.map((value, index) => [
+      colors[index], index === 0 ? '≤ ' + number.format(value) :
+        '> ' + number.format(cutoffs[index - 1]) + ' to ' + number.format(value)
+    ]).concat([[colors[3], '> ' + number.format(cutoffs[2])]]) : [];
+    labels.push([gray, 'Historical or no matching reading']);
+    for (const [color, label] of labels) {
+      const item = document.createElement('span');
+      const swatch = document.createElement('i');
+      swatch.style.backgroundColor = color;
+      swatch.setAttribute('aria-hidden', 'true');
+      item.append(swatch, label);
+      legend.append(item);
+    }
+    legend.append(document.createElement('br'), values.length + ' of ' + displayed.length + ' displayed stations have a matching reading.');
+  }
+
+  selector.addEventListener('change', () => {
+    const marker = stationMarkers.get(selector.value);
+    if (marker) {
+      map.panTo(marker.getLatLng());
+      marker.openTooltip();
+      marker.fire('click');
+    } else {
+      details.textContent = 'Select a station to see its available data.';
+    }
+  });
+  [parameter, recency, history].forEach(control => control.addEventListener('change', redraw));
+  byId('reset').addEventListener('click', () => { if (bounds) map.fitBounds(bounds, { padding: [20, 20] }); });
+  exportButton.addEventListener('click', () => {
+    const fields = [['station_id','waterbody','latitude','longitude','status','measurement','unit','sample_date','latest_value','qualifier','sample_count','summary_min','summary_max']];
+    for (const {station, reading: r} of displayed) {
+      fields.push([station.id,station.name,station.lat,station.lon,station.active ? 'Active' : 'Historical',
+        r?.label,r?.unit,r?.date,r?.value,r?.qualifier,r?.count,r?.min,r?.max]);
+    }
+    const csv = fields.map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'cape-coral-canalwatch-stations.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  fetch(figure.dataset.stations).then(response => {
+    if (!response.ok) throw new Error('Station data unavailable');
+    return response.json();
+  }).then(stations => {
+    rows = stations.sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    const measurements = new Map();
+    rows.forEach(station => station.readings?.forEach(reading => measurements.set(readingKey(reading), reading)));
+    const options = [...measurements].sort(([,a],[,b]) => a.label.localeCompare(b.label));
+    parameter.replaceChildren(...options.map(([key, reading]) => new Option(reading.label + ' (' + reading.unit + ')', key)));
+    const nitrogen = options.find(([, reading]) => reading.key === 'TN_mgl');
+    if (nitrogen) parameter.value = nitrogen[0];
+    bounds = L.latLngBounds(rows.filter(station => station.active).map(station => [station.lat, station.lon]));
+    map.fitBounds(bounds, { padding: [20, 20] });
+    parameter.disabled = !options.length;
+    selector.disabled = false;
+    exportButton.disabled = false;
+    redraw();
+  }).catch(() => { details.textContent = 'Station data could not load. Use the Water Atlas link in the caption to explore the source.'; });
+})();

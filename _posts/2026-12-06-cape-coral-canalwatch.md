@@ -1,0 +1,55 @@
+---
+layout: field-note
+title: "Who Watches Cape Coral’s Canals? Meet the Canalwatch Volunteers"
+date: "2026-12-06 00:00:00 -0500"
+category: Water Quality Explained
+author: Amanda Zirzow
+description: "Meet Cape Coral’s Canalwatch volunteers, explore water-quality monitoring stations, and join a free community talk at Rotary Park."
+permalink: /journal/water-quality-explained/cape-coral-canalwatch/
+tags: [Cape Coral, Canalwatch, citizen science, water quality]
+---
+
+If you’ve ever stood beside a Cape Coral canal and wondered what a sample could tell you about the water, there’s a group of local volunteers who take that question literally. Through the City of Cape Coral’s **Canalwatch Volunteer Program**, residents collect water samples and record conditions at local monitoring sites. The program began in 1995, and the City’s laboratory analyzes samples collected through the program. [CHNEP Water Atlas program profile](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
+
+## Join us at Rotary Park on December 8
+
+**Bring a neighbor and a question about your canal.** At the Cape Coral Friends of Wildlife December meeting, City environmental biologist Harry Phillips will explain how Canalwatch works and what those samples can tell us. The event is free and open to everyone.
+
+**Tuesday, December 8, 2026 · Rotary Park, 5505 Rose Garden Road, Cape Coral, FL 33914**
+
+- **6:30 p.m.** Networking
+- **7:00 p.m.** Canalwatch presentation with Harry Phillips
+- **8:00 p.m.** Cape Coral Friends of Wildlife general meeting
+
+[Open the Science & Community Outreach calendar](https://calendar.google.com/calendar/u/0?cid=MTY3OTBjOWYwMGMyYTZkMzM2MzVlYjZjYzMwYmEyYTdlMTBjMWRmNThiZGRjZjliZDY2Mjc3NTgxNDAzYTExNEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t)
+
+## Explore Canalwatch monitoring stations
+
+Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Turn on historical stations to see where Canalwatch has sampled in the past.
+
+<link rel="stylesheet" href="{{ '/assets/measles/leaflet.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}">
+<figure id="canalwatch" data-stations="{{ '/assets/canalwatch/stations.json' | relative_url }}">
+  <div class="cw-controls">
+    <label>Measurement <select id="cw-parameter" disabled><option>Loading measurements…</option></select></label>
+    <label>Latest sample <select id="cw-recency"><option value="0">Any date</option><option value="365">Past year</option><option value="730">Past two years</option></select></label>
+    <label><input type="checkbox" id="cw-history"> Show historical stations</label>
+    <button type="button" id="cw-reset">Reset map view</button>
+    <button type="button" id="cw-export" disabled>Export displayed stations as CSV</button>
+  </div>
+  <div id="cw-map" aria-label="Cape Coral Canalwatch station map"></div>
+  <p id="cw-legend" aria-live="polite"></p>
+  <div class="cw-controls"><label>Find a station <select id="cw-station" disabled><option>Select a station</option></select></label></div>
+  <p id="cw-details" aria-live="polite">Select a station to see its available data.</p>
+  <figcaption>Source: <a href="https://chnep.wateratlas.usf.edu/programs/canalwatch/">CHNEP Water Atlas Canalwatch</a>, station inventory and sample summaries retrieved December 6, 2026. Sample dates vary by site. The newest measurement in this snapshot is from December 3, 2025. Color shows where a value falls among the displayed readings for that measurement. Use the <a href="https://chnep.wateratlas.usf.edu/data-download/">Water Atlas Data Download tool</a> for individual samples and time series.</figcaption>
+</figure>
+<script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}"></script>
+
+## What can a water sample tell us?
+
+A single reading captures one place at one time. Repeated sampling helps reveal patterns and gives you a way to ask better questions. Do readings change after rain? Are two parts of the canal system behaving differently? A series collected at the same station gives those comparisons context.
+
+**Nitrogen and phosphorus** are nutrients. Their measurements tell us how much of each was in the sample. **Chlorophyll a** helps estimate how much algae is in the water. **Secchi depth** measures how far down a black-and-white disk remains visible. Algae, suspended sediment, and the natural color of the water can all affect that visibility. The map’s color scale describes relative readings. For example, a higher Secchi depth means the disk remained visible deeper in the water. [CHNEP Water Atlas program profile](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
+
+Want to help sample a canal? Ask Canalwatch coordinator Harry Phillips about volunteer opportunities at [hphillips@capecoral.gov](mailto:hphillips@capecoral.gov) or (239) 574-0785, ext. 1742. [CHNEP Water Atlas volunteer information](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
