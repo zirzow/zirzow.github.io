@@ -61,7 +61,20 @@
     const explanation = document.createElement('p');
     explanation.textContent = question.explanation;
     feedback.hidden = false;
-    feedback.append(result, explanation);
+    const citations = document.createElement('ul');
+    citations.className = 'uag-citations';
+    citations.setAttribute('aria-label', 'Sources for this explanation');
+    for (const source of question.sources) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = source.label;
+      item.append(link);
+      citations.append(item);
+    }
+    feedback.append(result, explanation, citations);
     check.hidden = true;
     next.hidden = false;
     next.focus();
@@ -105,7 +118,7 @@
     renderQuestion(true);
   });
 
-  fetch('/assets/drone-practice/questions.json').then(response => {
+  fetch('/assets/drone-practice/questions.json?v=2').then(response => {
     if (!response.ok) throw new Error('Questions unavailable');
     return response.json();
   }).then(bank => {

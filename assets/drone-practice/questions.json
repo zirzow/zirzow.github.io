@@ -8,7 +8,17 @@
       "Stay below 200 ft AGL and monitor the tower"
     ],
     "answer": 1,
-    "explanation": "Part 107 requires prior air traffic control authorization in Class D. A park’s permission and monitoring the tower frequency do not grant airspace authorization."
+    "explanation": "Part 107 requires prior air traffic control authorization in Class D. A park’s permission and monitoring the tower frequency do not grant airspace authorization.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.41",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K16",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -19,7 +29,17 @@
       "A military operations area"
     ],
     "answer": 0,
-    "explanation": "Dashed blue depicts Class D boundaries. Check published hours and airspace notes because the classification may change when the tower closes."
+    "explanation": "Dashed blue depicts Class D boundaries. Check published hours and airspace notes because the classification may change when the tower closes.",
+    "sources": [
+      {
+        "label": "FAA Aeronautical Chart User’s Guide · Sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.A.K1c",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=15"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -30,7 +50,17 @@
       "From 090° at 12 kt, gusting to 20"
     ],
     "answer": 2,
-    "explanation": "METAR winds are given as direction from true north, sustained speed, then gust speed when applicable. KT means knots."
+    "explanation": "METAR winds are given as direction from true north, sustained speed, then gust speed when applicable. KT means knots.",
+    "sources": [
+      {
+        "label": "National Weather Service · METAR and TAF decoding",
+        "url": "https://aviationweather.gov/help/data/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=17"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -41,7 +71,17 @@
       "500 ft AGL"
     ],
     "answer": 1,
-    "explanation": "§ 107.51 generally limits altitude to 400 feet above ground level. An airspace authorization may impose a lower ceiling."
+    "explanation": "§ 107.51 generally limits altitude to 400 feet above ground level. An airspace authorization may impose a lower ceiling.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.51",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -52,7 +92,17 @@
       "Center of gravity shifts forward"
     ],
     "answer": 0,
-    "explanation": "Moving a mass aft increases its moment about the reference point. Total weight stays constant, but the balance point shifts toward the battery."
+    "explanation": "Moving a mass aft increases its moment about the reference point. Total weight stays constant, but the balance point shifts toward the battery.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Weight and balance",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=40"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.IV.A.K1b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=19"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -63,7 +113,17 @@
       "Yield and maneuver or land to remain well clear"
     ],
     "answer": 2,
-    "explanation": "Under § 107.37, your drone must yield to other aircraft and stay well clear. Climbing could put it in the helicopter’s path."
+    "explanation": "Under § 107.37, your drone must yield to other aircraft and stay well clear. Climbing could put it in the helicopter’s path.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.37",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.37"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K14",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -74,7 +134,17 @@
       "1,200 ft AGL"
     ],
     "answer": 0,
-    "explanation": "Dashed magenta identifies a Class E surface area. A shaded magenta transition area depicts a different Class E floor."
+    "explanation": "Dashed magenta identifies a Class E surface area. A shaded magenta transition area depicts a different Class E floor.",
+    "sources": [
+      {
+        "label": "FAA Aeronautical Chart User’s Guide · Sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.A.K1d",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=15"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -85,7 +155,17 @@
       "Anti-collision lighting only above 200 ft"
     ],
     "answer": 1,
-    "explanation": "§ 107.29 requires qualifying knowledge training or testing and anti-collision lighting visible for at least 3 statute miles with a sufficient flash rate. The pilot may reduce intensity when safety calls for it."
+    "explanation": "§ 107.29 requires qualifying knowledge training or testing and anti-collision lighting visible for at least 3 statute miles with a sufficient flash rate. The pilot may reduce intensity when safety calls for it.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.29",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.29"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K25",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=10"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -96,7 +176,17 @@
       "TAF"
     ],
     "answer": 2,
-    "explanation": "A TAF forecasts conditions at an airport. A METAR reports observed conditions, and a PIREP reports conditions encountered by a pilot."
+    "explanation": "A TAF forecasts conditions at an airport. A METAR reports observed conditions, and a PIREP reports conditions encountered by a pilot.",
+    "sources": [
+      {
+        "label": "National Weather Service · METAR and TAF decoding",
+        "url": "https://aviationweather.gov/help/data/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.A.K3",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=17"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -107,7 +197,21 @@
       "Yes, if you file a flight plan with the airport manager"
     ],
     "answer": 0,
-    "explanation": "The grid value helps determine what altitude the FAA may authorize. It does not itself grant authorization."
+    "explanation": "The grid value helps determine what altitude the FAA may authorize. It does not itself grant authorization.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.41",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41"
+      },
+      {
+        "label": "FAA · LAANC authorizations",
+        "url": "https://www.faa.gov/uas/getting_started/laanc"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.B.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=16"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -118,7 +222,17 @@
       "No, only one aircraft operation at a time in that role"
     ],
     "answer": 2,
-    "explanation": "§ 107.35 limits a person to one unmanned aircraft operation at a time as remote pilot in command, person manipulating the controls, or visual observer."
+    "explanation": "§ 107.35 limits a person to one unmanned aircraft operation at a time as remote pilot in command, person manipulating the controls, or visual observer.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.35",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.35"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K12",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -129,7 +243,17 @@
       "It affects fixed-wing aircraft only"
     ],
     "answer": 1,
-    "explanation": "Propellers move less air mass per revolution in thinner air. Expect reduced thrust margin and check the aircraft’s performance limits."
+    "explanation": "Propellers move less air mass per revolution in thinner air. Expect reduced thrust margin and check the aircraft’s performance limits.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Density altitude",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=29"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -140,7 +264,17 @@
       "Continuous tracking through binoculars"
     ],
     "answer": 0,
-    "explanation": "§ 107.31 requires the aircraft to remain visible with unaided vision other than corrective lenses. A camera feed alone cannot satisfy this requirement."
+    "explanation": "§ 107.31 requires the aircraft to remain visible with unaided vision other than corrective lenses. A camera feed alone cannot satisfy this requirement.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.31",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.31"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K10",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -151,7 +285,13 @@
       "The return headwind may increase flight time and battery use"
     ],
     "answer": 2,
-    "explanation": "A headwind reduces groundspeed at a given airspeed. Covering the same distance takes longer, so plan extra battery reserve and an early turnaround."
+    "explanation": "A headwind reduces groundspeed at a given airspeed. Covering the same distance takes longer, so plan extra battery reserve and an early turnaround.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -162,7 +302,17 @@
       "100 knots"
     ],
     "answer": 0,
-    "explanation": "§ 107.51 caps groundspeed at 87 knots, approximately 100 mph. The limit applies to speed over the ground, so account for tailwind."
+    "explanation": "§ 107.51 caps groundspeed at 87 knots, approximately 100 mph. The limit applies to speed over the ground, so account for tailwind.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.51",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -173,7 +323,17 @@
       "1,800 ft MSL"
     ],
     "answer": 1,
-    "explanation": "The ceiling is the lowest broken or overcast layer, or vertical visibility into an obscuration. BKN018 is a broken layer at 1,800 feet AGL."
+    "explanation": "The ceiling is the lowest broken or overcast layer, or vertical visibility into an obscuration. BKN018 is a broken layer at 1,800 feet AGL.",
+    "sources": [
+      {
+        "label": "National Weather Service · METAR and TAF decoding",
+        "url": "https://aviationweather.gov/help/data/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=17"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -184,7 +344,17 @@
       "Within 10 calendar days"
     ],
     "answer": 2,
-    "explanation": "§ 107.9 requires a report within 10 calendar days for serious injury, loss of consciousness, or qualifying damage to property other than the drone."
+    "explanation": "§ 107.9 requires a report within 10 calendar days for serious injury, loss of consciousness, or qualifying damage to property other than the drone.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.9",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-A/section-107.9"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.A.K4",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=8"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -195,7 +365,13 @@
       "A steady updraft at ground level"
     ],
     "answer": 0,
-    "explanation": "A building disrupts airflow and can generate eddies on its downwind side. Winds near the launch point can be more erratic than the airport observation suggests."
+    "explanation": "A building disrupts airflow and can generate eddies on its downwind side. Winds near the launch point can be more erratic than the airport observation suggests.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -206,7 +382,17 @@
       "Display the registration number and use GPS"
     ],
     "answer": 1,
-    "explanation": "Remote ID requires a compliant broadcast or an applicable exception. A broadcast module has operating requirements, including visual line of sight."
+    "explanation": "Remote ID requires a compliant broadcast or an applicable exception. A broadcast module has operating requirements, including visual line of sight.",
+    "sources": [
+      {
+        "label": "14 CFR § 89.115 · Remote ID broadcast modules and FRIAs",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89/subpart-B/section-89.115"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.F.K1, UA.I.F.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=14"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -217,7 +403,21 @@
       "Current FAA NOTAM and TFR information"
     ],
     "answer": 2,
-    "explanation": "Temporary restrictions can appear after flight planning. Check current notices for the location, effective times, boundaries, altitudes, and exceptions."
+    "explanation": "Temporary restrictions can appear after flight planning. Check current notices for the location, effective times, boundaries, altitudes, and exceptions.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.47",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.47"
+      },
+      {
+        "label": "FAA · Temporary Flight Restrictions",
+        "url": "https://tfr.faa.gov/tfr3/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.B.K5",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=16"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -228,7 +428,17 @@
       "Base at 1,549 ft MSL and a 349-ft radius"
     ],
     "answer": 0,
-    "explanation": "The unparenthesized value is the top elevation above mean sea level. The parenthesized value is height above ground level."
+    "explanation": "The unparenthesized value is the top elevation above mean sea level. The parenthesized value is height above ground level.",
+    "sources": [
+      {
+        "label": "FAA Aeronautical Chart User’s Guide · Sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.B.K6a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=21"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -239,7 +449,17 @@
       "3 statute miles"
     ],
     "answer": 2,
-    "explanation": "§ 107.51 requires at least 3 statute miles of flight visibility from the control station. Cloud clearances also apply."
+    "explanation": "§ 107.51 requires at least 3 statute miles of flight visibility from the control station. Cloud clearances also apply.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.51",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21c",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -250,7 +470,17 @@
       "Aircraft owner"
     ],
     "answer": 1,
-    "explanation": "Under § 107.19 the remote pilot in command is directly responsible for and has final authority over the operation, even when another person manipulates the controls."
+    "explanation": "Under § 107.19 the remote pilot in command is directly responsible for and has final authority over the operation, even when another person manipulates the controls.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.19",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.19"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K4",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -261,7 +491,17 @@
       "Calm wind and visibility of 3 miles"
     ],
     "answer": 1,
-    "explanation": "VRB indicates a variable wind direction. The digits before KT give wind speed in knots."
+    "explanation": "VRB indicates a variable wind direction. The digits before KT give wind speed in knots.",
+    "sources": [
+      {
+        "label": "National Weather Service · METAR and TAF decoding",
+        "url": "https://aviationweather.gov/help/data/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=17"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -272,7 +512,17 @@
       "650 ft"
     ],
     "answer": 2,
-    "explanation": "§ 107.51 permits up to 400 feet above the structure’s uppermost limit when within 400 feet horizontally. Here 250 + 400 gives 650 feet above its base."
+    "explanation": "§ 107.51 permits up to 400 feet above the structure’s uppermost limit when within 400 feet horizontally. Here 250 + 400 gives 650 feet above its base.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.51",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -283,7 +533,17 @@
       "Recharge slowly and use it if voltage looks normal"
     ],
     "answer": 0,
-    "explanation": "Swelling signals damage or deterioration. Voltage alone cannot rule out failure or fire risk."
+    "explanation": "Swelling signals damage or deterioration. Voltage alone cannot rule out failure or fire risk.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Lithium battery precautions",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=82"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.C.K2a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=22"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -294,7 +554,21 @@
       "“Aircraft east of us, low, moving west toward the flight area.”"
     ],
     "answer": 2,
-    "explanation": "Direction, relative altitude, and movement help the pilot locate traffic and decide whether to move or land."
+    "explanation": "Direction, relative altitude, and movement help the pilot locate traffic and decide whether to move or land.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.33",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.33"
+      },
+      {
+        "label": "FAA Remote Pilot Study Guide · Crew resource management",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=46"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.D.K1a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=23"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -305,7 +579,17 @@
       "Replacing controlled-airspace authorization"
     ],
     "answer": 0,
-    "explanation": "The Common Traffic Advisory Frequency supports local traffic coordination. A radio announcement does not grant required airspace authorization."
+    "explanation": "The Common Traffic Advisory Frequency supports local traffic coordination. A radio announcement does not grant required airspace authorization.",
+    "sources": [
+      {
+        "label": "FAA AIM § 4-1-9 · Traffic advisory practices",
+        "url": "https://www.faa.gov/air_traffic/publications/aim_html/chap4_section_1.html#aim0401.html.5"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=20"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -316,7 +600,17 @@
       "Only if the drone also costs more than $500 to repair"
     ],
     "answer": 1,
-    "explanation": "§ 107.9 excludes damage to the drone itself. The fence damage independently exceeds the $500 threshold."
+    "explanation": "§ 107.9 excludes damage to the drone itself. The fence damage independently exceeds the $500 threshold.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.9",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-A/section-107.9"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.A.K4",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=8"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -327,7 +621,17 @@
       "Clear of clouds with no minimum distances"
     ],
     "answer": 0,
-    "explanation": "§ 107.51 requires both clearances as applicable. These are distances from the cloud, independent of the flight visibility minimum."
+    "explanation": "§ 107.51 requires both clearances as applicable. These are distances from the cloud, independent of the flight visibility minimum.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.51",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21d",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -338,7 +642,17 @@
       "No, the floor is 3,000 ft MSL"
     ],
     "answer": 2,
-    "explanation": "The numbers give ceiling and floor in hundreds of feet MSL. The shelf spans 3,000 to 10,000 feet MSL."
+    "explanation": "The numbers give ceiling and floor in hundreds of feet MSL. The shelf spans 3,000 to 10,000 feet MSL.",
+    "sources": [
+      {
+        "label": "FAA Aeronautical Chart User’s Guide · Sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.A.K1a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=15"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -349,7 +663,17 @@
       "Has no effect if centered"
     ],
     "answer": 1,
-    "explanation": "Even a balanced payload increases weight and the thrust needed to stay airborne. Plan shorter endurance and greater reserve."
+    "explanation": "Even a balanced payload increases weight and the thrust needed to stay airborne. Plan shorter endurance and greater reserve.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Effects of weight on performance",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=39"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.IV.A.K1a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=19"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -360,7 +684,17 @@
       "Continue if the aircraft weighs less than 55 lb"
     ],
     "answer": 0,
-    "explanation": "An uncovered, uninvolved walker is generally protected by § 107.39. A brief crossing or a weight under 55 pounds alone does not authorize flying directly overhead."
+    "explanation": "An uncovered, uninvolved walker is generally protected by § 107.39. A brief crossing or a weight under 55 pounds alone does not authorize flying directly overhead.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.39",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.39"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.E.K1",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=13"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -371,7 +705,17 @@
       "Conditions end at 1400 UTC on the 7th"
     ],
     "answer": 1,
-    "explanation": "FM means “from.” The six digits encode day, hour, and minute in UTC: day 07 at 14:00."
+    "explanation": "FM means “from.” The six digits encode day, hour, and minute in UTC: day 07 at 14:00.",
+    "sources": [
+      {
+        "label": "National Weather Service · METAR and TAF decoding",
+        "url": "https://aviationweather.gov/help/data/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.A.K3",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=17"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -382,18 +726,38 @@
       "Verify lost-link response, route, altitude, and obstacles"
     ],
     "answer": 2,
-    "explanation": "A return-to-home climb or path can conflict with an obstacle or altitude ceiling. Confirm the settings against your actual site and authorization."
+    "explanation": "A return-to-home climb or path can conflict with an obstacle or altitude ceiling. Confirm the settings against your actual site and authorization.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.49",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.C.K3",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=22"
+      }
+    ]
   },
   {
     "topic": "Airspace",
     "prompt": "What must you determine before entering a restricted area?",
     "options": [
-      "Whether the flight complies with restrictions and has permission if required",
+      "Whether the agency that uses or controls the area has granted permission",
       "Whether there is an airport inside",
       "Whether you will stay below 400 ft, which makes entry permissible"
     ],
     "answer": 0,
-    "explanation": "A restricted area can have entry restrictions based on time, altitude, or agency authorization. The general drone altitude limit does not override those restrictions."
+    "explanation": "Under § 107.45, Part 107 operations in a prohibited or restricted area require permission from the agency that uses or controls the area, as applicable. Check the published limits and active times. Flying below 400 feet does not waive the restriction.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.45",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.45"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K18",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -404,7 +768,17 @@
       "16"
     ],
     "answer": 2,
-    "explanation": "The minimum certificate age is 16. FAA testing eligibility and certificate eligibility use different age thresholds."
+    "explanation": "The minimum certificate age is 16. FAA testing eligibility and certificate eligibility use different age thresholds.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.61",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.61"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.C.K3",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=11"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -415,7 +789,17 @@
       "Yes, only the aircraft before attaching equipment counts"
     ],
     "answer": 1,
-    "explanation": "The definition includes everything on board or attached at takeoff. This aircraft totals 56 pounds."
+    "explanation": "The definition includes everything on board or attached at takeoff. This aircraft totals 56 pounds.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.3",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-A/section-107.3"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=8"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -426,7 +810,17 @@
       "Climb to silhouette it against the sky"
     ],
     "answer": 0,
-    "explanation": "Seeing a light alone is insufficient if you cannot assess the aircraft’s attitude, direction, or hazards. Recover before visual conditions deteriorate further."
+    "explanation": "Under § 107.31, visual line of sight must allow assessment of the aircraft’s location, attitude, altitude, direction, and nearby hazards. When you can see only its lights, recover the aircraft as safely as possible.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.31",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.31"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K10",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -437,7 +831,17 @@
       "Strong thermal turbulence from the small spread alone"
     ],
     "answer": 1,
-    "explanation": "A 1°C spread places the air near saturation. Further cooling can condense moisture into visible droplets."
+    "explanation": "A 1°C spread places the air near saturation. Further cooling can condense moisture into visible droplets.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Fog",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=36"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1i",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -448,7 +852,17 @@
       "Directly supervise them and immediately take control"
     ],
     "answer": 2,
-    "explanation": "§ 107.12 permits the person to manipulate the controls under direct supervision when the qualified remote pilot in command can immediately take direct control."
+    "explanation": "§ 107.12 permits the person to manipulate the controls under direct supervision when the qualified remote pilot in command can immediately take direct control.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.12",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.12"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K4a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -459,7 +873,13 @@
       "200 ft"
     ],
     "answer": 0,
-    "explanation": "The drone is at 280 feet MSL and the hill is at 200 feet MSL. Subtract terrain elevation to get 80 feet AGL."
+    "explanation": "The drone is at 280 feet MSL and the hill is at 200 feet MSL. Subtract terrain elevation to get 80 feet AGL.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -470,7 +890,17 @@
       "A gust front and abrupt wind shift"
     ],
     "answer": 2,
-    "explanation": "Thunderstorm downdrafts can spread as outflow ahead of the rain. Strong gusts and wind shifts can make returning or landing difficult."
+    "explanation": "Thunderstorm downdrafts can spread as outflow ahead of the rain. Strong gusts and wind shifts can make returning or landing difficult.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Thunderstorm hazards",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=32"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1e",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -481,7 +911,21 @@
       "Average the grid ceilings"
     ],
     "answer": 1,
-    "explanation": "The lower grid applies where it is mapped. Adjust the planned operation or obtain specific authorization for the higher altitude."
+    "explanation": "The lower grid applies where it is mapped. Adjust the planned operation or obtain specific authorization for the higher altitude.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.41",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41"
+      },
+      {
+        "label": "FAA · LAANC authorizations",
+        "url": "https://www.faa.gov/uas/getting_started/laanc"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.B.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=16"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -492,7 +936,21 @@
       "Fly because the certificate has no expiration date"
     ],
     "answer": 0,
-    "explanation": "The certificate itself has no expiration date. Knowledge currency under § 107.65 is separate and must be maintained every 24 calendar months."
+    "explanation": "The certificate itself has no expiration date. Before resuming duties as remote pilot in command, complete the applicable FAA recurrent training to satisfy the 24-calendar-month knowledge recency requirement in § 107.65.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.65",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.65"
+      },
+      {
+        "label": "FAA · Recurrent training",
+        "url": "https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.C.K4",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=11"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -503,7 +961,17 @@
       "Deviation from operating rules to the extent necessary"
     ],
     "answer": 2,
-    "explanation": "The remote pilot in command may deviate as needed to address the emergency. A written report is required if the FAA requests one."
+    "explanation": "The remote pilot in command may deviate as needed to address the emergency. A written report is required if the FAA requests one.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.21",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.21"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K5",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -514,7 +982,17 @@
       "½ statute mile with broken clouds"
     ],
     "answer": 1,
-    "explanation": "SM means statute miles and BR means mist. This airport observation also warrants checking visibility from your actual control station."
+    "explanation": "SM means statute miles and BR means mist. This airport observation also warrants checking visibility from your actual control station.",
+    "sources": [
+      {
+        "label": "National Weather Service · METAR and TAF decoding",
+        "url": "https://aviationweather.gov/help/data/"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=17"
+      }
+    ]
   },
   {
     "topic": "Weather",
@@ -525,7 +1003,13 @@
       "North"
     ],
     "answer": 0,
-    "explanation": "A windsock points downwind. Wind direction is named for the direction from which the air is coming."
+    "explanation": "A windsock points downwind. Wind direction is named for the direction from which the air is coming.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Rules",
@@ -536,18 +1020,38 @@
       "Under 1 lb and below 50 ft AGL"
     ],
     "answer": 1,
-    "explanation": "Both weight and rotating-part conditions apply. Additional rules apply to sustained flight over open-air assemblies."
+    "explanation": "Both weight and rotating-part conditions apply. Additional rules apply to sustained flight over open-air assemblies.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.110",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-D/section-107.110"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.E.K3a",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=13"
+      }
+    ]
   },
   {
     "topic": "Operations",
-    "prompt": "“I’ve flown here a dozen times. We can skip the airspace check.” Which hazardous attitude does this best illustrate?",
+    "prompt": "A crew member says, “I’ve flown here a dozen times. A restriction catching me by surprise? That won’t happen to me.” Which hazardous attitude does this illustrate?",
     "options": [
       "Resignation",
       "Impulsivity",
       "Invulnerability"
     ],
     "answer": 2,
-    "explanation": "The pilot assumes past successful flights protect against a new risk. Airspace restrictions can change even at familiar sites."
+    "explanation": "The pilot assumes past successful flights protect against a new risk. Airspace restrictions can change even at familiar sites.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Hazardous attitudes",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=62"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.D.K4",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=23"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -558,7 +1062,13 @@
       "Stays constant"
     ],
     "answer": 0,
-    "explanation": "AGL is the vertical separation from the terrain below the aircraft. Flying over lower terrain at the same MSL altitude increases that separation."
+    "explanation": "AGL is the vertical separation from the terrain below the aircraft. Flying over lower terrain at the same MSL altitude increases that separation.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -569,7 +1079,17 @@
       "Resolve the issue or move to a suitable location before launching"
     ],
     "answer": 2,
-    "explanation": "A usable video feed does not establish a reliable command link. Identify the problem and verify the link before launch."
+    "explanation": "Under § 107.49, the pilot must ensure the control links are working properly before flight. An apparently smooth video feed does not establish a reliable command link. Resolve the issue and verify the link before launching.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.49",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.F.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=25"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -580,7 +1100,17 @@
       "It affects only fixed-wing aircraft"
     ],
     "answer": 0,
-    "explanation": "Frost alters the blade surface and can add uneven mass. This can reduce thrust and create vibration."
+    "explanation": "Frost alters the blade surface and can add uneven mass. This can reduce thrust and create vibration.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Icing",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=35"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.III.B.K1g",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=18"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -591,7 +1121,17 @@
       "UAS Facility Map"
     ],
     "answer": 1,
-    "explanation": "The METAR reports wind, including gusts to 28 knots. Compare actual site conditions with manufacturer limits and the conditions you can safely handle."
+    "explanation": "The METAR reports wind, including gusts to 28 knots. Compare actual site conditions with manufacturer limits and the conditions you can safely handle.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Aircraft performance and operating limits",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=38"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.IV.A.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=19"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -602,7 +1142,21 @@
       "Land before 8:45 unless you obtain authorization for the additional time"
     ],
     "answer": 2,
-    "explanation": "The approval’s time limit applies throughout the operation. Allow enough time to recover inside the approved window."
+    "explanation": "The approval’s time limit applies throughout the operation. Allow enough time to recover inside the approved window.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.41",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41"
+      },
+      {
+        "label": "FAA · LAANC authorizations",
+        "url": "https://www.faa.gov/uas/getting_started/laanc"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.B.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=16"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -613,7 +1167,21 @@
       "Only parking and takeoff time"
     ],
     "answer": 0,
-    "explanation": "Discuss duties, hazards, contingency procedures, and how the crew will communicate so everyone can act promptly if conditions change."
+    "explanation": "Discuss duties, hazards, contingency procedures, and how the crew will communicate so everyone can act promptly if conditions change.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.49",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+      },
+      {
+        "label": "FAA Remote Pilot Study Guide · Crew resource management",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=46"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.V.D.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=23"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -624,7 +1192,21 @@
       "Takeoff or landing from any property in the area"
     ],
     "answer": 1,
-    "explanation": "LAANC provides airspace authorization for the operation described. Site access and any applicable ground-use permissions are separate."
+    "explanation": "LAANC provides airspace authorization for the operation described. Site access and any applicable ground-use permissions are separate.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.41",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41"
+      },
+      {
+        "label": "FAA · LAANC authorizations",
+        "url": "https://www.faa.gov/uas/getting_started/laanc"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.II.B.K2",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=16"
+      }
+    ]
   },
   {
     "topic": "Performance",
@@ -635,7 +1217,17 @@
       "Land and check mounting, center of gravity, and aircraft condition"
     ],
     "answer": 2,
-    "explanation": "An insecure payload or shifted center of gravity can reduce control margin. Inspect and correct the cause before continuing."
+    "explanation": "An insecure payload or shifted center of gravity can reduce control margin. Inspect and correct the cause before continuing.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot Study Guide · Center of gravity",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf#page=40"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.IV.A.K1b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=19"
+      }
+    ]
   },
   {
     "topic": "Operations",
@@ -646,7 +1238,17 @@
       "Fly faster through the obscured section"
     ],
     "answer": 0,
-    "explanation": "Plan a route and control position with a clear view. Speed and onboard video do not remove an obstruction to direct visual observation."
+    "explanation": "Plan a route and control position with a clear view. Speed and onboard video do not remove an obstruction to direct visual observation.",
+    "sources": [
+      {
+        "label": "14 CFR § 107.31",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.31"
+      },
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K10",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   },
   {
     "topic": "Airspace",
@@ -657,6 +1259,12 @@
       "AGL always means height above launch"
     ],
     "answer": 1,
-    "explanation": "Height above launch matches AGL only where terrain elevation matches the launch point. Use local terrain to convert an MSL altitude to AGL."
+    "explanation": "Height above launch matches AGL only where terrain elevation matches the launch point. Use local terrain to convert an MSL altitude to AGL.",
+    "sources": [
+      {
+        "label": "FAA Remote Pilot ACS · UA.I.B.K21b",
+        "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
+      }
+    ]
   }
 ]
