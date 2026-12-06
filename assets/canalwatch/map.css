@@ -23,3 +23,6 @@
 .cw-dot { fill: #299779; stroke: currentColor; stroke-width: 1; }
 .cw-dot:focus, .cw-dot:hover { stroke-width: 3; outline: none; }
 #cw-trend output { display: block; min-height: 1.4em; font-weight: 600; }
+
+/* Leaflet tiles must meet edge to edge inside the rounded map frame. */
+#cw-map img.leaflet-tile { border-radius: 0; }
