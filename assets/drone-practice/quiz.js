@@ -21,7 +21,7 @@
     ID: 'Identification. Remote ID is the broadcast of drone identification and location information.',
     KT: 'Knots. One knot is one nautical mile per hour.',
     LAANC: 'Low Altitude Authorization and Notification Capability. An FAA system used to request drone access to eligible controlled airspace.',
-    METAR: 'Aviation Routine Weather Report. An observation of current weather at or near an airport.',
+    METAR: 'Meteorological Aerodrome Report. The FAA calls it an aviation routine weather report. It records observed conditions at or near an airport.',
     MSL: 'Mean Sea Level. The reference used for many charted elevations and airspace limits.',
     NOTAM: 'Notice to Airmen. An aviation notice about a time-sensitive condition, restriction, or hazard.',
     PIREP: 'Pilot Report. A report of weather or flight conditions observed by a pilot.',
@@ -86,8 +86,11 @@
         closeDefinition();
         if (alreadyOpen) return;
         trigger = button;
-        termTitle.textContent = match[0];
-        termBody.textContent = definitions[term];
+        const definitionText = definitions[term];
+        const separator = definitionText.indexOf('. ');
+        const fullTerm = separator < 0 ? definitionText : definitionText.slice(0, separator);
+        termTitle.textContent = match[0] + ' — ' + fullTerm;
+        termBody.textContent = separator < 0 ? '' : definitionText.slice(separator + 2);
         definition.showPopover();
         button.setAttribute('aria-expanded', 'true');
         const rect = button.getBoundingClientRect();
