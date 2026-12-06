@@ -17,8 +17,8 @@
   }
 
   const map = L.map(byId('map'), { scrollWheelZoom: true }).setView([26.64, -82.01], 11);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 18, maxZoom: 19, attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>'
   }).addTo(map);
   const markers = L.layerGroup().addTo(map);
   const colors = ['#16A34A', '#EAB308', '#DC2626', '#8B0000'];

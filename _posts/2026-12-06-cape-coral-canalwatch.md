@@ -61,7 +61,7 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=2"></script>
-<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=3"></script>
+<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=4"></script>
 
 ## What can a water sample tell us?
 
@@ -74,7 +74,7 @@ Interested in volunteering with the City’s program? Ask Canalwatch coordinator
 <details id="canalwatch-developer-notes">
   <summary>Developer notes and data sources</summary>
   <h3>Station inventory and measurement snapshot</h3>
-  <p>The browser loads <a href="/assets/canalwatch/stations.json">stations.json</a>, a December 6, 2026 snapshot compiled from the <a href="https://gis.waterinstitute.usf.edu/arcgis/rest/services/Maps/CHNEPMaps_Data/MapServer/0">Water Atlas ArcGIS station layer</a> and the Water Atlas station-level <code>SampleDetails</code> endpoint. The ArcGIS query requested GeoJSON in WGS 84 (<code>outSR=4326</code>). The snapshot stores station ID, waterbody name, latitude, longitude, and active status for 307 stations (36 active and 271 historical). Available active-station summaries include the parameter code, units, latest result and sample date, qualifier, sample count, and period-of-record minimum and maximum. Leaflet draws the station points over OpenStreetMap tiles.</p>
+  <p>The browser loads <a href="/assets/canalwatch/stations.json">stations.json</a>, a December 6, 2026 snapshot compiled from the <a href="https://gis.waterinstitute.usf.edu/arcgis/rest/services/Maps/CHNEPMaps_Data/MapServer/0">Water Atlas ArcGIS station layer</a> and the Water Atlas station-level <code>SampleDetails</code> endpoint. The ArcGIS query requested GeoJSON in WGS 84 (<code>outSR=4326</code>). The snapshot stores station ID, waterbody name, latitude, longitude, and active status for 307 stations (36 active and 271 historical). Available active-station summaries include the parameter code, units, latest result and sample date, qualifier, sample count, and period-of-record minimum and maximum. Leaflet draws the station points over Esri World Street Map tiles.</p>
   <h3>Filters and marker classification</h3>
   <p>The map matches readings by the exact <code>parameter code | unit</code> pair, with <code>TN_mgl</code> (total nitrogen in mg/L) selected by default. The 365- and 730-day filters compare the latest sample date with an inclusive cutoff measured back from December 6, 2026 UTC. Stations without matching readings remain gray, and historical stations are hidden by default.</p>
   <p>For <em>n</em> matching readings, the map sorts values and takes the nearest-rank cutoffs at <code>ceil(0.25 × n)</code>, <code>ceil(0.50 × n)</code>, and <code>ceil(0.75 × n)</code> using one-based ranks. A reading equal to a cutoff stays in the lower band. Tied cutoffs can leave a band empty. The ascending colors are <code>#16A34A</code>, <code>#EAB308</code>, <code>#DC2626</code>, and <code>#8B0000</code>. Missing readings use <code>#89949A</code>.</p>
