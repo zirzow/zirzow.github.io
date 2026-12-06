@@ -45,3 +45,6 @@
 .airspace-d{left:77%;top:68%;bottom:0;width:15%;background:#f5a96d;border-radius:.75rem .75rem 0 0}
 
 .figure-hotspot-outline{position:absolute;z-index:1;border:2px solid #7d3005;border-radius:.2rem;box-shadow:0 0 0 1px #fff;pointer-events:none}
+
+/* Keep the airport regions above the shared Class E and G bands. */
+.airspace-b,.airspace-c,.airspace-d{z-index:1}
