@@ -48,3 +48,7 @@
 
 /* Keep the airport regions above the shared Class E and G bands. */
 .airspace-b,.airspace-c,.airspace-d{z-index:1}
+
+.airspace-zone span{text-align:center;max-width:100%;white-space:normal}
+.airspace-altitude{display:block;font-size:clamp(.55rem,1.65vw,.74rem);font-weight:600;margin-top:.12em}
+.airspace-g .airspace-altitude{margin-top:0}

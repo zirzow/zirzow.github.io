@@ -4,12 +4,12 @@ window.createDroneFigureInteractions = function (make) {
   const atlas = document.getElementById('figure-photo');
   const stage = document.getElementById('figure-stage');
   const shapes = [
-    ['A', 'High-altitude band', 'Class A generally starts at 18,000 feet MSL in the contiguous U.S. It is shown schematically here.'],
-    ['B', 'Largest stacked shelf', 'Class B surrounds some of the busiest airports. Think of its shelves as an upside-down wedding cake, with charted floors and ceilings.'],
-    ['C', 'Two-tier shelf', 'Class C commonly has a surface core and an outer shelf. Use the published chart for the dimensions.'],
-    ['D', 'Surface column', 'Class D commonly surrounds airports with an operating control tower. Check tower hours and the charted ceiling.'],
-    ['E', 'Controlled airspace around the shelves', 'Class E has different published floors. It can start at the surface, at 700 or 1,200 feet AGL, or at another published altitude.'],
-    ['G', 'Uncontrolled area near the surface', 'Class G lies outside controlled airspace. In this example it occupies some low areas under the Class E floor.']
+    ['A', 'High-altitude band', 'Class A generally begins at 18,000 feet MSL and continues through FL600, inclusive. FL600 is a pressure flight level, nominally 60,000 feet on the standard altimeter setting.', '18,000 ft MSL–FL600'],
+    ['B', 'Largest stacked shelf', 'Class B generally extends from the surface to 10,000 feet MSL around some of the busiest airports. Its outer shelves have individually charted floors and ceilings. Part 107 flights inside Class B require prior ATC authorization.', 'Typically to 10,000 ft MSL'],
+    ['C', 'Two-tier shelf', 'Class C usually has a 5-nautical-mile surface core and a 10-nautical-mile shelf. The shelf typically starts 1,200 feet above airport elevation, and the top is typically 4,000 feet above airport elevation. The sectional publishes actual limits in MSL. Part 107 flights inside Class C require prior ATC authorization.', 'Typically to +4,000 ft'],
+    ['D', 'Surface column', 'Class D generally extends from the surface to 2,500 feet above airport elevation around an airport with an operating control tower. Check the charted MSL ceiling and published operating hours. Part 107 flights inside Class D require prior ATC authorization.', 'Typically to +2,500 ft'],
+    ['E', 'Controlled airspace around the shelves', 'Class E can start at the surface, 700 or 1,200 feet AGL, or another published altitude. It generally extends up to but excludes 18,000 feet MSL where it underlies Class A, and also exists above FL600. Under § 107.41, prior ATC authorization is required within the lateral boundaries of a Class E surface area designated for an airport.', 'SFC / 700 / 1,200 ft AGL'],
+    ['G', 'Uncontrolled area near the surface', 'Class G is uncontrolled airspace. Where it lies beneath Class E, it runs from the surface to the local Class E floor, excluding the floor itself. That floor varies by location. Part 107 operating limits and applicable restrictions still apply.', 'Below the local E floor']
   ];
 
   function element(tag, text, className) {
@@ -58,9 +58,11 @@ window.createDroneFigureInteractions = function (make) {
       select('');
     }
 
-    for (const [value, hint, meaning] of shapes) {
+    for (const [value, hint, meaning, height] of shapes) {
       const target = element('button', null, 'airspace-zone airspace-' + value.toLowerCase());
       const label = element('span', 'Class ' + value);
+      const altitude = element('small', height, 'airspace-altitude');
+      label.append(altitude);
       target.append(label);
       target.addEventListener('click', () => {
         if (matching && !completed.has(value)) match(value);
@@ -76,7 +78,7 @@ window.createDroneFigureInteractions = function (make) {
           match(value);
         }
       });
-      targets.set(value, { target, hint, label });
+      targets.set(value, { target, hint, label, altitude, height });
       diagram.append(target);
     }
 
@@ -94,10 +96,11 @@ window.createDroneFigureInteractions = function (make) {
     }
 
     function render() {
-      for (const [value, { target, hint, label }] of targets) {
+      for (const [value, { target, hint, label, altitude, height }] of targets) {
         const known = !matching || completed.has(value);
-        target.setAttribute('aria-label', known ? 'Class ' + value : 'Match region: ' + hint);
-        label.textContent = known ? 'Class ' + value : '?';
+        target.setAttribute('aria-label', known ? 'Class ' + value + ', ' + height : 'Match region: ' + hint);
+        label.replaceChildren(known ? 'Class ' + value : '?');
+        if (known) label.append(altitude);
         target.classList.toggle('matched', matching && known);
       }
       for (const [value, button] of tokens) button.disabled = completed.has(value);
@@ -106,7 +109,7 @@ window.createDroneFigureInteractions = function (make) {
       toggle.textContent = matching ? 'Show all labels' : 'Hide labels and match';
       note.textContent = matching ?
         'Drag a label onto its region, or select a label and then select a region. One example of each class is shown.' :
-        'Select a class to learn what it represents. The schematic is not to scale. Actual boundaries and altitude limits come from current charts.';
+        'Select a class for its floor, ceiling, and flight rules. AGL means above ground level, MSL means mean sea level, SFC means surface, and + means above airport elevation. Heights are typical examples. Use current charts for actual limits.';
     }
 
     toggle.addEventListener('click', () => {

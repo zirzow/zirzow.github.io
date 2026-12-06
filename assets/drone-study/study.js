@@ -85,7 +85,7 @@
     const citation = byId('figure-citation');
     citation.replaceChildren(...figureReferences(figure));
     byId('figure-edition').textContent = figureDate(figure);
-    if (figure.id === 'figure-02') citation.append(' · ', link('https://aspmhelp.faa.gov/index/Airspace_Classification.html', 'FAA airspace class descriptions'));
+    if (figure.id === 'figure-02') citation.append(' · ', link('https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html', 'FAA AIM § 3-2 · Airspace classes'), ' · ', link('https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41', '14 CFR § 107.41'));
     byId('figure-recall').replaceChildren(recall(figure.id, figure.question, figure.answer));
     byId('figure-prev').disabled = index === 0;
     byId('figure-next').disabled = index === figures.length - 1;
