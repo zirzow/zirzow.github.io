@@ -36,7 +36,10 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
   function loadStation(id) {
     return cached(sessions, id, async () => {
       const stations = 'CANALWATCH_WQ|' + id;
-      const requestId = await request('create', { stations, siteId: 14, save: false });
+      const requestId = await request('create', {
+        stations, parameters: '', siteId: 14, save: false,
+        startDate: '1995-01-01', endDate: new Date().toISOString().slice(0, 10)
+      });
       const { Stations, Parameters } = await request('list?id=' + requestId);
       const metadata = Stations.find(row => row.StationID.toLowerCase() === id.toLowerCase());
       if (!metadata || !Parameters.length) return { parameters: [] };
