@@ -1,0 +1,530 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "page": "11",
+      "title": "Applicable regulations",
+      "summary": "Start with the purpose of the flight and the operating rule. Then check who is responsible, where you may fly, and what operating limitations apply. Review remote pilot certification, visual line of sight, right of way, altitude, night operations, operations over people, accident reporting, registration, and Remote ID in the current rules.",
+      "question": "A chart grid says 100 ft. What does that grant you?",
+      "answer": "It shows a facility map ceiling used for authorization planning. Obtain authorization when required and comply with its terms."
+    },
+    {
+      "id": "2",
+      "page": "13",
+      "title": "Airspace, requirements, and restrictions",
+      "summary": "Read airspace in three dimensions: lateral boundaries, floors, and ceilings. Distinguish Classes B, C, D, surface Class E designated for an airport, and Class G. Identify special-use airspace, military training routes, temporary restrictions, and local hazards. Use current charts and notices.",
+      "question": "What’s the difference between 400 ft AGL and 400 ft MSL?",
+      "answer": "AGL is height above terrain. MSL is altitude referenced to mean sea level."
+    },
+    {
+      "id": "3a",
+      "page": "23",
+      "title": "Aviation weather sources",
+      "summary": "Use observations and forecasts together. A Meteorological Aerodrome Report (METAR) describes observed airport weather. A Terminal Aerodrome Forecast (TAF) predicts it. Decode UTC time, wind and gusts, visibility, phenomena, ceiling, temperature and dew point, and altimeter settings. Confirm actual conditions at the launch site.",
+      "question": "A report says SCT012 BKN025. What is the ceiling?",
+      "answer": "2,500 ft AGL. Scattered clouds do not establish a ceiling."
+    },
+    {
+      "id": "3b",
+      "page": "29",
+      "title": "Weather and aircraft performance",
+      "summary": "Hot or high conditions reduce available thrust margin. Terrain and buildings can create turbulence. Gusts and outflow affect control and the return leg. A shrinking temperature–dew point spread signals potential fog. Keep a set of aircraft-specific limits for wind, temperature, and precipitation.",
+      "question": "A tailwind carries you away from launch. What do you need for the return?",
+      "answer": "A reserve for the headwind, longer return time, and possible increased power demand."
+    },
+    {
+      "id": "4",
+      "page": "37",
+      "title": "Loading and balance",
+      "summary": "Check total takeoff weight, payload attachment, and center of gravity. Moving a payload changes its moment even if total weight stays the same. Fixed-wing loading and bank can affect stall speed. Multirotors also need thrust margin for maneuvers and recovery.",
+      "question": "What changed if you shift a camera aft but add no weight?",
+      "answer": "Center of gravity shifts aft. Total weight stays constant."
+    },
+    {
+      "id": "5",
+      "page": "43",
+      "title": "Emergency procedures",
+      "summary": "Brief lost command link, navigation degradation, low battery, flyaway, nearby crewed aircraft, and where you could land safely. Verify the aircraft’s configured lost-link response. Part 107 permits necessary deviations during an in-flight emergency requiring immediate action.",
+      "question": "What two items should you check before relying on return-to-home?",
+      "answer": "The return altitude and the route, checked against obstacles and applicable altitude limits."
+    },
+    {
+      "id": "6",
+      "page": "45",
+      "title": "Crew resource management",
+      "summary": "Assign roles before flight, agree on who can call a stop, plan communications, and rehearse contingencies. Traffic calls should give direction, movement, and relative altitude. The remote pilot in command retains final responsibility.",
+      "question": "Your observer says “watch out.” What improves the call?",
+      "answer": "Add direction, movement, and altitude relative to the operation."
+    },
+    {
+      "id": "7",
+      "page": "47",
+      "title": "Radio communication",
+      "summary": "Learn the phonetic alphabet and how to interpret local traffic advisories. Look up the current Common Traffic Advisory Frequency (CTAF) and understand radio calls describing runway, pattern leg, position, and intentions. A traffic advisory does not supply required ATC authorization.",
+      "question": "How do you say CTAF with phonetic words?",
+      "answer": "Charlie, Tango, Alfa, Foxtrot."
+    },
+    {
+      "id": "8",
+      "page": "51",
+      "title": "Aircraft performance",
+      "summary": "Use manufacturer data and actual field conditions to estimate takeoff, hover, range, and battery margin. Consider weight, wind, temperature, elevation, obstacles, and alternate landing sites. Recheck actual aircraft performance before committing to a route.",
+      "question": "Why should you budget more than the advertised flight time implies?",
+      "answer": "Published figures reflect specified test conditions. Your payload, winds, and required reserve can shorten usable flight time."
+    },
+    {
+      "id": "9",
+      "page": "53",
+      "title": "Human performance",
+      "summary": "Check fitness with IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, and Emotion. Heat, dehydration, and visual limitations affect judgment and scanning. Use deliberate sector scanning and stop when health or visibility makes a safe flight doubtful.",
+      "question": "What does the F in IMSAFE stand for?",
+      "answer": "Fatigue."
+    },
+    {
+      "id": "10",
+      "page": "59",
+      "title": "Decision-making and judgment",
+      "summary": "Use PAVE to check Pilot, Aircraft, enVironment, and External pressures. Use the 3P model to Perceive, Process, and Perform. Notice anti-authority, impulsivity, invulnerability, macho, and resignation. Set abort conditions before pressure builds.",
+      "question": "You want one more pass even though the reserve is shrinking. Which PAVE category is driving that impulse?",
+      "answer": "External pressures."
+    },
+    {
+      "id": "11",
+      "page": "73",
+      "title": "Airport operations",
+      "summary": "Read current sectionals and the Chart Supplement together. Check runways, traffic patterns, frequencies, obstructions, and airspace. Recognize true and magnetic directions and identify traffic risk even outside controlled airspace.",
+      "question": "Does an airport without an operating tower mean no crewed traffic?",
+      "answer": "No. Pilots may self-announce and other traffic may be present. Remain well clear and yield."
+    },
+    {
+      "id": "12",
+      "page": "79",
+      "title": "Maintenance and preflight",
+      "summary": "Inspect propellers, airframe, controls, battery condition, payload, firmware or configuration, and command links. Confirm weather, people, obstacles, airspace, Remote ID as applicable, crew briefing, and emergency procedures before launch.",
+      "question": "A swollen battery powers up normally. Do you fly it?",
+      "answer": "No. Remove it from service and follow manufacturer handling guidance."
+    },
+    {
+      "id": "A1",
+      "page": "82",
+      "title": "Study references",
+      "summary": "Use the current FAA standards to map study topics and find official testing figures. Learn to read the source chart legend and practice with the same types of figures used on the knowledge test.",
+      "question": "Where do you find the official topics and knowledge codes?",
+      "answer": "The FAA Remote Pilot Airman Certification Standards."
+    },
+    {
+      "id": "A2",
+      "page": "84",
+      "title": "Registration and marking",
+      "summary": "Review FAA registration, external marking, and proof of registration under current rules, and check the separate Remote ID requirements.",
+      "question": "Does displaying a registration number replace Remote ID?",
+      "answer": "No. They are separate requirements."
+    },
+    {
+      "id": "A3",
+      "page": "86",
+      "title": "Abbreviations",
+      "summary": "Use the three glossary figures together with the quiz’s clickable definitions. Practice translating a weather report and airspace brief into plain language.",
+      "question": "What does UTC refer to?",
+      "answer": "Coordinated Universal Time, the reference for aviation weather timestamps."
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-01",
+      "file": "figure-01.webp",
+      "page": 1,
+      "chapter": "0",
+      "title": "U.S. Department of Transportation seal",
+      "question": "Which agency published the guide?",
+      "answer": "The Federal Aviation Administration published FAA-G-8082-22 in August 2016. Use the current rules linked in this study guide for flight decisions.",
+      "width": 196,
+      "height": 195
+    },
+    {
+      "id": "figure-02",
+      "file": "figure-02.webp",
+      "page": 13,
+      "chapter": "2",
+      "title": "2-1 · Airspace in profile",
+      "question": "Find the shelves. Does the same class of airspace always begin at the surface?",
+      "answer": "No. Compare surface areas with shelves. Read both the floor and ceiling and keep MSL and AGL separate.",
+      "width": 1265,
+      "height": 515
+    },
+    {
+      "id": "figure-03",
+      "file": "figure-03.webp",
+      "page": 15,
+      "chapter": "2",
+      "title": "2-2 · Prohibited area on a chart",
+      "question": "What feature tells you this example is prohibited airspace?",
+      "answer": "The P in P-40 identifies a prohibited area. Check the current chart and applicable restrictions before planning a route.",
+      "width": 732,
+      "height": 521
+    },
+    {
+      "id": "figure-04",
+      "file": "figure-04.webp",
+      "page": 15,
+      "chapter": "2",
+      "title": "2-3 · Restricted areas",
+      "question": "What does the R before the area number signify?",
+      "answer": "Restricted airspace. Check the published limits, times, and agency. Under § 107.45, permission from the using or controlling agency is required as applicable.",
+      "width": 700,
+      "height": 574
+    },
+    {
+      "id": "figure-05",
+      "file": "figure-05.webp",
+      "page": 16,
+      "chapter": "2",
+      "title": "2-4 · Airspace operating requirements",
+      "question": "Why should you avoid using this historical table alone to decide if a drone launch is legal?",
+      "answer": "The table provides historical airspace context. For a Part 107 drone flight, apply current § 107.41 and check current airspace and authorization terms.",
+      "width": 718,
+      "height": 432
+    },
+    {
+      "id": "figure-06",
+      "file": "figure-06.webp",
+      "page": 16,
+      "chapter": "2",
+      "title": "2-5 · Military operations area",
+      "question": "What does MOA mean, and what should you check?",
+      "answer": "Military Operations Area. Check the boundaries, altitudes, activity, and nearby traffic while planning.",
+      "width": 869,
+      "height": 555
+    },
+    {
+      "id": "figure-07",
+      "file": "figure-07.webp",
+      "page": 17,
+      "chapter": "2",
+      "title": "2-6 · Alert area",
+      "question": "What should the A-211 marking prompt you to consider?",
+      "answer": "Unusual or concentrated flying activity may be present. Increase traffic awareness and check the chart and current information.",
+      "width": 975,
+      "height": 523
+    },
+    {
+      "id": "figure-08",
+      "file": "figure-08.webp",
+      "page": 18,
+      "chapter": "2",
+      "title": "2-7 · Military training routes",
+      "question": "What do IR and VR identify?",
+      "answer": "Instrument and visual military training routes. Check the route and relevant altitudes when assessing potential fast-moving traffic.",
+      "width": 974,
+      "height": 611
+    },
+    {
+      "id": "figure-09",
+      "file": "figure-09.webp",
+      "page": 25,
+      "chapter": "3a",
+      "title": "3-1 · METAR weather codes",
+      "question": "What do BR and TS tell you?",
+      "answer": "BR is mist and TS is thunderstorm. Read intensity, descriptors, and weather phenomena together.",
+      "width": 1129,
+      "height": 627
+    },
+    {
+      "id": "figure-10",
+      "file": "figure-10.webp",
+      "page": 25,
+      "chapter": "3a",
+      "title": "3-2 · Cloud cover codes",
+      "question": "Which reported layer establishes a ceiling, SCT or BKN?",
+      "answer": "BKN can establish a ceiling. Use the lowest broken or overcast layer, or vertical visibility if the sky is obscured.",
+      "width": 785,
+      "height": 240
+    },
+    {
+      "id": "figure-11",
+      "file": "figure-11.webp",
+      "page": 31,
+      "chapter": "3b",
+      "title": "3-3 · Terrain and turbulence",
+      "question": "Where do you expect rough air when wind crosses a ridge?",
+      "answer": "On the downwind side, where airflow can descend, break into eddies, and create gusts. Buildings and tree lines can also disrupt airflow.",
+      "width": 1265,
+      "height": 422
+    },
+    {
+      "id": "figure-12",
+      "file": "figure-12.webp",
+      "page": 34,
+      "chapter": "3b",
+      "title": "Stable and unstable air",
+      "question": "Which side of the table would you associate with more convective mixing?",
+      "answer": "Unstable air. Think rising parcels and turbulence. Stable conditions can still bring poor visibility and low clouds.",
+      "width": 1265,
+      "height": 201
+    },
+    {
+      "id": "figure-13",
+      "file": "figure-13.webp",
+      "page": 35,
+      "chapter": "3b",
+      "title": "3-4 · Thunderstorm life cycle",
+      "question": "When can downdrafts and outflow become a hazard?",
+      "answer": "They can develop as the storm matures and persist into dissipation. Outflow can reach your site before the rain.",
+      "width": 1265,
+      "height": 750
+    },
+    {
+      "id": "figure-14",
+      "file": "figure-14.webp",
+      "page": 39,
+      "chapter": "4",
+      "title": "4-1 · Forces in a banked turn",
+      "question": "Which component must keep supporting weight in a level turn?",
+      "answer": "The vertical component of lift. As bank angle increases, a fixed-wing aircraft needs more total lift to maintain altitude.",
+      "width": 777,
+      "height": 477
+    },
+    {
+      "id": "figure-15",
+      "file": "figure-15.webp",
+      "page": 39,
+      "chapter": "4",
+      "title": "4-2 · Bank angle and load factor",
+      "question": "What happens to load factor in a coordinated level turn as the bank steepens?",
+      "answer": "It increases nonlinearly. A 60-degree bank requires about 2 g in a coordinated level turn.",
+      "width": 778,
+      "height": 630
+    },
+    {
+      "id": "figure-16",
+      "file": "figure-16.webp",
+      "page": 40,
+      "chapter": "4",
+      "title": "4-3 · Load factor and stall speed",
+      "question": "Why does the fixed-wing stall speed rise in this figure?",
+      "answer": "Higher load factor requires greater lift. Stall speed increases with the square root of load factor under comparable conditions.",
+      "width": 1237,
+      "height": 635
+    },
+    {
+      "id": "figure-17",
+      "file": "figure-17.webp",
+      "page": 47,
+      "chapter": "7",
+      "title": "7-1 · Phonetic alphabet",
+      "question": "How would you speak the letters UAG over a radio?",
+      "answer": "Uniform, Alfa, Golf. Use the phonetic words so similar-sounding letters are easier to distinguish.",
+      "width": 506,
+      "height": 1210
+    },
+    {
+      "id": "figure-18",
+      "file": "figure-18.webp",
+      "page": 57,
+      "chapter": "9",
+      "title": "9-1 · Alcohol and impairment",
+      "question": "Can you use this historical chart to decide if you are fit to fly?",
+      "answer": "No. Apply current § 107.27 and § 91.17. Impairment can make you unfit even when you think you feel fine.",
+      "width": 572,
+      "height": 991
+    },
+    {
+      "id": "figure-19",
+      "file": "figure-19.webp",
+      "page": 58,
+      "chapter": "9",
+      "title": "9-2 · Visual scanning",
+      "question": "Why stop briefly on each sector as you scan?",
+      "answer": "Brief pauses help you detect traffic. Sweep overlapping sectors and share specific traffic callouts with the crew.",
+      "width": 1013,
+      "height": 591
+    },
+    {
+      "id": "figure-20",
+      "file": "figure-20.webp",
+      "page": 60,
+      "chapter": "10",
+      "title": "10-1 · Risk management process",
+      "question": "After identifying a hazard, what comes next?",
+      "answer": "Assess likelihood and severity, choose controls, and decide whether remaining risk is acceptable. Reassess when conditions change.",
+      "width": 585,
+      "height": 612
+    },
+    {
+      "id": "figure-21",
+      "file": "figure-21.webp",
+      "page": 62,
+      "chapter": "10",
+      "title": "10-2 · Five hazardous attitudes",
+      "question": "Which attitude is “It won’t happen to me”?",
+      "answer": "Invulnerability. Counter it by naming what could go wrong and what you’ll do if it does.",
+      "width": 1263,
+      "height": 898
+    },
+    {
+      "id": "figure-22",
+      "file": "figure-22.webp",
+      "page": 66,
+      "chapter": "10",
+      "title": "10-3 · Timescales of risk management",
+      "question": "Which type of risk management happens while you are already flying?",
+      "answer": "Time-critical risk management. Use the planning time you have beforehand and reevaluate hazards in real time.",
+      "width": 1281,
+      "height": 176
+    },
+    {
+      "id": "figure-23",
+      "file": "figure-23.webp",
+      "page": 66,
+      "chapter": "10",
+      "title": "10-4 · The 3P model in practice",
+      "question": "Say the three steps from memory.",
+      "answer": "Perceive, Process, Perform. Example: notice stronger gusts, consider your battery and route, then turn back or land.",
+      "width": 1275,
+      "height": 473
+    },
+    {
+      "id": "figure-24",
+      "file": "figure-24.webp",
+      "page": 68,
+      "chapter": "10",
+      "title": "10-5 · DECIDE model",
+      "question": "What do the first and last letters prompt you to do?",
+      "answer": "Detect a change, then Evaluate the result. The intervening steps help you assess, choose, identify, and act.",
+      "width": 1190,
+      "height": 1281
+    },
+    {
+      "id": "figure-25",
+      "file": "figure-25.webp",
+      "page": 70,
+      "chapter": "10",
+      "title": "10-6 · Operational pitfalls",
+      "question": "What’s the antidote to “one more pass” when conditions are deteriorating?",
+      "answer": "Name your stop conditions before launch and honor them. A deadline or desired shot cannot restore battery or visibility.",
+      "width": 1145,
+      "height": 1121
+    },
+    {
+      "id": "figure-26",
+      "file": "figure-26.webp",
+      "page": 71,
+      "chapter": "10",
+      "title": "10-7 · System stressors",
+      "question": "What three families of stressors appear in the figure?",
+      "answer": "Environmental, physiological, and psychological. For a marsh mission, think gusts, dehydration, and pressure to get the shot.",
+      "width": 1253,
+      "height": 351
+    },
+    {
+      "id": "figure-27",
+      "file": "figure-27.webp",
+      "page": 74,
+      "chapter": "11",
+      "title": "11-1 · Chart Supplement example",
+      "question": "Where would you look for local frequencies and airport remarks?",
+      "answer": "In the current Chart Supplement entry. Use this image to learn the layout, then verify present-day details before flight.",
+      "width": 824,
+      "height": 990
+    },
+    {
+      "id": "figure-28",
+      "file": "figure-28.webp",
+      "page": 76,
+      "chapter": "11",
+      "title": "11-2 · Sectional chart and legend",
+      "question": "What three things should you identify before interpreting any chart excerpt?",
+      "answer": "The location, current chart edition, and legend. Then read airspace boundaries and floors, obstacle elevations and heights, and nearby airports.",
+      "width": 1265,
+      "height": 937
+    },
+    {
+      "id": "figure-29",
+      "file": "figure-29.webp",
+      "page": 76,
+      "chapter": "11",
+      "title": "11-3 · Latitude and longitude",
+      "question": "Which coordinate is measured north or south of the equator?",
+      "answer": "Latitude. Longitude is measured east or west of the prime meridian.",
+      "width": 569,
+      "height": 555
+    },
+    {
+      "id": "figure-30",
+      "file": "figure-30.webp",
+      "page": 77,
+      "chapter": "11",
+      "title": "11-4 · True and magnetic meridians",
+      "question": "Why can true north and magnetic north differ?",
+      "answer": "They point toward different references. Magnetic variation is the angle between true and magnetic north at a location.",
+      "width": 617,
+      "height": 610
+    },
+    {
+      "id": "figure-31",
+      "file": "figure-31.webp",
+      "page": 77,
+      "chapter": "11",
+      "title": "11-5 · Isogonic and agonic lines",
+      "question": "What does an agonic line represent?",
+      "answer": "Locations where magnetic variation is zero. Isogonic lines connect places with the same magnetic variation.",
+      "width": 616,
+      "height": 563
+    },
+    {
+      "id": "figure-32",
+      "file": "figure-32.webp",
+      "page": 82,
+      "chapter": "A1",
+      "title": "Appendix 1 · FAA study references",
+      "question": "Where should you check the FAA’s current testing topics?",
+      "answer": "The current Remote Pilot Airman Certification Standards. Use the 2016 reference table as a historical index.",
+      "width": 1017,
+      "height": 1272
+    },
+    {
+      "id": "figure-33",
+      "file": "figure-33.webp",
+      "page": 84,
+      "chapter": "A2",
+      "title": "Appendix 2 · Registration and marking",
+      "question": "Where do you verify current registration and marking rules?",
+      "answer": "Current 14 CFR Part 48 and FAA registration guidance. Verify Remote ID separately under 14 CFR Part 89.",
+      "width": 734,
+      "height": 297
+    },
+    {
+      "id": "figure-34",
+      "file": "figure-34.webp",
+      "page": 86,
+      "chapter": "A3",
+      "title": "Appendix 3 · Abbreviations A–F",
+      "question": "How do AGL and ATC differ?",
+      "answer": "AGL is Above Ground Level, a height reference. ATC is Air Traffic Control.",
+      "width": 883,
+      "height": 1281
+    },
+    {
+      "id": "figure-35",
+      "file": "figure-35.webp",
+      "page": 87,
+      "chapter": "A3",
+      "title": "Appendix 3 · Abbreviations FL–T",
+      "question": "What does PIREP mean?",
+      "answer": "Pilot Report. It describes conditions a pilot observed instead of forecasting future conditions.",
+      "width": 729,
+      "height": 1281
+    },
+    {
+      "id": "figure-36",
+      "file": "figure-36.webp",
+      "page": 88,
+      "chapter": "A3",
+      "title": "Appendix 3 · Abbreviations U–V",
+      "question": "How do UA, UAS, and VLOS differ?",
+      "answer": "UA is the aircraft, UAS includes the aircraft and the equipment used to operate it, and VLOS is visual line of sight.",
+      "width": 1009,
+      "height": 682
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Part 107 Drone Study Guide | Zirzow Lab</title>
+<meta name="description" content="Study all FAA Remote Pilot guide chapters with clickable source figures, weather decoding, and recall practice.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/assets/drone-study/study.css">
+<script defer src="/site.js"></script>
+<script defer src="/assets/drone-study/study.js"></script>
+</head>
+<body class="az-site">
+<main class="drone-study">
+<nav aria-label="Study navigation"><a href="/games.html">← Games</a><a href="/drone-practice.html">Take the 60-question practice quiz →</a></nav>
+<header class="study-header">
+<h1>Part 107 Drone Study Guide</h1>
+<p>Work through the FAA guide chapter by chapter, explore its figures, then see what you can recall before revealing the answer.</p>
+</header>
+<p class="study-note">Source figures come from the FAA’s <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf">Remote Pilot Study Guide (FAA-G-8082-22, August 2016)</a>. Its charts and regulatory examples are historical. For flight planning, use <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107">current Part 107 rules</a>, <a href="https://www.faa.gov/uas/getting_started/remote_id">FAA Remote ID guidance</a>, and <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/">current FAA charts</a>. For test scope, use the <a href="/assets/drone-practice/references/uas_acs.pdf">Remote Pilot Airman Certification Standards</a>.</p>
+<div class="study-tools" id="study-controls" hidden>
+<label for="chapter-picker">Jump to a chapter <select id="chapter-picker"><option value="">Choose a chapter</option></select></label>
+<label for="study-search">Search chapters and figures <input id="study-search" type="search" placeholder="Try METAR or airspace"></label>
+<p id="study-progress" role="status"></p>
+</div>
+<p id="study-status" role="status">Loading study guide…</p>
+<noscript><p>JavaScript enables the figure viewer and recall exercises. You can still open the FAA source PDF above.</p></noscript>
+<section class="study-lab" aria-labelledby="decode-title">
+<h2 id="decode-title">Decode an airport weather report</h2>
+<p>Pick a group to see what it tells you. This report is a practice example.</p>
+<div id="metar-groups" class="study-controls"></div>
+<p id="metar-result" aria-live="polite"></p>
+<p><a href="https://aviationweather.gov/help/data/">National Weather Service METAR and TAF reference</a></p>
+</section>
+<section id="study-chapters" aria-label="Study chapters"></section>
+<p><a href="/drone-practice.html">Take the 60-question Part 107 practice quiz →</a></p>
+</main>
+<dialog id="figure-viewer" aria-labelledby="figure-title">
+<div class="viewer-head"><h2 id="figure-title"></h2><button id="figure-close" type="button">Close</button></div>
+<div class="study-controls">
+<button id="figure-prev" type="button">Previous figure</button>
+<button id="figure-next" type="button">Next figure</button>
+<label for="figure-zoom">Zoom <select id="figure-zoom"><option value="100">Fit viewer</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option></select></label>
+</div>
+<div class="figure-scroll" tabindex="0" aria-label="Scrollable figure"><img id="figure-image" alt=""></div>
+<p id="figure-full"></p>
+<p id="figure-citation"></p>
+<div id="figure-recall"></div>
+</dialog>
+</body>
+</html>
