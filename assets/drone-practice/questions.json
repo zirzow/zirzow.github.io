@@ -1,0 +1,662 @@
+[
+  {
+    "topic": "Rules",
+    "prompt": "You plan to film a park’s filter marsh in Class D airspace. What does § 107.41 require?",
+    "options": [
+      "Notify the park office",
+      "Obtain prior ATC authorization",
+      "Stay below 200 ft AGL and monitor the tower"
+    ],
+    "answer": 1,
+    "explanation": "Part 107 requires prior air traffic control authorization in Class D. A park’s permission and monitoring the tower frequency do not grant airspace authorization."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "A dashed blue sectional boundary around an airport ordinarily depicts what?",
+    "options": [
+      "Class D",
+      "Class E beginning at 700 ft AGL",
+      "A military operations area"
+    ],
+    "answer": 0,
+    "explanation": "Dashed blue depicts Class D boundaries. Check published hours and airspace notes because the classification may change when the tower closes."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "What does METAR wind group 09012G20KT mean?",
+    "options": [
+      "From 270° at 12 kt, gusting to 20",
+      "From 090° at 20 kt, decreasing to 12",
+      "From 090° at 12 kt, gusting to 20"
+    ],
+    "answer": 2,
+    "explanation": "METAR winds are given as direction from true north, sustained speed, then gust speed when applicable. KT means knots."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What is the standard Part 107 altitude limit away from structures and without a waiver?",
+    "options": [
+      "400 ft MSL",
+      "400 ft AGL",
+      "500 ft AGL"
+    ],
+    "answer": 1,
+    "explanation": "§ 107.51 generally limits altitude to 400 feet above ground level. An airspace authorization may impose a lower ceiling."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "You mount a replacement battery of the same weight farther aft. What changes?",
+    "options": [
+      "Center of gravity shifts aft",
+      "Center of gravity stays fixed",
+      "Center of gravity shifts forward"
+    ],
+    "answer": 0,
+    "explanation": "Moving a mass aft increases its moment about the reference point. Total weight stays constant, but the balance point shifts toward the battery."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "A helicopter approaches your operating area at low altitude. What should you do?",
+    "options": [
+      "Hold position because you launched first",
+      "Climb to make your drone more visible",
+      "Yield and maneuver or land to remain well clear"
+    ],
+    "answer": 2,
+    "explanation": "Under § 107.37, your drone must yield to other aircraft and stay well clear. Climbing could put it in the helicopter’s path."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "A dashed magenta boundary encloses an airport’s Class E area. Where does that airspace begin?",
+    "options": [
+      "At the surface",
+      "700 ft AGL",
+      "1,200 ft AGL"
+    ],
+    "answer": 0,
+    "explanation": "Dashed magenta identifies a Class E surface area. A shaded magenta transition area depicts a different Class E floor."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What does a routine Part 107 night flight require?",
+    "options": [
+      "Position lights visible for 1 statute mile and a visual observer",
+      "Applicable FAA night knowledge training or testing and an anti-collision light visible for at least 3 statute miles",
+      "Anti-collision lighting only above 200 ft"
+    ],
+    "answer": 1,
+    "explanation": "§ 107.29 requires qualifying knowledge training or testing and anti-collision lighting visible for at least 3 statute miles with a sufficient flash rate. The pilot may reduce intensity when safety calls for it."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "Which product gives an airport-specific forecast?",
+    "options": [
+      "METAR",
+      "PIREP",
+      "TAF"
+    ],
+    "answer": 2,
+    "explanation": "A TAF forecasts conditions at an airport. A METAR reports observed conditions, and a PIREP reports conditions encountered by a pilot."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "Your controlled-airspace facility grid shows 100 ft. Can you fly at 90 ft AGL without first applying?",
+    "options": [
+      "No, obtain authorization before flight",
+      "Yes, because 90 is below 100",
+      "Yes, if you file a flight plan with the airport manager"
+    ],
+    "answer": 0,
+    "explanation": "The grid value helps determine what altitude the FAA may authorize. It does not itself grant authorization."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "May you serve as remote pilot in command for two drones at the same time under standard Part 107 rules?",
+    "options": [
+      "Yes, below 100 ft AGL",
+      "Yes, with an observer on the second drone",
+      "No, only one aircraft operation at a time in that role"
+    ],
+    "answer": 2,
+    "explanation": "§ 107.35 limits a person to one unmanned aircraft operation at a time as remote pilot in command, person manipulating the controls, or visual observer."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "How does higher density altitude affect multirotor thrust at the same RPM?",
+    "options": [
+      "It increases thrust",
+      "It generally reduces available thrust",
+      "It affects fixed-wing aircraft only"
+    ],
+    "answer": 1,
+    "explanation": "Propellers move less air mass per revolution in thinner air. Expect reduced thrust margin and check the aircraft’s performance limits."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "Which method ordinarily satisfies visual line of sight?",
+    "options": [
+      "Direct unaided observation except for corrective lenses",
+      "A live camera feed",
+      "Continuous tracking through binoculars"
+    ],
+    "answer": 0,
+    "explanation": "§ 107.31 requires the aircraft to remain visible with unaided vision other than corrective lenses. A camera feed alone cannot satisfy this requirement."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "You have a tailwind outbound over a marsh. What matters most on return?",
+    "options": [
+      "Outbound power must be higher",
+      "Return time is identical at the same airspeed",
+      "The return headwind may increase flight time and battery use"
+    ],
+    "answer": 2,
+    "explanation": "A headwind reduces groundspeed at a given airspeed. Covering the same distance takes longer, so plan extra battery reserve and an early turnaround."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What is the Part 107 maximum groundspeed?",
+    "options": [
+      "100 mph",
+      "87 mph",
+      "100 knots"
+    ],
+    "answer": 0,
+    "explanation": "§ 107.51 caps groundspeed at 87 knots, approximately 100 mph. The limit applies to speed over the ground, so account for tailwind."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "METAR reports BKN018 OVC040. What is the ceiling?",
+    "options": [
+      "4,000 ft AGL",
+      "1,800 ft AGL",
+      "1,800 ft MSL"
+    ],
+    "answer": 1,
+    "explanation": "The ceiling is the lowest broken or overcast layer, or vertical visibility into an obscuration. BKN018 is a broken layer at 1,800 feet AGL."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "When must a qualifying Part 107 accident be reported to the FAA?",
+    "options": [
+      "Within 24 hours",
+      "Within 30 days",
+      "Within 10 calendar days"
+    ],
+    "answer": 2,
+    "explanation": "§ 107.9 requires a report within 10 calendar days for serious injury, loss of consciousness, or qualifying damage to property other than the drone."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "What hazard is likely immediately downwind of a building in gusty wind?",
+    "options": [
+      "Mechanical turbulence and abrupt wind changes",
+      "Smooth airflow",
+      "A steady updraft at ground level"
+    ],
+    "answer": 0,
+    "explanation": "A building disrupts airflow and can generate eddies on its downwind side. Winds near the launch point can be more erratic than the airport observation suggests."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What is a standard way for a registered drone to meet applicable Remote ID rules outside a FRIA?",
+    "options": [
+      "Log the flight in a recreational app",
+      "Use a compliant Standard Remote ID drone or broadcast module and follow the applicable requirements",
+      "Display the registration number and use GPS"
+    ],
+    "answer": 1,
+    "explanation": "Remote ID requires a compliant broadcast or an applicable exception. A broadcast module has operating requirements, including visual line of sight."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "What should you check shortly before launch for new temporary flight restrictions?",
+    "options": [
+      "A previously downloaded sectional alone",
+      "Airport elevation",
+      "Current FAA NOTAM and TFR information"
+    ],
+    "answer": 2,
+    "explanation": "Temporary restrictions can appear after flight planning. Check current notices for the location, effective times, boundaries, altitudes, and exceptions."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "A tower on a sectional is labeled 1549 (349). What do the figures mean?",
+    "options": [
+      "Top at 1,549 ft MSL and 349 ft AGL",
+      "Top at 1,549 ft AGL and 349 ft MSL",
+      "Base at 1,549 ft MSL and a 349-ft radius"
+    ],
+    "answer": 0,
+    "explanation": "The unparenthesized value is the top elevation above mean sea level. The parenthesized value is height above ground level."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What minimum flight visibility applies under standard Part 107 rules, measured from the control station?",
+    "options": [
+      "1 statute mile",
+      "3 nautical miles",
+      "3 statute miles"
+    ],
+    "answer": 2,
+    "explanation": "§ 107.51 requires at least 3 statute miles of flight visibility from the control station. Cloud clearances also apply."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "Who has final authority and responsibility for the operation?",
+    "options": [
+      "Visual observer",
+      "Remote pilot in command",
+      "Aircraft owner"
+    ],
+    "answer": 1,
+    "explanation": "Under § 107.19 the remote pilot in command is directly responsible for and has final authority over the operation, even when another person manipulates the controls."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "What does VRB03KT mean?",
+    "options": [
+      "From 030° at 3 kt",
+      "Variable-direction wind at 3 kt",
+      "Calm wind and visibility of 3 miles"
+    ],
+    "answer": 1,
+    "explanation": "VRB indicates a variable wind direction. The digits before KT give wind speed in knots."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "You are 100 ft horizontally from a 250-ft structure. What is the highest altitude above its base under the structure provision if other limits allow it?",
+    "options": [
+      "400 ft",
+      "550 ft",
+      "650 ft"
+    ],
+    "answer": 2,
+    "explanation": "§ 107.51 permits up to 400 feet above the structure’s uppermost limit when within 400 feet horizontally. Here 250 + 400 gives 650 feet above its base."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "What should you do with a swollen lithium-polymer battery?",
+    "options": [
+      "Remove it from service and follow manufacturer safety guidance",
+      "Use it briefly below 50 ft",
+      "Recharge slowly and use it if voltage looks normal"
+    ],
+    "answer": 0,
+    "explanation": "Swelling signals damage or deterioration. Voltage alone cannot rule out failure or fire risk."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "Which observer callout best helps a pilot respond to approaching traffic?",
+    "options": [
+      "“I think I hear something.”",
+      "“Watch out.”",
+      "“Aircraft east of us, low, moving west toward the flight area.”"
+    ],
+    "answer": 2,
+    "explanation": "Direction, relative altitude, and movement help the pilot locate traffic and decide whether to move or land."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "What is a CTAF used for?",
+    "options": [
+      "Local traffic advisories and position reports where applicable",
+      "FAA aircraft registration",
+      "Replacing controlled-airspace authorization"
+    ],
+    "answer": 0,
+    "explanation": "The Common Traffic Advisory Frequency supports local traffic coordination. A radio announcement does not grant required airspace authorization."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "A drone hits a fence. No one is injured, and fence repairs cost $650. Is it reportable to the FAA?",
+    "options": [
+      "No, unless someone is injured",
+      "Yes, because damage to other property exceeds $500",
+      "Only if the drone also costs more than $500 to repair"
+    ],
+    "answer": 1,
+    "explanation": "§ 107.9 excludes damage to the drone itself. The fence damage independently exceeds the $500 threshold."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What standard cloud clearances apply under Part 107?",
+    "options": [
+      "500 ft below and 2,000 ft horizontally",
+      "1,000 ft below and 1 statute mile horizontally",
+      "Clear of clouds with no minimum distances"
+    ],
+    "answer": 0,
+    "explanation": "§ 107.51 requires both clearances as applicable. These are distances from the cloud, independent of the flight visibility minimum."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "A Class B shelf is labeled 100/30. Are you within that shelf at 2,500 ft MSL?",
+    "options": [
+      "Yes, below 10,000 ft",
+      "Yes, above its 300-ft floor",
+      "No, the floor is 3,000 ft MSL"
+    ],
+    "answer": 2,
+    "explanation": "The numbers give ceiling and floor in hundreds of feet MSL. The shelf spans 3,000 to 10,000 feet MSL."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "How does adding payload generally affect a multirotor within its weight and balance limits?",
+    "options": [
+      "Improves endurance",
+      "Increases power demand and reduces endurance",
+      "Has no effect if centered"
+    ],
+    "answer": 1,
+    "explanation": "Even a balanced payload increases weight and the thrust needed to stay airborne. Plan shorter endurance and greater reserve."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "An uninvolved walker enters your flight path. Your aircraft and operation do not qualify for an operations-over-people category. What should you do?",
+    "options": [
+      "Stay clear and wait or reposition",
+      "Continue if directly overhead for less than one second",
+      "Continue if the aircraft weighs less than 55 lb"
+    ],
+    "answer": 0,
+    "explanation": "An uncovered, uninvolved walker is generally protected by § 107.39. A brief crossing or a weight under 55 pounds alone does not authorize flying directly overhead."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "What does the TAF group FM071400 indicate?",
+    "options": [
+      "Conditions start at 7:14 local time",
+      "New forecast conditions begin at 1400 UTC on the 7th",
+      "Conditions end at 1400 UTC on the 7th"
+    ],
+    "answer": 1,
+    "explanation": "FM means “from.” The six digits encode day, hour, and minute in UTC: day 07 at 14:00."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "How should you prepare for a lost command link?",
+    "options": [
+      "Disable every automated feature",
+      "Set return altitude higher than the area allows",
+      "Verify lost-link response, route, altitude, and obstacles"
+    ],
+    "answer": 2,
+    "explanation": "A return-to-home climb or path can conflict with an obstacle or altitude ceiling. Confirm the settings against your actual site and authorization."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "What must you determine before entering a restricted area?",
+    "options": [
+      "Whether the flight complies with restrictions and has permission if required",
+      "Whether there is an airport inside",
+      "Whether you will stay below 400 ft, which makes entry permissible"
+    ],
+    "answer": 0,
+    "explanation": "A restricted area can have entry restrictions based on time, altitude, or agency authorization. The general drone altitude limit does not override those restrictions."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "How old must you be to obtain a Part 107 Remote Pilot Certificate?",
+    "options": [
+      "14",
+      "18",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "The minimum certificate age is 16. FAA testing eligibility and certificate eligibility use different age thresholds."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "A drone weighs 53 lb and has a 3-lb payload at takeoff. Does it meet the Part 107 small aircraft weight definition?",
+    "options": [
+      "Yes, payload is excluded",
+      "No, total takeoff weight must be less than 55 lb",
+      "Yes, only the aircraft before attaching equipment counts"
+    ],
+    "answer": 1,
+    "explanation": "The definition includes everything on board or attached at takeoff. This aircraft totals 56 pounds."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "At dusk you can see the lights but cannot determine the drone’s orientation or see surrounding hazards. What should you do?",
+    "options": [
+      "Recover the aircraft as safely as possible",
+      "Continue using the map display alone",
+      "Climb to silhouette it against the sky"
+    ],
+    "answer": 0,
+    "explanation": "Seeing a light alone is insufficient if you cannot assess the aircraft’s attitude, direction, or hazards. Recover before visual conditions deteriorate further."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "Temperature is 20°C and dew point is 19°C. What becomes more likely with continued cooling and light wind?",
+    "options": [
+      "Dry, clear conditions",
+      "Fog or low clouds",
+      "Strong thermal turbulence from the small spread alone"
+    ],
+    "answer": 1,
+    "explanation": "A 1°C spread places the air near saturation. Further cooling can condense moisture into visible droplets."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "An uncertificated colleague wants to manipulate the controls. What must you be able to do as remote pilot in command?",
+    "options": [
+      "Reach them by telephone",
+      "Review the recording afterward",
+      "Directly supervise them and immediately take control"
+    ],
+    "answer": 2,
+    "explanation": "§ 107.12 permits the person to manipulate the controls under direct supervision when the qualified remote pilot in command can immediately take direct control."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "Launch elevation is 80 ft MSL. A hill is 120 ft above launch elevation. The drone holds 200 ft above launch elevation. What is its AGL over the hill?",
+    "options": [
+      "80 ft",
+      "120 ft",
+      "200 ft"
+    ],
+    "answer": 0,
+    "explanation": "The drone is at 280 feet MSL and the hill is at 200 feet MSL. Subtract terrain elevation to get 80 feet AGL."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "What hazard can arrive before rain from a nearby thunderstorm?",
+    "options": [
+      "Improved visibility",
+      "Steady winds until rain begins",
+      "A gust front and abrupt wind shift"
+    ],
+    "answer": 2,
+    "explanation": "Thunderstorm downdrafts can spread as outflow ahead of the rain. Strong gusts and wind shifts can make returning or landing difficult."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "Your 150-ft flight crosses facility grids marked 200 and 50. What should you do?",
+    "options": [
+      "Use 150 ft throughout because you start in the 200-ft grid",
+      "Change route or altitude, or seek further coordination for the 50-ft segment and obtain authorization",
+      "Average the grid ceilings"
+    ],
+    "answer": 1,
+    "explanation": "The lower grid applies where it is mapped. Adjust the planned operation or obtain specific authorization for the higher altitude."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "You obtained your Part 107 certificate three years ago and have had no recurrent training. What should you do before acting as remote pilot in command?",
+    "options": [
+      "Complete applicable FAA recurrent training",
+      "Always retake the initial exam in person",
+      "Fly because the certificate has no expiration date"
+    ],
+    "answer": 0,
+    "explanation": "The certificate itself has no expiration date. Knowledge currency under § 107.65 is separate and must be maintained every 24 calendar months."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What does § 107.21 allow in an in-flight emergency requiring immediate action?",
+    "options": [
+      "Any deviation for the rest of the flight",
+      "Deviation only after FAA approval",
+      "Deviation from operating rules to the extent necessary"
+    ],
+    "answer": 2,
+    "explanation": "The remote pilot in command may deviate as needed to address the emergency. A written report is required if the FAA requests one."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "What does 1 1/2SM BR indicate in a METAR?",
+    "options": [
+      "1½ nautical miles in blowing rain",
+      "1½ statute miles in mist",
+      "½ statute mile with broken clouds"
+    ],
+    "answer": 1,
+    "explanation": "SM means statute miles and BR means mist. This airport observation also warrants checking visibility from your actual control station."
+  },
+  {
+    "topic": "Weather",
+    "prompt": "A windsock extends west. Where is the wind coming from?",
+    "options": [
+      "East",
+      "West",
+      "North"
+    ],
+    "answer": 0,
+    "explanation": "A windsock points downwind. Wind direction is named for the direction from which the air is coming."
+  },
+  {
+    "topic": "Rules",
+    "prompt": "What aircraft characteristic is required for Category 1 operations over people?",
+    "options": [
+      "Under 55 lb with a parachute",
+      "At most 0.55 lb including attachments, with no exposed rotating parts that would lacerate skin on impact",
+      "Under 1 lb and below 50 ft AGL"
+    ],
+    "answer": 1,
+    "explanation": "Both weight and rotating-part conditions apply. Additional rules apply to sustained flight over open-air assemblies."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "“I’ve flown here a dozen times. We can skip the airspace check.” Which hazardous attitude does this best illustrate?",
+    "options": [
+      "Resignation",
+      "Impulsivity",
+      "Invulnerability"
+    ],
+    "answer": 2,
+    "explanation": "The pilot assumes past successful flights protect against a new risk. Airspace restrictions can change even at familiar sites."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "You hold the same MSL altitude while crossing into a deep valley. What happens to your AGL altitude?",
+    "options": [
+      "Increases",
+      "Decreases",
+      "Stays constant"
+    ],
+    "answer": 0,
+    "explanation": "AGL is the vertical separation from the terrain below the aircraft. Flying over lower terrain at the same MSL altitude increases that separation."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "A preflight check reveals an intermittent control link. What should you do?",
+    "options": [
+      "Launch if the video looks smooth",
+      "Climb higher after launch",
+      "Resolve the issue or move to a suitable location before launching"
+    ],
+    "answer": 2,
+    "explanation": "A usable video feed does not establish a reliable command link. Identify the problem and verify the link before launch."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "Why is frost on propellers a concern?",
+    "options": [
+      "It can reduce performance and cause imbalance",
+      "It improves efficiency until it melts",
+      "It affects only fixed-wing aircraft"
+    ],
+    "answer": 0,
+    "explanation": "Frost alters the blade surface and can add uneven mass. This can reduce thrust and create vibration."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "METAR reports 22015G28KT. Where should you check the drone’s applicable wind limit?",
+    "options": [
+      "Sectional legend",
+      "Manufacturer documentation and applicable operating limitations",
+      "UAS Facility Map"
+    ],
+    "answer": 1,
+    "explanation": "The METAR reports wind, including gusts to 28 knots. Compare actual site conditions with manufacturer limits and the conditions you can safely handle."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "Your authorization ends at 8:45 a.m. A final pass would keep you in the air until 8:48. What should you do?",
+    "options": [
+      "Continue since you launched during the window",
+      "Continue below 50 ft AGL",
+      "Land before 8:45 unless you obtain authorization for the additional time"
+    ],
+    "answer": 2,
+    "explanation": "The approval’s time limit applies throughout the operation. Allow enough time to recover inside the approved window."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "What belongs in a preflight crew briefing?",
+    "options": [
+      "Roles, boundaries, communications, lost-link and landing procedures",
+      "Only framing and video resolution",
+      "Only parking and takeoff time"
+    ],
+    "answer": 0,
+    "explanation": "Discuss duties, hazards, contingency procedures, and how the crew will communicate so everyone can act promptly if conditions change."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "What does a LAANC approval authorize?",
+    "options": [
+      "All flights in the grid until the chart changes",
+      "The approved operation within its location, time, altitude, and other terms",
+      "Takeoff or landing from any property in the area"
+    ],
+    "answer": 1,
+    "explanation": "LAANC provides airspace authorization for the operation described. Site access and any applicable ground-use permissions are separate."
+  },
+  {
+    "topic": "Performance",
+    "prompt": "A drone requires substantial correction to hover after you moved its camera mount. What should you do?",
+    "options": [
+      "Increase maximum speed",
+      "Rely on the flight controller for the mission",
+      "Land and check mounting, center of gravity, and aircraft condition"
+    ],
+    "answer": 2,
+    "explanation": "An insecure payload or shifted center of gravity can reduce control margin. Inspect and correct the cause before continuing."
+  },
+  {
+    "topic": "Operations",
+    "prompt": "Tall trees would block your view of the drone on your survey route. What should you change?",
+    "options": [
+      "Pilot position or route to maintain visual line of sight",
+      "Use the camera feed through the obstructed portion",
+      "Fly faster through the obscured section"
+    ],
+    "answer": 0,
+    "explanation": "Plan a route and control position with a clear view. Speed and onboard video do not remove an obstruction to direct visual observation."
+  },
+  {
+    "topic": "Airspace",
+    "prompt": "How do AGL and MSL differ?",
+    "options": [
+      "They are interchangeable below 400 ft",
+      "AGL is height above the ground beneath the drone, and MSL is referenced to mean sea level",
+      "AGL always means height above launch"
+    ],
+    "answer": 1,
+    "explanation": "Height above launch matches AGL only where terrain elevation matches the launch point. Use local terrain to convert an MSL altitude to AGL."
+  }
+]

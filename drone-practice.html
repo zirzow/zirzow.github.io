@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 107 Drone Practice Quiz | Zirzow Lab</title>
+<meta name="description" content="Practice for the FAA Part 107 UAG knowledge test with 60 questions and immediate explanations.">
+<link rel="stylesheet" href="/site.css">
+<script defer src="/site.js"></script>
+<script defer src="/assets/drone-practice/quiz.js"></script>
+<style>
+.uag-nav {padding:1rem 0 0}
+.uag-shell {max-width:54rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.uag-card {background:var(--az-card);border:1px solid var(--az-edge);border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+.uag-card [hidden] {display:none!important}
+.uag-meta {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin:0}
+.uag-card progress {width:100%;height:.65rem;accent-color:#177d67}
+.uag-card fieldset {min-width:0;border:0;padding:0;margin:1rem 0}
+.uag-card legend {font-size:clamp(1.2rem,3vw,1.5rem);font-weight:700;margin-bottom:.75rem}
+.uag-option {display:flex;align-items:baseline;gap:.6rem;padding:.65rem .8rem;margin:.45rem 0;border:1px solid var(--az-edge);border-radius:.45rem;cursor:pointer}
+.uag-option input {flex:none;accent-color:#177d67}
+.uag-option:focus-within {outline:2px solid currentColor;outline-offset:2px}
+.uag-option.is-correct {border:2px solid #177d67}
+.uag-option.is-incorrect {border:2px solid #ba3c37}
+.uag-feedback {border-inline-start:4px solid #177d67;padding:.2rem .8rem;margin:1rem 0}
+.uag-feedback.incorrect {border-color:#ba3c37}
+.uag-feedback p {margin:.4rem 0}
+.uag-actions {display:flex;flex-wrap:wrap;gap:.75rem}
+.uag-actions button:disabled {opacity:.55;cursor:default}
+.uag-sources {margin-top:1.5rem}
+.uag-sources summary {cursor:pointer}
+</style>
+</head>
+<body class="az-site">
+<header class="az-wrap uag-nav"><a href="/games.html">← Games</a> <button class="az-theme" type="button">Color theme</button></header>
+<main class="uag-shell">
+<h1>Part 107 Drone Practice Quiz</h1>
+<p>Practice for the FAA Unmanned Aircraft General – Small (UAG) knowledge test. This untimed quiz has 60 original questions. Check each answer to see the correct choice and why it applies.</p>
+<div class="uag-card">
+<p id="load-status" role="status">Loading questions…</p>
+<noscript><p>Enable JavaScript to use the interactive quiz.</p></noscript>
+<section id="practice" aria-label="Practice questions" hidden>
+<p class="uag-meta"><span id="position"></span><span id="score"></span></p>
+<progress id="progress" max="60" value="0" aria-label="Questions answered"></progress>
+<form id="question-form">
+<fieldset id="choices"><legend id="prompt" tabindex="-1"></legend><div id="options"></div></fieldset>
+<div class="uag-feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+<div class="uag-actions">
+<button type="submit" class="az-button" id="check" disabled>Check answer</button>
+<button type="button" class="az-button" id="next" hidden>Next question</button>
+</div>
+</form>
+</section>
+<section id="results" hidden>
+<h2 id="results-title" tabindex="-1">Practice results</h2>
+<p id="summary"></p>
+<ul id="categories"></ul>
+<div class="uag-actions"><button type="button" class="az-button" id="restart">Start over</button></div>
+</section>
+</div>
+<details class="uag-sources">
+<summary>FAA study resources</summary>
+<p>Use the official testing supplement to practice with sectional charts and other figures. The FAA UAG exam allows 120 minutes and requires a score of 70%.</p>
+<ul>
+<li><a href="https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf">Remote Pilot Airman Certification Standards</a></li>
+<li><a href="https://www.faa.gov/training_testing/testing/testing_matrix">FAA Airman Knowledge Testing Matrix</a></li>
+<li><a href="https://www.faa.gov/training_testing/testing/supplements">FAA testing supplements</a></li>
+<li><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107">14 CFR Part 107</a></li>
+<li><a href="https://www.faa.gov/uas/getting_started/remote_id">FAA Remote ID guidance</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
