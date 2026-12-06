@@ -3,6 +3,8 @@ layout: field-note
 title: "Who Watches Cape Coral’s Canals? Meet the Canalwatch Volunteers"
 date: "2026-12-06 00:00:00 -0500"
 category: Water Quality Explained
+tile_image: /images/water/journal/cape-coral-canalwatch.webp
+tile_image_alt: "A volunteer holds a water sample bottle beside a residential canal"
 author: Amanda Zirzow
 description: "Meet Cape Coral’s Canalwatch volunteers, explore water-quality monitoring stations, and find details for a free Cape Coral Friends of Wildlife talk."
 permalink: /journal/water-quality-explained/cape-coral-canalwatch/

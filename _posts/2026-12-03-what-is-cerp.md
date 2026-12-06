@@ -3,6 +3,8 @@ layout: field-note
 title: "What Is CERP? Restoring the Flow of the Everglades"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
+tile_image: /images/water/journal/what-is-cerp.webp
+tile_image_alt: "A winding slough through Everglades sawgrass"
 author: Amanda Zirzow
 description: "Explore the Comprehensive Everglades Restoration Plan and compare historic, managed and planned water flow across South Florida using interactive geographic maps."
 permalink: /journal/water-quality-explained/what-is-cerp/

@@ -3,6 +3,8 @@ layout: field-note
 title: "From Water Sample to Glowing Wells: How Scientists Test for Fecal Bacteria"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
+tile_image: /images/water/journal/from-water-sample-to-glowing-wells.webp
+tile_image_alt: "Blue fluorescent test wells under ultraviolet light"
 author: Amanda Zirzow
 description: "A visual guide for citizen scientists and Calusa Waterkeeper Rangers to Colilert, Enterolert, Quanti-Tray/2000, MPN, CFU and EPA recreational water screening values."
 permalink: /journal/water-quality-explained/from-water-sample-to-glowing-wells/

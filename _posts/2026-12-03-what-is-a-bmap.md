@@ -3,6 +3,8 @@ layout: field-note
 title: "What Is a BMAP? Understanding Florida's Water Quality Restoration Plans"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
+tile_image: /images/water/journal/what-is-a-bmap.webp
+tile_image_alt: "An aerial view of vegetated stormwater treatment ponds"
 author: Amanda Zirzow
 description: "Learn how impaired waters, TMDLs and Basin Management Action Plans fit together, and explore Florida DEP's interactive restoration map."
 permalink: /journal/water-quality-explained/what-is-a-bmap/

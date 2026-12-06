@@ -3,6 +3,8 @@ layout: field-note
 title: "What Is a TMDL? The Science Behind Water Pollution Limits"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
+tile_image: /images/water/journal/what-is-a-tmdl.webp
+tile_image_alt: "Stormwater flowing from an outfall into a creek"
 author: Amanda Zirzow
 description: "Who determines how much pollution a waterbody can receive? Explore pollutant loading, Florida water quality criteria, their scientific foundations and the Caloosahatchee Estuary nitrogen TMDL."
 permalink: /journal/water-quality-explained/what-is-a-tmdl/
