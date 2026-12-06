@@ -25,15 +25,16 @@ I’m sharing this event because I’d like more people to know about Cape Coral
 
 ## Explore Canalwatch monitoring stations
 
-Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Turn on historical stations to see where Canalwatch has sampled in the past.
+Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Select a pin to open its sampling history below the map, or use the station menu. Toggle station numbers to label the pins, and turn on historical stations to see where Canalwatch has sampled in the past.
 
 <link rel="stylesheet" href="{{ '/assets/measles/leaflet.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}?v=2">
 <figure id="canalwatch" data-stations="{{ '/assets/canalwatch/stations.json' | relative_url }}">
   <div class="cw-controls">
     <label>Measurement <select id="cw-parameter" disabled><option>Loading measurements…</option></select></label>
     <label>Latest sample <select id="cw-recency"><option value="0">Any date</option><option value="365">Past year</option><option value="730">Past two years</option></select></label>
     <label><input type="checkbox" id="cw-history"> Show historical stations</label>
+    <label><input type="checkbox" id="cw-labels"> Show station numbers</label>
     <button type="button" id="cw-reset">Reset map view</button>
     <button type="button" id="cw-export" disabled>Export displayed stations as CSV</button>
   </div>
@@ -41,10 +42,19 @@ Start by finding a canal near you. Choose a measurement and select a station to 
   <p id="cw-legend" aria-live="polite"></p>
   <div class="cw-controls"><label>Find a station <select id="cw-station" disabled><option>Select a station</option></select></label></div>
   <p id="cw-details" aria-live="polite">Select a station to see its available data.</p>
+  <section id="cw-trend" aria-labelledby="cw-trend-title" hidden>
+    <h3 id="cw-trend-title">Station sampling history</h3>
+    <div class="cw-controls"><label>Chart measurement <select disabled></select></label></div>
+    <p role="status"></p>
+    <div class="cw-plot"></div>
+    <output aria-live="polite"></output>
+    <p>The Water Atlas averages results from the same sample date. The line connects reported dates across sampling gaps. <a href="https://chnep.wateratlas.usf.edu/data-download/">Open the station in the Water Atlas</a>.</p>
+  </section>
   <figcaption>Source: <a href="https://chnep.wateratlas.usf.edu/programs/canalwatch/">CHNEP Water Atlas Canalwatch</a>, station inventory and sample summaries retrieved December 6, 2026. Sample dates vary by site. The newest measurement in this snapshot is from December 3, 2025. Color shows where a value falls among the displayed readings for that measurement. Use the <a href="https://chnep.wateratlas.usf.edu/data-download/">Water Atlas Data Download tool</a> for individual samples and time series.</figcaption>
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=2"></script>
 
 ## What can a water sample tell us?
 

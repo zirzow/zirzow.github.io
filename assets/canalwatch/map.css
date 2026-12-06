@@ -12,3 +12,14 @@
 #cw-legend span { display: inline-flex; align-items: center; gap: .4rem; }
 #cw-legend i { width: .9em; height: .9em; border: 1px solid #17362e; border-radius: 50%; }
 #canalwatch figcaption { font-size: .9em; }
+#cw-map .cw-station-label { padding: 1px 4px; color: #17362e; font-weight: 700; }
+#cw-trend { margin: 1rem 0; padding: 1rem; border: 1px solid #829991; border-radius: .5rem; }
+#cw-trend h3 { margin-top: 0; }
+.cw-plot { overflow-x: auto; }
+.cw-plot svg { display: block; width: 100%; min-width: 480px; height: auto; color: inherit; }
+.cw-plot text { fill: currentColor; font: 12px system-ui, sans-serif; }
+.cw-grid { stroke: currentColor; opacity: .2; }
+.cw-line { fill: none; stroke: #299779; stroke-width: 2; }
+.cw-dot { fill: #299779; stroke: currentColor; stroke-width: 1; }
+.cw-dot:focus, .cw-dot:hover { stroke-width: 3; outline: none; }
+#cw-trend output { display: block; min-height: 1.4em; font-weight: 600; }

@@ -5,6 +5,8 @@
   const parameter = byId('parameter');
   const recency = byId('recency');
   const history = byId('history');
+  const stationLabels = byId('labels');
+  const openTrend = window.createCanalwatchTrend(byId('trend'));
   const selector = byId('station');
   const details = byId('details');
   const legend = byId('legend');
@@ -68,8 +70,17 @@
       }).addTo(markers);
       const tooltip = document.createElement('span');
       tooltip.textContent = station.name + ' · ' + station.id;
-      marker.bindTooltip(tooltip);
-      marker.on('click', () => { selector.value = station.id; describe(station, reading); });
+      if (stationLabels.checked) {
+        tooltip.textContent = station.id;
+        marker.bindTooltip(tooltip, { permanent: true, direction: 'top', offset: [0, -7], className: 'cw-station-label' });
+      } else {
+        marker.bindTooltip(tooltip);
+      }
+      marker.on('click', () => {
+        selector.value = station.id;
+        describe(station, reading);
+        openTrend(station, parameter.value.split('|')[0]);
+      });
       stationMarkers.set(station.id, marker);
       options.push(new Option(station.name + ' · ' + station.id, station.id));
     }
@@ -77,7 +88,10 @@
     selector.value = stationMarkers.has(selected) ? selected : '';
     const match = displayed.find(({station}) => station.id === selector.value);
     if (match) describe(match.station, match.reading);
-    else details.textContent = 'Select a station to see its available data.';
+    else {
+      details.textContent = 'Select a station to see its available data.';
+      openTrend(null);
+    }
     legend.replaceChildren();
     const labels = values.length ? cutoffs.map((value, index) => [
       colors[index], index === 0 ? '≤ ' + number.format(value) :
@@ -103,9 +117,15 @@
       marker.fire('click');
     } else {
       details.textContent = 'Select a station to see its available data.';
+      openTrend(null);
     }
   });
-  [parameter, recency, history].forEach(control => control.addEventListener('change', redraw));
+  [recency, history, stationLabels].forEach(control => control.addEventListener('change', redraw));
+  parameter.addEventListener('change', () => {
+    redraw();
+    const selected = displayed.find(({station}) => station.id === selector.value);
+    if (selected) openTrend(selected.station, parameter.value.split('|')[0]);
+  });
   byId('reset').addEventListener('click', () => { if (bounds) map.fitBounds(bounds, { padding: [20, 20] }); });
   exportButton.addEventListener('click', () => {
     const fields = [['station_id','waterbody','latitude','longitude','status','measurement','unit','sample_date','latest_value','qualifier','sample_count','summary_min','summary_max']];
