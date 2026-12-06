@@ -4,16 +4,16 @@ title: "Who Watches Cape Coral’s Canals? Meet the Canalwatch Volunteers"
 date: "2026-12-06 00:00:00 -0500"
 category: Water Quality Explained
 author: Amanda Zirzow
-description: "Meet Cape Coral’s Canalwatch volunteers, explore water-quality monitoring stations, and join a free community talk at Rotary Park."
+description: "Meet Cape Coral’s Canalwatch volunteers, explore water-quality monitoring stations, and find details for a free Cape Coral Friends of Wildlife talk."
 permalink: /journal/water-quality-explained/cape-coral-canalwatch/
 tags: [Cape Coral, Canalwatch, citizen science, water quality]
 ---
 
 If you’ve ever stood beside a Cape Coral canal and wondered what a sample could tell you about the water, there’s a group of local volunteers who take that question literally. Through the City of Cape Coral’s **Canalwatch Volunteer Program**, residents collect water samples and record conditions at local monitoring sites. The program began in 1995, and the City’s laboratory analyzes samples collected through the program. [CHNEP Water Atlas program profile](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
 
-## Join us at Rotary Park on December 8
+## Free Canalwatch talk at Rotary Park on December 8
 
-**Bring a neighbor and a question about your canal.** At the Cape Coral Friends of Wildlife December meeting, City environmental biologist Harry Phillips will explain how Canalwatch works and what those samples can tell us. The event is free and open to everyone.
+I’m sharing this event because I’d like more people to know about Cape Coral’s volunteer water monitoring program. Cape Coral Friends of Wildlife is hosting City environmental biologist Harry Phillips at its December meeting. He’ll explain how the City’s Canalwatch program works and what volunteers’ samples can tell us about local waterways. The event is free and open to everyone.
 
 **Tuesday, December 8, 2026 · Rotary Park, 5505 Rose Garden Road, Cape Coral, FL 33914**
 
@@ -52,4 +52,4 @@ A single reading captures one place at one time. Repeated sampling helps reveal 
 
 **Nitrogen and phosphorus** are nutrients. Their measurements tell us how much of each was in the sample. **Chlorophyll a** helps estimate how much algae is in the water. **Secchi depth** measures how far down a black-and-white disk remains visible. Algae, suspended sediment, and the natural color of the water can all affect that visibility. The map’s color scale describes relative readings. For example, a higher Secchi depth means the disk remained visible deeper in the water. [CHNEP Water Atlas program profile](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
 
-Want to help sample a canal? Ask Canalwatch coordinator Harry Phillips about volunteer opportunities at [hphillips@capecoral.gov](mailto:hphillips@capecoral.gov) or (239) 574-0785, ext. 1742. [CHNEP Water Atlas volunteer information](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
+Interested in volunteering with the City’s program? Ask Canalwatch coordinator Harry Phillips about volunteer opportunities at [hphillips@capecoral.gov](mailto:hphillips@capecoral.gov) or (239) 574-0785, ext. 1742. [CHNEP Water Atlas volunteer information](https://chnep.wateratlas.usf.edu/programs/canalwatch/)
