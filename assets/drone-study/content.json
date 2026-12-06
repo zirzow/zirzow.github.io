@@ -377,10 +377,16 @@
           "meaning": "The upper number is a ceiling of 4,000 feet MSL. SFC means this sector starts at the surface."
         },
         {
-          "x": 69,
-          "y": 70,
+          "x": 76,
+          "y": 66.5,
           "title": "40/12 · Outer shelf",
-          "meaning": "The ceiling is 4,000 feet MSL and the floor is 1,200 feet MSL. Those are MSL altitudes."
+          "meaning": "Look inside the outline, just left of marker 2. The chart stacks 40 above 12: a 4,000-foot MSL ceiling and a 1,200-foot MSL floor.",
+          "outline": {
+            "left": 66.6,
+            "top": 63,
+            "width": 4.9,
+            "height": 7.2
+          }
         },
         {
           "x": 49,

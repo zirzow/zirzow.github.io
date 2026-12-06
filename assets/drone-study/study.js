@@ -201,7 +201,7 @@
   });
   byId('metar-groups').append(...weatherButtons);
 
-  fetch(assets + 'content.json?v=3').then(response => {
+  fetch(assets + 'content.json?v=4').then(response => {
     if (!response.ok) throw Error('Study content unavailable');
     return response.json();
   }).then(data => {

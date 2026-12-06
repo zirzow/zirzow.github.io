@@ -132,8 +132,10 @@ window.createDroneFigureInteractions = function (make) {
     status.setAttribute('aria-live', 'polite');
     status.append(element('p', 'Select a numbered marker to identify that part of the figure.'));
     const markers = [];
+    const outlines = [];
     function explain(part, button) {
       for (const marker of markers) marker.setAttribute('aria-pressed', String(marker === button));
+      for (const { box, owner } of outlines) box.hidden = owner !== button;
       status.replaceChildren(element('strong', part.title), element('p', part.meaning));
     }
     figure.parts.forEach((part, i) => {
@@ -143,6 +145,14 @@ window.createDroneFigureInteractions = function (make) {
       button.setAttribute('aria-label', 'Identify part ' + (i + 1) + ' of ' + figure.title);
       button.setAttribute('aria-pressed', 'false');
       button.addEventListener('click', () => explain(part, button));
+      if (part.outline) {
+        const box = element('span', null, 'figure-hotspot-outline');
+        for (const [key, value] of Object.entries(part.outline)) box.style[key] = value + '%';
+        box.setAttribute('aria-hidden', 'true');
+        box.hidden = true;
+        outlines.push({ box, owner: button });
+        stage.append(box);
+      }
       markers.push(button);
       stage.append(button);
     });
@@ -151,7 +161,7 @@ window.createDroneFigureInteractions = function (make) {
 
   return figure => {
     activity.replaceChildren();
-    for (const button of stage.querySelectorAll('.figure-hotspot')) button.remove();
+    for (const button of stage.querySelectorAll('.figure-hotspot, .figure-hotspot-outline')) button.remove();
     const matching = figure.id === 'figure-02';
     atlas.hidden = matching;
     document.getElementById('figure-zoom-label').hidden = matching;
