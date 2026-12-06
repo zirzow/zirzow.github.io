@@ -155,7 +155,7 @@
       "Anti-collision lighting only above 200 ft"
     ],
     "answer": 1,
-    "explanation": "§ 107.29 requires qualifying knowledge training or testing and anti-collision lighting visible for at least 3 statute miles with a sufficient flash rate. The pilot may reduce intensity when safety calls for it.",
+    "explanation": "Under § 107.29, night operations require an applicable knowledge test or training completed after April 6, 2021, and anti-collision lighting visible for at least 3 statute miles with a flash rate sufficient to avoid a collision. The remote pilot may reduce its intensity when safety calls for it.",
     "sources": [
       {
         "label": "14 CFR § 107.29",
@@ -382,8 +382,12 @@
       "Display the registration number and use GPS"
     ],
     "answer": 1,
-    "explanation": "Remote ID requires a compliant broadcast or an applicable exception. A broadcast module has operating requirements, including visual line of sight.",
+    "explanation": "A compliant Standard Remote ID drone or a registered drone equipped with a compliant broadcast module can meet Remote ID requirements outside a FRIA. When using a broadcast module, the person manipulating the controls must be able to see the drone throughout the flight. Follow the applicable registration and broadcast requirements in Part 89.",
     "sources": [
+      {
+        "label": "FAA · Remote ID",
+        "url": "https://www.faa.gov/uas/getting_started/remote_id"
+      },
       {
         "label": "14 CFR § 89.115 · Remote ID broadcast modules and FRIAs",
         "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89/subpart-B/section-89.115"
@@ -512,7 +516,7 @@
       "650 ft"
     ],
     "answer": 2,
-    "explanation": "§ 107.51 permits up to 400 feet above the structure’s uppermost limit when within 400 feet horizontally. Here 250 + 400 gives 650 feet above its base.",
+    "explanation": "§ 107.51 permits up to 400 feet above the structure’s immediate uppermost limit when within a 400-foot radius of the structure. Here that is 250 + 400 = 650 feet above its base. A lower airspace-authorization ceiling still applies.",
     "sources": [
       {
         "label": "14 CFR § 107.51",
@@ -684,7 +688,7 @@
       "Continue if the aircraft weighs less than 55 lb"
     ],
     "answer": 0,
-    "explanation": "An uncovered, uninvolved walker is generally protected by § 107.39. A brief crossing or a weight under 55 pounds alone does not authorize flying directly overhead.",
+    "explanation": "§ 107.39 generally bars flight over an uninvolved person unless an applicable operations-over-people category is satisfied or the person is under a qualifying covered structure or inside a stationary vehicle that provides reasonable protection. Wait or reposition in this open-trail scenario.",
     "sources": [
       {
         "label": "14 CFR § 107.39",
@@ -1020,7 +1024,7 @@
       "Under 1 lb and below 50 ft AGL"
     ],
     "answer": 1,
-    "explanation": "Both weight and rotating-part conditions apply. Additional rules apply to sustained flight over open-air assemblies.",
+    "explanation": "Category 1 requires 0.55 pounds or less on takeoff and throughout the operation, including attachments, and no exposed rotating parts that would lacerate human skin on impact. Sustained flight over open-air assemblies has an additional Remote ID requirement.",
     "sources": [
       {
         "label": "14 CFR § 107.110",

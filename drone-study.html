@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/drone-study/study.css?v=2">
 <script defer src="/site.js"></script>
 <script defer src="/assets/drone-study/figure-interactions.js"></script>
-<script defer src="/assets/drone-study/study.js?v=2"></script>
+<script defer src="/assets/drone-study/study.js?v=3"></script>
 </head>
 <body class="az-site">
 <main class="drone-study">
@@ -18,7 +18,7 @@
 <h1>Part 107 Drone Study Guide</h1>
 <p>Work through the FAA guide chapter by chapter, match airspace labels and identify features on its figures, then see what you can recall before revealing the answer.</p>
 </header>
-<p class="study-note">Source figures come from the FAA’s <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf">Remote Pilot Study Guide (FAA-G-8082-22, August 2016)</a>. Its charts and regulatory examples are historical. For flight planning, use <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107">current Part 107 rules</a>, <a href="https://www.faa.gov/uas/getting_started/remote_id">FAA Remote ID guidance</a>, and <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/">current FAA charts</a>. For test scope, use the <a href="/assets/drone-practice/references/uas_acs.pdf">Remote Pilot Airman Certification Standards</a>.</p>
+<p class="study-note"><strong>FAA references checked December 6, 2026.</strong> Start with the <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107">current Part 107 rules</a> and the <a href="https://www.faa.gov/training_testing/testing/acs">FAA certification standards index</a>. The Fort Myers exercises use the October 29, 2026 sectional and Chart Supplement cycle. For flight planning, open the <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/">FAA sectional editions</a>, <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/">Chart Supplements</a>, <a href="https://tfr.faa.gov/tfr3/">temporary restrictions</a>, and <a href="https://www.faa.gov/uas/getting_started/laanc">LAANC guidance</a> for your operation. The original <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf">2016 FAA study guide</a> figures remain available for practice.</p>
 <div class="study-tools" id="study-controls" hidden>
 <label for="chapter-picker">Jump to a chapter <select id="chapter-picker"><option value="">Choose a chapter</option></select></label>
 <label for="study-search">Search chapters and figures <input id="study-search" type="search" placeholder="Try METAR or airspace"></label>
@@ -46,6 +46,7 @@
 <div id="figure-activity"></div>
 <div id="figure-photo" class="figure-scroll" tabindex="0" aria-label="Scrollable figure"><div id="figure-stage"><img id="figure-image" alt=""></div></div>
 <p id="figure-full"></p>
+<p id="figure-edition"></p>
 <p id="figure-citation"></p>
 <div id="figure-recall"></div>
 </dialog>

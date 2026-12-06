@@ -34,6 +34,17 @@
     return link(source + '#page=' + page, label + ' · PDF page ' + page);
   }
 
+  function figureReferences(figure) {
+    const refs = [figure.sourceUrl ? link(figure.sourceUrl, figure.sourceLabel) : cite(figure.page, 'FAA-G-8082-22 (2016)')];
+    if (figure.currentSource) refs.push(' · ', link(figure.currentSource.url, figure.currentSource.label));
+    return refs;
+  }
+
+  function figureDate(figure) {
+    return figure.edition ? 'Training excerpt · ' + figure.edition + '. Check the FAA listing for the edition in effect on your flight date.' :
+      figure.historical ? 'Historical training example · 2016. Use the linked current FAA publication for flight planning.' : '';
+  }
+
   function updateProgress() {
     progress.textContent = remembered.size + ' of ' + recallTotal + ' recall prompts marked remembered';
   }
@@ -72,7 +83,8 @@
     image.alt = figure.title;
     byId('figure-full').replaceChildren(link(image.src, 'Open the original FAA figure'));
     const citation = byId('figure-citation');
-    citation.replaceChildren(cite(figure.page, 'FAA-G-8082-22 (2016)'));
+    citation.replaceChildren(...figureReferences(figure));
+    byId('figure-edition').textContent = figureDate(figure);
     if (figure.id === 'figure-02') citation.append(' · ', link('https://aspmhelp.faa.gov/index/Airspace_Classification.html', 'FAA airspace class descriptions'));
     byId('figure-recall').replaceChildren(recall(figure.id, figure.question, figure.answer));
     byId('figure-prev').disabled = index === 0;
@@ -109,7 +121,8 @@
     button.append(preview, make('span', figure.title));
     button.addEventListener('click', () => showFigure(index, button));
     const caption = make('figcaption');
-    caption.append(cite(figure.page, 'FAA figure source'));
+    if (figure.edition || figure.historical) caption.append(make('p', figure.edition ? 'FAA cycle: ' + figure.edition : 'Historical FAA example · 2016'));
+    caption.append(...figureReferences(figure));
     wrapper.append(button, caption);
     return wrapper;
   }
@@ -119,7 +132,19 @@
     section.id = 'chapter-' + chapter.id;
     section.className = 'study-chapter';
     const name = chapter.id === '0' || chapter.id.startsWith('A') ? chapter.title : chapter.id + ' · ' + chapter.title;
-    section.append(make('h2', name), make('p', chapter.summary), cite(chapter.page, 'Read in the FAA guide'));
+    section.append(make('h2', name), make('p', chapter.summary));
+    if (chapter.sources) {
+      const refs = make('ul');
+      chapter.sources.forEach(item => {
+        const row = make('li');
+        row.append(link(item.url, item.label));
+        refs.append(row);
+      });
+      const current = make('details');
+      current.append(make('summary', 'Current references'), refs);
+      section.append(current);
+    }
+    section.append(cite(chapter.page, '2016 source guide'));
     if (chapter.question) section.append(recall('chapter-' + chapter.id, chapter.question, chapter.answer));
     const gallery = make('div');
     gallery.className = 'study-figures';
@@ -176,7 +201,7 @@
   });
   byId('metar-groups').append(...weatherButtons);
 
-  fetch(assets + 'content.json?v=2').then(response => {
+  fetch(assets + 'content.json?v=3').then(response => {
     if (!response.ok) throw Error('Study content unavailable');
     return response.json();
   }).then(data => {

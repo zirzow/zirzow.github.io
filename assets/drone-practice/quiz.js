@@ -229,7 +229,7 @@
     renderQuestion(true);
   });
 
-  fetch('/assets/drone-practice/questions.json?v=2').then(response => {
+  fetch('/assets/drone-practice/questions.json?v=3').then(response => {
     if (!response.ok) throw new Error('Questions unavailable');
     return response.json();
   }).then(bank => {

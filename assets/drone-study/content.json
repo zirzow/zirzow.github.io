@@ -6,7 +6,25 @@
       "title": "Applicable regulations",
       "summary": "Start with the purpose of the flight and the operating rule. Then check who is responsible, where you may fly, and what operating limitations apply. Review remote pilot certification, visual line of sight, right of way, altitude, night operations, operations over people, accident reporting, registration, and Remote ID in the current rules.",
       "question": "A chart grid says 100 ft. What does that grant you?",
-      "answer": "It shows a facility map ceiling used for authorization planning. Obtain authorization when required and comply with its terms."
+      "answer": "It shows a facility map ceiling used for authorization planning. Obtain authorization when required and comply with its terms.",
+      "sources": [
+        {
+          "label": "14 CFR Part 107",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/"
+        },
+        {
+          "label": "14 CFR § 107.29",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.29"
+        },
+        {
+          "label": "14 CFR § 107.65",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.65"
+        },
+        {
+          "label": "FAA · Remote ID",
+          "url": "https://www.faa.gov/uas/getting_started/remote_id"
+        }
+      ]
     },
     {
       "id": "2",
@@ -14,7 +32,29 @@
       "title": "Airspace, requirements, and restrictions",
       "summary": "Read airspace in three dimensions: lateral boundaries, floors, and ceilings. Distinguish Classes B, C, D, surface Class E designated for an airport, and Class G. Identify special-use airspace, military training routes, temporary restrictions, and local hazards. Use current charts and notices.",
       "question": "What’s the difference between 400 ft AGL and 400 ft MSL?",
-      "answer": "AGL is height above terrain. MSL is altitude referenced to mean sea level."
+      "answer": "AGL is height above terrain. MSL is altitude referenced to mean sea level.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.41",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.41"
+        },
+        {
+          "label": "14 CFR § 107.45",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.45"
+        },
+        {
+          "label": "FAA · LAANC",
+          "url": "https://www.faa.gov/uas/getting_started/laanc"
+        },
+        {
+          "label": "FAA · Current temporary flight restrictions",
+          "url": "https://tfr.faa.gov/tfr3/"
+        },
+        {
+          "label": "FAA · Current VFR sectional charts",
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+        }
+      ]
     },
     {
       "id": "3a",
@@ -22,7 +62,13 @@
       "title": "Aviation weather sources",
       "summary": "Use observations and forecasts together. A Meteorological Aerodrome Report (METAR) describes observed airport weather. A Terminal Aerodrome Forecast (TAF) predicts it. Decode UTC time, wind and gusts, visibility, phenomena, ceiling, temperature and dew point, and altimeter settings. Confirm actual conditions at the launch site.",
       "question": "A report says SCT012 BKN025. What is the ceiling?",
-      "answer": "2,500 ft AGL. Scattered clouds do not establish a ceiling."
+      "answer": "2,500 ft AGL. Scattered clouds do not establish a ceiling.",
+      "sources": [
+        {
+          "label": "National Weather Service · METAR and TAF",
+          "url": "https://aviationweather.gov/help/data/"
+        }
+      ]
     },
     {
       "id": "3b",
@@ -30,7 +76,17 @@
       "title": "Weather and aircraft performance",
       "summary": "Hot or high conditions reduce available thrust margin. Terrain and buildings can create turbulence. Gusts and outflow affect control and the return leg. A shrinking temperature–dew point spread signals potential fog. Keep a set of aircraft-specific limits for wind, temperature, and precipitation.",
       "question": "A tailwind carries you away from launch. What do you need for the return?",
-      "answer": "A reserve for the headwind, longer return time, and possible increased power demand."
+      "answer": "A reserve for the headwind, longer return time, and possible increased power demand.",
+      "sources": [
+        {
+          "label": "National Weather Service · METAR and TAF",
+          "url": "https://aviationweather.gov/help/data/"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "4",
@@ -38,7 +94,17 @@
       "title": "Loading and balance",
       "summary": "Check total takeoff weight, payload attachment, and center of gravity. Moving a payload changes its moment even if total weight stays the same. Fixed-wing loading and bank can affect stall speed. Multirotors also need thrust margin for maneuvers and recovery.",
       "question": "What changed if you shift a camera aft but add no weight?",
-      "answer": "Center of gravity shifts aft. Total weight stays constant."
+      "answer": "Center of gravity shifts aft. Total weight stays constant.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.49",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "5",
@@ -46,7 +112,21 @@
       "title": "Emergency procedures",
       "summary": "Brief lost command link, navigation degradation, low battery, flyaway, nearby crewed aircraft, and where you could land safely. Verify the aircraft’s configured lost-link response. Part 107 permits necessary deviations during an in-flight emergency requiring immediate action.",
       "question": "What two items should you check before relying on return-to-home?",
-      "answer": "The return altitude and the route, checked against obstacles and applicable altitude limits."
+      "answer": "The return altitude and the route, checked against obstacles and applicable altitude limits.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.21",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.21"
+        },
+        {
+          "label": "14 CFR § 107.49",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "6",
@@ -54,7 +134,21 @@
       "title": "Crew resource management",
       "summary": "Assign roles before flight, agree on who can call a stop, plan communications, and rehearse contingencies. Traffic calls should give direction, movement, and relative altitude. The remote pilot in command retains final responsibility.",
       "question": "Your observer says “watch out.” What improves the call?",
-      "answer": "Add direction, movement, and altitude relative to the operation."
+      "answer": "Add direction, movement, and altitude relative to the operation.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.19",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.19"
+        },
+        {
+          "label": "14 CFR § 107.33",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.33"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "7",
@@ -62,7 +156,17 @@
       "title": "Radio communication",
       "summary": "Learn the phonetic alphabet and how to interpret local traffic advisories. Look up the current Common Traffic Advisory Frequency (CTAF) and understand radio calls describing runway, pattern leg, position, and intentions. A traffic advisory does not supply required ATC authorization.",
       "question": "How do you say CTAF with phonetic words?",
-      "answer": "Charlie, Tango, Alfa, Foxtrot."
+      "answer": "Charlie, Tango, Alfa, Foxtrot.",
+      "sources": [
+        {
+          "label": "FAA AIM · Airport communications",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        },
+        {
+          "label": "FAA · Current Chart Supplements",
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/"
+        }
+      ]
     },
     {
       "id": "8",
@@ -70,7 +174,17 @@
       "title": "Aircraft performance",
       "summary": "Use manufacturer data and actual field conditions to estimate takeoff, hover, range, and battery margin. Consider weight, wind, temperature, elevation, obstacles, and alternate landing sites. Recheck actual aircraft performance before committing to a route.",
       "question": "Why should you budget more than the advertised flight time implies?",
-      "answer": "Published figures reflect specified test conditions. Your payload, winds, and required reserve can shorten usable flight time."
+      "answer": "Published figures reflect specified test conditions. Your payload, winds, and required reserve can shorten usable flight time.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.49",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "9",
@@ -78,7 +192,21 @@
       "title": "Human performance",
       "summary": "Check fitness with IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, and Emotion. Heat, dehydration, and visual limitations affect judgment and scanning. Use deliberate sector scanning and stop when health or visibility makes a safe flight doubtful.",
       "question": "What does the F in IMSAFE stand for?",
-      "answer": "Fatigue."
+      "answer": "Fatigue.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.17",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.17"
+        },
+        {
+          "label": "14 CFR § 107.27",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.27"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "10",
@@ -86,7 +214,17 @@
       "title": "Decision-making and judgment",
       "summary": "Use PAVE to check Pilot, Aircraft, enVironment, and External pressures. Use the 3P model to Perceive, Process, and Perform. Notice anti-authority, impulsivity, invulnerability, macho, and resignation. Set abort conditions before pressure builds.",
       "question": "You want one more pass even though the reserve is shrinking. Which PAVE category is driving that impulse?",
-      "answer": "External pressures."
+      "answer": "External pressures.",
+      "sources": [
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        },
+        {
+          "label": "FAA · Current Airman Certification Standards index",
+          "url": "https://www.faa.gov/training_testing/testing/acs"
+        }
+      ]
     },
     {
       "id": "11",
@@ -94,7 +232,21 @@
       "title": "Airport operations",
       "summary": "Read current sectionals and the Chart Supplement together. Check runways, traffic patterns, frequencies, obstructions, and airspace. Recognize true and magnetic directions and identify traffic risk even outside controlled airspace.",
       "question": "Does an airport without an operating tower mean no crewed traffic?",
-      "answer": "No. Pilots may self-announce and other traffic may be present. Remain well clear and yield."
+      "answer": "No. Pilots may self-announce and other traffic may be present. Remain well clear and yield.",
+      "sources": [
+        {
+          "label": "FAA · Current VFR sectional charts",
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+        },
+        {
+          "label": "FAA · Current Chart Supplements",
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/"
+        },
+        {
+          "label": "FAA AIM · Airport communications",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        }
+      ]
     },
     {
       "id": "12",
@@ -102,7 +254,21 @@
       "title": "Maintenance and preflight",
       "summary": "Inspect propellers, airframe, controls, battery condition, payload, firmware or configuration, and command links. Confirm weather, people, obstacles, airspace, Remote ID as applicable, crew briefing, and emergency procedures before launch.",
       "question": "A swollen battery powers up normally. Do you fly it?",
-      "answer": "No. Remove it from service and follow manufacturer handling guidance."
+      "answer": "No. Remove it from service and follow manufacturer handling guidance.",
+      "sources": [
+        {
+          "label": "14 CFR § 107.15",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.15"
+        },
+        {
+          "label": "14 CFR § 107.49",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.49"
+        },
+        {
+          "label": "FAA · Remote ID",
+          "url": "https://www.faa.gov/uas/getting_started/remote_id"
+        }
+      ]
     },
     {
       "id": "A1",
@@ -110,7 +276,17 @@
       "title": "Study references",
       "summary": "Use the current FAA standards to map study topics and find official testing figures. Learn to read the source chart legend and practice with the same types of figures used on the knowledge test.",
       "question": "Where do you find the official topics and knowledge codes?",
-      "answer": "The FAA Remote Pilot Airman Certification Standards."
+      "answer": "The FAA Remote Pilot Airman Certification Standards.",
+      "sources": [
+        {
+          "label": "FAA · Current Airman Certification Standards index",
+          "url": "https://www.faa.gov/training_testing/testing/acs"
+        },
+        {
+          "label": "FAA AC 107-2A · Small Unmanned Aircraft Systems",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"
+        }
+      ]
     },
     {
       "id": "A2",
@@ -118,7 +294,25 @@
       "title": "Registration and marking",
       "summary": "Review FAA registration, external marking, and proof of registration under current rules, and check the separate Remote ID requirements.",
       "question": "Does displaying a registration number replace Remote ID?",
-      "answer": "No. They are separate requirements."
+      "answer": "No. They are separate requirements.",
+      "sources": [
+        {
+          "label": "FAA · Drone registration",
+          "url": "https://www.faa.gov/uas/getting_started/register_drone"
+        },
+        {
+          "label": "FAA · Remote ID",
+          "url": "https://www.faa.gov/uas/getting_started/remote_id"
+        },
+        {
+          "label": "14 CFR Part 48",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-48"
+        },
+        {
+          "label": "14 CFR Part 89",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89"
+        }
+      ]
     },
     {
       "id": "A3",
@@ -126,7 +320,17 @@
       "title": "Abbreviations",
       "summary": "Use the three glossary figures together with the quiz’s clickable definitions. Practice translating a weather report and airspace brief into plain language.",
       "question": "What does UTC refer to?",
-      "answer": "Coordinated Universal Time, the reference for aviation weather timestamps."
+      "answer": "Coordinated Universal Time, the reference for aviation weather timestamps.",
+      "sources": [
+        {
+          "label": "FAA AIM · Airport communications",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        },
+        {
+          "label": "National Weather Service · METAR and TAF",
+          "url": "https://aviationweather.gov/help/data/"
+        }
+      ]
     }
   ],
   "figures": [
@@ -146,6 +350,49 @@
           "y": "51",
           "title": "U.S. Department of Transportation seal",
           "meaning": "The cover bears the seal of the U.S. Department of Transportation. The Federal Aviation Administration published this study guide."
+        }
+      ]
+    },
+    {
+      "id": "fort-myers-sectional",
+      "file": "miami.webp",
+      "chapter": "2",
+      "title": "Fort Myers Class C · Miami sectional",
+      "sourceUrl": "https://aeronav.faa.gov/visual/10-29-2026/PDFs/Miami.pdf",
+      "sourceLabel": "FAA Miami sectional · October 29, 2026 edition",
+      "edition": "October 29–December 24, 2026",
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      },
+      "question": "What do 40/SFC and 40/12 say about the Class C floor?",
+      "answer": "40/SFC denotes a floor at the surface and a ceiling of 4,000 feet MSL. 40/12 denotes a floor of 1,200 feet MSL with the same ceiling. These values describe charted sectors. Check operating hours and the authorization requirements for your exact location.",
+      "width": 922,
+      "height": 682,
+      "parts": [
+        {
+          "x": 57,
+          "y": 50,
+          "title": "40/SFC · Surface area",
+          "meaning": "The upper number is a ceiling of 4,000 feet MSL. SFC means this sector starts at the surface."
+        },
+        {
+          "x": 69,
+          "y": 70,
+          "title": "40/12 · Outer shelf",
+          "meaning": "The ceiling is 4,000 feet MSL and the floor is 1,200 feet MSL. Those are MSL altitudes."
+        },
+        {
+          "x": 49,
+          "y": 31,
+          "title": "Charted boundary",
+          "meaning": "Magenta Class C arcs show lateral limits. Use the altitude labels to determine vertical limits for each sector."
+        },
+        {
+          "x": 57,
+          "y": 58,
+          "title": "Southwest Florida International Airport",
+          "meaning": "Identify RSW on the sectional and cross-check the airport entry in the current Chart Supplement."
         }
       ]
     },
@@ -189,7 +436,12 @@
           "title": "Chart warning",
           "meaning": "The warning calls the pilot's attention to the nearby prohibited area."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-04",
@@ -220,7 +472,12 @@
           "title": "Airport information",
           "meaning": "The airport annotation is separate from the restricted area. Verify its frequencies and details in current sources."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-05",
@@ -245,7 +502,12 @@
           "title": "Topography",
           "meaning": "Shading helps depict terrain. Use chart elevations and your route to distinguish terrain clearance in AGL from altitude in MSL."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-06",
@@ -270,7 +532,12 @@
           "title": "MOA boundary",
           "meaning": "The boundary provides the horizontal extent. Chart notes and current information provide vertical limits and activity."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-07",
@@ -295,7 +562,12 @@
           "title": "Nearby airport",
           "meaning": "Airport symbols show potential sources of traffic. Consider likely arrivals and departures as well as the alert area."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-08",
@@ -320,7 +592,12 @@
           "title": "Route callout",
           "meaning": "The label points to an example of a military training route. Route identifiers and chart notes help distinguish it from roads or boundaries."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-09",
@@ -797,6 +1074,49 @@
       ]
     },
     {
+      "id": "fort-myers-supplement",
+      "file": "rsw.webp",
+      "chapter": "11",
+      "title": "Southwest Florida International · Chart Supplement",
+      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/supplements/CS_SE_20261029.pdf#page=113",
+      "sourceLabel": "FAA Chart Supplement Southeast · printed page 111",
+      "edition": "October 29–December 24, 2026",
+      "currentSource": {
+        "label": "FAA · Current Chart Supplements",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/"
+      },
+      "question": "Where do you verify the hours of the Class C service shown on the sectional?",
+      "answer": "Read the AIRSPACE line in the current Chart Supplement along with its time conventions and check NOTAMs. This edition’s entry shows that the published airspace classification can vary with time.",
+      "width": 939,
+      "height": 1134,
+      "parts": [
+        {
+          "x": 44,
+          "y": 3,
+          "title": "Airport identifiers",
+          "meaning": "RSW and KRSW identify Southwest Florida International Airport. The entry also gives the position and time reference."
+        },
+        {
+          "x": 23,
+          "y": 8,
+          "title": "Runway information",
+          "meaning": "06–24 identifies the opposite ends of the same runway. The entry lists its dimensions, surface, and lighting."
+        },
+        {
+          "x": 26,
+          "y": 65,
+          "title": "Communications",
+          "meaning": "The entry lists communication frequencies and service hours. Use the current edition and applicable notices."
+        },
+        {
+          "x": 22,
+          "y": 81,
+          "title": "Airspace hours",
+          "meaning": "The AIRSPACE line gives Class C service hours and notes a different classification at other times. Check the edition’s UTC and daylight-time notation."
+        }
+      ]
+    },
+    {
       "id": "figure-27",
       "file": "figure-27.webp",
       "page": 74,
@@ -819,7 +1139,12 @@
           "title": "Airport diagram",
           "meaning": "Use the diagram to orient yourself to runways and facilities. Pair it with a current sectional and traffic awareness."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current Chart Supplements",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/"
+      }
     },
     {
       "id": "figure-28",
@@ -844,7 +1169,12 @@
           "title": "Chart detail",
           "meaning": "Read boundaries, shelf altitude values, and obstacles together. This is a historical example, so use a current chart for flight."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Current VFR sectional charts",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/"
+      }
     },
     {
       "id": "figure-29",
@@ -969,7 +1299,12 @@
           "title": "Marking reference",
           "meaning": "Verify present requirements in the current regulation. Remote ID is a separate requirement."
         }
-      ]
+      ],
+      "historical": true,
+      "currentSource": {
+        "label": "FAA · Drone registration",
+        "url": "https://www.faa.gov/uas/getting_started/register_drone"
+      }
     },
     {
       "id": "figure-34",
