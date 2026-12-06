@@ -10,6 +10,7 @@
   const dialog = byId('figure-viewer');
   const image = byId('figure-image');
   const zoom = byId('figure-zoom');
+  const openActivity = window.createDroneFigureInteractions(make);
   const chaptersPanel = byId('study-chapters');
   const picker = byId('chapter-picker');
   const search = byId('study-search');
@@ -60,7 +61,7 @@
   }
 
   function applyZoom() {
-    image.style.width = zoom.value + '%';
+    byId('figure-stage').style.width = zoom.value + '%';
   }
 
   function showFigure(index, button) {
@@ -69,14 +70,17 @@
     byId('figure-title').textContent = figure.title;
     image.src = assets + figure.file;
     image.alt = figure.title;
-    byId('figure-full').replaceChildren(link(image.src, 'Open the full-size figure'));
-    byId('figure-citation').replaceChildren(cite(figure.page, 'FAA-G-8082-22 (2016)'));
+    byId('figure-full').replaceChildren(link(image.src, 'Open the original FAA figure'));
+    const citation = byId('figure-citation');
+    citation.replaceChildren(cite(figure.page, 'FAA-G-8082-22 (2016)'));
+    if (figure.id === 'figure-02') citation.append(' · ', link('https://aspmhelp.faa.gov/index/Airspace_Classification.html', 'FAA airspace class descriptions'));
     byId('figure-recall').replaceChildren(recall(figure.id, figure.question, figure.answer));
     byId('figure-prev').disabled = index === 0;
     byId('figure-next').disabled = index === figures.length - 1;
     zoom.value = '100';
     applyZoom();
-    image.parentElement.scrollTo(0, 0);
+    byId('figure-photo').scrollTo(0, 0);
+    openActivity(figure);
     if (!dialog.open) {
       opener = button;
       dialog.showModal();
@@ -172,7 +176,7 @@
   });
   byId('metar-groups').append(...weatherButtons);
 
-  fetch(assets + 'content.json').then(response => {
+  fetch(assets + 'content.json?v=2').then(response => {
     if (!response.ok) throw Error('Study content unavailable');
     return response.json();
   }).then(data => {

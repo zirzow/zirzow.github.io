@@ -6,16 +6,17 @@
 <title>Interactive Part 107 Drone Study Guide | Zirzow Lab</title>
 <meta name="description" content="Study all FAA Remote Pilot guide chapters with clickable source figures, weather decoding, and recall practice.">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/assets/drone-study/study.css">
+<link rel="stylesheet" href="/assets/drone-study/study.css?v=2">
 <script defer src="/site.js"></script>
-<script defer src="/assets/drone-study/study.js"></script>
+<script defer src="/assets/drone-study/figure-interactions.js"></script>
+<script defer src="/assets/drone-study/study.js?v=2"></script>
 </head>
 <body class="az-site">
 <main class="drone-study">
 <nav aria-label="Study navigation"><a href="/games.html">← Games</a><a href="/drone-practice.html">Take the 60-question practice quiz →</a></nav>
 <header class="study-header">
 <h1>Part 107 Drone Study Guide</h1>
-<p>Work through the FAA guide chapter by chapter, explore its figures, then see what you can recall before revealing the answer.</p>
+<p>Work through the FAA guide chapter by chapter, match airspace labels and identify features on its figures, then see what you can recall before revealing the answer.</p>
 </header>
 <p class="study-note">Source figures come from the FAA’s <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf">Remote Pilot Study Guide (FAA-G-8082-22, August 2016)</a>. Its charts and regulatory examples are historical. For flight planning, use <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107">current Part 107 rules</a>, <a href="https://www.faa.gov/uas/getting_started/remote_id">FAA Remote ID guidance</a>, and <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/">current FAA charts</a>. For test scope, use the <a href="/assets/drone-practice/references/uas_acs.pdf">Remote Pilot Airman Certification Standards</a>.</p>
 <div class="study-tools" id="study-controls" hidden>
@@ -40,9 +41,10 @@
 <div class="study-controls">
 <button id="figure-prev" type="button">Previous figure</button>
 <button id="figure-next" type="button">Next figure</button>
-<label for="figure-zoom">Zoom <select id="figure-zoom"><option value="100">Fit viewer</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option></select></label>
+<label id="figure-zoom-label" for="figure-zoom">Zoom <select id="figure-zoom"><option value="100">Fit viewer</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option></select></label>
 </div>
-<div class="figure-scroll" tabindex="0" aria-label="Scrollable figure"><img id="figure-image" alt=""></div>
+<div id="figure-activity"></div>
+<div id="figure-photo" class="figure-scroll" tabindex="0" aria-label="Scrollable figure"><div id="figure-stage"><img id="figure-image" alt=""></div></div>
 <p id="figure-full"></p>
 <p id="figure-citation"></p>
 <div id="figure-recall"></div>

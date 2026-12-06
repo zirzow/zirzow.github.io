@@ -139,7 +139,15 @@
       "question": "Which agency published the guide?",
       "answer": "The Federal Aviation Administration published FAA-G-8082-22 in August 2016. Use the current rules linked in this study guide for flight decisions.",
       "width": 196,
-      "height": 195
+      "height": 195,
+      "parts": [
+        {
+          "x": "50",
+          "y": "51",
+          "title": "U.S. Department of Transportation seal",
+          "meaning": "The cover bears the seal of the U.S. Department of Transportation. The Federal Aviation Administration published this study guide."
+        }
+      ]
     },
     {
       "id": "figure-02",
@@ -161,7 +169,27 @@
       "question": "What feature tells you this example is prohibited airspace?",
       "answer": "The P in P-40 identifies a prohibited area. Check the current chart and applicable restrictions before planning a route.",
       "width": 732,
-      "height": 521
+      "height": 521,
+      "parts": [
+        {
+          "x": "45",
+          "y": "49",
+          "title": "P-40",
+          "meaning": "The P prefix identifies prohibited airspace. Check the controlling information before planning any operation near the boundary."
+        },
+        {
+          "x": "51",
+          "y": "56",
+          "title": "R-4009",
+          "meaning": "The R prefix identifies restricted airspace. These two areas can overlap horizontally. Check each area's altitude and restrictions."
+        },
+        {
+          "x": "21",
+          "y": "88",
+          "title": "Chart warning",
+          "meaning": "The warning calls the pilot's attention to the nearby prohibited area."
+        }
+      ]
     },
     {
       "id": "figure-04",
@@ -172,7 +200,27 @@
       "question": "What does the R before the area number signify?",
       "answer": "Restricted airspace. Check the published limits, times, and agency. Under § 107.45, permission from the using or controlling agency is required as applicable.",
       "width": 700,
-      "height": 574
+      "height": 574,
+      "parts": [
+        {
+          "x": "51",
+          "y": "68",
+          "title": "R-4401 A and B",
+          "meaning": "These identifiers refer to two restricted-area subdivisions. Look up each subdivision's dimensions and operating times."
+        },
+        {
+          "x": "62",
+          "y": "84",
+          "title": "Restricted-area boundary",
+          "meaning": "The patterned boundary marks the area on the sectional. The chart legend explains the line style."
+        },
+        {
+          "x": "30",
+          "y": "54",
+          "title": "Airport information",
+          "meaning": "The airport annotation is separate from the restricted area. Verify its frequencies and details in current sources."
+        }
+      ]
     },
     {
       "id": "figure-05",
@@ -183,7 +231,21 @@
       "question": "Why should you avoid using this historical table alone to decide if a drone launch is legal?",
       "answer": "The table provides historical airspace context. For a Part 107 drone flight, apply current § 107.41 and check current airspace and authorization terms.",
       "width": 718,
-      "height": 432
+      "height": 432,
+      "parts": [
+        {
+          "x": "13",
+          "y": "48",
+          "title": "Warning area",
+          "meaning": "The W prefix identifies a warning area where potentially hazardous activity may occur over water."
+        },
+        {
+          "x": "63",
+          "y": "72",
+          "title": "Topography",
+          "meaning": "Shading helps depict terrain. Use chart elevations and your route to distinguish terrain clearance in AGL from altitude in MSL."
+        }
+      ]
     },
     {
       "id": "figure-06",
@@ -194,7 +256,21 @@
       "question": "What does MOA mean, and what should you check?",
       "answer": "Military Operations Area. Check the boundaries, altitudes, activity, and nearby traffic while planning.",
       "width": 869,
-      "height": 555
+      "height": 555,
+      "parts": [
+        {
+          "x": "33",
+          "y": "32",
+          "title": "Camden Ridge MOA",
+          "meaning": "A Military Operations Area identifies airspace where certain military training may occur. Review current status and altitudes."
+        },
+        {
+          "x": "72",
+          "y": "74",
+          "title": "MOA boundary",
+          "meaning": "The boundary provides the horizontal extent. Chart notes and current information provide vertical limits and activity."
+        }
+      ]
     },
     {
       "id": "figure-07",
@@ -205,7 +281,21 @@
       "question": "What should the A-211 marking prompt you to consider?",
       "answer": "Unusual or concentrated flying activity may be present. Increase traffic awareness and check the chart and current information.",
       "width": 975,
-      "height": 523
+      "height": 523,
+      "parts": [
+        {
+          "x": "57",
+          "y": "54",
+          "title": "Alert area A-211",
+          "meaning": "The A prefix here identifies an alert area. Anticipate a high volume of training or unusual activity and maintain traffic awareness."
+        },
+        {
+          "x": "30",
+          "y": "27",
+          "title": "Nearby airport",
+          "meaning": "Airport symbols show potential sources of traffic. Consider likely arrivals and departures as well as the alert area."
+        }
+      ]
     },
     {
       "id": "figure-08",
@@ -216,7 +306,21 @@
       "question": "What do IR and VR identify?",
       "answer": "Instrument and visual military training routes. Check the route and relevant altitudes when assessing potential fast-moving traffic.",
       "width": 974,
-      "height": 611
+      "height": 611,
+      "parts": [
+        {
+          "x": "49",
+          "y": "65",
+          "title": "Instrument training route",
+          "meaning": "An IR identifier marks an instrument military training route. Verify current route information when planning."
+        },
+        {
+          "x": "45",
+          "y": "79",
+          "title": "Route callout",
+          "meaning": "The label points to an example of a military training route. Route identifiers and chart notes help distinguish it from roads or boundaries."
+        }
+      ]
     },
     {
       "id": "figure-09",
@@ -227,7 +331,27 @@
       "question": "What do BR and TS tell you?",
       "answer": "BR is mist and TS is thunderstorm. Read intensity, descriptors, and weather phenomena together.",
       "width": 1129,
-      "height": 627
+      "height": 627,
+      "parts": [
+        {
+          "x": "20",
+          "y": "17",
+          "title": "Intensity and proximity",
+          "meaning": "Read modifiers before weather phenomena. A plus or minus sign can indicate heavier or lighter intensity for applicable phenomena."
+        },
+        {
+          "x": "43",
+          "y": "40",
+          "title": "Descriptors",
+          "meaning": "Descriptors such as SH for showers modify the weather code that follows."
+        },
+        {
+          "x": "77",
+          "y": "44",
+          "title": "Weather phenomena",
+          "meaning": "Read the column headers to distinguish precipitation, visibility obscuration, and other phenomena. BR means mist."
+        }
+      ]
     },
     {
       "id": "figure-10",
@@ -238,7 +362,21 @@
       "question": "Which reported layer establishes a ceiling, SCT or BKN?",
       "answer": "BKN can establish a ceiling. Use the lowest broken or overcast layer, or vertical visibility if the sky is obscured.",
       "width": 785,
-      "height": 240
+      "height": 240,
+      "parts": [
+        {
+          "x": "46",
+          "y": "33",
+          "title": "FEW and SCT",
+          "meaning": "Few and scattered are cloud-cover categories. Neither establishes a ceiling by itself."
+        },
+        {
+          "x": "67",
+          "y": "65",
+          "title": "BKN and OVC",
+          "meaning": "Broken and overcast qualify as ceiling layers. Use the lowest qualifying layer."
+        }
+      ]
     },
     {
       "id": "figure-11",
@@ -249,7 +387,21 @@
       "question": "Where do you expect rough air when wind crosses a ridge?",
       "answer": "On the downwind side, where airflow can descend, break into eddies, and create gusts. Buildings and tree lines can also disrupt airflow.",
       "width": 1265,
-      "height": 422
+      "height": 422,
+      "parts": [
+        {
+          "x": "35",
+          "y": "42",
+          "title": "Windward slope",
+          "meaning": "Air rises as the flow crosses terrain. The side facing the oncoming flow is windward."
+        },
+        {
+          "x": "67",
+          "y": "61",
+          "title": "Lee-side turbulence",
+          "meaning": "Air descending downwind of a ridge can become turbulent. Smaller terrain features and buildings can create similar local hazards."
+        }
+      ]
     },
     {
       "id": "figure-12",
@@ -260,7 +412,21 @@
       "question": "Which side of the table would you associate with more convective mixing?",
       "answer": "Unstable air. Think rising parcels and turbulence. Stable conditions can still bring poor visibility and low clouds.",
       "width": 1265,
-      "height": 201
+      "height": 201,
+      "parts": [
+        {
+          "x": "24",
+          "y": "42",
+          "title": "Stable air",
+          "meaning": "Stable air resists vertical motion. Poor visibility or layered cloud can still make a flight unsuitable."
+        },
+        {
+          "x": "74",
+          "y": "42",
+          "title": "Unstable air",
+          "meaning": "Unstable air favors vertical motion and can produce cumuliform clouds, showers, and turbulent conditions."
+        }
+      ]
     },
     {
       "id": "figure-13",
@@ -271,7 +437,27 @@
       "question": "When can downdrafts and outflow become a hazard?",
       "answer": "They can develop as the storm matures and persist into dissipation. Outflow can reach your site before the rain.",
       "width": 1265,
-      "height": 750
+      "height": 750,
+      "parts": [
+        {
+          "x": "17",
+          "y": "51",
+          "title": "Cumulus stage",
+          "meaning": "An updraft feeds the developing tower."
+        },
+        {
+          "x": "50",
+          "y": "51",
+          "title": "Mature stage",
+          "meaning": "Updrafts and downdrafts coexist. Rain and outflow can affect a site before the storm center arrives."
+        },
+        {
+          "x": "82",
+          "y": "51",
+          "title": "Dissipating stage",
+          "meaning": "Downdrafts dominate. The storm can still produce hazardous conditions as it weakens."
+        }
+      ]
     },
     {
       "id": "figure-14",
@@ -282,7 +468,21 @@
       "question": "Which component must keep supporting weight in a level turn?",
       "answer": "The vertical component of lift. As bank angle increases, a fixed-wing aircraft needs more total lift to maintain altitude.",
       "width": 777,
-      "height": 477
+      "height": 477,
+      "parts": [
+        {
+          "x": "56",
+          "y": "37",
+          "title": "Tilted lift vector",
+          "meaning": "In a bank, total lift is tilted. Its vertical component must support weight for a level fixed-wing turn."
+        },
+        {
+          "x": "50",
+          "y": "78",
+          "title": "Weight",
+          "meaning": "Weight acts downward. The vertical lift requirement explains why increasing bank raises the load factor in a coordinated level turn."
+        }
+      ]
     },
     {
       "id": "figure-15",
@@ -293,7 +493,21 @@
       "question": "What happens to load factor in a coordinated level turn as the bank steepens?",
       "answer": "It increases nonlinearly. A 60-degree bank requires about 2 g in a coordinated level turn.",
       "width": 778,
-      "height": 630
+      "height": 630,
+      "parts": [
+        {
+          "x": "53",
+          "y": "83",
+          "title": "Bank angle",
+          "meaning": "The horizontal axis is bank angle. Compare small banks with steep banks."
+        },
+        {
+          "x": "77",
+          "y": "40",
+          "title": "Increasing load factor",
+          "meaning": "The curve steepens at higher bank angles. A 60-degree level coordinated turn is approximately 2 g."
+        }
+      ]
     },
     {
       "id": "figure-16",
@@ -304,7 +518,21 @@
       "question": "Why does the fixed-wing stall speed rise in this figure?",
       "answer": "Higher load factor requires greater lift. Stall speed increases with the square root of load factor under comparable conditions.",
       "width": 1237,
-      "height": 635
+      "height": 635,
+      "parts": [
+        {
+          "x": "16",
+          "y": "65",
+          "title": "Low load factor",
+          "meaning": "The curve begins near the reference stall speed at lower load factors."
+        },
+        {
+          "x": "79",
+          "y": "33",
+          "title": "Higher load factor",
+          "meaning": "Increasing load factor increases fixed-wing stall speed. It scales with the square root of load factor under comparable conditions."
+        }
+      ]
     },
     {
       "id": "figure-17",
@@ -315,7 +543,21 @@
       "question": "How would you speak the letters UAG over a radio?",
       "answer": "Uniform, Alfa, Golf. Use the phonetic words so similar-sounding letters are easier to distinguish.",
       "width": 506,
-      "height": 1210
+      "height": 1210,
+      "parts": [
+        {
+          "x": "33",
+          "y": "18",
+          "title": "Letter symbols",
+          "meaning": "Use the letter column to locate the character you want to say on a frequency."
+        },
+        {
+          "x": "71",
+          "y": "36",
+          "title": "Phonetic words",
+          "meaning": "Use standardized words such as Alfa, Bravo, or Charlie to make letters easier to distinguish."
+        }
+      ]
     },
     {
       "id": "figure-18",
@@ -326,7 +568,21 @@
       "question": "Can you use this historical chart to decide if you are fit to fly?",
       "answer": "No. Apply current § 107.27 and § 91.17. Impairment can make you unfit even when you think you feel fine.",
       "width": 572,
-      "height": 991
+      "height": 991,
+      "parts": [
+        {
+          "x": "50",
+          "y": "20",
+          "title": "Impairment scale",
+          "meaning": "The historical scale illustrates increasing impairment. It is not a personal fitness calculator."
+        },
+        {
+          "x": "49",
+          "y": "74",
+          "title": "Effects on performance",
+          "meaning": "Alcohol can affect vision, judgment, and coordination. Apply current rules and assess fitness before any flight."
+        }
+      ]
     },
     {
       "id": "figure-19",
@@ -337,7 +593,21 @@
       "question": "Why stop briefly on each sector as you scan?",
       "answer": "Brief pauses help you detect traffic. Sweep overlapping sectors and share specific traffic callouts with the crew.",
       "width": 1013,
-      "height": 591
+      "height": 591,
+      "parts": [
+        {
+          "x": "25",
+          "y": "45",
+          "title": "Scan sectors",
+          "meaning": "Move your eyes deliberately from one area to the next instead of making a continuous sweep."
+        },
+        {
+          "x": "70",
+          "y": "65",
+          "title": "Overlap and pause",
+          "meaning": "Pause briefly between movements and overlap scan sectors to help detect traffic."
+        }
+      ]
     },
     {
       "id": "figure-20",
@@ -348,7 +618,27 @@
       "question": "After identifying a hazard, what comes next?",
       "answer": "Assess likelihood and severity, choose controls, and decide whether remaining risk is acceptable. Reassess when conditions change.",
       "width": 585,
-      "height": 612
+      "height": 612,
+      "parts": [
+        {
+          "x": "50",
+          "y": "11",
+          "title": "Identify hazards",
+          "meaning": "Start by naming the hazard before selecting a response."
+        },
+        {
+          "x": "79",
+          "y": "48",
+          "title": "Assess and control",
+          "meaning": "Consider likelihood and severity, then choose controls that reduce risk."
+        },
+        {
+          "x": "37",
+          "y": "79",
+          "title": "Reassess",
+          "meaning": "Check whether the controls worked and repeat the process when conditions change."
+        }
+      ]
     },
     {
       "id": "figure-21",
@@ -359,7 +649,21 @@
       "question": "Which attitude is “It won’t happen to me”?",
       "answer": "Invulnerability. Counter it by naming what could go wrong and what you’ll do if it does.",
       "width": 1263,
-      "height": 898
+      "height": 898,
+      "parts": [
+        {
+          "x": "47",
+          "y": "20",
+          "title": "Hazardous attitudes",
+          "meaning": "Look for thought patterns such as anti-authority, impulsivity, and invulnerability before they shape the flight."
+        },
+        {
+          "x": "71",
+          "y": "68",
+          "title": "Antidotes",
+          "meaning": "An antidote is a short corrective thought. For invulnerability, remind yourself the hazard can happen to you."
+        }
+      ]
     },
     {
       "id": "figure-22",
@@ -370,7 +674,21 @@
       "question": "Which type of risk management happens while you are already flying?",
       "answer": "Time-critical risk management. Use the planning time you have beforehand and reevaluate hazards in real time.",
       "width": 1281,
-      "height": 176
+      "height": 176,
+      "parts": [
+        {
+          "x": "18",
+          "y": "42",
+          "title": "Deliberate planning",
+          "meaning": "When you have time before departure, review the operation and assess hazards in detail."
+        },
+        {
+          "x": "83",
+          "y": "42",
+          "title": "Time-critical decisions",
+          "meaning": "During flight, quickly reassess and act when an unexpected change raises risk."
+        }
+      ]
     },
     {
       "id": "figure-23",
@@ -381,7 +699,21 @@
       "question": "Say the three steps from memory.",
       "answer": "Perceive, Process, Perform. Example: notice stronger gusts, consider your battery and route, then turn back or land.",
       "width": 1275,
-      "height": 473
+      "height": 473,
+      "parts": [
+        {
+          "x": "24",
+          "y": "34",
+          "title": "Perceive and process",
+          "meaning": "Identify hazards and think through how they affect your flight before committing to a response."
+        },
+        {
+          "x": "77",
+          "y": "69",
+          "title": "Perform",
+          "meaning": "Take the action that manages risk and reevaluate the result."
+        }
+      ]
     },
     {
       "id": "figure-24",
@@ -392,7 +724,21 @@
       "question": "What do the first and last letters prompt you to do?",
       "answer": "Detect a change, then Evaluate the result. The intervening steps help you assess, choose, identify, and act.",
       "width": 1190,
-      "height": 1281
+      "height": 1281,
+      "parts": [
+        {
+          "x": "25",
+          "y": "30",
+          "title": "DECIDE sequence",
+          "meaning": "Detect a change, estimate its significance, choose an outcome, identify actions, do the action, and evaluate the result."
+        },
+        {
+          "x": "75",
+          "y": "34",
+          "title": "Comparison example",
+          "meaning": "The parallel example illustrates how immediate responses can differ from a deliberate model."
+        }
+      ]
     },
     {
       "id": "figure-25",
@@ -403,7 +749,21 @@
       "question": "What’s the antidote to “one more pass” when conditions are deteriorating?",
       "answer": "Name your stop conditions before launch and honor them. A deadline or desired shot cannot restore battery or visibility.",
       "width": 1145,
-      "height": 1121
+      "height": 1121,
+      "parts": [
+        {
+          "x": "45",
+          "y": "24",
+          "title": "Operational pitfalls",
+          "meaning": "Common examples include pressing on as conditions deteriorate and planning around an optimistic time or battery estimate."
+        },
+        {
+          "x": "50",
+          "y": "66",
+          "title": "Recognize pressure",
+          "meaning": "Identify pressure early and set a concrete trigger to turn back, land, or postpone the mission."
+        }
+      ]
     },
     {
       "id": "figure-26",
@@ -414,7 +774,27 @@
       "question": "What three families of stressors appear in the figure?",
       "answer": "Environmental, physiological, and psychological. For a marsh mission, think gusts, dehydration, and pressure to get the shot.",
       "width": 1253,
-      "height": 351
+      "height": 351,
+      "parts": [
+        {
+          "x": "20",
+          "y": "45",
+          "title": "Environmental stress",
+          "meaning": "Heat, noise, and weather can degrade performance even before you notice fatigue."
+        },
+        {
+          "x": "55",
+          "y": "45",
+          "title": "Physiological stress",
+          "meaning": "Dehydration, fatigue, or illness can slow reactions and impair judgment."
+        },
+        {
+          "x": "80",
+          "y": "45",
+          "title": "Psychological stress",
+          "meaning": "Time pressure, workload, and worrying about the outcome can distract from flight decisions."
+        }
+      ]
     },
     {
       "id": "figure-27",
@@ -425,7 +805,21 @@
       "question": "Where would you look for local frequencies and airport remarks?",
       "answer": "In the current Chart Supplement entry. Use this image to learn the layout, then verify present-day details before flight.",
       "width": 824,
-      "height": 990
+      "height": 990,
+      "parts": [
+        {
+          "x": "39",
+          "y": "25",
+          "title": "Airport entry",
+          "meaning": "The Chart Supplement provides airport data and local operating details. Verify the current entry for the site."
+        },
+        {
+          "x": "70",
+          "y": "65",
+          "title": "Airport diagram",
+          "meaning": "Use the diagram to orient yourself to runways and facilities. Pair it with a current sectional and traffic awareness."
+        }
+      ]
     },
     {
       "id": "figure-28",
@@ -436,7 +830,21 @@
       "question": "What three things should you identify before interpreting any chart excerpt?",
       "answer": "The location, current chart edition, and legend. Then read airspace boundaries and floors, obstacle elevations and heights, and nearby airports.",
       "width": 1265,
-      "height": 937
+      "height": 937,
+      "parts": [
+        {
+          "x": "14",
+          "y": "25",
+          "title": "Sectional legend",
+          "meaning": "Use the chart legend to interpret markings and abbreviations."
+        },
+        {
+          "x": "69",
+          "y": "42",
+          "title": "Chart detail",
+          "meaning": "Read boundaries, shelf altitude values, and obstacles together. This is a historical example, so use a current chart for flight."
+        }
+      ]
     },
     {
       "id": "figure-29",
@@ -447,7 +855,21 @@
       "question": "Which coordinate is measured north or south of the equator?",
       "answer": "Latitude. Longitude is measured east or west of the prime meridian.",
       "width": 569,
-      "height": 555
+      "height": 555,
+      "parts": [
+        {
+          "x": "50",
+          "y": "43",
+          "title": "Parallels of latitude",
+          "meaning": "Latitude lines run east–west. They measure how far north or south a location is from the equator."
+        },
+        {
+          "x": "54",
+          "y": "73",
+          "title": "Meridians of longitude",
+          "meaning": "Longitude lines connect the poles. They measure position east or west of the prime meridian."
+        }
+      ]
     },
     {
       "id": "figure-30",
@@ -458,7 +880,21 @@
       "question": "Why can true north and magnetic north differ?",
       "answer": "They point toward different references. Magnetic variation is the angle between true and magnetic north at a location.",
       "width": 617,
-      "height": 610
+      "height": 610,
+      "parts": [
+        {
+          "x": "47",
+          "y": "23",
+          "title": "True north reference",
+          "meaning": "True meridians point toward the geographic North Pole."
+        },
+        {
+          "x": "53",
+          "y": "66",
+          "title": "Magnetic reference",
+          "meaning": "Magnetic and true directions can differ. That angular difference is magnetic variation."
+        }
+      ]
     },
     {
       "id": "figure-31",
@@ -469,7 +905,21 @@
       "question": "What does an agonic line represent?",
       "answer": "Locations where magnetic variation is zero. Isogonic lines connect places with the same magnetic variation.",
       "width": 616,
-      "height": 563
+      "height": 563,
+      "parts": [
+        {
+          "x": "32",
+          "y": "46",
+          "title": "Isogonic lines",
+          "meaning": "An isogonic line connects locations with the same magnetic variation."
+        },
+        {
+          "x": "61",
+          "y": "51",
+          "title": "Agonic line",
+          "meaning": "An agonic line represents zero magnetic variation."
+        }
+      ]
     },
     {
       "id": "figure-32",
@@ -480,7 +930,21 @@
       "question": "Where should you check the FAA’s current testing topics?",
       "answer": "The current Remote Pilot Airman Certification Standards. Use the 2016 reference table as a historical index.",
       "width": 1017,
-      "height": 1272
+      "height": 1272,
+      "parts": [
+        {
+          "x": "25",
+          "y": "20",
+          "title": "Document identifiers",
+          "meaning": "FAA document and CFR identifiers help you look up authoritative references."
+        },
+        {
+          "x": "62",
+          "y": "68",
+          "title": "Reference titles",
+          "meaning": "Use titles to locate current editions. This table was published in 2016."
+        }
+      ]
     },
     {
       "id": "figure-33",
@@ -491,7 +955,21 @@
       "question": "Where do you verify current registration and marking rules?",
       "answer": "Current 14 CFR Part 48 and FAA registration guidance. Verify Remote ID separately under 14 CFR Part 89.",
       "width": 734,
-      "height": 297
+      "height": 297,
+      "parts": [
+        {
+          "x": "17",
+          "y": "33",
+          "title": "Part 48 section numbers",
+          "meaning": "The section numbers point to registration, eligibility, and marking provisions."
+        },
+        {
+          "x": "66",
+          "y": "71",
+          "title": "Marking reference",
+          "meaning": "Verify present requirements in the current regulation. Remote ID is a separate requirement."
+        }
+      ]
     },
     {
       "id": "figure-34",
@@ -502,7 +980,21 @@
       "question": "How do AGL and ATC differ?",
       "answer": "AGL is Above Ground Level, a height reference. ATC is Air Traffic Control.",
       "width": 883,
-      "height": 1281
+      "height": 1281,
+      "parts": [
+        {
+          "x": "24",
+          "y": "23",
+          "title": "Abbreviations",
+          "meaning": "Find terms such as AGL and ATC in the left column."
+        },
+        {
+          "x": "69",
+          "y": "45",
+          "title": "Definitions",
+          "meaning": "AGL means Above Ground Level. ATC means Air Traffic Control."
+        }
+      ]
     },
     {
       "id": "figure-35",
@@ -513,7 +1005,21 @@
       "question": "What does PIREP mean?",
       "answer": "Pilot Report. It describes conditions a pilot observed instead of forecasting future conditions.",
       "width": 729,
-      "height": 1281
+      "height": 1281,
+      "parts": [
+        {
+          "x": "24",
+          "y": "55",
+          "title": "Weather abbreviations",
+          "meaning": "Use this portion of the reference table to review terms such as METAR, TAF, and PIREP."
+        },
+        {
+          "x": "71",
+          "y": "73",
+          "title": "Meaning column",
+          "meaning": "METAR is a routine weather observation. A TAF is a forecast. A PIREP is an observation reported by a pilot."
+        }
+      ]
     },
     {
       "id": "figure-36",
@@ -524,7 +1030,21 @@
       "question": "How do UA, UAS, and VLOS differ?",
       "answer": "UA is the aircraft, UAS includes the aircraft and the equipment used to operate it, and VLOS is visual line of sight.",
       "width": 1009,
-      "height": 682
+      "height": 682,
+      "parts": [
+        {
+          "x": "24",
+          "y": "32",
+          "title": "Aircraft abbreviations",
+          "meaning": "UA means unmanned aircraft. UAS includes the aircraft and its associated system."
+        },
+        {
+          "x": "68",
+          "y": "69",
+          "title": "Operational abbreviations",
+          "meaning": "VLOS means visual line of sight. VO means visual observer."
+        }
+      ]
     }
   ]
 }

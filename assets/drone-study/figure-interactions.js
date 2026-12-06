@@ -1,0 +1,161 @@
+window.createDroneFigureInteractions = function (make) {
+  const parts = document.getElementById('figure-parts');
+  const activity = document.getElementById('figure-activity');
+  const atlas = document.getElementById('figure-photo');
+  const stage = document.getElementById('figure-stage');
+  const shapes = [
+    ['A', 'High-altitude band', 'Class A generally starts at 18,000 feet MSL in the contiguous U.S. It is shown schematically here.'],
+    ['B', 'Largest stacked shelf', 'Class B surrounds some of the busiest airports. Think of its shelves as an upside-down wedding cake, with charted floors and ceilings.'],
+    ['C', 'Two-tier shelf', 'Class C commonly has a surface core and an outer shelf. Use the published chart for the dimensions.'],
+    ['D', 'Surface column', 'Class D commonly surrounds airports with an operating control tower. Check tower hours and the charted ceiling.'],
+    ['E', 'Controlled airspace around the shelves', 'Class E has different published floors. It can start at the surface, at 700 or 1,200 feet AGL, or at another published altitude.'],
+    ['G', 'Uncontrolled area near the surface', 'Class G lies outside controlled airspace. In this example it occupies some low areas under the Class E floor.']
+  ];
+
+  function element(tag, text, className) {
+    const node = make(tag, text);
+    if (className) node.className = className;
+    if (tag === 'button') node.type = 'button';
+    return node;
+  }
+
+  function startMatching() {
+    const diagram = element('div', null, 'airspace-diagram');
+    diagram.setAttribute('aria-label', 'Schematic based on FAA Figure 2-1. Airspace classes A, B, C, D, E and G.');
+    const bank = element('div', null, 'airspace-bank');
+    const controls = element('div', null, 'study-controls');
+    const toggle = element('button', 'Hide labels and match');
+    const reset = element('button', 'Clear matches');
+    const note = element('p', 'Select a class on the diagram to see what it represents.');
+    const status = element('p', null, 'figure-explanation');
+    status.setAttribute('role', 'status');
+    const completed = new Set();
+    const targets = new Map();
+    const tokens = new Map();
+    let matching = false;
+    let selected = '';
+
+    function select(value) {
+      selected = value;
+      for (const [key, button] of tokens) button.setAttribute('aria-pressed', String(value === key));
+      if (value) status.textContent = 'Class ' + value + ' selected. Choose a region on the diagram.';
+    }
+
+    function match(target) {
+      if (!selected) {
+        status.textContent = 'Choose a class label first, or drag one onto this region.';
+        return;
+      }
+      if (selected !== target) {
+        status.textContent = 'Class ' + selected + ' does not match this region. Try another.';
+        return;
+      }
+      completed.add(target);
+      render();
+      const [, , meaning] = shapes.find(([key]) => key === target);
+      status.textContent = completed.size + ' of ' + shapes.length + ' matched. ' +
+        (completed.size === shapes.length ? 'All classes matched. ' : '') + meaning;
+      select('');
+    }
+
+    for (const [value, hint, meaning] of shapes) {
+      const target = element('button', null, 'airspace-zone airspace-' + value.toLowerCase());
+      const label = element('span', 'Class ' + value);
+      target.append(label);
+      target.addEventListener('click', () => {
+        if (matching && !completed.has(value)) match(value);
+        else status.textContent = meaning;
+      });
+      target.addEventListener('dragover', event => { if (matching) event.preventDefault(); });
+      target.addEventListener('drop', event => {
+        if (!matching) return;
+        event.preventDefault();
+        const dropped = event.dataTransfer.getData('text/plain');
+        if (tokens.has(dropped) && !completed.has(dropped)) {
+          select(dropped);
+          match(value);
+        }
+      });
+      targets.set(value, { target, hint, label });
+      diagram.append(target);
+    }
+
+    for (const value of ['D', 'A', 'G', 'C', 'E', 'B']) {
+      const token = element('button', 'Class ' + value);
+      token.draggable = true;
+      token.addEventListener('click', () => select(value));
+      token.addEventListener('dragstart', event => {
+        event.dataTransfer.setData('text/plain', value);
+        event.dataTransfer.effectAllowed = 'move';
+        select(value);
+      });
+      tokens.set(value, token);
+      bank.append(token);
+    }
+
+    function render() {
+      for (const [value, { target, hint, label }] of targets) {
+        const known = !matching || completed.has(value);
+        target.setAttribute('aria-label', known ? 'Class ' + value : 'Match region: ' + hint);
+        label.textContent = known ? 'Class ' + value : '?';
+        target.classList.toggle('matched', matching && known);
+      }
+      for (const [value, button] of tokens) button.disabled = completed.has(value);
+      bank.hidden = !matching;
+      reset.hidden = !matching;
+      toggle.textContent = matching ? 'Show all labels' : 'Hide labels and match';
+      note.textContent = matching ?
+        'Drag a label onto its region, or select a label and then select a region. One example of each class is shown.' :
+        'Select a class to learn what it represents. The schematic is not to scale. Actual boundaries and altitude limits come from current charts.';
+    }
+
+    toggle.addEventListener('click', () => {
+      matching = !matching;
+      completed.clear();
+      select('');
+      status.textContent = '';
+      render();
+    });
+    reset.addEventListener('click', () => {
+      completed.clear();
+      select('');
+      status.textContent = 'Matches cleared.';
+      render();
+    });
+    controls.append(toggle, reset);
+    activity.append(note, controls, bank, diagram, status);
+    render();
+  }
+
+  function identify(figure) {
+    const status = element('section', null, 'figure-explanation');
+    status.setAttribute('aria-live', 'polite');
+    status.append(element('p', 'Select a numbered marker to identify that part of the figure.'));
+    const markers = [];
+    function explain(part, button) {
+      for (const marker of markers) marker.setAttribute('aria-pressed', String(marker === button));
+      status.replaceChildren(element('strong', part.title), element('p', part.meaning));
+    }
+    figure.parts.forEach((part, i) => {
+      const button = element('button', String(i + 1), 'figure-hotspot');
+      button.style.left = part.x + '%';
+      button.style.top = part.y + '%';
+      button.setAttribute('aria-label', 'Identify part ' + (i + 1) + ' of ' + figure.title);
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => explain(part, button));
+      markers.push(button);
+      stage.append(button);
+    });
+    activity.append(status);
+  }
+
+  return figure => {
+    activity.replaceChildren();
+    for (const button of stage.querySelectorAll('.figure-hotspot')) button.remove();
+    const matching = figure.id === 'figure-02';
+    atlas.hidden = matching;
+    document.getElementById('figure-zoom-label').hidden = matching;
+    if (matching) startMatching();
+    else identify(figure);
+  };
+};

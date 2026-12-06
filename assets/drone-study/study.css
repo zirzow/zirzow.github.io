@@ -23,3 +23,23 @@
 .figure-scroll{margin-top:.75rem;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--az-edge,#829991)}
 .figure-scroll img{display:block;width:100%;max-width:none;margin:auto}
 .drone-study [hidden],#figure-viewer [hidden]{display:none!important}
+#figure-stage{position:relative}
+.figure-hotspot{position:absolute;z-index:1;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:#073958;color:#fff;font:700 .9rem system-ui;min-width:1.85rem;min-height:1.85rem;padding:.18rem;cursor:pointer;box-shadow:0 0 0 1px #073958,0 2px 5px #0006}
+.figure-hotspot[aria-pressed="true"]{background:#a6440c;box-shadow:0 0 0 2px #a6440c}
+.figure-explanation{margin:.65rem 0;padding:.45rem .65rem;border-left:3px solid #28866c}
+.figure-explanation p{margin:.15rem 0}
+.airspace-bank{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.airspace-bank button,.airspace-zone{font:700 .86rem system-ui;cursor:pointer}
+.airspace-bank button{border:1px solid var(--az-edge,#829991);border-radius:.35rem;background:var(--az-card,#fff);color:inherit;padding:.4em .65em}
+.airspace-bank button[aria-pressed="true"]{outline:2px solid #28866c}
+.airspace-diagram{position:relative;isolation:isolate;aspect-ratio:2.35;min-height:13rem;border:1px solid #396b82;border-radius:.5rem;overflow:hidden;background:#e3f2fd;border-bottom:7px solid #655646;margin:.7rem 0}
+.airspace-zone{position:absolute;color:#142a32;display:grid;place-items:center;border:0;padding:0;line-height:1.1}
+.airspace-zone span{background:#fffef1ed;border-radius:.25rem;padding:.18em .28em}
+.airspace-zone:focus-visible{outline:3px solid #072b44;outline-offset:-4px}
+.airspace-zone.matched span{background:#d9ffde}
+.airspace-a{left:0;top:0;width:100%;height:24%;background:#e56a62}
+.airspace-e{left:0;top:24%;width:100%;height:76%;background:#9ed6f5;place-items:start end;padding: .4rem}
+.airspace-g{left:0;bottom:0;width:100%;height:13%;background:#e3c89d;place-items:center start;padding-left:.45rem}
+.airspace-b{left:18%;top:28%;bottom:0;width:25%;background:#f6cf58;clip-path:polygon(0 0,100% 0,100% 36%,84% 36%,84% 65%,67% 65%,67% 100%,33% 100%,33% 65%,16% 65%,16% 36%,0 36%);place-items:start center;padding-top:.32rem}
+.airspace-c{left:48%;top:49%;bottom:0;width:23%;background:#83cabb;clip-path:polygon(0 0,100% 0,100% 55%,75% 55%,75% 100%,25% 100%,25% 55%,0 55%);place-items:start center;padding-top:.32rem}
+.airspace-d{left:77%;top:68%;bottom:0;width:15%;background:#f5a96d;border-radius:.75rem .75rem 0 0}
