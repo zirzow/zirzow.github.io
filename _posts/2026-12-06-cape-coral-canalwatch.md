@@ -25,7 +25,7 @@ I’m sharing this event because I’d like more people to know about Cape Coral
 
 ## Explore Canalwatch monitoring stations
 
-Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Select a pin to open its sampling history below the map, or use the station menu. Toggle station numbers to label the pins, and turn on historical stations to see where Canalwatch has sampled in the past.
+Scroll over the map to zoom in or out. Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Select a pin to open its sampling history below the map, or use the station menu. Toggle station numbers to label the pins, and turn on historical stations to see where Canalwatch has sampled in the past.
 
 <link rel="stylesheet" href="{{ '/assets/measles/leaflet.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}?v=2">
@@ -59,7 +59,7 @@ Start by finding a canal near you. Choose a measurement and select a station to 
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=2"></script>
-<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=3"></script>
 
 ## What can a water sample tell us?
 
