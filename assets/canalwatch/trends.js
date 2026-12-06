@@ -99,7 +99,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
       chart.append(dot);
     }
     plot.replaceChildren(chart);
-    status.textContent = points.length + ' sampling dates · ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
+    status.textContent = points.length + ' plotted values across ' + new Set(points.map(point => point.date)).size + ' sampling dates · ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
   }
 
   async function draw() {
