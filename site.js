@@ -134,7 +134,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Water Quality Lab', '/water-map.html', /^\/(?:water-.+|win-water-map|cwk-water-map|calusa-waterkeeper(?:-water-map)?)\.html$/],
     ['Seagrass', '/seagrass.html'],
     ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
-    ['Games', '/games.html', /^\/games\//],
+    ['Learn', '/learn.html', /^\/(?:games(?:\.html|\/)|(?:biology-i{1,2}|microbiology)-vocab\.html$)/],
     ['Art', '/art.html'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
     ['About', '/about.html']
