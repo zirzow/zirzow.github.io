@@ -37,9 +37,13 @@
     .tool-section { margin-top:2rem; scroll-margin-top:6rem; }
     .tool-section h2 { margin-bottom:.65rem; }
     .tool-grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.7rem; }
-    .tool-card { min-width:0; border:1px solid var(--az-edge); border-radius:.6rem; padding:.8rem .9rem; background:var(--az-card); }
-    .tool-card h3 { margin:0 0 .28rem; font-size:1.06rem; line-height:1.35; }
-    .tool-card p { font-size:.94rem; margin:0; }
+    .tool-card { min-width:0; overflow:hidden; border:1px solid var(--az-edge); border-radius:.6rem; background:var(--az-card); }
+    .tool-card-link { display:block; text-decoration:none; }
+    .tool-card-link:focus-visible { outline-offset:-3px; }
+    .tool-card-link img { display:block; width:100%; height:auto; aspect-ratio:48 / 25; object-fit:cover; background:#1a263a; }
+    .tool-card h3 { margin:0; padding:.8rem .9rem .25rem; font-size:1.06rem; line-height:1.35; }
+    .tool-card-link:is(:hover,:focus-visible) h3 { text-decoration:underline; }
+    .tool-card p { font-size:.94rem; margin:0; padding:0 .9rem .9rem; }
     .toolbox-notes { border-top:1px solid var(--az-edge); padding-top:1rem; margin-top:2rem; font-size:.9rem; }
   </style>
 </head>
@@ -85,85 +89,85 @@
     <section class="tool-section" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research &amp; reading</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://unpaywall.org/">Unpaywall <span aria-hidden="true">↗</span></a></h3><p>Find open-access copies of scholarly articles from publishers and repositories.</p></li>
-        <li class="tool-card"><h3><a href="https://core.ac.uk/">CORE <span aria-hidden="true">↗</span></a></h3><p>Search open-access papers and repository copies by title or topic.</p></li>
-        <li class="tool-card"><h3><a href="https://openlibrary.org/">Open Library <span aria-hidden="true">↗</span></a></h3><p>Browse a book catalog and borrow available digital titles with an account.</p></li>
-        <li class="tool-card"><h3><a href="https://www.gutenberg.org/">Project Gutenberg <span aria-hidden="true">↗</span></a></h3><p>Read and download free ebooks, including many public-domain classics.</p></li>
-        <li class="tool-card"><h3><a href="https://www.coursera.org/">Coursera <span aria-hidden="true">↗</span></a></h3><p>Preview the first module of most courses for free. Full access varies by course.</p></li>
-        <li class="tool-card"><h3><a href="https://www.wolframalpha.com/">Wolfram|Alpha <span aria-hidden="true">↗</span></a></h3><p>Compute and explore math, science, and data. Step-by-step solutions are a Pro feature.</p></li>
-        <li class="tool-card"><h3><a href="https://archive.org/">Internet Archive <span aria-hidden="true">↗</span></a></h3><p>Browse digitized books, recordings, software, and other archival material.</p></li>
-        <li class="tool-card"><h3><a href="https://web.archive.org/">Wayback Machine <span aria-hidden="true">↗</span></a></h3><p>Look up saved snapshots of a website or page. Coverage varies by URL and date.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://unpaywall.org/"><img src="assets/tools/unpaywall.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Unpaywall <span aria-hidden="true">↗</span></h3></a><p>Find open-access copies of scholarly articles from publishers and repositories.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://core.ac.uk/"><img src="assets/tools/core.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>CORE <span aria-hidden="true">↗</span></h3></a><p>Search open-access papers and repository copies by title or topic.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://openlibrary.org/"><img src="assets/tools/open-library.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Open Library <span aria-hidden="true">↗</span></h3></a><p>Browse a book catalog and borrow available digital titles with an account.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.gutenberg.org/"><img src="assets/tools/project-gutenberg.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Project Gutenberg <span aria-hidden="true">↗</span></h3></a><p>Read and download free ebooks, including many public-domain classics.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.coursera.org/"><img src="assets/tools/coursera.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Coursera <span aria-hidden="true">↗</span></h3></a><p>Preview the first module of most courses for free. Full access varies by course.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.wolframalpha.com/"><img src="assets/tools/wolfram-alpha.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Wolfram|Alpha <span aria-hidden="true">↗</span></h3></a><p>Compute and explore math, science, and data. Step-by-step solutions are a Pro feature.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://archive.org/"><img src="assets/tools/internet-archive.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Internet Archive <span aria-hidden="true">↗</span></h3></a><p>Browse digitized books, recordings, software, and other archival material.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://web.archive.org/"><img src="assets/tools/wayback-machine.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Wayback Machine <span aria-hidden="true">↗</span></h3></a><p>Look up saved snapshots of a website or page. Coverage varies by URL and date.</p></li>
       </ul>
     </section>
     <section class="tool-section" id="creative" aria-labelledby="creative-title">
       <h2 id="creative-title">Design &amp; images</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://www.canva.com/features/background-remover/">Canva Background Remover (remove.bg) <span aria-hidden="true">↗</span></a></h3><p>Remove a photo background automatically. Export options vary by plan.</p></li>
-        <li class="tool-card"><h3><a href="https://cleanup.pictures/">Cleanup.pictures <span aria-hidden="true">↗</span></a></h3><p>Brush over an unwanted object to remove it from a photo.</p></li>
-        <li class="tool-card"><h3><a href="https://www.photopea.com/">Photopea <span aria-hidden="true">↗</span></a></h3><p>Edit layered images in your browser, including PSD files.</p></li>
-        <li class="tool-card"><h3><a href="https://squoosh.app/">Squoosh <span aria-hidden="true">↗</span></a></h3><p>Compare image formats and compression settings in your browser.</p></li>
-        <li class="tool-card"><h3><a href="https://tinypng.com/">TinyPNG <span aria-hidden="true">↗</span></a></h3><p>Compress images for the web.</p></li>
-        <li class="tool-card"><h3><a href="https://excalidraw.com/">Excalidraw <span aria-hidden="true">↗</span></a></h3><p>Sketch diagrams, flowcharts, and whiteboard notes.</p></li>
-        <li class="tool-card"><h3><a href="https://miro.com/">Miro <span aria-hidden="true">↗</span></a></h3><p>Collaborate on whiteboards, diagrams, and planning boards.</p></li>
-        <li class="tool-card"><h3><a href="https://www.figma.com/">Figma <span aria-hidden="true">↗</span></a></h3><p>Design interfaces and share interactive prototypes.</p></li>
-        <li class="tool-card"><h3><a href="https://www.canva.com/">Canva <span aria-hidden="true">↗</span></a></h3><p>Create slides, handouts, and graphics from templates. Some assets require a paid plan.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.canva.com/features/background-remover/"><img src="assets/tools/canva-background-remover-remove-bg.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Canva Background Remover (remove.bg) <span aria-hidden="true">↗</span></h3></a><p>Remove a photo background automatically. Export options vary by plan.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://cleanup.pictures/"><img src="assets/tools/cleanup-pictures.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Cleanup.pictures <span aria-hidden="true">↗</span></h3></a><p>Brush over an unwanted object to remove it from a photo.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.photopea.com/"><img src="assets/tools/photopea.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Photopea <span aria-hidden="true">↗</span></h3></a><p>Edit layered images in your browser, including PSD files.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://squoosh.app/"><img src="assets/tools/squoosh.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Squoosh <span aria-hidden="true">↗</span></h3></a><p>Compare image formats and compression settings in your browser.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://tinypng.com/"><img src="assets/tools/tinypng.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>TinyPNG <span aria-hidden="true">↗</span></h3></a><p>Compress images for the web.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://excalidraw.com/"><img src="assets/tools/excalidraw.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Excalidraw <span aria-hidden="true">↗</span></h3></a><p>Sketch diagrams, flowcharts, and whiteboard notes.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://miro.com/"><img src="assets/tools/miro.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Miro <span aria-hidden="true">↗</span></h3></a><p>Collaborate on whiteboards, diagrams, and planning boards.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.figma.com/"><img src="assets/tools/figma.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Figma <span aria-hidden="true">↗</span></h3></a><p>Design interfaces and share interactive prototypes.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.canva.com/"><img src="assets/tools/canva.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Canva <span aria-hidden="true">↗</span></h3></a><p>Create slides, handouts, and graphics from templates. Some assets require a paid plan.</p></li>
       </ul>
     </section>
     <section class="tool-section" id="files" aria-labelledby="files-title">
       <h2 id="files-title">Files &amp; video</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://tinywow.com/">TinyWow <span aria-hidden="true">↗</span></a></h3><p>Find quick browser tools for everyday document, image, and file tasks.</p></li>
-        <li class="tool-card"><h3><a href="https://www.ilovepdf.com/">iLovePDF <span aria-hidden="true">↗</span></a></h3><p>Merge, split, or compress PDFs.</p></li>
-        <li class="tool-card"><h3><a href="https://cloudconvert.com/">CloudConvert <span aria-hidden="true">↗</span></a></h3><p>Convert between document, image, audio, and video formats.</p></li>
-        <li class="tool-card"><h3><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp <span aria-hidden="true">↗</span></a></h3><p>Open-source command-line downloader for media you have permission to save.</p></li>
-        <li class="tool-card"><h3><a href="https://handbrake.fr/">HandBrake <span aria-hidden="true">↗</span></a></h3><p>Convert and compress video files on your computer.</p></li>
-        <li class="tool-card"><h3><a href="https://localsend.org/">LocalSend <span aria-hidden="true">↗</span></a></h3><p>Transfer files between devices on the same local network.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://tinywow.com/"><img src="assets/tools/tinywow.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>TinyWow <span aria-hidden="true">↗</span></h3></a><p>Find quick browser tools for everyday document, image, and file tasks.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.ilovepdf.com/"><img src="assets/tools/ilovepdf.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>iLovePDF <span aria-hidden="true">↗</span></h3></a><p>Merge, split, or compress PDFs.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://cloudconvert.com/"><img src="assets/tools/cloudconvert.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>CloudConvert <span aria-hidden="true">↗</span></h3></a><p>Convert between document, image, audio, and video formats.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://github.com/yt-dlp/yt-dlp"><img src="assets/tools/yt-dlp.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>yt-dlp <span aria-hidden="true">↗</span></h3></a><p>Open-source command-line downloader for media you have permission to save.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://handbrake.fr/"><img src="assets/tools/handbrake.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>HandBrake <span aria-hidden="true">↗</span></h3></a><p>Convert and compress video files on your computer.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://localsend.org/"><img src="assets/tools/localsend.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>LocalSend <span aria-hidden="true">↗</span></h3></a><p>Transfer files between devices on the same local network.</p></li>
       </ul>
     </section>
     <section class="tool-section" id="code" aria-labelledby="code-title">
       <h2 id="code-title">Code &amp; websites</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://carbon.now.sh/">Carbon <span aria-hidden="true">↗</span></a></h3><p>Turn code snippets into formatted images.</p></li>
-        <li class="tool-card"><h3><a href="https://regex101.com/">regex101 <span aria-hidden="true">↗</span></a></h3><p>Test regular expressions against sample text and inspect each match.</p></li>
-        <li class="tool-card"><h3><a href="https://jsonformatter.org/">JSON Formatter <span aria-hidden="true">↗</span></a></h3><p>Format and validate JSON samples.</p></li>
-        <li class="tool-card"><h3><a href="https://explainshell.com/">ExplainShell <span aria-hidden="true">↗</span></a></h3><p>Look up the parts of a shell command and what its options mean.</p></li>
-        <li class="tool-card"><h3><a href="https://www.diffchecker.com/">Diffchecker <span aria-hidden="true">↗</span></a></h3><p>Compare two pieces of text and highlight differences.</p></li>
-        <li class="tool-card"><h3><a href="https://obfuscator.io/">Obfuscator.io <span aria-hidden="true">↗</span></a></h3><p>Make JavaScript source harder to read. Keep a readable source copy for editing.</p></li>
-        <li class="tool-card"><h3><a href="https://www.similarweb.com/">Similarweb <span aria-hidden="true">↗</span></a></h3><p>Explore estimated website traffic and audience trends.</p></li>
-        <li class="tool-card"><h3><a href="https://uptimerobot.com/">UptimeRobot <span aria-hidden="true">↗</span></a></h3><p>Monitor a site and receive alerts if it becomes unavailable.</p></li>
-        <li class="tool-card"><h3><a href="https://pagespeed.web.dev/">PageSpeed Insights <span aria-hidden="true">↗</span></a></h3><p>Measure page performance and see suggestions for improvement.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://carbon.now.sh/"><img src="assets/tools/carbon.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Carbon <span aria-hidden="true">↗</span></h3></a><p>Turn code snippets into formatted images.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://regex101.com/"><img src="assets/tools/regex101.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>regex101 <span aria-hidden="true">↗</span></h3></a><p>Test regular expressions against sample text and inspect each match.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://jsonformatter.org/"><img src="assets/tools/json-formatter.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>JSON Formatter <span aria-hidden="true">↗</span></h3></a><p>Format and validate JSON samples.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://explainshell.com/"><img src="assets/tools/explainshell.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>ExplainShell <span aria-hidden="true">↗</span></h3></a><p>Look up the parts of a shell command and what its options mean.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.diffchecker.com/"><img src="assets/tools/diffchecker.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Diffchecker <span aria-hidden="true">↗</span></h3></a><p>Compare two pieces of text and highlight differences.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://obfuscator.io/"><img src="assets/tools/obfuscator-io.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Obfuscator.io <span aria-hidden="true">↗</span></h3></a><p>Make JavaScript source harder to read. Keep a readable source copy for editing.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.similarweb.com/"><img src="assets/tools/similarweb.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Similarweb <span aria-hidden="true">↗</span></h3></a><p>Explore estimated website traffic and audience trends.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://uptimerobot.com/"><img src="assets/tools/uptimerobot.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>UptimeRobot <span aria-hidden="true">↗</span></h3></a><p>Monitor a site and receive alerts if it becomes unavailable.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://pagespeed.web.dev/"><img src="assets/tools/pagespeed-insights.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>PageSpeed Insights <span aria-hidden="true">↗</span></h3></a><p>Measure page performance and see suggestions for improvement.</p></li>
       </ul>
     </section>
     <section class="tool-section" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Accounts &amp; privacy</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://alternativeto.net/">AlternativeTo <span aria-hidden="true">↗</span></a></h3><p>Discover alternatives to software you already use.</p></li>
-        <li class="tool-card"><h3><a href="https://haveibeenpwned.com/">Have I Been Pwned <span aria-hidden="true">↗</span></a></h3><p>Check whether an email address appears in known data breaches.</p></li>
-        <li class="tool-card"><h3><a href="https://10minutemail.com/">10 Minute Mail <span aria-hidden="true">↗</span></a></h3><p>Use a short-lived inbox for a low-stakes signup.</p></li>
-        <li class="tool-card"><h3><a href="https://temp-mail.org/">Temp Mail <span aria-hidden="true">↗</span></a></h3><p>Create a disposable inbox for temporary use.</p></li>
-        <li class="tool-card"><h3><a href="https://privnote.com/">Privnote <span aria-hidden="true">↗</span></a></h3><p>Share a note through a link designed to expire after it is read.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://alternativeto.net/"><img src="assets/tools/alternativeto.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>AlternativeTo <span aria-hidden="true">↗</span></h3></a><p>Discover alternatives to software you already use.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://haveibeenpwned.com/"><img src="assets/tools/have-i-been-pwned.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Have I Been Pwned <span aria-hidden="true">↗</span></h3></a><p>Check whether an email address appears in known data breaches.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://10minutemail.com/"><img src="assets/tools/10-minute-mail.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>10 Minute Mail <span aria-hidden="true">↗</span></h3></a><p>Use a short-lived inbox for a low-stakes signup.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://temp-mail.org/"><img src="assets/tools/temp-mail.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Temp Mail <span aria-hidden="true">↗</span></h3></a><p>Create a disposable inbox for temporary use.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://privnote.com/"><img src="assets/tools/privnote.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Privnote <span aria-hidden="true">↗</span></h3></a><p>Share a note through a link designed to expire after it is read.</p></li>
       </ul>
     </section>
     <section class="tool-section" id="study" aria-labelledby="study-title">
       <h2 id="study-title">Study &amp; organization</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://www.keybr.com/">keybr <span aria-hidden="true">↗</span></a></h3><p>Practice typing with drills that adapt to the letters you find difficult.</p></li>
-        <li class="tool-card"><h3><a href="https://monkeytype.com/">Monkeytype <span aria-hidden="true">↗</span></a></h3><p>Measure typing speed and accuracy with customizable tests.</p></li>
-        <li class="tool-card"><h3><a href="https://ankiweb.net/">AnkiWeb <span aria-hidden="true">↗</span></a></h3><p>Review and sync spaced-repetition flashcards.</p></li>
-        <li class="tool-card"><h3><a href="https://www.notion.so/">Notion <span aria-hidden="true">↗</span></a></h3><p>Organize notes, documents, and project databases.</p></li>
-        <li class="tool-card"><h3><a href="https://obsidian.md/">Obsidian <span aria-hidden="true">↗</span></a></h3><p>Build a linked collection of local Markdown notes.</p></li>
-        <li class="tool-card"><h3><a href="https://raindrop.io/">Raindrop.io <span aria-hidden="true">↗</span></a></h3><p>Tag, organize, and search bookmarks.</p></li>
-        <li class="tool-card"><h3><a href="https://todoist.com/">Todoist <span aria-hidden="true">↗</span></a></h3><p>Track to-dos and recurring tasks.</p></li>
-        <li class="tool-card"><h3><a href="https://trello.com/">Trello <span aria-hidden="true">↗</span></a></h3><p>Organize work with cards, lists, and boards.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.keybr.com/"><img src="assets/tools/keybr.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>keybr <span aria-hidden="true">↗</span></h3></a><p>Practice typing with drills that adapt to the letters you find difficult.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://monkeytype.com/"><img src="assets/tools/monkeytype.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Monkeytype <span aria-hidden="true">↗</span></h3></a><p>Measure typing speed and accuracy with customizable tests.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://ankiweb.net/"><img src="assets/tools/ankiweb.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>AnkiWeb <span aria-hidden="true">↗</span></h3></a><p>Review and sync spaced-repetition flashcards.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.notion.so/"><img src="assets/tools/notion.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Notion <span aria-hidden="true">↗</span></h3></a><p>Organize notes, documents, and project databases.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://obsidian.md/"><img src="assets/tools/obsidian.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Obsidian <span aria-hidden="true">↗</span></h3></a><p>Build a linked collection of local Markdown notes.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://raindrop.io/"><img src="assets/tools/raindrop-io.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Raindrop.io <span aria-hidden="true">↗</span></h3></a><p>Tag, organize, and search bookmarks.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://todoist.com/"><img src="assets/tools/todoist.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Todoist <span aria-hidden="true">↗</span></h3></a><p>Track to-dos and recurring tasks.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://trello.com/"><img src="assets/tools/trello.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Trello <span aria-hidden="true">↗</span></h3></a><p>Organize work with cards, lists, and boards.</p></li>
       </ul>
     </section>
     <section class="tool-section" id="audio" aria-labelledby="audio-title">
       <h2 id="audio-title">Audio &amp; entertainment</h2>
       <ul class="tool-grid">
-        <li class="tool-card"><h3><a href="https://radio.garden/">Radio Garden <span aria-hidden="true">↗</span></a></h3><p>Explore live radio stations around the world using a globe.</p></li>
-        <li class="tool-card"><h3><a href="https://endel.io/">Endel <span aria-hidden="true">↗</span></a></h3><p>Listen to soundscapes designed for focus or relaxation. Access varies by plan.</p></li>
-        <li class="tool-card"><h3><a href="https://mynoise.net/">myNoise <span aria-hidden="true">↗</span></a></h3><p>Customize ambient audio by adjusting individual sound layers.</p></li>
-        <li class="tool-card"><h3><a href="https://www.justwatch.com/">JustWatch <span aria-hidden="true">↗</span></a></h3><p>Find where movies and shows are available to stream, rent, or buy in your region.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://radio.garden/"><img src="assets/tools/radio-garden.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Radio Garden <span aria-hidden="true">↗</span></h3></a><p>Explore live radio stations around the world using a globe.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://endel.io/"><img src="assets/tools/endel.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>Endel <span aria-hidden="true">↗</span></h3></a><p>Listen to soundscapes designed for focus or relaxation. Access varies by plan.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://mynoise.net/"><img src="assets/tools/mynoise.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>myNoise <span aria-hidden="true">↗</span></h3></a><p>Customize ambient audio by adjusting individual sound layers.</p></li>
+        <li class="tool-card"><a class="tool-card-link" href="https://www.justwatch.com/"><img src="assets/tools/justwatch.webp" alt="" width="480" height="250" loading="lazy" decoding="async"><h3>JustWatch <span aria-hidden="true">↗</span></h3></a><p>Find where movies and shows are available to stream, rent, or buy in your region.</p></li>
       </ul>
     </section>
       </div>
