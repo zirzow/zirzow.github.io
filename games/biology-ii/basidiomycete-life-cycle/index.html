@@ -20,7 +20,7 @@
     />
     <link rel="icon" href="/favicon.png" />
     <link rel="stylesheet" href="style.css?v=certificate-emblem" />
-    <script defer src="game.js?v=optional-growth"></script>
+    <script defer src="game.js?v=bottom-references"></script>
     <style>
     .mushroom-learning-links { padding:1rem; text-align:center; }
     @media print { body.completed :is([data-shared-footer], .mushroom-learning-links) { display:none; } }
@@ -30,9 +30,12 @@
     .fruiting-cutaway figcaption { color:var(--muted); font-size:.88rem; }
   </style>
   <style>
-    .chapter-papers { margin:.8rem 0; padding:.7rem .8rem; border-left:2px solid var(--accent); background:#263527; border-radius:.35rem; }
-    .chapter-papers p { margin:.25rem 0; }
-    .chapter-papers ul { margin:.2rem 0; padding-inline-start:1.25rem; }
+    .mushroom-references { width:min(100%,76rem); margin:0 auto 1.5rem; padding:0 clamp(1rem,4vw,2.5rem); color:var(--muted); font-size:.88rem; }
+    .mushroom-references summary { color:inherit; }
+    .mushroom-references p { margin:.55rem 0 .2rem; }
+    .mushroom-references ul { margin:.2rem 0 .5rem; }
+    .mushroom-references a { color:inherit; }
+    @media print { .mushroom-references { display:none; } }
   </style>
   <style>
     #game:has(.network-controls) canvas { cursor:crosshair; }
@@ -117,39 +120,13 @@
             <li>Disperse spores</li>
           </ol>
           <details>
-            <summary>Model and references</summary>
+            <summary>About this model</summary>
             <p>
               This game models a saprotrophic, gilled basidiomycete with
               tetrapolar mating. Development, weather, nuclear diagrams and
               dispersal are simplified for instruction. Conditions and
               structures vary among species.
             </p>
-            <ul>
-              <li>
-                <a
-                  href="https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi" target="_blank" rel="noopener noreferrer"
-                  >OpenStax Biology 2e · Fungi</a
-                >
-              </li>
-              <li>
-                <a href="https://doi.org/10.1128/MMBR.64.2.316-353.2000" target="_blank" rel="noopener noreferrer"
-                  >Kües · Fruiting-body development</a
-                >
-              </li>
-              <li>
-                <a href="https://doi.org/10.1128/EC.00319-09" target="_blank" rel="noopener noreferrer">Mating signals</a>
-              </li>
-              <li>
-                <a href="https://doi.org/10.1371/journal.pone.0004163" target="_blank" rel="noopener noreferrer"
-                  >Spore discharge</a
-                >
-              </li>
-              <li>
-                <a href="https://doi.org/10.1073/pnas.1509612113" target="_blank" rel="noopener noreferrer"
-                  >Airflow and spores</a
-                >
-              </li>
-            </ul>
             <p>
               Environment and growth images are generated illustrations.
               Diagrams are schematic.
@@ -157,6 +134,22 @@
           </details>
         </aside>
       </div>
+      <details class="mushroom-references">
+        <summary>Research references</summary>
+        <p>Links open in a new tab.</p>
+        <ol>
+          <li><strong>Spore germination</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC277435/" target="_blank" rel="noopener noreferrer">Voelz &amp; Niederpruem · Basidiospore fine structure</a></li></ul></li>
+          <li><strong>Mycelium and nutrition</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4761152/" target="_blank" rel="noopener noreferrer">Zhu et al. · Enzymes secreted by wood-decay fungi</a></li></ul></li>
+          <li><strong>Mating compatibility</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1460031/" target="_blank" rel="noopener noreferrer">O’Shea et al. · Pheromone and receptor genes</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12395201/" target="_blank" rel="noopener noreferrer">Kües et al. · Roles of the A and B mating-type pathways</a></li></ul></li>
+          <li><strong>Dikaryotic growth</strong><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/37349479/" target="_blank" rel="noopener noreferrer">Live-cell imaging of dikaryotic hyphae</a></li></ul></li>
+          <li><strong>Fruiting</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4624876/" target="_blank" rel="noopener noreferrer">RNA sequencing across fruiting body development</a></li></ul></li>
+          <li><strong>Mushroom anatomy</strong><ul><li><a href="https://www.sciencedirect.com/science/article/pii/S0007153685801169" target="_blank" rel="noopener noreferrer">Rosin &amp; Moore · Differentiation of the hymenium</a></li></ul></li>
+          <li><strong>Meiosis</strong><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/9180690/" target="_blank" rel="noopener noreferrer">A physical assay for meiotic recombination</a></li></ul></li>
+          <li><strong>Spore dispersal</strong><ul><li><a href="https://doi.org/10.1371/journal.pone.0004163" target="_blank" rel="noopener noreferrer">Adaptation of the spore discharge mechanism</a></li><li><a href="https://doi.org/10.1073/pnas.1509612113" target="_blank" rel="noopener noreferrer">Airflow and spore dispersal</a></li></ul></li>
+        </ol>
+        <p>Background reading</p>
+        <ul><li><a href="https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi" target="_blank" rel="noopener noreferrer">OpenStax Biology 2e · Fungi</a></li><li><a href="https://doi.org/10.1128/MMBR.64.2.316-353.2000" target="_blank" rel="noopener noreferrer">Kües · Fruiting-body development review</a></li><li><a href="https://doi.org/10.1128/EC.00319-09" target="_blank" rel="noopener noreferrer">Mating signals</a></li></ul>
+      </details>
     </main>
     <aside class="mushroom-learning-links">
       <a href="/biology-ii-vocab.html">Biology II study resources</a>
