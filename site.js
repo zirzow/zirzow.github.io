@@ -21,6 +21,15 @@ headerControlsStyle.textContent = `
   font:600 12px/1.4 system-ui,sans-serif; pointer-events:none; opacity:0;
 }
 .az-header [data-az-tooltip]:hover::after,.az-header [data-az-tooltip]:focus-visible::after { opacity:1; }
+.az-header .az-research-nav { position: relative; display: inline-flex; align-items: stretch; }
+.az-header .az-research-nav > a { padding-inline-end: 4px; }
+.az-header .az-research-nav > button { min-width: 32px; padding: 0; border: 0; color: var(--az-ink);
+  background: transparent; font: inherit; cursor: pointer; }
+.az-header .az-research-nav > button:is(:hover, :focus-visible) { color: var(--az-nav-hover, var(--az-accent)); }
+.az-header .az-research-nav > ul { position: absolute; z-index: 30; inset: 100% auto auto 0; min-width: 13rem;
+  margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--az-edge); border-radius: .5rem;
+  background: var(--az-card); box-shadow: 0 .5rem 1.25rem #0003; }
+.az-header .az-research-nav li a { width: 100%; }
 .az-theme-track { position:relative; display:block; width:48px; height:24px; border:1px solid var(--az-edge); border-radius:20px; background:var(--az-soft); }
 .az-theme-thumb { position:absolute; inset:2px auto auto 2px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--az-accent); color:var(--az-card); font:700 14px/1 system-ui,sans-serif; }
 .az-theme[aria-checked="true"] .az-theme-thumb { transform:translateX(24px); }
@@ -127,29 +136,71 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 /* Load newsletter after shared footer insertion, including nested posts. */
 (()=>{let pending;function setup(){document.querySelectorAll('[data-newsletter]:not([data-loaded])').forEach(async host=>{host.dataset.loaded='true';try{if(!document.querySelector('link[href="/blog.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/blog.css';document.head.append(css)}pending ||= Promise.all([fetch('/newsletter.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.text()}),fetch('/newsletter-config.json',{cache:'no-cache'}).then(r=>r.json())]);const [html,config]=await pending;host.innerHTML=html;const form=host.querySelector('form');form.elements.source.value=location.pathname;const jerseyRequested=location.pathname.endsWith('/subscribe.html')&&new URLSearchParams(location.search).get('interest')==='jersey'&&host.id==='signup';if(jerseyRequested){const pref=form.querySelector('input[name="interests"][value="Caloosa Riders jersey updates"]');if(pref)pref.checked=true;const heading=host.querySelector('h2');if(heading)heading.textContent='Be part of the jersey reveal.';const intro=host.querySelector('.journal-signup > p:not(.az-kicker)');if(intro)intro.textContent='Register your interest in the upcoming Caloosa Riders jersey. Your preference will be saved with your regular signup; you can change it before submitting.';form.elements.source.value=location.pathname+'?interest=jersey';}const endpoint=config.endpoint;if(typeof endpoint==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){form.action=endpoint;form.querySelector('button').disabled=false;form.querySelector('[data-newsletter-status]').textContent='Your details will be saved privately. No automatic emails are sent.'}}catch(e){console.warn('Newsletter unavailable',e)}})}setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});const nav=document.querySelector('.az-header nav');if(nav&&!nav.querySelector('a[href="/blog.html"],a[href="blog.html"]')){const a=document.createElement('a');a.href='/blog.html';a.textContent='Journal';nav.append(a)}})();
 
-/* Shared primary navigation. Lab submenus stay in their respective pages. */
+/* Shared primary navigation. */
 (() => {
-  const links = [
-    ['Shell Research Lab', '/shell-research.html', /^\/(?:shells|shell-.+)\.html$/],
+  const researchPages = [
     ['Water Quality Lab', '/water-map.html', /^\/(?:water-.+|win-water-map|cwk-water-map|calusa-waterkeeper(?:-water-map)?)\.html$/],
-    ['Seagrass', '/seagrass.html'],
-    ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
+    ['Shell Research Lab', '/shell-research.html', /^\/(?:shells|shell-.+|models)\.html$/],
+    ['Seagrass', '/seagrass.html', /^\/eyes-on-seagrass\.html$/]
+  ];
+  const links = [
     ['Learn', '/learn.html', /^\/(?:games(?:\.html|\/)|(?:biology-i{1,2}|microbiology)-vocab\.html$)/],
+    ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
     ['Art', '/art.html'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
     ['About', '/about.html']
   ];
   const path = location.pathname;
-  for (const nav of document.querySelectorAll('.az-header .az-nav nav')) {
-    const items = links.map(([label, href, related]) => {
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = label;
-      if (path === href) link.setAttribute('aria-current', 'page');
-      else if (related?.test(path)) link.setAttribute('aria-current', 'true');
-      return link;
+  function makeLink([label, href, related]) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    if (path === href) link.setAttribute('aria-current', 'page');
+    else if (related?.test(path)) link.setAttribute('aria-current', 'true');
+    return link;
+  }
+
+  for (const [index, nav] of [...document.querySelectorAll('.az-header .az-nav nav')].entries()) {
+    const group = document.createElement('div');
+    group.className = 'az-research-nav';
+    const researchLink = makeLink(['Research', '/research.html']);
+    if (researchPages.some(([, href, related]) => path === href || related?.test(path))) {
+      researchLink.setAttribute('aria-current', 'true');
+    }
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = '▾';
+    toggle.setAttribute('aria-label', 'Research submenu');
+    const submenu = document.createElement('ul');
+    submenu.id = 'az-research-submenu-' + index;
+    toggle.setAttribute('aria-controls', submenu.id);
+    for (const page of researchPages) {
+      const item = document.createElement('li');
+      item.append(makeLink(page));
+      submenu.append(item);
+    }
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      submenu.hidden = !open;
+    }
+
+    setOpen(false);
+    toggle.addEventListener('click', () => setOpen(submenu.hidden));
+    group.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !submenu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
-    nav.replaceChildren(...items);
+    group.addEventListener('focusout', event => {
+      if (!group.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('click', event => {
+      if (!group.contains(event.target)) setOpen(false);
+    });
+    group.append(researchLink, toggle, submenu);
+    nav.replaceChildren(group, ...links.map(makeLink));
   }
 })();
 

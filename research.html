@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Zirzow Lab</title>
+  <meta name="description" content="Explore the Water Quality Lab, Shell Research Lab, and seagrass projects at Zirzow Lab.">
+  <link rel="canonical" href="https://zirzowlab.org/research.html">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=20261126-navhover">
+  <script defer src="/site.js?v=research-nav"></script>
+  <style>
+    .research-hero { position: relative; isolation: isolate; display: grid; align-items: end;
+      min-height: clamp(18rem, 31vw, 30rem); overflow: hidden; color: #f2fbff; background: #102b35; }
+    .research-hero img, .research-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .research-hero img { object-fit: cover; z-index: -2; }
+    .research-hero::after { content: ""; z-index: -1; background: linear-gradient(90deg,#071e2bec,#071e2b92 55%,#071e2b33); }
+    .research-hero .az-wrap { width: 100%; padding-block: 3rem; }
+    .research-hero h1 { color: #fff; font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin: 0; }
+    .research-hero p { max-width: 38rem; margin-bottom: 0; color: #f2fbff; }
+    .research-hero h1, .research-hero p { animation: research-reveal .75s ease-out backwards; }
+    .research-hero p { animation-delay: .15s; }
+    @keyframes research-reveal { from { opacity: 0; transform: translateY(22px); } }
+    html[data-az-motion-paused] .research-hero :is(h1,p) { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .research-hero :is(h1,p) { animation: none; } }
+    .research-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem; padding-block: 2rem 3rem; }
+    .az-site .research-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--az-edge);
+      border-radius: .85rem; color: var(--az-ink); background: var(--az-card); text-decoration: none; }
+    .az-site .research-card:is(:hover,:focus-visible) { border-color: var(--az-accent); }
+    .research-card:is(:hover,:focus-visible) h2 { text-decoration: underline; }
+    .research-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .research-card div { padding: 1rem; }
+    .research-card h2 { margin: 0 0 .35rem; line-height: 1.2; }
+    .research-card p { margin: 0; }
+  </style>
+</head>
+<body class="az-site">
+  <a class="az-skip" href="#main-content">Skip to content</a>
+  <header class="az-header">
+    <div class="az-nav">
+      <a class="az-brand" href="/index.html">ZIRZOWLAB<span>.</span></a>
+      <button class="az-theme" type="button">Color theme</button>
+      <nav aria-label="Main navigation">
+        <a href="/research.html" aria-current="page">Research</a>
+        <a href="/learn.html">Learn</a>
+        <a href="/cycling.html">Endurance</a>
+        <a href="/art.html">Art</a>
+        <a href="/blog.html">Journal</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="research-hero" aria-labelledby="research-title">
+      <img src="/images/water/estuary-banner.webp" width="1600" height="533" alt="" fetchpriority="high">
+      <div class="az-wrap">
+        <h1 id="research-title">Research</h1>
+        <p>Explore Southwest Florida’s waterways, compare the shapes of shells, and learn how seagrass is monitored.</p>
+      </div>
+    </section>
+    <div class="az-wrap research-grid">
+      <a class="research-card" href="/water-map.html">
+        <img src="/images/water/journal/cape-coral-canalwatch.webp" width="960" height="540" alt="" loading="lazy">
+        <div><h2>Water Quality Lab</h2><p>Explore monitoring maps and chart how water quality changes across sites and over time.</p></div>
+      </a>
+      <a class="research-card" href="/shell-research.html">
+        <img src="/images/shells/shell-sunrise-768.webp" width="768" height="576" alt="" loading="lazy">
+        <div><h2>Shell Research Lab</h2><p>Measure and compare 3D shell shapes and explore evolutionary relationships.</p></div>
+      </a>
+      <a class="research-card" href="/seagrass.html">
+        <img src="/assets/seagrass/paddle-grass.webp" width="1100" height="825" alt="" loading="lazy">
+        <div><h2>Seagrass</h2><p>Identify local species and learn how volunteers document underwater habitats.</p></div>
+      </a>
+    </div>
+  </main>
+  <footer class="az-footer"><div class="az-wrap"><a href="/index.html">Zirzow Lab</a></div></footer>
+</body>
+</html>
