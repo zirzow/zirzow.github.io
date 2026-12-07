@@ -177,6 +177,109 @@ function celebrateCorrectAnswer() {
   window.setTimeout(() => layer.remove(), 2400);
 }
 
+const chapterPapers = [
+  [
+    "What germinating spores look like under an electron microscope",
+    [
+      [
+        "Voelz & Niederpruem · Basidiospore fine structure",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC277435/"
+      ]
+    ]
+  ],
+  [
+    "How wood-decay fungi release enzymes that break down plant material",
+    [
+      [
+        "Zhu et al. · Enzymes secreted by wood-decay fungi",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4761152/"
+      ]
+    ]
+  ],
+  [
+    "How pheromones and receptors help determine fungal mating compatibility",
+    [
+      [
+        "O’Shea et al. · Pheromone and receptor genes",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1460031/"
+      ]
+    ]
+  ],
+  [
+    "How researchers used live-cell imaging to study growing hyphae and clamp connections",
+    [
+      [
+        "Live-cell imaging of dikaryotic hyphae",
+        "https://pubmed.ncbi.nlm.nih.gov/37349479/"
+      ]
+    ]
+  ],
+  [
+    "How gene activity changes during mushroom development, from primordia to mature tissues",
+    [
+      [
+        "RNA sequencing across fruiting body development",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4624876/"
+      ]
+    ]
+  ],
+  [
+    "How spore-bearing cells develop in the fertile layer of the gills",
+    [
+      [
+        "Rosin & Moore · Differentiation of the hymenium",
+        "https://www.sciencedirect.com/science/article/pii/S0007153685801169"
+      ]
+    ]
+  ],
+  [
+    "How researchers detected genetic recombination during mushroom meiosis",
+    [
+      [
+        "A physical assay for meiotic recombination",
+        "https://pubmed.ncbi.nlm.nih.gov/9180690/"
+      ]
+    ]
+  ],
+  [
+    "How researchers studied droplet-driven spore launch and dispersal after launch",
+    [
+      [
+        "Adaptation of the spore discharge mechanism",
+        "https://doi.org/10.1371/journal.pone.0004163"
+      ],
+      [
+        "Airflow and spore dispersal",
+        "https://doi.org/10.1073/pnas.1509612113"
+      ]
+    ]
+  ]
+];
+
+function showChapterPapers(chapter) {
+  const [description, papers] = chapterPapers[chapter];
+  const note = document.createElement("aside");
+  note.className = "chapter-papers";
+  note.setAttribute("aria-label", "Primary research for this chapter");
+  const heading = document.createElement("strong");
+  heading.textContent = "Primary research";
+  const summary = document.createElement("p");
+  summary.textContent = description + ".";
+  const list = document.createElement("ul");
+  for (const [title, url] of papers) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = title + " (opens in a new tab)";
+    item.append(link);
+    list.append(item);
+  }
+  note.append(heading, summary, list);
+  Q.append(note);
+}
+
 function quiz(i, done = next) {
   if (locked) return;
   locked = true;
@@ -211,6 +314,7 @@ function quiz(i, done = next) {
         $("explain").replaceChildren(indicator, document.createTextNode(ex));
         $("explain").classList.add("quiz-correct-feedback");
         celebrateCorrectAnswer();
+        showChapterPapers(i);
         let n = document.createElement("button");
         n.textContent = "Continue →";
         n.onclick = () => {
