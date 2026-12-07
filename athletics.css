@@ -61,3 +61,32 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
 .race-location-copy h3 { margin-top: 0; }
 .race-location-copy > p { margin: 0 0 .6rem; }
 .race-location-copy > .az-button { align-self: flex-start; margin-top: auto; }
+
+/* Aya motif on the Endurance banner. */
+.endurance-aya { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.endurance-aya span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(2.1rem, 8vw, var(--size));
+  aspect-ratio: 7 / 8;
+  background: #d6f6e9;
+  mask: url('/images/athletics/aya-adinkra.webp') center / contain no-repeat;
+  opacity: .26;
+  animation: endurance-aya-drift 10s ease-in-out var(--phase) infinite;
+}
+.cause-hero-copy { position: relative; z-index: 2; }
+.endurance-aya-credit { margin: .9rem 0 0; color: #d7eaf0; font-size: .8rem; }
+.endurance-aya-credit a { color: inherit; }
+@keyframes endurance-aya-drift {
+  0%, 100% { opacity: .18; transform: translateY(8px) rotate(-7deg); }
+  50% { opacity: .45; transform: translateY(-14px) rotate(6deg); }
+}
+html[data-az-motion-paused] .endurance-aya span { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .endurance-aya span { animation: none; }
+}
+@media (max-width: 700px) {
+  .endurance-aya { height: 48%; }
+  .endurance-aya span:nth-child(even) { display: none; }
+}
