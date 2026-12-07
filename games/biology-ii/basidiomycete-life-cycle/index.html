@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Secret Life of a Mushroom | Zirzow Lab</title>
+    <meta
+      name="description"
+      content="Play through the sexual life cycle of a gilled basidiomycete in this interactive Biology II game."
+    />
+    <link
+      rel="canonical"
+      href="https://zirzowlab.org/games/biology-ii/basidiomycete-life-cycle/"
+    />
+    <meta
+      property="og:image"
+      content="https://zirzowlab.org/games/biology-ii/basidiomycete-life-cycle/assets/decaying-wood.webp"
+    />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/index.html">Zirzow Lab</a>
+      <nav aria-label="Game navigation">
+        <a href="/learn.html">Learn</a><a href="/games.html">Games</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="game-title">
+        <img
+          class="hero-image"
+          src="assets/decaying-wood.webp"
+          alt=""
+          fetchpriority="high"
+          width="762"
+          height="506"
+        />
+        <div class="hero-copy">
+          <p class="eyebrow">Biology II · Fungal life cycle</p>
+          <h1 id="game-title">The Secret Life<br />of a Mushroom</h1>
+          <p>
+            Grow below ground. Find a compatible partner. Send the next
+            generation into the wind.
+          </p>
+          <a class="hero-link" href="#game"
+            >Play the game <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+      <div class="play-layout">
+        <div class="play-column">
+          <div class="dashboard">
+            <div class="stats" id="status"></div>
+            <span id="timer" aria-label="Elapsed time">00:00</span>
+            <div
+              class="bar"
+              role="progressbar"
+              aria-label="Completed chapters"
+              aria-valuemin="0"
+              aria-valuemax="8"
+              aria-valuenow="0"
+              id="progress"
+            >
+              <div></div>
+            </div>
+          </div>
+          <section
+            class="panel"
+            id="game"
+            tabindex="-1"
+            aria-label="Game"
+          ></section>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <section
+            class="panel hidden"
+            id="quiz"
+            tabindex="-1"
+            aria-label="Knowledge checkpoint"
+          ></section>
+          <noscript
+            ><p>Enable JavaScript to play the life cycle game.</p></noscript
+          >
+        </div>
+        <aside class="field-guide">
+          <h2>Life cycle</h2>
+          <ol id="chapter-list">
+            <li>Germinate a spore</li>
+            <li>Feed the mycelium</li>
+            <li>Find a compatible mate</li>
+            <li>Maintain two nuclei</li>
+            <li>Initiate fruiting</li>
+            <li>Identify mushroom structures</li>
+            <li>Carry out meiosis</li>
+            <li>Disperse spores</li>
+          </ol>
+          <details>
+            <summary>Model and references</summary>
+            <p>
+              This game models a saprotrophic, gilled basidiomycete with
+              tetrapolar mating. Development, weather, nuclear diagrams and
+              dispersal are simplified for instruction. Conditions and
+              structures vary among species.
+            </p>
+            <ul>
+              <li>
+                <a
+                  href="https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi"
+                  >OpenStax Biology 2e · Fungi</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1128/MMBR.64.2.316-353.2000"
+                  >Kües · Fruiting-body development</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1128/EC.00319-09">Mating signals</a>
+              </li>
+              <li>
+                <a href="https://doi.org/10.1371/journal.pone.0004163"
+                  >Spore discharge</a
+                >
+              </li>
+              <li>
+                <a href="https://doi.org/10.1073/pnas.1509612113"
+                  >Airflow and spores</a
+                >
+              </li>
+            </ul>
+            <p>
+              Environment and growth images are generated illustrations.
+              Diagrams are schematic.
+            </p>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/biology-ii-vocab.html">Biology II study resources</a>
+      <span aria-hidden="true">·</span> <a href="/games.html">All games</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,811 @@
+const stageArt = [
+  "leaf-litter",
+  "underground-soil",
+  "underground-soil",
+  "underground-soil",
+  "forest-floor",
+  "decaying-wood",
+  "mushroom-gills",
+  "mushroom-gills",
+];
+const foodArt = ["leaf-litter", "decaying-wood", "leaf-litter"].map((name) => {
+  const picture = new Image();
+  picture.src = "assets/" + name + ".webp";
+  return picture;
+});
+const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const scrollBehavior = () => (motionReduced.matches ? "instant" : "smooth");
+const sporeArt = new Image();
+sporeArt.src = "assets/basidiospore.png";
+const $ = (id) => document.getElementById(id),
+  G = $("game"),
+  Q = $("quiz"),
+  F = $("feedback");
+let stage = -1,
+  start = 0,
+  score = 0,
+  correct = 0,
+  answered = 0,
+  nutrients = 0,
+  locked = false,
+  cleanup = () => {};
+const titles = [
+  "A new beginning",
+  "The underground kingdom",
+  "Finding a compatible partner",
+  "Two nuclei, one network",
+  "The awakening",
+  "Build a mushroom",
+  "The genetic transformation",
+  "Into the wind",
+];
+const questions = [
+  [
+    "What is the nuclear condition of a typical basidiospore?",
+    [
+      "Diploid (2n)",
+      "Haploid (n)",
+      "Dikaryotic (n+n)",
+      "Tetraploid",
+      "No chromosomes",
+    ],
+    1,
+    "A typical basidiospore contains a haploid nucleus.",
+  ],
+  [
+    "How does this fungus obtain nutrients?",
+    [
+      "Photosynthesis",
+      "Swallows leaves whole",
+      "Extracellular digestion and absorption",
+      "Nitrogen fixation only",
+      "Absorbs sunlight",
+    ],
+    2,
+    "Enzymes digest organic matter outside the hyphae, and soluble products are absorbed.",
+  ],
+  [
+    "What is the fusion of compatible cytoplasm called?",
+    ["Meiosis", "Karyogamy", "Mitosis", "Plasmogamy", "Germination"],
+    3,
+    "Plasmogamy joins cytoplasm without immediately fusing nuclei.",
+  ],
+  [
+    "What happens during dikaryotic vegetative growth?",
+    [
+      "Both nuclei fuse",
+      "Meiosis occurs in every cell",
+      "Each haploid nucleus divides by mitosis",
+      "Chromosomes disappear",
+      "All compartments become diploid",
+    ],
+    2,
+    "Coordinated mitosis maintains two separate haploid nuclei in new compartments.",
+  ],
+  [
+    "What can trigger fruiting in this model?",
+    [
+      "Rain alone always works",
+      "Suitable environmental conditions plus developmental readiness",
+      "Karyogamy in every hypha",
+      "Loss of all nutrients",
+      "Photosynthesis",
+    ],
+    1,
+    "Fruiting depends on interacting environmental, nutritional and genetic factors.",
+  ],
+  [
+    "Where are basidia located in this gilled mushroom?",
+    [
+      "Inside the roots",
+      "On the fertile hymenium of the gills",
+      "In the soil only",
+      "On the stalk only",
+      "Inside every spore",
+    ],
+    1,
+    "The gills support the hymenium, which contains basidia.",
+  ],
+  [
+    "What separates during meiosis I?",
+    [
+      "Sister chromatids",
+      "Cell walls",
+      "Homologous chromosomes",
+      "Two intact parental nuclei",
+      "Spores from gills",
+    ],
+    2,
+    "Homologs separate in meiosis I; sister chromatids separate in meiosis II.",
+  ],
+  [
+    "What drives active discharge of many basidiospores?",
+    [
+      "Muscular contraction",
+      "Photosynthesis",
+      "Flagella",
+      "Surface tension during droplet coalescence",
+      "Nuclear fusion",
+    ],
+    3,
+    "Buller’s drop merges with a surface droplet and launches the spore.",
+  ],
+];
+const chapters = [...document.querySelectorAll("#chapter-list li")];
+function status() {
+  chapters.forEach((chapter, index) => {
+    if (index === stage) chapter.setAttribute("aria-current", "step");
+    else chapter.removeAttribute("aria-current");
+  });
+  $("progress").setAttribute("aria-valuenow", Math.max(0, stage));
+  $("progress").firstElementChild.style.width =
+    Math.max(0, (stage / 8) * 100) + "%";
+  $("status").innerHTML =
+    `<span class="pill">${stage < 0 ? "Ready" : stage >= 8 ? "Cycle complete" : "Stage " + (stage + 1) + " / 8"}</span><span class="pill">${stage < 2 ? "Haploid · n" : stage < 6 ? "Dikaryotic · n + n" : stage === 6 ? "Nuclear transformation" : "Haploid offspring · n"}</span><span class="pill">Score ${score} / 1000</span>`;
+}
+setInterval(() => {
+  if (start && stage < 8) {
+    let t = Math.floor((Date.now() - start) / 1000);
+    $("timer").textContent =
+      String(Math.floor(t / 60)).padStart(2, "0") +
+      ":" +
+      String(t % 60).padStart(2, "0");
+  }
+}, 1000);
+function say(s) {
+  F.textContent = s;
+}
+function quiz(i, done = next) {
+  if (locked) return;
+  locked = true;
+  Q.classList.remove("hidden");
+  let [q, a, c, ex] = questions[i];
+  Q.innerHTML = `<h2>Knowledge checkpoint</h2><p>${q}</p><div id="answers"></div><p id="explain" aria-live="polite"></p>`;
+  let first = true;
+  a.forEach((v, j) => {
+    let b = document.createElement("button");
+    b.className = "secondary";
+    b.textContent = String.fromCharCode(65 + j) + ". " + v;
+    b.onclick = () => {
+      if (first) {
+        answered++;
+        if (j === c) {
+          correct++;
+          score += 50;
+        }
+        first = false;
+        status();
+      }
+      if (j !== c) {
+        b.classList.add("wrong");
+        b.disabled = true;
+        $("explain").textContent = "Not quite. " + ex + " Try again.";
+      } else {
+        b.classList.add("correct");
+        [...$("answers").children].forEach((x) => (x.disabled = true));
+        $("explain").textContent = ex;
+        let n = document.createElement("button");
+        n.textContent = "Continue →";
+        n.onclick = () => {
+          locked = false;
+          Q.classList.add("hidden");
+          done();
+        };
+        Q.append(n);
+      }
+    };
+    $("answers").append(b);
+  });
+  Q.focus({ preventScroll: true });
+  Q.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+}
+function finishTask() {
+  if (locked) return;
+  score += 75;
+  status();
+  quiz(stage);
+}
+function next() {
+  cleanup();
+  cleanup = () => {};
+  stage++;
+  locked = false;
+  Q.classList.add("hidden");
+  say("");
+  status();
+  render();
+  G.focus({ preventScroll: true });
+  G.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+}
+function base(content) {
+  G.dataset.scene = stageArt[stage];
+  G.innerHTML = `<small>Chapter ${stage + 1} of 8</small><h2>${titles[stage]}</h2>${content}`;
+}
+function button(text, fn, parent = G) {
+  let b = document.createElement("button");
+  b.textContent = text;
+  b.onclick = fn;
+  parent.append(b);
+  return b;
+}
+function nuclei(n) {
+  return `<svg viewBox="0 0 420 130" aria-label="Nuclear state diagram"><rect x="30" y="15" width="360" height="95" rx="45" fill="#354d3d" stroke="#9bb69b"/>${n.map(([x, c, t]) => `<circle cx="${x}" cy="62" r="23" fill="${c}"/><text x="${x}" y="68" text-anchor="middle" fill="white" font-size="18">${t}</text>`).join("")}</svg>`;
+}
+function render() {
+  if (stage === 0) {
+    base(
+      '<p>You are a microscopic spore resting in damp leaf litter. Tap to germinate and watch your first hypha grow.</p><canvas id="cv" width="800" height="300" aria-label="Spore germination animation"></canvas>',
+    );
+    let c = $("cv"),
+      x = c.getContext("2d");
+    function draw(t) {
+      x.clearRect(0, 0, 800, 300);
+      x.fillStyle = "#131b1363";
+      x.fillRect(0, 0, 800, 300);
+      x.fillStyle = "#d4b18a";
+      x.beginPath();
+      x.ellipse(170, 150, 38, 24, 0, 0, 7);
+      x.fill();
+      if (sporeArt.complete && sporeArt.naturalWidth)
+        x.drawImage(sporeArt, 129, 121, 82, 58);
+      x.fillStyle = "#77afe2";
+      x.beginPath();
+      x.arc(170, 150, 10, 0, 7);
+      x.fill();
+      x.strokeStyle = "#e5dfbb";
+      x.lineWidth = 8;
+      x.lineCap = "round";
+      x.beginPath();
+      x.moveTo(202, 150);
+      x.quadraticCurveTo(280, 100, 202 + 440 * t, 150 - 40 * t);
+      x.stroke();
+      if (t > 0.6) {
+        x.beginPath();
+        x.moveTo(380, 120);
+        x.lineTo(470, 55);
+        x.stroke();
+      }
+      x.fillStyle = "#fff";
+      x.font = "18px system-ui";
+      x.fillText(
+        t === 0 ? "Haploid spore (n)" : "Mitotic growth · haploid hyphae",
+        30,
+        275,
+      );
+    }
+    draw(0);
+    sporeArt.addEventListener(
+      "load",
+      () => {
+        if (!b.disabled) draw(0);
+      },
+      { once: true },
+    );
+    let b = button("Germinate", () => {
+      b.disabled = true;
+      let t = 0;
+      let id = setInterval(() => {
+        draw(Math.min(1, (t += 0.035)));
+        if (t >= 1) {
+          clearInterval(id);
+          say(
+            "The germ tube elongates and branches. Mitosis preserves the haploid chromosome condition.",
+          );
+          finishTask();
+        }
+      }, 35);
+      cleanup = () => clearInterval(id);
+    });
+  } else if (stage === 1) soil();
+  else if (stage === 2) {
+    base(
+      "<p>Signals from neighboring hyphae reveal their mating types. Your genotype is <b>A1 B1</b>. In this model, both mating-type loci must differ.</p>" +
+        nuclei([[210, "#5289bb", "n"]]) +
+        '<div id="mates" class="choices"></div>',
+    );
+    ["A1 B1", "A2 B1", "A2 B2"].forEach((v, i) =>
+      button(
+        v,
+        (e) => {
+          if (locked) return;
+          if (i !== 2) {
+            say("Not fully compatible: both mating-type loci must differ.");
+            return;
+          }
+          $("mates").innerHTML = nuclei([
+            [155, "#5289bb", "n"],
+            [265, "#bb864e", "n"],
+          ]);
+          say(
+            "Plasmogamy! Cytoplasm connects and compatible nuclei migrate; the nuclei remain separate.",
+          );
+          finishTask();
+        },
+        $("mates"),
+      ),
+    );
+  } else if (stage === 3) {
+    base(
+      '<p>Both parental nuclei divide during growth. Maintain one nucleus of each type in every new compartment.</p><div id="nuc">' +
+        nuclei([
+          [150, "#5289bb", "n"],
+          [270, "#bb864e", "n"],
+        ]) +
+        '</div><details><summary>See a clamp connection</summary><img class="field-diagram" src="assets/clamp-connection.svg" alt="A curved hyphal bridge helps one nucleus enter the adjacent compartment." loading="lazy"></details>',
+    );
+    let b = button("Divide both nuclei by mitosis", () => {
+      $("nuc").innerHTML = nuclei([
+        [100, "#5289bb", "n"],
+        [170, "#bb864e", "n"],
+        [250, "#5289bb", "n"],
+        [320, "#bb864e", "n"],
+      ]);
+      b.disabled = true;
+      let p = button("Partition into two compartments", () => {
+        p.disabled = true;
+        $("nuc").innerHTML = nuclei([
+          [100, "#5289bb", "n"],
+          [170, "#bb864e", "n"],
+          [250, "#5289bb", "n"],
+          [320, "#bb864e", "n"],
+        ]).replace(
+          "</svg>",
+          '<path d="M210 15 V110" stroke="#9bb69b" stroke-width="4"/></svg>',
+        );
+        say(
+          "Each new compartment is dikaryotic (n+n), not diploid (2n). Clamp connections can assist this process in many species.",
+        );
+        finishTask();
+      });
+    });
+  } else if (stage === 4) weather();
+  else if (stage === 5) anatomy();
+  else if (stage === 6) genetics();
+  else if (stage === 7) dispersal();
+  else certificate();
+}
+function soil() {
+  base(
+    '<p>Direct your growing hyphal tip toward three food sources. The network stays behind as it grows. Click or tap a target, or use the accessible food buttons.</p><canvas id="cv" width="800" height="390" aria-label="Underground mycelium growth and food sources"></canvas><div class="choices" id="food"></div><p id="reserve">Nutrients: 0 / 3 sources</p>',
+  );
+  let c = $("cv"),
+    x = c.getContext("2d"),
+    targets = [
+      [115, 140, "Leaf litter"],
+      [645, 160, "Dead wood"],
+      [420, 315, "Dead leaf"],
+    ],
+    paths = [],
+    used = new Set(),
+    busy = false;
+  function draw() {
+    x.clearRect(0, 0, 800, 390);
+    x.fillStyle = "#15140f75";
+    x.fillRect(0, 0, 800, 390);
+    targets.forEach(([a, b, t], i) => {
+      x.save();
+      x.beginPath();
+      x.ellipse(a, b, 42, 23, -0.2, 0, Math.PI * 2);
+      x.clip();
+      const art = foodArt[i];
+      if (art.complete && art.naturalWidth)
+        x.drawImage(art, a - 46, b - 26, 92, 52);
+      else {
+        x.fillStyle = "#ab8752";
+        x.fillRect(a - 46, b - 26, 92, 52);
+      }
+      x.restore();
+      x.strokeStyle = used.has(i) ? "#c3f083" : "#f0ce8c";
+      x.lineWidth = 2;
+      x.beginPath();
+      x.ellipse(a, b, 42, 23, -0.2, 0, Math.PI * 2);
+      x.stroke();
+      x.fillStyle = "#fff";
+      x.font = "17px system-ui";
+      x.shadowColor = "#12140c";
+      x.shadowBlur = 8;
+      x.fillText(t, a - 44, b - 30);
+      x.shadowBlur = 0;
+    });
+    x.strokeStyle = "#e2f5ad";
+    x.shadowColor = "#c6f073";
+    x.shadowBlur = 8;
+    x.lineWidth = 3;
+    x.lineCap = "round";
+    for (let p of paths) {
+      x.beginPath();
+      x.moveTo(p[0][0], p[0][1]);
+      p.slice(1).forEach((q) => x.lineTo(...q));
+      x.stroke();
+    }
+    x.shadowBlur = 0;
+    x.fillStyle = "#85b5de";
+    x.beginPath();
+    x.arc(400, 100, 7, 0, 7);
+    x.fill();
+  }
+  draw();
+  foodArt.forEach((image) => {
+    if (!image.complete) image.addEventListener("load", draw, { once: true });
+  });
+  function grow(i) {
+    if (busy || used.has(i) || locked) return;
+    busy = true;
+    let [a, b] = targets[i],
+      path = [[400, 100]];
+    paths.push(path);
+    let t = 0;
+    let id = setInterval(() => {
+      t += 0.05;
+      let xx = 400 + (a - 400) * t,
+        yy = 100 + (b - 100) * t + Math.sin(t * Math.PI * 4) * 12;
+      path.push([xx, yy]);
+      if (path.length % 5 === 0)
+        paths.push([
+          [xx, yy],
+          [xx + 22, yy + 20],
+          [xx + 40, yy + 12],
+        ]);
+      draw();
+      if (t >= 1) {
+        clearInterval(id);
+        used.add(i);
+        nutrients = used.size;
+        busy = false;
+        draw();
+        $("reserve").textContent = "Nutrients: " + nutrients + " / 3 sources";
+        say(
+          "Extracellular enzymes break down organic matter; dissolved nutrients enter the hyphae.",
+        );
+        if (nutrients === 3) finishTask();
+      }
+    }, 35);
+    cleanup = () => clearInterval(id);
+  }
+  targets.forEach((t, i) =>
+    button("Grow toward " + t[2], () => grow(i), $("food")),
+  );
+  c.onclick = (e) => {
+    let r = c.getBoundingClientRect(),
+      a = ((e.clientX - r.left) * 800) / r.width,
+      b = ((e.clientY - r.top) * 390) / r.height;
+    let i = targets.findIndex((t) => Math.hypot(t[0] - a, t[1] - b) < 75);
+    if (i >= 0) grow(i);
+  };
+}
+function weather() {
+  base(
+    '<p>Your mature dikaryotic network has nutrient reserves. Observe changing forest conditions and choose a suitable fruiting window.</p><div class="grid" id="weather"></div><canvas id="cv" width="800" height="260"></canvas><div id="weatherbuttons"></div>',
+  );
+  let states = [
+      ["Dry afternoon", 25, 45, 29],
+      ["Waterlogged storm", 100, 98, 19],
+      ["Cool, moist morning", 75, 90, 19],
+    ],
+    s = 0,
+    growing = false;
+  let c = $("cv"),
+    x = c.getContext("2d");
+  function paint(m = 0) {
+    x.clearRect(0, 0, 800, 260);
+    x.fillStyle = "#111b145e";
+    x.fillRect(0, 0, 800, 260);
+    x.strokeStyle = "#cbdab7";
+    for (let i = 0; i < 14; i++) {
+      x.beginPath();
+      x.moveTo(400, 155);
+      x.lineTo(i * 60, 210 + (i % 3) * 15);
+      x.lineTo(i * 60 + 25, 250);
+      x.stroke();
+    }
+    if (s > 0) {
+      x.strokeStyle = "#d0e3ed";
+      for (let i = 0; i < 60; i++) {
+        let a = (i * 71) % 800,
+          b = (i * 43) % 130;
+        x.beginPath();
+        x.moveTo(a, b);
+        x.lineTo(a - 5, b + 14);
+        x.stroke();
+      }
+    }
+    if (m > 0) {
+      const growthStage =
+        m < 0.33 ? "primordia" : m < 0.72 ? "young" : "mature";
+      if (c.dataset.growth !== growthStage) {
+        c.dataset.growth = growthStage;
+        c.style.backgroundImage =
+          "url(assets/mushroom-growth/" + growthStage + ".webp)";
+      }
+    }
+    let a = states[s];
+    $("weather").innerHTML =
+      `<div class="stat">${a[0]}</div><div class="stat">Moisture index<strong>${a[1]}</strong></div><div class="stat">Humidity<strong>${a[2]}%</strong></div><div class="stat">Temperature<strong>${a[3]}°C</strong></div>`;
+  }
+  paint();
+  button(
+    "Observe next weather window",
+    () => {
+      if (!locked && !growing) {
+        s = (s + 1) % 3;
+        paint();
+        say("");
+      }
+    },
+    $("weatherbuttons"),
+  );
+  button(
+    "Initiate fruiting",
+    () => {
+      if (locked || growing) return;
+      if (s !== 2) {
+        say(
+          "Not suitable in this model. Look for moist, aerated substrate and cool, humid conditions.",
+        );
+        return;
+      }
+      growing = true;
+      let t = 0;
+      let id = setInterval(() => {
+        paint((t += 0.04));
+        if (t >= 1) {
+          clearInterval(id);
+          say("Hyphal aggregation → primordium → mature basidiocarp.");
+          finishTask();
+        }
+      }, 45);
+      cleanup = () => clearInterval(id);
+    },
+    $("weatherbuttons"),
+  );
+}
+function anatomy() {
+  base(
+    `<p>Identify four structures in the mushroom. Choose the correct term for each numbered marker.</p><svg viewBox="0 0 450 300" role="img" aria-label="Mushroom diagram with numbered markers"><rect y="230" width="450" height="70" fill="#634c37"/><g stroke="#ded8b4" stroke-width="2" fill="none"><path d="M225 231 L130 260 L60 280 M130 260 L170 295 M225 231 L310 262 L390 280 M310 262 L280 295 M225 231 V290"/></g><path d="M210 90 L200 230 Q225 242 250 230 L240 90Z" fill="#e6d5ad"/><ellipse cx="225" cy="104" rx="145" ry="35" fill="#ceb18b"/>${Array.from({ length: 20 }, (_, i) => `<path d="M225 100 L${225 + 145 * Math.cos((i * Math.PI) / 19)} ${104 + 35 * Math.sin((i * Math.PI) / 19)}" stroke="#806a52" stroke-width="2"/>`).join("")}<path d="M80 104 Q100 10 225 10 Q350 10 370 104 Q225 85 80 104" fill="#af7852"/>${[
+      [225, 45],
+      [315, 120],
+      [225, 180],
+      [130, 265],
+    ]
+      .map(
+        ([x, y], i) =>
+          `<circle cx="${x}" cy="${y}" r="14" fill="#eaf2d8"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#20332a" font-weight="bold">${i + 1}</text>`,
+      )
+      .join(
+        "",
+      )}</svg><details><summary>Compare the diagram to mushroom gills</summary><img class="field-diagram" src="assets/mushroom-gills.webp" alt="Illustrated macro view of radial lamellae under a gilled mushroom cap" loading="lazy"></details><h3 id="prompt">Identify marker 1</h3><div class="choices" id="parts"></div>`,
+  );
+  let p = 0,
+    terms = ["Pileus (cap)", "Lamellae (gills)", "Stipe (stalk)", "Mycelium"],
+    descriptions = [
+      "The cap supports the spore-bearing structures.",
+      "Gills provide a large surface for the hymenium, which contains basidia.",
+      "The stalk elevates the cap.",
+      "The vegetative network lies within the substrate.",
+    ];
+  [2, 0, 3, 1].forEach((i) =>
+    button(
+      terms[i],
+      () => {
+        if (locked) return;
+        if (i !== p) {
+          say("Try again: look at marker " + (p + 1));
+          return;
+        }
+        say(descriptions[p]);
+        p++;
+        if (p === 4) {
+          $("prompt").textContent = "All structures identified!";
+          finishTask();
+        } else $("prompt").textContent = "Identify marker " + (p + 1);
+      },
+      $("parts"),
+    ),
+  );
+}
+function genetics() {
+  base(
+    '<p>Zoom into the hymenium. In a club-shaped basidium, the two haploid nuclei finally fuse.</p><div id="gen"></div><details><summary>See the structures at this scale</summary><div class="diagram-grid"><img class="field-diagram" src="assets/basidium.svg" alt="Basidium with four external basidiospores on sterigmata." loading="lazy"><img class="field-diagram" src="assets/chromosome.svg" alt="Paired replicated homologs, each formed from two sister chromatids." loading="lazy"></div></details><p id="gdesc"></p><div id="gbuttons"></div>',
+  );
+  let step = 0;
+  let labels = [
+    "Fuse nuclei: karyogamy",
+    "Replicate DNA and pair homologs",
+    "Separate homologous chromosomes: meiosis I",
+    "Separate sister chromatids: meiosis II",
+    "Form four external basidiospores",
+  ];
+  let desc = [
+    "Two separate haploid nuclei (n+n).",
+    "One diploid nucleus (2n), briefly.",
+    "DNA replication and homologous pairing allow crossing over.",
+    "Two haploid nuclei, each with duplicated chromosomes.",
+    "Four haploid nuclei with genetic variation.",
+    "Four typical external basidiospores on sterigmata.",
+  ];
+  function paint() {
+    let pts = [
+      [
+        [180, 130, "#5289bb", "n"],
+        [240, 130, "#bb864e", "n"],
+      ],
+      [[210, 130, "#9678ad", "2n"]],
+      [[210, 130, "#9678ad", "2n"]],
+      [
+        [178, 130, "#719d80", "n"],
+        [242, 130, "#719d80", "n"],
+      ],
+      [
+        [180, 95, "#719d80", "n"],
+        [240, 95, "#719d80", "n"],
+        [180, 155, "#719d80", "n"],
+        [240, 155, "#719d80", "n"],
+      ],
+      [
+        [125, 24, "#719d80", "n"],
+        [180, 16, "#719d80", "n"],
+        [240, 16, "#719d80", "n"],
+        [295, 24, "#719d80", "n"],
+      ],
+    ][step];
+    $("gen").innerHTML =
+      `<svg viewBox="0 0 420 250" role="img" aria-label="Basidium nuclear transformation"><path d="M170 245 V200 Q105 150 130 90 Q145 42 210 42 Q275 42 290 90 Q315 150 250 200 V245Z" fill="#354d3d" stroke="#91b99b" stroke-width="2"/>${step === 5 ? pts.map(([x, y]) => `<path d="M${x} ${y + 12} L${210 + (x - 210) * 0.6} 55" stroke="#a9c4a2" stroke-width="3"/>`).join("") : ""}${pts.map(([x, y, c, t]) => `<circle cx="${x}" cy="${y}" r="${step === 5 ? 14 : 22}" fill="${c}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="white">${t}</text>`).join("")}${step === 2 ? '<path d="M195 116 l12 25 m0 -25 l-12 25 M216 116 l12 25 m0 -25 l-12 25" stroke="#f0d4a7" stroke-width="3"/>' : ""}</svg>`;
+    $("gdesc").textContent = desc[step];
+    $("gbuttons").innerHTML = "";
+    if (step < 5)
+      button(
+        labels[step],
+        () => {
+          step++;
+          paint();
+        },
+        $("gbuttons"),
+      );
+    else finishTask();
+  }
+  paint();
+}
+function dispersal() {
+  base(
+    '<p>Water condenses near the base of a mature spore. Buller’s drop coalesces with a surface droplet and surface tension launches the spore clear of the gills.</p><canvas id="cv" width="800" height="310" aria-label="Spore discharge and dispersal simulation"></canvas><div id="controls"></div><div id="results" class="grid"></div>',
+  );
+  let c = $("cv"),
+    x = c.getContext("2d"),
+    phase = 0;
+  function launch(t) {
+    x.clearRect(0, 0, 800, 310);
+    x.fillStyle = "#141b117d";
+    x.fillRect(0, 0, 800, 310);
+    x.fillStyle = "#afaa8c";
+    x.fillRect(85, 120, 220, 25);
+    x.fillStyle = "#c6a879";
+    x.beginPath();
+    x.ellipse(325 + t * 330, 135 + t * 60, 29, 17, -0.2, 0, 7);
+    x.fill();
+    x.fillStyle = "#8ec8dc";
+    x.beginPath();
+    x.arc(302 + t * 330, 159 + t * 60, 12, 0, 7);
+    x.fill();
+    x.fillStyle = "white";
+    x.font = "20px system-ui";
+    x.fillText(
+      t ? "Surface tension launches the spore" : "Buller’s drop",
+      40,
+      280,
+    );
+  }
+  launch(0);
+  let b = button(
+    "Discharge spore",
+    () => {
+      b.disabled = true;
+      let t = 0,
+        id = setInterval(() => {
+          launch((t += 0.035));
+          if (t >= 1) {
+            clearInterval(id);
+            windUI();
+          }
+        }, 35);
+      cleanup = () => clearInterval(id);
+    },
+    $("controls"),
+  );
+  function windUI() {
+    $("controls").innerHTML =
+      '<label for="wind">Wind speed: <span id="windval">2</span> m/s</label><input id="wind" type="range" min="0" max="6" step=".5" value="2"><p class="muted">Illustrative dispersal model, not a prediction for a real species.</p>';
+    $("wind").oninput = () => ($("windval").textContent = $("wind").value);
+    button("Release 160 representative spores", release, $("controls"));
+  }
+  function release() {
+    if (locked) return;
+    let w = +$("wind").value,
+      particles = Array.from({ length: 160 }, () => {
+        let d = -Math.log(Math.max(0.0001, Math.random())) * (0.08 + w * 0.07),
+          y = 70 + Math.random() * 160;
+        return {
+          d,
+          y,
+          good:
+            ((d > 0.12 && d < 0.42) || (d > 0.65 && d < 1.05)) &&
+            y > 100 &&
+            y < 205,
+        };
+      });
+    x.clearRect(0, 0, 800, 310);
+    x.fillStyle = "#101b117f";
+    x.fillRect(0, 0, 800, 310);
+    x.fillStyle = "#729466";
+    x.fillRect(100 + 0.12 * 420, 100, 0.3 * 420, 105);
+    x.fillRect(100 + 0.65 * 420, 100, 0.4 * 420, 105);
+    x.fillStyle = "#fff";
+    x.font = "15px system-ui";
+    x.fillText("Moist litter", 150, 195);
+    x.fillText("Dead wood", 390, 195);
+    let t = 0;
+    let id = setInterval(() => {
+      x.clearRect(0, 0, 800, 310);
+      x.fillStyle = "#101b117f";
+      x.fillRect(0, 0, 800, 310);
+      x.fillStyle = "#729466";
+      x.fillRect(150, 100, 126, 105);
+      x.fillRect(373, 100, 168, 105);
+      x.fillStyle = "#fff";
+      x.fillText("Moist litter", 155, 195);
+      x.fillText("Dead wood", 395, 195);
+      particles.forEach((p) => {
+        x.fillStyle = p.good ? "#e1f6ae" : "#dbbb8a";
+        x.beginPath();
+        x.arc(
+          Math.min(790, 100 + p.d * 420 * t),
+          150 + (p.y - 150) * t,
+          2,
+          0,
+          7,
+        );
+        x.fill();
+      });
+      t += 0.035;
+      if (t >= 1) {
+        clearInterval(id);
+        let good = particles.filter((p) => p.good).length;
+        $("results").innerHTML =
+          `<div class="stat">Mean distance<strong>${(particles.reduce((a, p) => a + p.d, 0) / 160).toFixed(2)} m</strong></div><div class="stat">Farthest<strong>${Math.max(...particles.map((p) => p.d)).toFixed(2)} m</strong></div><div class="stat">Suitable landings<strong>${good}</strong></div>`;
+        say(
+          "Suitable landings are not guaranteed germination. Some viable spores can begin a new haploid network.",
+        );
+        $("controls").innerHTML = "";
+        button(
+          "Follow a viable spore into the next generation",
+          () => {
+            if (!locked) {
+              say(
+                "A new haploid spore germinates by mitosis. The cycle begins again.",
+              );
+              finishTask();
+            }
+          },
+          $("controls"),
+        );
+      }
+    }, 35);
+    cleanup = () => clearInterval(id);
+  }
+}
+function certificate() {
+  delete G.dataset.scene;
+  document.body.classList.add("completed");
+  status();
+  G.innerHTML = `<h2>Cycle complete!</h2><p>You grew a mycelium, found a compatible partner, produced a basidiocarp and released a new generation of haploid spores.</p><div class="grid"><div class="stat">Score<strong>${score}/1000</strong></div><div class="stat">First-attempt accuracy<strong>${Math.round((correct / answered) * 100)}%</strong></div><div class="stat">Time<strong>${$("timer").textContent}</strong></div></div><p><label for="student">Name for certificate (optional)</label></p><input type="text" id="student" placeholder="Student name"><div class="cert"><img src="assets/mushroom.png" alt="" width="180" height="180"><small style="color:#56705a">ZIRZOW LAB · BIOLOGY LEARNING SERIES</small><h2>Certificate of Completion</h2><p>This certifies that</p><h2 id="certname">Student</h2><p>completed</p><h2>The Secret Life of a Mushroom</h2><p>Sexual Reproduction in Basidiomycota</p><p>Score: ${score}/1000 · ${Math.round((correct / answered) * 100)}% first-attempt accuracy</p><p>${new Date().toLocaleString()}</p><p class="certificate-url">https://zirzowlab.org/games/biology-ii/basidiomycete-life-cycle/</p></div>`;
+  $("student").oninput = () =>
+    ($("certname").textContent = $("student").value || "Student");
+  button("Print / save certificate as PDF", () => window.print());
+  button("Play again", () => location.reload());
+}
+G.innerHTML =
+  '<h2>Begin as a single spore</h2><p>Explore the forest floor as a living network, find a compatible partner, and grow a mushroom that releases the next generation.</p><p class="muted">Eight chapters. Use your keyboard, mouse, or touchscreen. You can retry any knowledge check.</p>';
+button("Begin the life cycle →", () => {
+  start = Date.now();
+  next();
+});
+status();

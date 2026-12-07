@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-labelledby="title">
+  <title id="title">Basidium with basidiospores and sterigmata</title>
+  <rect width="480" height="280" rx="18" fill="#19241b"/>
+  <path d="M215 252v-40c-41-26-61-60-48-93 11-29 34-39 73-39s62 10 73 39c13 33-7 67-48 93v40Z" fill="#405c42" stroke="#a8c796" stroke-width="3"/>
+  <g stroke="#a8c796" stroke-width="3"><path d="m198 91-36-42m63 32-14-42m44 42 14-42m13 52 36-42"/></g>
+  <g fill="#e2c48a" stroke="#fbe8b8" stroke-width="2"><ellipse cx="159" cy="41" rx="14" ry="9" transform="rotate(32 159 41)"/><ellipse cx="209" cy="31" rx="14" ry="9"/><ellipse cx="271" cy="31" rx="14" ry="9"/><ellipse cx="321" cy="41" rx="14" ry="9" transform="rotate(-32 321 41)"/></g>
+  <g fill="#f1f1df" font-family="system-ui" font-size="14"><text x="16" y="34">Basidiospores (n)</text><text x="337" y="83">Sterigma</text><text x="331" y="161">Basidium</text></g>
+  <g stroke="#b8c9a4" fill="none"><path d="m132 37 13 3m190 37-31-13m22 92-22-5"/></g>
+</svg>

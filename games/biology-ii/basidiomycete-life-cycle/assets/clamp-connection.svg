@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" role="img" aria-labelledby="title">
+  <title id="title">Clamp connection bypassing a septum</title>
+  <rect width="480" height="250" rx="18" fill="#19241b"/>
+  <path d="M65 125h115c30-88 119-88 142 0h93v75H65Z" fill="#405c42" stroke="#a8c796" stroke-width="3"/>
+  <path d="M203 125c23-51 68-51 93 0Z" fill="#19241b" stroke="#a8c796" stroke-width="3"/>
+  <path d="M245 126v74" stroke="#a8c796" stroke-width="3"/>
+  <circle cx="129" cy="159" r="12" fill="#82b9e5"/><circle cx="173" cy="165" r="12" fill="#eac077"/>
+  <circle cx="313" cy="159" r="12" fill="#82b9e5"/><circle cx="354" cy="165" r="12" fill="#eac077"/>
+  <circle cx="251" cy="76" r="9" fill="#eac077"/>
+  <path d="m252 39 0 19m-6 168v-24" stroke="#d1dfb4"/>
+  <g fill="#f1f1df" font-family="system-ui" text-anchor="middle" font-size="15"><text x="251" y="32">Clamp connection</text><text x="246" y="243">Septum</text></g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-labelledby="title">
+  <title id="title">Two replicated homologous chromosomes</title>
+  <rect width="480" height="280" rx="18" fill="#19241b"/>
+  <g fill="none" stroke-linecap="round" stroke-width="15">
+    <path d="M142 72Q147 110 205 187M203 72Q196 110 144 187" stroke="#82b9e5"/>
+    <path d="M275 72Q281 110 339 187M337 72Q330 110 277 187" stroke="#eac077"/>
+  </g>
+  <g fill="#edf4dc" font-family="system-ui" text-anchor="middle" font-size="15"><text x="240" y="38">Paired replicated homologs</text><text x="174" y="226">Two sister chromatids</text><text x="307" y="226">Two sister chromatids</text></g>
+  <g stroke="#b8c9a4" fill="none"><path d="M130 207h88m46 0h87"/></g>
+</svg>
