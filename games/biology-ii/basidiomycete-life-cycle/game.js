@@ -244,9 +244,27 @@ function next() {
   G.focus({ preventScroll: true });
   G.scrollIntoView({ block: "start", behavior: scrollBehavior() });
 }
+function showActiveChapterReferences() {
+  const archive = $("all-research-references");
+  const target = $("active-chapter-references");
+  if (!archive || !target) return;
+  archive.hidden = true;
+  const source = archive.querySelector('[data-reference-chapter="' + (stage + 1) + '"] dl');
+  if (!source) {
+    target.hidden = true;
+    target.replaceChildren();
+    return;
+  }
+  const heading = document.createElement("h3");
+  heading.textContent = "Research references for this chapter";
+  target.replaceChildren(heading, source.cloneNode(true));
+  target.hidden = false;
+}
+
 function base(content) {
   G.dataset.scene = stageArt[stage];
   G.innerHTML = `<small>Chapter ${stage + 1} of 8</small><h2>${titles[stage]}</h2>${content}`;
+  showActiveChapterReferences();
 }
 function button(text, fn, parent = G) {
   let b = document.createElement("button");
@@ -1138,6 +1156,7 @@ function dispersal() {
   }
 }
 function certificate() {
+  showActiveChapterReferences();
   delete G.dataset.scene;
   document.body.classList.add("completed");
   status();
