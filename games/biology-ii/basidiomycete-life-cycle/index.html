@@ -20,7 +20,7 @@
     />
     <link rel="icon" href="/favicon.png" />
     <link rel="stylesheet" href="style.css?v=certificate-emblem" />
-    <script defer src="game.js?v=bottom-references"></script>
+    <script defer src="game.js?v=chapter-reference-panels"></script>
     <style>
     .mushroom-learning-links { padding:1rem; text-align:center; }
     @media print { body.completed :is([data-shared-footer], .mushroom-learning-links) { display:none; } }
@@ -31,7 +31,10 @@
   </style>
   <style>
     .mushroom-references { width:min(100%,76rem); margin:0 auto 1.5rem; padding:0 clamp(1rem,4vw,2.5rem); color:var(--muted); font-size:.88rem; }
-    .mushroom-references h2 { color:var(--ink); font-size:1.25rem; margin:0 0 .4rem; }
+    .mushroom-references[hidden] { display:none; }
+    .mushroom-references summary { color:inherit; }
+    .active-chapter-references { width:auto; margin:1rem 0 0; padding:.65rem 0 0; border-top:1px solid var(--line); }
+    .active-chapter-references h3 { margin:0 0 .45rem; }
     .mushroom-references h3 { color:var(--ink); font-size:1rem; margin:1.1rem 0 .4rem; }
     .mushroom-references p { margin:.55rem 0 .2rem; }
     .mushroom-references dl { margin:.25rem 0; }
@@ -106,6 +109,7 @@
             tabindex="-1"
             aria-label="Knowledge checkpoint"
           ></section>
+          <section class="mushroom-references active-chapter-references" id="active-chapter-references" aria-label="Research references for this chapter" hidden></section>
           <noscript
             ><p>Enable JavaScript to play the life cycle game.</p></noscript
           >
@@ -137,10 +141,10 @@
           </details>
         </aside>
       </div>
-      <section class="mushroom-references" aria-labelledby="research-references-heading">
-        <h2 id="research-references-heading">Research references</h2>
+      <details class="mushroom-references" id="all-research-references">
+        <summary id="research-references-heading">All research references</summary>
         <p>Sources are matched to the game steps they support. Article links open in a new tab.</p>
-        <section>
+        <section data-reference-chapter="1">
           <h3>1. A new beginning</h3>
           <dl>
             <dt>Resting spore and germination</dt>
@@ -149,14 +153,14 @@
             <dd><p>This review explains when these events occur and why the game’s sequence is a simplification.</p><p>Review · Kües, U. (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC98996/" target="_blank" rel="noopener noreferrer">Life history and developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Microbiology and Molecular Biology Reviews</cite>, 64(2), 316–353. DOI 10.1128/MMBR.64.2.316-353.2000.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="2">
           <h3>2. The underground kingdom</h3>
           <dl>
             <dt>Enzyme release and decay of plant litter and wood</dt>
             <dd><p>The authors measured extracellular enzymes in wood-decay fungi. The three food targets illustrate how a mycelium explores substrate.</p><p>Zhu, N., Liu, J., Yang, J., Lin, Y., Yang, Y., Ji, L., Li, M., &amp; Yuan, H. (2016). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4761152/" target="_blank" rel="noopener noreferrer">Comparative analysis of the secretomes of <i>Schizophyllum commune</i> and other wood-decay basidiomycetes during solid-state fermentation reveals its unique lignocellulose-degrading enzyme system</a>. <cite>Biotechnology for Biofuels</cite>, 9, 42. DOI 10.1186/s13068-016-0461-x.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="3">
           <h3>3. Finding a compatible partner</h3>
           <dl>
             <dt>Recognition signals at the B mating-type locus</dt>
@@ -165,14 +169,14 @@
             <dd><p>This study tested how activating the two mating-type pathways affects fungal development.</p><p>Kües, U., Walser, P. J., Klaus, M. J., &amp; Aebi, M. (2002). <a href="https://pubmed.ncbi.nlm.nih.gov/12395201/" target="_blank" rel="noopener noreferrer">Influence of activated A and B mating-type pathways on developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Molecular Genetics and Genomics</cite>, 268(2), 262–271. DOI 10.1007/s00438-002-0745-7.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="4">
           <h3>4. Two nuclei, one network</h3>
           <dl>
             <dt>Tip growth, coordinated nuclear division, septation, and clamp fusion</dt>
             <dd><p>Live-cell imaging tracks the growing dikaryotic hypha and the structures involved in clamp formation and fusion.</p><p>Kakizaki, T., Abe, H., Kotouge, Y., Matsubuchi, M., Sugou, M., Honma, C., Tsukuta, K., Satoh, S., Shioya, T., Nakamura, H., Cannon, K. S., Woods, B. L., Gladfelter, A., Takeshita, N., &amp; Muraguchi, H. (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10287680/" target="_blank" rel="noopener noreferrer">Live-cell imaging of septins and cell polarity proteins in the growing dikaryotic vegetative hypha of the model mushroom <i>Coprinopsis cinerea</i></a>. <cite>Scientific Reports</cite>, 13(1), 10132. DOI 10.1038/s41598-023-37115-y.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="5">
           <h3>5. The awakening</h3>
           <dl>
             <dt>Choosing a fruiting window</dt>
@@ -181,7 +185,7 @@
             <dd><p>The researchers sampled developing structures and mature tissues to compare gene activity across stages.</p><p>Muraguchi, H., Umezawa, K., Niikura, M., Yoshida, M., Kozaki, T., Ishii, K., Sakai, K., Shimizu, M., Nakahori, K., Sakamoto, Y., Choi, C., Ngan, C. Y., Lindquist, E., Lipzen, A., Tritt, A., Haridas, S., Barry, K., Grigoriev, I. V., &amp; Pukkila, P. J. (2015). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4624876/" target="_blank" rel="noopener noreferrer">Strand-specific RNA-Seq analyses of fruiting body development in <i>Coprinopsis cinerea</i></a>. <cite>PLOS ONE</cite>, 10(10), e0141586. DOI 10.1371/journal.pone.0141586.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="6">
           <h3>6. Build a mushroom</h3>
           <dl>
             <dt>Cap and stalk development</dt>
@@ -192,7 +196,7 @@
             <dd><p>This review describes vegetative mycelium and the development of the fruiting body it produces.</p><p>Review · Kües, U. (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC98996/" target="_blank" rel="noopener noreferrer">Life history and developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Microbiology and Molecular Biology Reviews</cite>, 64(2), 316–353. DOI 10.1128/MMBR.64.2.316-353.2000.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="7">
           <h3>7. The genetic transformation</h3>
           <dl>
             <dt>Karyogamy and homolog pairing</dt>
@@ -203,7 +207,7 @@
             <dd><p>This review describes nuclear fusion and meiosis inside the basidium, followed by basidiospore development on external projections called sterigmata.</p><p>Review · Kües, U. (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC98996/" target="_blank" rel="noopener noreferrer">Life history and developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Microbiology and Molecular Biology Reviews</cite>, 64(2), 316–353. DOI 10.1128/MMBR.64.2.316-353.2000.</p></dd>
           </dl>
         </section>
-        <section>
+        <section data-reference-chapter="8">
           <h3>8. Into the wind</h3>
           <dl>
             <dt>Buller’s drop and spore launch</dt>
@@ -217,7 +221,7 @@
           <p><a href="https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi" target="_blank" rel="noopener noreferrer">OpenStax Biology 2e, Section 24.2 · Classifications of Fungi</a>.</p>
           <p>Review · Raudaskoski, M., &amp; Kothe, E. (2010). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2901643/" target="_blank" rel="noopener noreferrer">Basidiomycete mating type genes and pheromone signaling</a>. <cite>Eukaryotic Cell</cite>, 9(6), 847–859. DOI 10.1128/EC.00319-09.</p>
         </section>
-      </section>
+      </details>
     </main>
     <aside class="mushroom-learning-links">
       <a href="/biology-ii-vocab.html">Biology II study resources</a>
