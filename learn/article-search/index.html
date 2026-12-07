@@ -6,12 +6,21 @@
   <title>Open-Access Scholarly Article Search | Zirzow Lab</title>
   <meta name="description" content="Search for scholarly articles by title or topic and find open-access copies through OpenAlex.">
   <link rel="canonical" href="https://zirzowlab.org/learn/article-search/">
+  <meta property="og:image" content="https://zirzowlab.org/learn/article-search/assets/library-banner.webp">
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/site.css?v=20261126-navhover">
   <script defer src="/site.js?v=learn-toolbox"></script>
   <style>
-    .article-hero { padding:clamp(2rem,6vw,4rem) 0; background:linear-gradient(125deg,#142337,#233854); color:#f2f7ff; }
-    .article-hero .az-wrap { padding-block:0; }
+    .article-hero { position:relative; isolation:isolate; display:grid; align-items:center;
+      min-height:clamp(19rem,33vw,29rem); overflow:hidden; background:#142337; color:#f2f7ff; }
+    .article-hero img, .article-hero::after { position:absolute; inset:0; width:100%; height:100%; }
+    .article-hero img { z-index:-2; object-fit:cover; object-position:62% center; }
+    .article-hero::after { content:""; z-index:-1; background:linear-gradient(90deg,#101a2af5 0%,#101a2acd 44%,#101a2a38 86%); }
+    .article-hero .az-wrap { width:100%; padding-block:clamp(2rem,6vw,4rem); }
+    @media(max-width:640px) {
+      .article-hero img { object-position:72% center; }
+      .article-hero::after { background:linear-gradient(90deg,#101a2aef,#101a2a96 80%); }
+    }
     .article-hero a { color:#c3eaff; }
     .article-hero h1 { color:#fff; max-width:20ch; font-size:clamp(2.35rem,6vw,4.5rem); line-height:1.05; margin:.4rem 0 .7rem; }
     .article-hero p { margin:0; }
@@ -21,6 +30,10 @@
     .article-query { display:flex; flex-wrap:wrap; align-items:stretch; gap:.55rem; margin:.4rem 0 .65rem; }
     .article-query input { min-width:min(100%,14rem); flex:1 1 20rem; font:inherit; color:var(--az-ink); background:var(--az-card);
       border:1px solid var(--az-edge); border-radius:.45rem; padding:.55rem .7rem; }
+    .article-filters { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem 1rem; margin:.8rem 0; }
+    .article-filters label { display:grid; gap:.25rem; }
+    .article-filters :is(input,select) { min-height:2.55rem; max-width:100%; padding:.35rem .55rem; font:inherit;
+      color:var(--az-ink); background:var(--az-card); border:1px solid var(--az-edge); border-radius:.4rem; }
     .article-search button { font:inherit; cursor:pointer; }
     .article-search button:disabled { opacity:.6; cursor:default; }
     #article-results { list-style:none; padding:0; display:grid; gap:.75rem; }
@@ -39,7 +52,9 @@
     <nav aria-label="Main navigation"><a href="/research.html">Research</a><a href="/learn.html" aria-current="true">Learn</a><a href="/cycling.html">Endurance</a><a href="/art.html">Art</a><a href="/blog.html">Journal</a><a href="/about.html">About</a></nav>
   </div></header>
   <main id="main-content">
-    <section class="article-hero"><div class="az-wrap">
+    <section class="article-hero">
+      <img src="assets/library-banner.webp" alt="" width="1440" height="600" fetchpriority="high" decoding="async">
+      <div class="az-wrap">
       <a href="/learn.html">← Learn</a>
       <h1>Open-Access Scholarly Article Search</h1>
       <p>Find papers by title, topic, or keywords. No DOI required.</p>
@@ -50,6 +65,17 @@
         <div class="article-query">
           <input type="search" id="article-query" name="q" required maxlength="250" placeholder="e.g. seagrass recovery after hurricanes">
           <button class="az-button" id="article-submit" type="submit">Search papers</button>
+        </div>
+        <div class="article-filters">
+          <label>Sort by
+            <select id="article-sort">
+              <option value="relevance">Relevance</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+          <label>Published on or after <input id="article-from" type="date"></label>
+          <label>Published on or before <input id="article-through" type="date"></label>
         </div>
         <label><input id="article-oa" type="checkbox" checked> Open access only</label>
       </form>
@@ -66,6 +92,10 @@
       const form = byId('article-search-form');
       const query = byId('article-query');
       const openOnly = byId('article-oa');
+      const sort = byId('article-sort');
+      const from = byId('article-from');
+      const through = byId('article-through');
+      const order = { newest: 'publication_date:desc', oldest: 'publication_date:asc' };
       const status = byId('article-status');
       const results = byId('article-results');
       const more = byId('article-more');
@@ -122,13 +152,19 @@
         results.setAttribute('aria-busy', 'true');
         status.textContent = page === 1 ? 'Searching OpenAlex…' : 'Loading more papers…';
         const url = new URL('https://api.openalex.org/works');
-        url.search = new URLSearchParams({
+        const filters = ['type:article', 'is_retracted:false'];
+        if (search.open) filters.push('is_oa:true');
+        if (search.from) filters.push('from_publication_date:' + search.from);
+        if (search.through) filters.push('to_publication_date:' + search.through);
+        const parameters = new URLSearchParams({
           search: search.query,
-          filter: 'type:article,is_retracted:false' + (search.open ? ',is_oa:true' : ''),
+          filter: filters.join(','),
           per_page: perPage,
           page,
           select: 'id,display_name,publication_year,authorships,primary_location,best_oa_location,doi'
         });
+        if (order[search.sort]) parameters.set('sort', order[search.sort]);
+        url.search = parameters;
         const timeout = setTimeout(() => active.abort(), 12000);
         try {
           const response = await fetch(url, { signal: active.signal });
@@ -159,9 +195,17 @@
       function search() {
         const value = query.value.trim();
         if (!value) { status.textContent = 'Enter an article title or topic.'; query.focus(); return; }
-        const options = { query: value, open: openOnly.checked };
+        if (from.value && through.value && from.value > through.value) {
+          status.textContent = 'The end date must be on or after the start date.';
+          through.focus();
+          return;
+        }
+        const options = { query: value, open: openOnly.checked, sort: sort.value, from: from.value, through: through.value };
         const params = new URLSearchParams({ q: value });
         if (!options.open) params.set('oa', 'all');
+        if (order[options.sort]) params.set('sort', options.sort);
+        if (options.from) params.set('from', options.from);
+        if (options.through) params.set('through', options.through);
         history.replaceState(null, '', '?' + params);
         results.replaceChildren();
         more.hidden = true;
@@ -174,6 +218,9 @@
       const params = new URLSearchParams(location.search);
       query.value = (params.get('q') || '').slice(0, 250);
       openOnly.checked = params.get('oa') !== 'all';
+      sort.value = ['newest', 'oldest'].includes(params.get('sort')) ? params.get('sort') : 'relevance';
+      from.value = params.get('from') || '';
+      through.value = params.get('through') || '';
       if (query.value.trim()) search();
     })();
   </script>
