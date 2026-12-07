@@ -23,39 +23,47 @@
     }
     .article-hero a { color:#c3eaff; }
     .article-hero h1 { color:#fff; max-width:20ch; font-size:clamp(2.35rem,6vw,4.5rem); line-height:1.05; margin:.4rem 0 .7rem; }
-    .article-reading-overlay { position:absolute; inset:0; z-index:0; pointer-events:none; }
+    .article-reading-overlay {
+      --reading-row:2.1rem;
+      position:absolute; z-index:0; top:50%; right:clamp(1rem,5vw,5rem); transform:translateY(-50%);
+      width:clamp(16rem,26vw,27rem); height:calc(3 * var(--reading-row)); overflow:hidden; pointer-events:none;
+      background:#101d2ca1; border:1px solid #a8dfef4d; border-radius:.45rem;
+    }
     .article-hero .az-wrap { position:relative; z-index:1; }
-    .research-sheet { position:absolute; top:var(--top); right:var(--right); width:clamp(5rem,13vw,12rem);
-      aspect-ratio:4 / 5; color:var(--paper,#a8dfef); opacity:.31; transform:rotate(var(--tilt)); }
-    .research-sheet-face { position:absolute; inset:0; border:1px solid currentColor; border-radius:.25rem;
-      background:#162a3d4d; box-shadow:0 .6rem 1.3rem #101a2a4d; }
-    .research-sheet-face::before { content:""; position:absolute; inset:17% 14% 20%;
-      background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 15%); }
-    .research-sheet-face::after { content:""; position:absolute; left:13%; right:13%; top:18%; height:2px;
-      background:#f7d998; box-shadow:0 0 .7rem #f7d998; animation:article-scan 8s ease-in-out var(--phase) infinite; }
-    .research-sheet-turn { position:absolute; inset:0; border:1px solid currentColor; border-radius:.25rem;
-      background:linear-gradient(90deg,#8dd6e533,#d0f4ef55); transform-origin:left center;
-      opacity:0; animation:article-page-turn 8s ease-in-out var(--phase) infinite; }
-    @keyframes article-scan {
-      0%, 57%, 100% { opacity:0; }
-      13%, 46% { opacity:1; }
-      0% { top:18%; }
-      57%, 100% { top:76%; }
+    .article-reading-lines { position:relative; z-index:1; animation:article-reading-scroll 18s ease-in-out infinite; }
+    .article-reading-lines span {
+      display:block; height:var(--reading-row); padding:0 .65rem; white-space:nowrap;
+      color:#e3f2f7; font:500 clamp(.76rem,1.08vw,1rem)/var(--reading-row) system-ui,sans-serif;
     }
-    @keyframes article-page-turn {
-      0%, 57% { opacity:0; transform:perspective(450px) rotateY(0); }
-      63% { opacity:.85; }
-      83%, 100% { opacity:0; transform:perspective(450px) rotateY(-172deg); }
+    .article-reading-overlay::before {
+      content:""; position:absolute; inset:var(--reading-row) 0 auto; height:var(--reading-row);
+      background:#ecc06a65; border-block:1px solid #f7d99865;
+      transform-origin:left; animation:article-reading-highlight 3s ease-out infinite;
     }
-    html[data-az-motion-paused] .research-sheet-face::after,
-    html[data-az-motion-paused] .research-sheet-turn { animation:none; opacity:0; }
+    @keyframes article-reading-scroll {
+      0%,12%   { transform:translateY(0); }
+      16.666%,29% { transform:translateY(calc(-1 * var(--reading-row))); }
+      33.333%,46% { transform:translateY(calc(-2 * var(--reading-row))); }
+      50%,62% { transform:translateY(calc(-3 * var(--reading-row))); }
+      66.666%,79% { transform:translateY(calc(-4 * var(--reading-row))); }
+      83.333%,96% { transform:translateY(calc(-5 * var(--reading-row))); }
+      100% { transform:translateY(calc(-6 * var(--reading-row))); }
+    }
+    @keyframes article-reading-highlight {
+      0% { transform:scaleX(0); opacity:0; }
+      12% { opacity:1; }
+      67%,79% { transform:scaleX(1); opacity:1; }
+      92%,100% { transform:scaleX(1); opacity:0; }
+    }
+    html[data-az-motion-paused] .article-reading-lines,
+    html[data-az-motion-paused] .article-reading-overlay::before { animation:none; }
     @media(prefers-reduced-motion:reduce) {
-      .research-sheet-face::after, .research-sheet-turn { animation:none; opacity:0; }
+      .article-reading-lines, .article-reading-overlay::before { animation:none; }
     }
-    @media(max-width:640px) {
-      .research-sheet { opacity:.22; }
-      .research-sheet:nth-child(2) { top:57%; }
-      .research-sheet:nth-child(3) { display:none; }
+    @media(max-width:900px) {
+      .article-hero .az-wrap { padding-bottom:8.25rem; }
+      .article-reading-overlay { top:auto; right:auto; bottom:1.1rem; left:max(1rem, calc((100% - 71rem) / 2));
+        width:min(23rem,calc(100% - 2rem)); transform:none; }
     }
     .article-search { padding-block:1.35rem 3rem; }
     .article-search label { font-weight:650; }
@@ -88,19 +96,22 @@
     <section class="article-hero">
       <img src="assets/library-banner.webp" alt="" width="1440" height="600" fetchpriority="high" decoding="async">
       <div class="article-reading-overlay" aria-hidden="true">
-        <div class="research-sheet" style="--top:14%;--right:15%;--tilt:9deg;--phase:-1s">
-          <div class="research-sheet-face"></div><div class="research-sheet-turn"></div>
-        </div>
-        <div class="research-sheet" style="--top:34%;--right:7%;--tilt:-8deg;--phase:-4s;--paper:#fae1ac">
-          <div class="research-sheet-face"></div><div class="research-sheet-turn"></div>
-        </div>
-        <div class="research-sheet" style="--top:42%;--right:28%;--tilt:-13deg;--phase:-6s">
-          <div class="research-sheet-face"></div><div class="research-sheet-turn"></div>
+        <div class="article-reading-lines">
+          <span>Save the citation for later.</span>
+          <span>Start with a research question.</span>
+          <span>Read the abstract for context.</span>
+          <span>Check how the study was done.</span>
+          <span>Compare the results across papers.</span>
+          <span>Note what the evidence supports.</span>
+          <span>Save the citation for later.</span>
+          <span>Start with a research question.</span>
+          <span>Read the abstract for context.</span>
         </div>
       </div>
       <div class="az-wrap">
       <a href="/learn.html">← Learn</a>
       <h1>Open-Access Scholarly Article Search</h1>
+      <p>Find papers by title, topic, or keywords.</p>
     </div></section>
     <div class="az-wrap article-search">
       <form id="article-search-form">
