@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="/site.css">
+<script defer src="/site.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cell Cycle Quest | Amanda Zirzow</title>
@@ -160,7 +162,7 @@ html[data-paused] *,html[data-paused] *:before,html[data-paused] *:after{animati
     <p class="small muted">The completion record uses the browser's clock. It is useful for documenting work but is not tamper-proof or independent proof of authorship.</p>
   </section>
 </main>
-<footer>© <span id="year"></span> Amanda Zirzow</footer>
+<div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/index.html">Zirzow Lab</a> · <a href="/subscribe.html">Keep in touch</a></div></footer></div>
 
 <script>
 'use strict';
@@ -375,7 +377,7 @@ function init(){
   function ui(){ document.documentElement.dataset.theme=theme; document.documentElement.toggleAttribute('data-paused',paused); $('theme').textContent=theme==='dark'?'Light mode':'Dark mode'; $('motion').textContent=paused?'Resume animations':'Pause animations'; $('motion').setAttribute('aria-pressed',String(paused)); }
   $('theme').onclick=()=>{ theme=theme==='dark'?'light':'dark'; try{localStorage.setItem('az-theme',theme)}catch(e){} ui() };
   $('motion').onclick=()=>{ paused=!paused; try{localStorage.setItem('az-motion',paused?'paused':'playing')}catch(e){} ui() };
-  ui(); $('year').textContent=new Date().getFullYear(); updateStats();
+  ui(); updateStats();
 }
 init();
 </script>

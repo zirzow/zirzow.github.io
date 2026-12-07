@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="/site.css">
+<script defer src="/site.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090f15">
@@ -48,7 +50,7 @@
    <section class="panel"><div class="section-head"><h3>◷ BATTLE HISTORY</h3><span class="tiny" id="historyStamp">0 TURNS</span></div><ol class="history" id="history"><li>Awaiting the first order.</li></ol><div class="divider"></div><div class="tiny">SPECIAL RECOGNITION</div><div class="detail-card" style="margin:9px 0 0"><h4>★ THE QUIET PROFESSIONAL</h4><p>A tribute to those whose strength is measured by the people they protect. Earned after 5 victories.</p><p id="achievementText" style="margin-top:7px;color:var(--lime)">Locked · 0/5 wins</p></div></section>
   </aside>
  </div>
- <footer class="footer">NiX COMMAND is an original fictional tactical game. The opposing commander is computer-controlled; there are no real opponents or online accounts. <span aria-hidden="true">·</span> <a href="https://amandazirzow.com/">Back to Amanda's website</a></footer>
+ <aside class="footer">NiX COMMAND is an original fictional tactical game. The opposing commander is computer-controlled; there are no real opponents or online accounts. <span aria-hidden="true">·</span> <a href="https://amandazirzow.com/">Back to Amanda's website</a></aside>
 </div>
 <!-- The field manual is accessible from the opening screen, game controls and keyboard H. -->
 <div class="modal-bg" id="manualBackdrop" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle" tabindex="-1" id="manual"><button class="close" id="closeManual" aria-label="Close field manual">×</button><div class="eyebrow">OFFICIAL FIELD MANUAL // NiX COMMAND</div><h2 id="manualTitle">Command made simple.</h2><p>You don't steer individual soldiers. You are the commander. Each turn, choose <strong>one order</strong>. Your troops and the computer rival carry out their orders at the same time. Watch the result, then make your next decision.</p><div class="guide-grid">
@@ -298,5 +300,6 @@
  refreshScore();createUnits();updateStats();setDifficulty("easy");raf=requestAnimationFrame(frame);
 })();
 </script>
+<div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/index.html">Zirzow Lab</a> · <a href="/subscribe.html">Keep in touch</a></div></footer></div>
 </body>
 </html>

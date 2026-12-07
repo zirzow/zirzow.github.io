@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
+<link rel="stylesheet" href="/site.css">
+<script defer src="/site.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Secret Life of a Mushroom | Zirzow Lab</title>
@@ -19,7 +21,11 @@
     <link rel="icon" href="/favicon.png" />
     <link rel="stylesheet" href="style.css?v=certificate-emblem" />
     <script defer src="game.js?v=correct-feedback"></script>
-  </head>
+    <style>
+    .mushroom-learning-links { padding:1rem; text-align:center; }
+    @media print { body.completed :is([data-shared-footer], .mushroom-learning-links) { display:none; } }
+  </style>
+</head>
   <body>
     <header class="topbar">
       <a class="brand" href="/index.html">Zirzow Lab</a>
@@ -137,9 +143,10 @@
         </aside>
       </div>
     </main>
-    <footer>
+    <aside class="mushroom-learning-links">
       <a href="/biology-ii-vocab.html">Biology II study resources</a>
       <span aria-hidden="true">·</span> <a href="/games.html">All games</a>
-    </footer>
-  </body>
+    </aside>
+  <div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/index.html">Zirzow Lab</a> · <a href="/subscribe.html">Keep in touch</a></div></footer></div>
+</body>
 </html>
