@@ -30,7 +30,7 @@ I’m sharing this event because I’d like more people to know about Cape Coral
 Scroll over the map to zoom in or out. Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Select a pin to open its sampling history below the map, or use the station menu. Toggle station numbers to label the pins, and turn on historical stations to see where Canalwatch has sampled in the past.
 
 <link rel="stylesheet" href="{{ '/assets/measles/leaflet.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}?v=6">
+<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}?v=7">
 <figure id="canalwatch" data-stations="{{ '/assets/canalwatch/stations.json' | relative_url }}">
   <div class="cw-controls">
     <label>Measurement <select id="cw-parameter" disabled><option>Loading measurements…</option></select></label>
@@ -51,6 +51,23 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
       <label><input type="checkbox" id="cw-reference"> Show dashed red high-value reference</label>
       <button type="button" id="cw-print" disabled>Print / Save PDF</button>
     </div>
+    <div class="cw-controls">
+      <label><input type="checkbox" id="cw-month-lines"> Monthly gridlines</label>
+      <label><input type="checkbox" id="cw-seasons"> Wet and dry seasons</label>
+      <label>X-axis date labels
+        <select id="cw-date-labels">
+          <option value="3">Fewer</option>
+          <option value="5" selected>Standard</option>
+          <option value="9">More</option>
+          <option value="15">Most</option>
+        </select>
+      </label>
+    </div>
+    <div class="cw-controls">
+      <label>From <input type="date" id="cw-date-from"></label>
+      <label>Through <input type="date" id="cw-date-through"></label>
+      <button type="button" id="cw-date-reset">Show all dates</button>
+    </div>
     <p role="status"></p>
     <figure class="cw-figure" hidden>
       <div class="cw-plot"></div>
@@ -60,7 +77,7 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
       </figcaption>
     </figure>
     <output aria-live="polite"></output>
-    <p><a href="https://chnep.wateratlas.usf.edu/data-download/">Open the station in the Water Atlas</a></p>
+    <p><a id="cw-station-source" href="https://chnep.wateratlas.usf.edu/data-download/">Open the station in the Water Atlas</a></p>
   </section>
   <figcaption>
     <p><strong>About this visualization.</strong> Use this map to explore monitoring locations and reported measurements. Marker colors compare readings within the display and should never be used to judge swimming safety or compliance with water quality standards.</p>
@@ -70,7 +87,7 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
   </figcaption>
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=5"></script>
+<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=6"></script>
 <script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=4"></script>
 
 ## What can a water sample tell us?

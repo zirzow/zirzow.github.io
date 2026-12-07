@@ -3,6 +3,12 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const api = 'https://api.wateratlas.usf.edu/datadownload/';
   const choice = panel.querySelector('select');
   const referenceToggle = panel.querySelector('#cw-reference');
+  const monthLines = panel.querySelector('#cw-month-lines');
+  const seasons = panel.querySelector('#cw-seasons');
+  const dateLabels = panel.querySelector('#cw-date-labels');
+  const fromDate = panel.querySelector('#cw-date-from');
+  const throughDate = panel.querySelector('#cw-date-through');
+  const resetDates = panel.querySelector('#cw-date-reset');
   const title = panel.querySelector('h3');
   const status = panel.querySelector('[role="status"]');
   const figure = panel.querySelector('.cw-figure');
@@ -11,7 +17,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const caption = figure.querySelector('.cw-figure-caption');
   const printButton = panel.querySelector('#cw-print');
   const output = panel.querySelector('output');
-  const link = panel.querySelector('a');
+  const link = panel.querySelector('#cw-station-source');
   const sessions = new Map();
   const series = new Map();
   const formatDate = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' });
@@ -32,6 +38,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   let current;
   let selectedStation;
   let requestedKey;
+  let activeSeries;
 
   async function request(path, body) {
     const response = await fetch(api + path, {
@@ -72,15 +79,14 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     });
   }
 
-  function showPlot(points, parameter) {
+  function showPlot(points, parameter, first, last) {
     const width = 720;
-    const height = 280;
+    const denseLabels = Number(dateLabels.value) > 5;
+    const height = denseLabels ? 340 : 280;
     const left = 110;
     const right = 690;
     const top = 20;
     const bottom = 225;
-    const first = points[0].date;
-    const last = points.at(-1).date;
     const values = points.map(point => point.value);
     const snapshotReference = referenceValues.get(parameter.Name);
     const unit = parameter.DisplayName.match(/\(([^()]*)\)\s*$/)?.[1];
@@ -108,6 +114,35 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     }
     const chart = svg('svg', { viewBox: '0 0 ' + width + ' ' + height, role: 'group',
       'aria-label': parameter.DisplayName + ' by sample date. Use Tab to inspect points.' });
+    plot.classList.toggle('cw-dense-dates', denseLabels);
+    if (seasons.checked && first < last) {
+      const firstYear = new Date(first).getUTCFullYear();
+      const lastYear = new Date(last).getUTCFullYear();
+      for (let year = firstYear - 1; year <= lastYear; year++) {
+        const wetStart = Date.UTC(year, 4, 15);
+        const dryStart = Date.UTC(year, 9, 16);
+        const nextWetStart = Date.UTC(year + 1, 4, 15);
+        for (const [start, end, season] of [[wetStart, dryStart, 'wet'], [dryStart, nextWetStart, 'dry']]) {
+          const visibleStart = Math.max(start, first);
+          const visibleEnd = Math.min(end, last);
+          if (visibleStart >= visibleEnd) continue;
+          chart.append(svg('rect', { x: x(visibleStart), y: top, width: x(visibleEnd) - x(visibleStart),
+            height: bottom - top, class: 'cw-season-' + season, 'aria-hidden': 'true' }));
+        }
+      }
+    }
+    if (monthLines.checked) {
+      const month = new Date(first);
+      month.setUTCDate(1);
+      while (month.getTime() <= last) {
+        const date = month.getTime();
+        if (date >= first) {
+          chart.append(svg('line', { x1: x(date), x2: x(date), y1: top, y2: bottom,
+            class: 'cw-month-line', 'aria-hidden': 'true' }));
+        }
+        month.setUTCMonth(month.getUTCMonth() + 1);
+      }
+    }
     for (let i = 0; i <= 4; i++) {
       const value = min + (max - min) * i / 4;
       chart.append(svg('line', { x1: left, x2: right, y1: y(value), y2: y(value), class: 'cw-grid' }),
@@ -122,11 +157,18 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       x: labelX, dy: index ? '1.15em' : -0.575 * (labelLines.length - 1) + 'em'
     }, line.trim())));
     chart.append(axisLabel);
-    const ticks = first === last ? [first] : Array.from({length: 5}, (_, i) => first + (last - first) * i / 4);
+    const day = 86400000;
+    const tickCount = Math.min(Number(dateLabels.value), Math.floor((last - first) / day) + 1);
+    const ticks = tickCount === 1 ? [first] : Array.from({ length: tickCount }, (_, index) =>
+      first + Math.round((last - first) / day * index / (tickCount - 1)) * day);
     for (const date of ticks) {
-      chart.append(svg('text', { x: x(date), y: bottom + 22, 'text-anchor': 'middle' }, formatDate.format(date)));
+      const tickX = x(date);
+      const tickY = bottom + (denseLabels ? 14 : 22);
+      const attrs = { x: tickX, y: tickY, 'text-anchor': denseLabels ? 'end' : 'middle' };
+      if (denseLabels) attrs.transform = 'rotate(-55 ' + tickX + ' ' + tickY + ')';
+      chart.append(svg('text', attrs, formatDate.format(date)));
     }
-    chart.append(svg('text', { x: (left + right) / 2, y: bottom + 45, 'text-anchor': 'middle' }, 'Sample date'));
+    chart.append(svg('text', { x: (left + right) / 2, y: height - 10, 'text-anchor': 'middle' }, 'Sample date'));
     if (points.length > 1) {
       chart.append(svg('polyline', { points: points.map(point => x(point.date) + ',' + y(point.value)).join(' '), class: 'cw-line' }));
     }
@@ -147,7 +189,10 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       chart.append(line);
     }
     plot.replaceChildren(chart);
-    const dates = first === last ? formatDate.format(first) : formatDate.format(first) + ' to ' + formatDate.format(last);
+    const firstSample = points[0].date;
+    const lastSample = points.at(-1).date;
+    const dates = firstSample === lastSample ? formatDate.format(firstSample)
+      : formatDate.format(firstSample) + ' to ' + formatDate.format(lastSample);
     const dateCount = new Set(points.map(point => point.date)).size;
     figureTitle.textContent = parameter.DisplayName + ' at ' + selectedStation.name + ' · Station ' + selectedStation.id;
     caption.textContent = points.length + (points.length === 1 ? ' plotted value' : ' plotted values') +
@@ -165,7 +210,17 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
         ', the 75th percentile of ' + basis + '. Readings above the line are high relative to that group. ' +
         meaning + ' This is a data-based comparison. Florida water quality standards use separate criteria.';
     }
-    caption.textContent += ' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.';
+    if (fromDate.value || throughDate.value) {
+      caption.textContent += ' Displayed date range: ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
+    }
+    if (seasons.checked && first < last) {
+      caption.append(' Blue shading marks the wet season (May 15–October 15). Tan marks the dry season. ');
+      const seasonSource = document.createElement('a');
+      seasonSource.href = 'https://www.weather.gov/tbw/RainySeason';
+      seasonSource.textContent = 'National Weather Service';
+      caption.append(seasonSource, '.');
+    }
+    caption.append(' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.');
     figure.hidden = false;
     printButton.disabled = false;
     status.textContent = '';
@@ -200,8 +255,27 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     printDoc.head.append(stylesheet);
   });
 
+  function renderSeries() {
+    if (!activeSeries) return;
+    clearPlot();
+    const { points, parameter } = activeSeries;
+    const first = fromDate.value ? Date.parse(fromDate.value) : points[0].date;
+    const last = throughDate.value ? Date.parse(throughDate.value) : points.at(-1).date;
+    if (fromDate.value && throughDate.value && first > last) {
+      status.textContent = 'Choose an end date on or after the start date.';
+      return;
+    }
+    const visible = points.filter(point => point.date >= first && point.date <= last);
+    if (!visible.length) {
+      status.textContent = 'No samples in this date range. Adjust the dates or choose Show all dates.';
+      return;
+    }
+    showPlot(visible, parameter, first, last);
+  }
+
   async function draw() {
     const token = ++revision;
+    activeSeries = undefined;
     const parameter = current?.parameters.find(item => String(item.Id) === choice.value);
     clearPlot();
     if (!parameter) return;
@@ -213,19 +287,29 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
         .filter(point => Number.isFinite(point.date) && Number.isFinite(point.value))
         .sort((a, b) => a.date - b.date));
       if (token !== revision) return;
-      if (points.length) showPlot(points, parameter);
-      else status.textContent = 'The Water Atlas returned no dated results for this measurement.';
+      if (points.length) {
+        activeSeries = { points, parameter };
+        renderSeries();
+      } else status.textContent = 'The Water Atlas returned no dated results for this measurement.';
     } catch {
       if (token === revision) status.textContent = 'The Water Atlas could not load this history. Try selecting the station again or open the source.';
     }
   }
 
   choice.addEventListener('change', draw);
-  referenceToggle.addEventListener('change', () => { if (!choice.disabled) draw(); });
+  for (const control of [referenceToggle, monthLines, seasons, dateLabels, fromDate, throughDate]) {
+    control.addEventListener('change', renderSeries);
+  }
+  resetDates.addEventListener('click', () => {
+    fromDate.value = '';
+    throughDate.value = '';
+    renderSeries();
+  });
   return async (station, key) => {
     const token = ++revision;
     panel.hidden = !station;
     selectedStation = station;
+    activeSeries = undefined;
     clearPlot();
     if (!station) {
       current = undefined;

@@ -41,3 +41,13 @@
   .cw-print-view .cw-plot { overflow: visible; }
   .cw-print-view .cw-plot svg { min-width: 0; }
 }
+
+.cw-plot.cw-dense-dates svg { min-width: 640px; }
+.cw-month-line { stroke: currentColor; stroke-width: .7; opacity: .25; }
+.cw-season-wet { fill: #65a7db; fill-opacity: .2; }
+.cw-season-dry { fill: #dcb16d; fill-opacity: .2; }
+.cw-controls input[type="date"] { font: inherit; max-width: 100%; }
+
+@media print {
+  .cw-print-view .cw-plot.cw-dense-dates svg { min-width: 0; }
+}
