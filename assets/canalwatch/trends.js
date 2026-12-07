@@ -1,6 +1,7 @@
-window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
+window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceValues) {
   const api = 'https://api.wateratlas.usf.edu/datadownload/';
   const choice = panel.querySelector('select');
+  const referenceToggle = panel.querySelector('#cw-reference');
   const title = panel.querySelector('h3');
   const status = panel.querySelector('[role="status"]');
   const plot = panel.querySelector('.cw-plot');
@@ -62,8 +63,11 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
     const bottom = 225;
     const first = points[0].date;
     const last = points.at(-1).date;
-    const low = Math.min(...points.map(point => point.value));
-    const high = Math.max(...points.map(point => point.value));
+    const values = points.map(point => point.value);
+    const reference = referenceToggle.checked ? referenceValues.get(parameter.Name) : undefined;
+    if (reference) values.push(reference.value);
+    const low = Math.min(...values);
+    const high = Math.max(...values);
     const gap = high > low ? (high - low) * .08 : Math.abs(high) * .1 || 1;
     const min = low >= 0 ? Math.max(0, low - gap) : low - gap;
     const max = high + gap;
@@ -98,8 +102,21 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
       for (const event of ['focus', 'pointerenter', 'click']) dot.addEventListener(event, () => { output.textContent = label; });
       chart.append(dot);
     }
+    if (reference) {
+      const label = 'High-value reference: ' + formatValue.format(reference.value) + ' ' + reference.unit;
+      const line = svg('line', { x1: left, x2: right, y1: y(reference.value), y2: y(reference.value),
+        class: 'cw-reference-line' });
+      line.append(svg('title', {}, label));
+      chart.append(line);
+    }
     plot.replaceChildren(chart);
     status.textContent = points.length + ' plotted values across ' + new Set(points.map(point => point.date)).size + ' sampling dates · ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
+    if (reference) {
+      status.textContent += ' Dashed red line: ' + formatValue.format(reference.value) + ' ' + reference.unit +
+        ' (75th percentile of active-station readings in the map snapshot).';
+    } else if (referenceToggle.checked) {
+      status.textContent += ' No high-value reference is available for this measurement.';
+    }
   }
 
   async function draw() {
@@ -124,6 +141,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel) {
   }
 
   choice.addEventListener('change', draw);
+  referenceToggle.addEventListener('change', () => { if (!choice.disabled) draw(); });
   return async (station, key) => {
     const token = ++revision;
     panel.hidden = !station;

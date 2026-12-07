@@ -20,6 +20,7 @@
 .cw-plot text { fill: currentColor; font: 12px system-ui, sans-serif; }
 .cw-grid { stroke: currentColor; opacity: .2; }
 .cw-line { fill: none; stroke: #299779; stroke-width: 2; }
+.cw-reference-line { stroke: #dc2626; stroke-width: 2; stroke-dasharray: 7 5; }
 .cw-dot { fill: #299779; stroke: currentColor; stroke-width: 1; }
 .cw-dot:focus, .cw-dot:hover { stroke-width: 3; outline: none; }
 #cw-trend output { display: block; min-height: 1.4em; font-weight: 600; }

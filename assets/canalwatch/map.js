@@ -6,7 +6,8 @@
   const recency = byId('recency');
   const history = byId('history');
   const stationLabels = byId('labels');
-  const openTrend = window.createCanalwatchTrend(byId('trend'));
+  const referenceValues = new Map();
+  const openTrend = window.createCanalwatchTrend(byId('trend'), referenceValues);
   const selector = byId('station');
   const details = byId('details');
   const legend = byId('legend');
@@ -148,6 +149,15 @@
     rows = stations.sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     const measurements = new Map();
     rows.forEach(station => station.readings?.forEach(reading => measurements.set(readingKey(reading), reading)));
+    // Match the article's 75th percentile using the latest reading per active station.
+    for (const [key, measurement] of measurements) {
+      const values = rows.filter(station => station.active).flatMap(station =>
+        (station.readings ?? []).filter(reading => readingKey(reading) === key && Number.isFinite(reading.value))
+          .map(reading => reading.value)).sort((a, b) => a - b);
+      if (values.length > 1) {
+        referenceValues.set(measurement.key, { value: values[Math.ceil(values.length * .75) - 1], unit: measurement.unit });
+      }
+    }
     const options = [...measurements].sort(([,a],[,b]) => a.label.localeCompare(b.label));
     parameter.replaceChildren(...options.map(([key, reading]) => new Option(reading.label + ' (' + reading.unit + ')', key)));
     const nitrogen = options.find(([, reading]) => reading.key === 'TN_mgl');
