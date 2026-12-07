@@ -62,46 +62,52 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
 .race-location-copy > p { margin: 0 0 .6rem; }
 .race-location-copy > .az-button { align-self: flex-start; margin-top: auto; }
 
-/* Aya motif on the Endurance banner. */
-.endurance-aya { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.endurance-aya .aya-defs { position: absolute; }
-.endurance-aya .aya-mark {
+/* Aya fern drawn from the base upward over the Endurance banner. */
+.endurance-aya {
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: clamp(2.1rem, 8vw, var(--size));
-  height: auto;
-  color: #d6f6e9;
-  opacity: .52;
-  animation: endurance-aya-cycle 8s linear var(--phase) infinite;
+  z-index: 1;
+  top: 5%;
+  right: 6%;
+  width: auto;
+  height: 90%;
+  max-width: 46%;
+  pointer-events: none;
+  color: #ddfff0;
+  opacity: .55;
+  animation: endurance-aya-cycle 9s linear infinite;
 }
 .endurance-aya path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  animation: endurance-aya-grow 8s linear calc(var(--phase) + var(--delay)) infinite;
+  animation: var(--trace) 9s linear infinite;
 }
-.endurance-aya .aya-stem { stroke-width: 5.6; animation-timing-function: ease-out; }
+.endurance-aya .aya-stem { animation-timing-function: ease-out; }
 .cause-hero-copy { position: relative; z-index: 2; }
 .endurance-aya-credit { margin: .9rem 0 0; color: #d7eaf0; font-size: .8rem; }
 .endurance-aya-credit a { color: inherit; }
-@keyframes endurance-aya-grow {
-  0% { stroke-dashoffset: 1; }
-  14%, 100% { stroke-dashoffset: 0; }
-}
 @keyframes endurance-aya-cycle {
-  0%, 7%, 100% { opacity: 0; }
-  22%, 76% { opacity: .55; }
+  0%, 79% { opacity: .55; }
+  95%, 100% { opacity: 0; }
 }
-html[data-az-motion-paused] .endurance-aya :is(.aya-mark, path) { animation: none; stroke-dashoffset: 0; }
+html[data-az-motion-paused] .endurance-aya,
+html[data-az-motion-paused] .endurance-aya path { animation: none; stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .endurance-aya :is(.aya-mark, path) { animation: none; stroke-dashoffset: 0; }
+  .endurance-aya, .endurance-aya path { animation: none; stroke-dashoffset: 0; }
 }
 @media (max-width: 700px) {
-  .endurance-aya { height: 48%; }
-  .endurance-aya .aya-mark:nth-of-type(odd) { display: none; }
+  .endurance-aya { right: 3%; max-width: 58%; opacity: .4; }
 }
+@keyframes aya-trace-0 { 0% { stroke-dashoffset: 1; } 12%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-1 { 0%, 9.44% { stroke-dashoffset: 1; } 21.44%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-2 { 0%, 16.11% { stroke-dashoffset: 1; } 28.11%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-3 { 0%, 19.89% { stroke-dashoffset: 1; } 31.89%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-4 { 0%, 23.67% { stroke-dashoffset: 1; } 35.67%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-5 { 0%, 27.44% { stroke-dashoffset: 1; } 39.44%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-6 { 0%, 31.22% { stroke-dashoffset: 1; } 43.22%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-7 { 0%, 35.00% { stroke-dashoffset: 1; } 47.00%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-8 { 0%, 38.78% { stroke-dashoffset: 1; } 50.78%, 100% { stroke-dashoffset: 0; } }
+@keyframes aya-trace-9 { 0%, 42.56% { stroke-dashoffset: 1; } 54.56%, 100% { stroke-dashoffset: 0; } }
