@@ -47,9 +47,20 @@
 .cw-season-wet { fill: #65a7db; fill-opacity: .2; }
 .cw-season-dry { fill: #dcb16d; fill-opacity: .2; }
 .cw-date-range { min-width: 0; margin: 0 0 .8rem; padding: .65rem; border: 1px solid #829991; border-radius: .4rem; }
-.cw-date-range .cw-controls { margin: 0; }
-.cw-date-range label { display: grid; flex: 1 1 11rem; }
-.cw-date-range input { width: 100%; margin: 0; }
+.cw-date-labels { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
+.cw-date-slider { position: relative; height: 2rem; margin-bottom: .35rem; touch-action: pan-y; cursor: pointer; }
+.cw-date-track { position: absolute; inset: 50% 9px auto; height: 5px; transform: translateY(-50%); border-radius: 4px;
+  background: linear-gradient(to right, #829991 var(--cw-from, 0%), #0877cb var(--cw-from, 0%) var(--cw-through, 100%), #829991 var(--cw-through, 100%)); }
+.cw-date-slider input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  background: transparent; pointer-events: none; }
+.cw-date-slider input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border: 1px solid #fff;
+  border-radius: 50%; background: #0877cb; }
+.cw-date-slider input::-moz-range-track { background: transparent; }
+.cw-date-slider input::-moz-range-progress { background: transparent; }
+.cw-date-slider input::-moz-range-thumb { box-sizing: border-box; width: 18px; height: 18px; border: 1px solid #fff;
+  border-radius: 50%; background: #0877cb; }
+.cw-date-slider input:focus-visible { outline: 2px solid #0877cb; outline-offset: 2px; }
+.cw-date-range:disabled .cw-date-slider { opacity: .55; cursor: default; }
 
 @media print {
   .cw-print-view .cw-plot.cw-dense-dates svg { min-width: 0; }

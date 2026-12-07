@@ -9,6 +9,8 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const fromDate = panel.querySelector('#cw-date-from');
   const throughDate = panel.querySelector('#cw-date-through');
   const dateRange = panel.querySelector('.cw-date-range');
+  const dateSlider = panel.querySelector('.cw-date-slider');
+  const dateTrack = panel.querySelector('.cw-date-track');
   const fromLabel = panel.querySelector('#cw-date-from-label');
   const throughLabel = panel.querySelector('#cw-date-through-label');
   const resetDates = panel.querySelector('#cw-date-reset');
@@ -301,6 +303,9 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       label.textContent = formatDate.format(date);
       control.setAttribute('aria-valuetext', label.textContent);
     }
+    const maxIndex = dates.length - 1 || 1;
+    dateTrack.style.setProperty('--cw-from', (Number(fromDate.value) / maxIndex * 100) + '%');
+    dateTrack.style.setProperty('--cw-through', (Number(throughDate.value) / maxIndex * 100) + '%');
     const visible = points.filter(point => point.date >= first && point.date <= last);
     showPlot(visible, parameter, first, last);
   }
@@ -340,6 +345,32 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   for (const control of [referenceToggle, monthLines, seasons, dateLabels]) {
     control.addEventListener('change', renderSeries);
   }
+  let dateDrag;
+  function moveDateHandle(event) {
+    if (dateDrag?.pointerId !== event.pointerId) return;
+    const track = dateTrack.getBoundingClientRect();
+    const index = Math.max(0, Math.min(Number(fromDate.max),
+      (event.clientX - track.left) / track.width * Number(fromDate.max)));
+    const start = Number(fromDate.value);
+    const end = Number(throughDate.value);
+    if (!dateDrag.control && (start !== end || Math.abs(index - start) >= .5)) {
+      dateDrag.control = index < (start + end) / 2 ? fromDate : throughDate;
+      dateDrag.control.focus({ preventScroll: true });
+    }
+    if (dateDrag.control) {
+      dateDrag.control.value = String(Math.round(index));
+      dateDrag.control.dispatchEvent(new Event('input'));
+    }
+  }
+
+  dateSlider.addEventListener('pointerdown', event => {
+    if (dateRange.disabled || !event.isPrimary || event.button !== 0) return;
+    dateDrag = { pointerId: event.pointerId };
+    dateSlider.setPointerCapture(event.pointerId);
+    moveDateHandle(event);
+  });
+  dateSlider.addEventListener('pointermove', moveDateHandle);
+  dateSlider.addEventListener('lostpointercapture', () => { dateDrag = undefined; });
   fromDate.addEventListener('input', () => {
     fromDate.value = String(Math.min(Number(fromDate.value), Number(throughDate.value)));
     renderSeries();
