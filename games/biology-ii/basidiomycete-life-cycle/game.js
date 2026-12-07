@@ -261,11 +261,11 @@ function nuclei(n) {
 function render() {
   if (stage === 0) {
     base(
-      '<p>A magnifying lens reveals your resting spore in the damp leaf litter. Select Germinate to watch its first hypha grow.</p><canvas id="cv" width="800" height="300" role="img" aria-label="An ungerminated spore magnified under a lens"></canvas>',
+      '<p>A magnifying lens reveals a resting spore. Select Germinate to follow the germ tube, watch the nucleus divide by mitosis, and see a cross-wall form.</p><canvas id="cv" width="800" height="300" role="img" aria-label="An ungerminated spore magnified under a lens"></canvas><p id="germination-step" role="status"></p>',
     );
     let c = $("cv"),
       x = c.getContext("2d");
-    function draw(t) {
+    function drawRestingSpore() {
       x.clearRect(0, 0, 800, 300);
       x.fillStyle = "#131b1363";
       x.fillRect(0, 0, 800, 300);
@@ -314,58 +314,150 @@ function render() {
       x.arc(lensX, lensY, 11, 0, 2 * Math.PI);
       x.fill();
 
-      if (t > 0) {
-        const startX = lensX + 43;
-        x.strokeStyle = "#e5dfbb";
-        x.lineWidth = 7;
-        x.beginPath();
-        x.moveTo(startX, lensY);
-        x.quadraticCurveTo(startX + 160 * t, lensY - 55 * t, startX + 355 * t, lensY - 36 * t);
-        x.stroke();
-        if (t > .58) {
-          const branchProgress = (t - .58) / .42;
-          const branchX = startX + 169 * t;
-          const branchY = lensY - 36.5 * t;
-          x.lineWidth = 4;
-          x.beginPath();
-          x.moveTo(branchX, branchY);
-          x.quadraticCurveTo(branchX + 18 * branchProgress, branchY - 32 * branchProgress,
-            branchX + 70 * branchProgress, branchY - 51 * branchProgress);
-          x.stroke();
-        }
-      }
       x.fillStyle = "#fff";
       x.font = "18px system-ui";
-      x.fillText(
-        t === 0 ? "Ungerminated haploid spore (n)" : "Mitotic growth · haploid hyphae",
-        30,
-        275,
-      );
+      x.fillText("Ungerminated haploid spore (n)", 30, 275);
     }
-    draw(0);
-    sporeArt.addEventListener(
-      "load",
-      () => {
-        if (!b.disabled) draw(0);
-      },
-      { once: true },
-    );
-    let b = button("Germinate", () => {
-      b.disabled = true;
-      c.setAttribute("aria-label", "A haploid spore germinating and growing its first branching hypha");
-      let t = 0;
-      let id = setInterval(() => {
-        draw(Math.min(1, (t += 0.035)));
-        if (t >= 1) {
-          clearInterval(id);
-          say(
-            "The germ tube elongates and branches. Mitosis preserves the haploid chromosome condition.",
-          );
+
+    const phases = [
+      "Germ tube emerges. The spore wall opens at the germination site.",
+      "The haploid nucleus moves into the elongating germ tube.",
+      "Before mitosis, DNA is copied. A representative chromosome is shown.",
+      "Mitosis separates the sister chromatids. Two haploid daughter nuclei form.",
+      "A septum grows inward between the nuclei, forming two compartments.",
+      "The hyphal tip keeps growing. Both daughter nuclei remain haploid (n).",
+    ];
+    let shownPhase = -1;
+
+    function drawGermination(phase, amount) {
+      if (phase !== shownPhase) {
+        $("germination-step").textContent = phases[phase];
+        c.setAttribute("aria-label", phases[phase]);
+        shownPhase = phase;
+      }
+
+      x.clearRect(0, 0, 800, 300);
+      x.fillStyle = "#0f1c16b8";
+      x.fillRect(0, 0, 800, 300);
+      const y = 142;
+      const tip = phase === 0 ? 195 + 228 * amount :
+        phase === 1 ? 423 + 137 * amount : phase === 5 ? 560 + 155 * amount : 560;
+
+      x.beginPath();
+      x.moveTo(160, y - 28);
+      x.quadraticCurveTo(229, y - 40, 276, y - 37);
+      x.lineTo(tip, y - 37);
+      x.bezierCurveTo(tip + 40, y - 37, tip + 40, y + 37, tip, y + 37);
+      x.lineTo(276, y + 37);
+      x.quadraticCurveTo(228, y + 39, 160, y + 28);
+      x.closePath();
+      x.fillStyle = "#30463c";
+      x.strokeStyle = "#d5c78e";
+      x.lineWidth = 4;
+      x.fill();
+      x.stroke();
+
+      x.beginPath();
+      x.ellipse(135, y, 58, 43, -.14, 0, Math.PI * 2);
+      x.fillStyle = "#9d754e";
+      x.fill();
+      if (sporeArt.complete && sporeArt.naturalWidth) x.drawImage(sporeArt, 63, y - 52, 144, 104);
+      x.lineWidth = 3;
+      x.strokeStyle = "#e7d29d";
+      x.stroke();
+
+      function chromosome(cx, offset, mirrored = false) {
+        x.beginPath();
+        x.moveTo(cx + offset - (mirrored ? -4 : 4), y - 8);
+        x.quadraticCurveTo(cx + offset, y, cx + offset + (mirrored ? -4 : 4), y + 8);
+        x.strokeStyle = "#273b6e";
+        x.lineWidth = 2.4;
+        x.stroke();
+      }
+
+      function nucleus(cx, replicated = false) {
+        x.beginPath();
+        x.arc(cx, y, 17, 0, Math.PI * 2);
+        x.fillStyle = "#9ed9ec";
+        x.strokeStyle = "#daf8ff";
+        x.lineWidth = 2;
+        x.fill();
+        x.stroke();
+        chromosome(cx, replicated ? -2 : 0);
+        if (replicated) chromosome(cx, 2, true);
+      }
+
+      if (phase < 3) {
+        const position = phase === 0 ? 135 : phase === 1 ? 135 + 267 * amount : 402;
+        nucleus(position, phase === 2 && amount >= .4);
+      } else if (phase === 3 && amount < .7) {
+        const separation = 35 * amount / .7;
+        x.setLineDash([4, 4]);
+        x.beginPath();
+        x.moveTo(357, y);
+        x.lineTo(447, y);
+        x.strokeStyle = "#bbd9df";
+        x.lineWidth = 1.5;
+        x.stroke();
+        x.setLineDash([]);
+        chromosome(402, -separation - 2);
+        chromosome(402, separation + 2, true);
+      } else {
+        const movement = phase === 3 ? (amount - .7) / .3 : 1;
+        const left = 367 - 15 * movement;
+        const right = 437 + 53 * movement;
+        nucleus(left);
+        nucleus(right);
+        if (phase >= 4) {
+          const inward = phase === 4 ? 35 * amount : 35;
+          x.beginPath();
+          x.moveTo(421, y - 37);
+          x.lineTo(421, y - 37 + inward);
+          x.moveTo(421, y + 37);
+          x.lineTo(421, y + 37 - inward);
+          x.strokeStyle = "#f2d593";
+          x.lineWidth = 4;
+          x.stroke();
+        }
+        x.fillStyle = "#e8f9f8";
+        x.font = "17px system-ui";
+        x.fillText("n", left - 4, y + 63);
+        x.fillText("n", right - 4, y + 63);
+      }
+      x.fillStyle = "#fff3d7";
+      x.font = "18px system-ui";
+      x.fillText(phase < 3 ? "Haploid germling (n)" : phase === 3 ? "Mitosis" : "Septum and haploid daughter nuclei", 30, 275);
+    }
+
+    drawRestingSpore();
+    const germinate = button("Germinate", () => {
+      germinate.disabled = true;
+      const phaseLength = 1400;
+      let phase = 0;
+      let phaseStart;
+      let frame;
+      const animate = now => {
+        phaseStart ??= now;
+        const amount = Math.min(1, (now - phaseStart) / phaseLength);
+        drawGermination(phase, motionReduced.matches ? 1 : amount);
+        if (amount === 1) {
+          phase++;
+          phaseStart = now;
+        }
+        if (phase < phases.length) frame = requestAnimationFrame(animate);
+        else {
+          say("The germ tube grew from the spore. Mitosis produced two haploid nuclei, and the septum divided the hypha into compartments. This sequence is a simplified model; timing varies by species.");
           finishTask();
         }
-      }, 35);
-      cleanup = () => clearInterval(id);
+      };
+      frame = requestAnimationFrame(animate);
+      cleanup = () => cancelAnimationFrame(frame);
     });
+    if (!sporeArt.complete) {
+      sporeArt.addEventListener("load", () => {
+        if (!germinate.disabled) drawRestingSpore();
+      }, { once: true });
+    }
   } else if (stage === 1) soil();
   else if (stage === 2) {
     base(
