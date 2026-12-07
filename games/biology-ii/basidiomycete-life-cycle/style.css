@@ -373,6 +373,9 @@ input[type="text"] {
 .cert img {
   display: block;
   width: 4.5rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
   margin: 0 auto 0.5rem;
 }
 .certificate-url {
