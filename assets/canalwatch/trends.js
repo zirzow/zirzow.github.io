@@ -8,6 +8,9 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const dateLabels = panel.querySelector('#cw-date-labels');
   const fromDate = panel.querySelector('#cw-date-from');
   const throughDate = panel.querySelector('#cw-date-through');
+  const dateRange = panel.querySelector('.cw-date-range');
+  const fromLabel = panel.querySelector('#cw-date-from-label');
+  const throughLabel = panel.querySelector('#cw-date-through-label');
   const resetDates = panel.querySelector('#cw-date-reset');
   const title = panel.querySelector('h3');
   const status = panel.querySelector('[role="status"]');
@@ -217,7 +220,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
         ', the 75th percentile of ' + basis + '. Readings above the line are high relative to that group. ' +
         meaning + ' This is a data-based comparison. Florida water quality standards use separate criteria.';
     }
-    if (fromDate.value || throughDate.value) {
+    if (first !== activeSeries.dates[0] || last !== activeSeries.dates.at(-1)) {
       caption.textContent += ' Displayed date range: ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
     }
     if (seasons.checked && first < last) {
@@ -291,24 +294,23 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   function renderSeries() {
     if (!activeSeries) return;
     clearPlot();
-    const { points, parameter } = activeSeries;
-    const first = fromDate.value ? Date.parse(fromDate.value) : points[0].date;
-    const last = throughDate.value ? Date.parse(throughDate.value) : points.at(-1).date;
-    if (fromDate.value && throughDate.value && first > last) {
-      status.textContent = 'Choose an end date on or after the start date.';
-      return;
+    const { points, parameter, dates } = activeSeries;
+    const first = dates[Number(fromDate.value)];
+    const last = dates[Number(throughDate.value)];
+    for (const [control, label, date] of [[fromDate, fromLabel, first], [throughDate, throughLabel, last]]) {
+      label.textContent = formatDate.format(date);
+      control.setAttribute('aria-valuetext', label.textContent);
     }
     const visible = points.filter(point => point.date >= first && point.date <= last);
-    if (!visible.length) {
-      status.textContent = 'No samples in this date range. Adjust the dates or choose Show all dates.';
-      return;
-    }
     showPlot(visible, parameter, first, last);
   }
 
   async function draw() {
     const token = ++revision;
     activeSeries = undefined;
+    dateRange.disabled = true;
+    fromLabel.textContent = '';
+    throughLabel.textContent = '';
     const parameter = current?.parameters.find(item => String(item.Id) === choice.value);
     clearPlot();
     if (!parameter) return;
@@ -321,7 +323,12 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
         .sort((a, b) => a.date - b.date));
       if (token !== revision) return;
       if (points.length) {
-        activeSeries = { points, parameter };
+        const dates = [...new Set(points.map(point => point.date))];
+        activeSeries = { points, parameter, dates };
+        fromDate.max = throughDate.max = String(dates.length - 1);
+        fromDate.value = '0';
+        throughDate.value = throughDate.max;
+        dateRange.disabled = dates.length === 1;
         renderSeries();
       } else status.textContent = 'The Water Atlas returned no dated results for this measurement.';
     } catch {
@@ -330,12 +337,20 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   }
 
   choice.addEventListener('change', draw);
-  for (const control of [referenceToggle, monthLines, seasons, dateLabels, fromDate, throughDate]) {
+  for (const control of [referenceToggle, monthLines, seasons, dateLabels]) {
     control.addEventListener('change', renderSeries);
   }
+  fromDate.addEventListener('input', () => {
+    fromDate.value = String(Math.min(Number(fromDate.value), Number(throughDate.value)));
+    renderSeries();
+  });
+  throughDate.addEventListener('input', () => {
+    throughDate.value = String(Math.max(Number(throughDate.value), Number(fromDate.value)));
+    renderSeries();
+  });
   resetDates.addEventListener('click', () => {
-    fromDate.value = '';
-    throughDate.value = '';
+    fromDate.value = '0';
+    throughDate.value = throughDate.max;
     renderSeries();
   });
   return async (station, key) => {
@@ -343,6 +358,9 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     panel.hidden = !station;
     selectedStation = station;
     activeSeries = undefined;
+    dateRange.disabled = true;
+    fromLabel.textContent = '';
+    throughLabel.textContent = '';
     clearPlot();
     if (!station) {
       current = undefined;
