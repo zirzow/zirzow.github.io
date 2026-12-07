@@ -443,6 +443,8 @@ function growHyphalNetwork(canvas, context, germinate) {
     const segments = nodes.slice(1).map(node => [nodes[node.parent], node]);
     if (pending) segments.push([nodes[active], interpolate(nodes[active], pending, limit(progress / .55))]);
     for (const [from, to] of segments) stroke(from, to, "#d6c387", 23);
+    const selected = nodes[active];
+    stroke(nodes[selected.parent], selected, "#ffe294", 29);
     for (const [from, to] of segments) stroke(from, to, "#30463c", 19);
     circle(nodes[0], 14, "#e4c895");
     circle(nodes[0], 11, "#a37c50");
@@ -466,11 +468,10 @@ function growHyphalNetwork(canvas, context, germinate) {
       }
       if (progress > .63) septum(nodes[active], pending, limit((progress - .63) / .27));
     }
-    circle(nodes[active], 3.2, "#ffe294");
     context.restore();
     context.fillStyle = "#fff3d7";
     context.font = "16px system-ui";
-    context.fillText("Blue: haploid nuclei (n)     Gold: selected growth point", 16, height - 13);
+    context.fillText("Blue: haploid nuclei (n)     Thick outline: selected compartment", 16, height - 13);
   }
 
   function updateControls() {
