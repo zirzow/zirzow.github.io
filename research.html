@@ -23,14 +23,19 @@
     @keyframes research-reveal { from { opacity: 0; transform: translateY(22px); } }
     html[data-az-motion-paused] .research-hero :is(h1,p) { animation: none; }
     @media (prefers-reduced-motion: reduce) { .research-hero :is(h1,p) { animation: none; } }
-    .research-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem; padding-block: 2rem 3rem; }
+    .research-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-rows: 1fr; gap: 1rem; padding-block: 2rem 3rem; }
     .az-site .research-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--az-edge);
       border-radius: .85rem; color: var(--az-ink); background: var(--az-card); text-decoration: none; }
     .az-site .research-card:is(:hover,:focus-visible) { border-color: var(--az-accent); }
     .research-card:is(:hover,:focus-visible) h2 { text-decoration: underline; }
-    .research-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-    .research-card div { padding: 1rem; }
-    .research-card h2 { margin: 0 0 .35rem; line-height: 1.2; }
+    .research-card-media { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; }
+    .research-card-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .research-card-copy { padding: 1rem; }
+    .research-card h2 { margin: 0 0 .35rem; min-height: 2.4em; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.2; }
+    @media (max-width: 700px) {
+      .research-grid { grid-template-columns: minmax(0,1fr); }
+      .research-card h2 { min-height: 0; }
+    }
     .research-card p { margin: 0; }
   </style>
 </head>
@@ -60,16 +65,16 @@
     </section>
     <div class="az-wrap research-grid">
       <a class="research-card" href="/water-map.html">
-        <img src="/images/water/journal/cape-coral-canalwatch.webp" width="960" height="540" alt="" loading="lazy">
-        <div><h2>Water Quality Lab</h2><p>Explore monitoring maps and chart how water quality changes across sites and over time.</p></div>
+        <div class="research-card-media"><img src="/images/water/journal/cape-coral-canalwatch.webp" width="960" height="540" alt="" loading="lazy"></div>
+        <div class="research-card-copy"><h2>Water Quality Lab</h2><p>Explore monitoring maps and chart how water quality changes across sites and over time.</p></div>
       </a>
       <a class="research-card" href="/shell-research.html">
-        <img src="/images/shells/shell-sunrise-768.webp" width="768" height="576" alt="" loading="lazy">
-        <div><h2>Shell Research Lab</h2><p>Measure and compare 3D shell shapes and explore evolutionary relationships.</p></div>
+        <div class="research-card-media"><img src="/images/shells/shell-sunrise-768.webp" width="768" height="576" alt="" loading="lazy"></div>
+        <div class="research-card-copy"><h2>Shell Research Lab</h2><p>Measure and compare 3D shell shapes and explore evolutionary relationships.</p></div>
       </a>
       <a class="research-card" href="/seagrass.html">
-        <img src="/assets/seagrass/paddle-grass.webp" width="1100" height="825" alt="" loading="lazy">
-        <div><h2>Seagrass</h2><p>Identify local species and learn how volunteers document underwater habitats.</p></div>
+        <div class="research-card-media"><img src="/assets/seagrass/paddle-grass.webp" width="1100" height="825" alt="" loading="lazy"></div>
+        <div class="research-card-copy"><h2>Seagrass</h2><p>Identify local species and learn how volunteers document underwater habitats.</p></div>
       </a>
     </div>
   </main>
