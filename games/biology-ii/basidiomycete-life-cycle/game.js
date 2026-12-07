@@ -197,11 +197,15 @@ const chapterPapers = [
     ]
   ],
   [
-    "How pheromones and receptors help determine fungal mating compatibility",
+    "The two mating-type pathways and the pheromone–receptor genes that help determine compatibility",
     [
       [
         "O’Shea et al. · Pheromone and receptor genes",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC1460031/"
+      ],
+      [
+        "Kües et al. · Roles of the A and B mating-type pathways",
+        "https://pubmed.ncbi.nlm.nih.gov/12395201/"
       ]
     ]
   ],
@@ -256,7 +260,7 @@ const chapterPapers = [
   ]
 ];
 
-function showChapterPapers(chapter) {
+function chapterReferences(chapter) {
   const [description, papers] = chapterPapers[chapter];
   const note = document.createElement("aside");
   note.className = "chapter-papers";
@@ -277,7 +281,7 @@ function showChapterPapers(chapter) {
     list.append(item);
   }
   note.append(heading, summary, list);
-  Q.append(note);
+  return note;
 }
 
 function quiz(i, done = next) {
@@ -314,7 +318,6 @@ function quiz(i, done = next) {
         $("explain").replaceChildren(indicator, document.createTextNode(ex));
         $("explain").classList.add("quiz-correct-feedback");
         celebrateCorrectAnswer();
-        showChapterPapers(i);
         let n = document.createElement("button");
         n.textContent = "Continue →";
         n.onclick = () => {
@@ -351,6 +354,7 @@ function next() {
 function base(content) {
   G.dataset.scene = stageArt[stage];
   G.innerHTML = `<small>Chapter ${stage + 1} of 8</small><h2>${titles[stage]}</h2>${content}`;
+  (G.querySelector(":scope > p") ?? G.querySelector("h2")).after(chapterReferences(stage));
 }
 function button(text, fn, parent = G) {
   let b = document.createElement("button");
@@ -752,7 +756,7 @@ function render() {
   } else if (stage === 1) soil();
   else if (stage === 2) {
     base(
-      "<p>Signals from neighboring hyphae reveal their mating types. Your genotype is <b>A1 B1</b>. In this model, both mating-type loci must differ.</p>" +
+      "<p>Signals from neighboring hyphae reveal their mating types. Your genotype is <b>A1 B1</b>. In this simplified tetrapolar model, a fully compatible partner must carry a different allele at both A and B.</p>" +
         nuclei([[210, "#5289bb", "n"]]) +
         '<div id="mates" class="choices"></div>',
     );
