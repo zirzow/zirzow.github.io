@@ -31,9 +31,12 @@
   </style>
   <style>
     .mushroom-references { width:min(100%,76rem); margin:0 auto 1.5rem; padding:0 clamp(1rem,4vw,2.5rem); color:var(--muted); font-size:.88rem; }
-    .mushroom-references summary { color:inherit; }
+    .mushroom-references h2 { color:var(--ink); font-size:1.25rem; margin:0 0 .4rem; }
+    .mushroom-references h3 { color:var(--ink); font-size:1rem; margin:1.1rem 0 .4rem; }
     .mushroom-references p { margin:.55rem 0 .2rem; }
-    .mushroom-references ul { margin:.2rem 0 .5rem; }
+    .mushroom-references dl { margin:.25rem 0; }
+    .mushroom-references dt { font-weight:650; color:var(--ink); margin-top:.55rem; }
+    .mushroom-references dd { margin:0 0 .65rem 0; overflow-wrap:anywhere; }
     .mushroom-references a { color:inherit; }
     @media print { .mushroom-references { display:none; } }
   </style>
@@ -134,22 +137,87 @@
           </details>
         </aside>
       </div>
-      <details class="mushroom-references">
-        <summary>Research references</summary>
-        <p>Links open in a new tab.</p>
-        <ol>
-          <li><strong>Spore germination</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC277435/" target="_blank" rel="noopener noreferrer">Voelz &amp; Niederpruem · Basidiospore fine structure</a></li></ul></li>
-          <li><strong>Mycelium and nutrition</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4761152/" target="_blank" rel="noopener noreferrer">Zhu et al. · Enzymes secreted by wood-decay fungi</a></li></ul></li>
-          <li><strong>Mating compatibility</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1460031/" target="_blank" rel="noopener noreferrer">O’Shea et al. · Pheromone and receptor genes</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12395201/" target="_blank" rel="noopener noreferrer">Kües et al. · Roles of the A and B mating-type pathways</a></li></ul></li>
-          <li><strong>Dikaryotic growth</strong><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/37349479/" target="_blank" rel="noopener noreferrer">Live-cell imaging of dikaryotic hyphae</a></li></ul></li>
-          <li><strong>Fruiting</strong><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4624876/" target="_blank" rel="noopener noreferrer">RNA sequencing across fruiting body development</a></li></ul></li>
-          <li><strong>Mushroom anatomy</strong><ul><li><a href="https://www.sciencedirect.com/science/article/pii/S0007153685801169" target="_blank" rel="noopener noreferrer">Rosin &amp; Moore · Differentiation of the hymenium</a></li></ul></li>
-          <li><strong>Meiosis</strong><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/9180690/" target="_blank" rel="noopener noreferrer">A physical assay for meiotic recombination</a></li></ul></li>
-          <li><strong>Spore dispersal</strong><ul><li><a href="https://doi.org/10.1371/journal.pone.0004163" target="_blank" rel="noopener noreferrer">Adaptation of the spore discharge mechanism</a></li><li><a href="https://doi.org/10.1073/pnas.1509612113" target="_blank" rel="noopener noreferrer">Airflow and spore dispersal</a></li></ul></li>
-        </ol>
-        <p>Background reading</p>
-        <ul><li><a href="https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi" target="_blank" rel="noopener noreferrer">OpenStax Biology 2e · Fungi</a></li><li><a href="https://doi.org/10.1128/MMBR.64.2.316-353.2000" target="_blank" rel="noopener noreferrer">Kües · Fruiting-body development review</a></li><li><a href="https://doi.org/10.1128/EC.00319-09" target="_blank" rel="noopener noreferrer">Mating signals</a></li></ul>
-      </details>
+      <section class="mushroom-references" aria-labelledby="research-references-heading">
+        <h2 id="research-references-heading">Research references</h2>
+        <p>Sources are matched to the game steps they support. Article links open in a new tab.</p>
+        <section>
+          <h3>1. A new beginning</h3>
+          <dl>
+            <dt>Resting spore and germination</dt>
+            <dd><p>Electron microscopy documents the spore’s internal structure and changes during germination.</p><p>Voelz, H., &amp; Niederpruem, D. J. (1964). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC277435/" target="_blank" rel="noopener noreferrer">Fine structure of basidiospores of <i>Schizophyllum commune</i></a>. <cite>Journal of Bacteriology</cite>, 88(5), 1497–1502. DOI 10.1128/jb.88.5.1497-1502.1964.</p></dd>
+            <dt>Germ-tube extension, nuclear division, cross-wall formation, and branching</dt>
+            <dd><p>This review explains when these events occur and why the game’s sequence is a simplification.</p><p>Review · Kües, U. (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC98996/" target="_blank" rel="noopener noreferrer">Life history and developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Microbiology and Molecular Biology Reviews</cite>, 64(2), 316–353. DOI 10.1128/MMBR.64.2.316-353.2000.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>2. The underground kingdom</h3>
+          <dl>
+            <dt>Enzyme release and decay of plant litter and wood</dt>
+            <dd><p>The authors measured extracellular enzymes in wood-decay fungi. The three food targets illustrate how a mycelium explores substrate.</p><p>Zhu, N., Liu, J., Yang, J., Lin, Y., Yang, Y., Ji, L., Li, M., &amp; Yuan, H. (2016). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4761152/" target="_blank" rel="noopener noreferrer">Comparative analysis of the secretomes of <i>Schizophyllum commune</i> and other wood-decay basidiomycetes during solid-state fermentation reveals its unique lignocellulose-degrading enzyme system</a>. <cite>Biotechnology for Biofuels</cite>, 9, 42. DOI 10.1186/s13068-016-0461-x.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>3. Finding a compatible partner</h3>
+          <dl>
+            <dt>Recognition signals at the B mating-type locus</dt>
+            <dd><p>The researchers identified pheromone and receptor genes that determine B mating types.</p><p>O’Shea, S. F., Chaure, P. T., Halsall, J. R., Olesnicky, N. S., Leibbrandt, A., Connerton, I. F., &amp; Casselton, L. A. (1998). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1460031/" target="_blank" rel="noopener noreferrer">A large pheromone and receptor gene complex determines multiple B mating type specificities in <i>Coprinus cinereus</i></a>. <cite>Genetics</cite>, 148(3), 1081–1090. DOI 10.1093/genetics/148.3.1081.</p></dd>
+            <dt>Compatibility at A and B, followed by dikaryotic growth</dt>
+            <dd><p>This study tested how activating the two mating-type pathways affects fungal development.</p><p>Kües, U., Walser, P. J., Klaus, M. J., &amp; Aebi, M. (2002). <a href="https://pubmed.ncbi.nlm.nih.gov/12395201/" target="_blank" rel="noopener noreferrer">Influence of activated A and B mating-type pathways on developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Molecular Genetics and Genomics</cite>, 268(2), 262–271. DOI 10.1007/s00438-002-0745-7.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>4. Two nuclei, one network</h3>
+          <dl>
+            <dt>Tip growth, coordinated nuclear division, septation, and clamp fusion</dt>
+            <dd><p>Live-cell imaging tracks the growing dikaryotic hypha and the structures involved in clamp formation and fusion.</p><p>Kakizaki, T., Abe, H., Kotouge, Y., Matsubuchi, M., Sugou, M., Honma, C., Tsukuta, K., Satoh, S., Shioya, T., Nakamura, H., Cannon, K. S., Woods, B. L., Gladfelter, A., Takeshita, N., &amp; Muraguchi, H. (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10287680/" target="_blank" rel="noopener noreferrer">Live-cell imaging of septins and cell polarity proteins in the growing dikaryotic vegetative hypha of the model mushroom <i>Coprinopsis cinerea</i></a>. <cite>Scientific Reports</cite>, 13(1), 10132. DOI 10.1038/s41598-023-37115-y.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>5. The awakening</h3>
+          <dl>
+            <dt>Choosing a fruiting window</dt>
+            <dd><p>The study tests how light and darkness affect development in a model mushroom. The game’s moisture, humidity, and temperature values are illustrative.</p><p>Liu, C., Kang, L., Lin, M., Bi, J., Liu, Z., &amp; Yuan, S. (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8805025/" target="_blank" rel="noopener noreferrer">Molecular mechanism by which the GATA transcription factor CcNsdD2 regulates the developmental fate of <i>Coprinopsis cinerea</i> under dark or light conditions</a>. <cite>mBio</cite>, 13(1), e03626-21. DOI 10.1128/mbio.03626-21.</p></dd>
+            <dt>Hyphal knots, primordia, and mature fruiting bodies</dt>
+            <dd><p>The researchers sampled developing structures and mature tissues to compare gene activity across stages.</p><p>Muraguchi, H., Umezawa, K., Niikura, M., Yoshida, M., Kozaki, T., Ishii, K., Sakai, K., Shimizu, M., Nakahori, K., Sakamoto, Y., Choi, C., Ngan, C. Y., Lindquist, E., Lipzen, A., Tritt, A., Haridas, S., Barry, K., Grigoriev, I. V., &amp; Pukkila, P. J. (2015). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4624876/" target="_blank" rel="noopener noreferrer">Strand-specific RNA-Seq analyses of fruiting body development in <i>Coprinopsis cinerea</i></a>. <cite>PLOS ONE</cite>, 10(10), e0141586. DOI 10.1371/journal.pone.0141586.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>6. Build a mushroom</h3>
+          <dl>
+            <dt>Cap and stalk development</dt>
+            <dd><p>Developing cap and stalk tissues were sampled separately during fruiting-body maturation.</p><p>Muraguchi, H., Umezawa, K., Niikura, M., Yoshida, M., Kozaki, T., Ishii, K., Sakai, K., Shimizu, M., Nakahori, K., Sakamoto, Y., Choi, C., Ngan, C. Y., Lindquist, E., Lipzen, A., Tritt, A., Haridas, S., Barry, K., Grigoriev, I. V., &amp; Pukkila, P. J. (2015). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4624876/" target="_blank" rel="noopener noreferrer">Strand-specific RNA-Seq analyses of fruiting body development in <i>Coprinopsis cinerea</i></a>. <cite>PLOS ONE</cite>, 10(10), e0141586. DOI 10.1371/journal.pone.0141586.</p></dd>
+            <dt>Gills, the hymenium, and developing basidia</dt>
+            <dd><p>The authors examined how the fertile layer on the gills differentiates.</p><p>Rosin, I. V., &amp; Moore, D. (1985). <a href="https://www.sciencedirect.com/science/article/pii/S0007153685801169" target="_blank" rel="noopener noreferrer">Differentiation of the hymenium in <i>Coprinus cinereus</i></a>. <cite>Transactions of the British Mycological Society</cite>, 84(4), 621–628. DOI 10.1016/S0007-1536(85)80116-9.</p></dd>
+            <dt>Mycelium below the fruiting body</dt>
+            <dd><p>This review describes vegetative mycelium and the development of the fruiting body it produces.</p><p>Review · Kües, U. (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC98996/" target="_blank" rel="noopener noreferrer">Life history and developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Microbiology and Molecular Biology Reviews</cite>, 64(2), 316–353. DOI 10.1128/MMBR.64.2.316-353.2000.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>7. The genetic transformation</h3>
+          <dl>
+            <dt>Karyogamy and homolog pairing</dt>
+            <dd><p>Researchers used fluorescent probes to follow homologous chromosomes after nuclear fusion.</p><p>Li, L., Gerecke, E. E., &amp; Zolan, M. E. (1999). <a href="https://pubmed.ncbi.nlm.nih.gov/10591998/" target="_blank" rel="noopener noreferrer">Homolog pairing and meiotic progression in <i>Coprinus cinereus</i></a>. <cite>Chromosoma</cite>, 108(6), 384–392. DOI 10.1007/s004120050390.</p></dd>
+            <dt>Crossing over during meiotic prophase</dt>
+            <dd><p>A molecular assay detected products of meiotic recombination.</p><p>Freedman, T., &amp; Pukkila, P. J. (1997). <a href="https://pubmed.ncbi.nlm.nih.gov/9180690/" target="_blank" rel="noopener noreferrer">A physical assay for meiotic recombination in <i>Coprinus cinereus</i></a>. <cite>Molecular &amp; General Genetics</cite>, 254(4), 372–378. DOI 10.1007/s004380050429.</p></dd>
+            <dt>Meiotic divisions and formation of external basidiospores</dt>
+            <dd><p>This review connects nuclear fusion, meiosis, and spore development within the basidium.</p><p>Review · Kües, U. (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC98996/" target="_blank" rel="noopener noreferrer">Life history and developmental processes in the basidiomycete <i>Coprinus cinereus</i></a>. <cite>Microbiology and Molecular Biology Reviews</cite>, 64(2), 316–353. DOI 10.1128/MMBR.64.2.316-353.2000.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>8. Into the wind</h3>
+          <dl>
+            <dt>Buller’s drop and spore launch</dt>
+            <dd><p>High-speed imaging compared the distances and speeds of actively discharged spores.</p><p>Stolze-Rybczynski, J. L., Cui, Y., Stevens, M. H. H., Davis, D. J., Fischer, M. W. F., &amp; Money, N. P. (2009). <a href="https://doi.org/10.1371/journal.pone.0004163" target="_blank" rel="noopener noreferrer">Adaptation of the spore discharge mechanism in the Basidiomycota</a>. <cite>PLOS ONE</cite>, 4(1), e4163. DOI 10.1371/journal.pone.0004163.</p></dd>
+            <dt>Spore transport after launch</dt>
+            <dd><p>The authors measured how mushroom-generated airflows carry spores away. The game’s wind and landing results are illustrative.</p><p>Dressaire, E., Yamada, L., Song, B., &amp; Roper, M. (2016). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/" target="_blank" rel="noopener noreferrer">Mushrooms use convectively created airflows to disperse their spores</a>. <cite>Proceedings of the National Academy of Sciences</cite>, 113(11), 2833–2838. DOI 10.1073/pnas.1509612113.</p></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Background reading</h3>
+          <p><a href="https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi" target="_blank" rel="noopener noreferrer">OpenStax Biology 2e, Section 24.2 · Classifications of Fungi</a>.</p>
+          <p>Review · Raudaskoski, M., &amp; Kothe, E. (2010). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2901643/" target="_blank" rel="noopener noreferrer">Basidiomycete mating type genes and pheromone signaling</a>. <cite>Eukaryotic Cell</cite>, 9(6), 847–859. DOI 10.1128/EC.00319-09.</p>
+        </section>
+      </section>
     </main>
     <aside class="mushroom-learning-links">
       <a href="/biology-ii-vocab.html">Biology II study resources</a>
