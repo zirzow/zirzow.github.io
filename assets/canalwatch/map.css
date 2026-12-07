@@ -29,7 +29,7 @@
 #cw-map img.leaflet-tile { border-radius: 0; }
 
 .cw-figure { margin: 0; }
-.cw-figure-notes { margin-top: .5rem; padding: .75rem; border: 1px solid #829991; border-radius: .4rem; line-height: 1.5; }
+.cw-figure-notes { margin-top: .5rem; padding: .75rem; border: 1px solid #829991; border-radius: .4rem; line-height: 1.5; overflow-wrap: anywhere; }
 .cw-figure-title { display: block; margin-bottom: .25rem; }
 #cw-trend [role="status"]:empty { display: none; }
 .cw-plot .cw-axis-title { font-weight: 600; }

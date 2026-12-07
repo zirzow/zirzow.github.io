@@ -30,7 +30,7 @@ I’m sharing this event because I’d like more people to know about Cape Coral
 Scroll over the map to zoom in or out. Start by finding a canal near you. Choose a measurement and select a station to see the latest reported value, its sample date, and the range in the Water Atlas summary. Select a pin to open its sampling history below the map, or use the station menu. Toggle station numbers to label the pins, and turn on historical stations to see where Canalwatch has sampled in the past.
 
 <link rel="stylesheet" href="{{ '/assets/measles/leaflet.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}?v=7">
+<link rel="stylesheet" href="{{ '/assets/canalwatch/map.css' | relative_url }}?v=8">
 <figure id="canalwatch" data-stations="{{ '/assets/canalwatch/stations.json' | relative_url }}">
   <div class="cw-controls">
     <label>Measurement <select id="cw-parameter" disabled><option>Loading measurements…</option></select></label>
@@ -83,12 +83,12 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
   <figcaption>
     <p><strong>About this visualization.</strong> Use this map to explore monitoring locations and reported measurements. Marker colors compare readings within the display and should never be used to judge swimming safety or compliance with water quality standards.</p>
     <p><strong>Data source and updates.</strong> The City of Cape Coral’s Canalwatch program collects the data, and the CHNEP Water Atlas publishes it. Map pins and latest-reading summaries use a snapshot retrieved December 6, 2026. The latest sample date in that snapshot is December 3, 2025. Station charts request available sampling history from the Water Atlas when opened. For the most up-to-date published records and individual sample results, use the <a href="https://chnep.wateratlas.usf.edu/data-download/">CHNEP Water Atlas Data Download and Graphing tool</a> and select <strong>Cape Coral Canal Watch</strong>. See the <a href="https://chnep.wateratlas.usf.edu/programs/canalwatch/">Canalwatch program page</a> for program and contact information.</p>
-    <p><strong>How to cite this map.</strong> Zirzow, A. (2026, December 6). <cite>Cape Coral Canalwatch monitoring stations</cite> [Interactive map]. Zirzow Lab. Retrieved [your access date], from <a href="https://zirzowlab.org/journal/water-quality-explained/cape-coral-canalwatch/#canalwatch">https://zirzowlab.org/journal/water-quality-explained/cape-coral-canalwatch/#canalwatch</a>.</p>
+    <p><strong>How to cite this map.</strong> Zirzow, A. (2026, December 6). <cite>Cape Coral Canalwatch monitoring stations</cite> [Interactive map]. Zirzow Lab. Retrieved [your access date], from <a id="cw-website-citation" href="https://zirzowlab.org/journal/water-quality-explained/cape-coral-canalwatch/#canalwatch">https://zirzowlab.org/journal/water-quality-explained/cape-coral-canalwatch/#canalwatch</a>.</p>
     <p>If you use the measurements in a report, also cite the City of Cape Coral’s <em>Cape Coral Canal Watch</em> dataset (CANALWATCH_WQ) via the CHNEP Water Atlas. Include the station ID, measurement, sampling dates, and your download date so readers can find the records.</p>
   </figcaption>
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=7"></script>
+<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=8"></script>
 <script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=4"></script>
 
 ## What can a water sample tell us?

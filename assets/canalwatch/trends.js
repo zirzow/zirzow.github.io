@@ -22,6 +22,11 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const sessions = new Map();
   const series = new Map();
   const formatDate = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' });
+  const formatAccessTime = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit',
+    timeZoneName: 'longOffset'
+  });
+  const websiteURL = document.getElementById('cw-website-citation').href;
   const formatValue = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6 });
   const highValueMeanings = {
     TN: 'More nitrogen overall can support excess algal growth when nitrogen limits growth.',
@@ -223,6 +228,11 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       caption.append(seasonSource, '.');
     }
     caption.append(' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.');
+    const websiteLink = document.createElement('a');
+    websiteLink.href = websiteURL;
+    websiteLink.textContent = websiteURL;
+    caption.append(' Website citation: Zirzow, A. (2026, December 6). Cape Coral Canalwatch monitoring stations ' +
+      '[Interactive map]. Zirzow Lab. Accessed ' + formatAccessTime.format(new Date()) + '. ', websiteLink);
     figure.hidden = false;
     printButton.disabled = false;
     displayedChart = { points, parameter, unit, station: selectedStation };
