@@ -16,6 +16,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const figureTitle = figure.querySelector('.cw-figure-title');
   const caption = figure.querySelector('.cw-figure-caption');
   const printButton = panel.querySelector('#cw-print');
+  const csvButton = panel.querySelector('#cw-chart-export');
   const output = panel.querySelector('output');
   const link = panel.querySelector('#cw-station-source');
   const sessions = new Map();
@@ -39,6 +40,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   let selectedStation;
   let requestedKey;
   let activeSeries;
+  let displayedChart;
 
   async function request(path, body) {
     const response = await fetch(api + path, {
@@ -223,6 +225,8 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     caption.append(' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.');
     figure.hidden = false;
     printButton.disabled = false;
+    displayedChart = { points, parameter, unit, station: selectedStation };
+    csvButton.disabled = false;
     status.textContent = '';
   }
 
@@ -230,8 +234,27 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     plot.replaceChildren();
     figure.hidden = true;
     printButton.disabled = true;
+    displayedChart = undefined;
+    csvButton.disabled = true;
     output.textContent = '';
   }
+
+  csvButton.addEventListener('click', () => {
+    if (!displayedChart) return;
+    const { points, parameter, unit, station } = displayedChart;
+    const rows = [['station_id', 'waterbody', 'parameter_code', 'measurement', 'unit', 'sample_date', 'value']];
+    for (const point of points) {
+      rows.push([station.id, station.name, parameter.Name, parameter.DisplayName, unit ?? '',
+        new Date(point.date).toISOString().slice(0, 10), point.value]);
+    }
+    const csv = rows.map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = ['canalwatch', station.id, parameter.Name].join('-').replace(/[^a-z0-9_-]/gi, '-') + '.csv';
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
 
   printButton.addEventListener('click', () => {
     const printView = window.open('', '_blank');

@@ -50,6 +50,7 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
       <label>Chart measurement <select disabled></select></label>
       <label><input type="checkbox" id="cw-reference"> Show dashed red high-value reference</label>
       <button type="button" id="cw-print" disabled>Print / Save PDF</button>
+      <button type="button" id="cw-chart-export" disabled>Export chart CSV</button>
     </div>
     <div class="cw-controls">
       <label><input type="checkbox" id="cw-month-lines"> Monthly gridlines</label>
@@ -87,7 +88,7 @@ Scroll over the map to zoom in or out. Start by finding a canal near you. Choose
   </figcaption>
 </figure>
 <script defer src="{{ '/assets/measles/leaflet.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=6"></script>
+<script defer src="{{ '/assets/canalwatch/trends.js' | relative_url }}?v=7"></script>
 <script defer src="{{ '/assets/canalwatch/map.js' | relative_url }}?v=4"></script>
 
 ## What can a water sample tell us?
@@ -126,6 +127,6 @@ Interested in volunteering with the City’s program? Ask Canalwatch coordinator
   <p>For <em>n</em> matching readings, the map sorts values and takes the nearest-rank cutoffs at <code>ceil(0.25 × n)</code>, <code>ceil(0.50 × n)</code>, and <code>ceil(0.75 × n)</code> using one-based ranks. A reading equal to a cutoff stays in the lower band. Tied cutoffs can leave a band empty. The ascending colors are <code>#16A34A</code>, <code>#EAB308</code>, <code>#DC2626</code>, and <code>#8B0000</code>. Missing readings use <code>#89949A</code>.</p>
   <h3>Station histories and CSV export</h3>
   <p>Selecting a station starts a Water Atlas Data Download API request using <code>CANALWATCH_WQ|&lt;station ID&gt;</code> and CHNEP site ID <code>14</code>. The browser calls <code>create</code>, looks up the station’s parameter IDs and period of record with <code>list</code>, sets that period with <code>update</code>, then calls <code>graph</code> with the request ID and selected parameter ID. The SVG chart plots the API’s aggregated <code>ResultValue</code> against <code>SampleDate</code>, sorts by date, and connects returned values across gaps without filling missing dates. The map’s recency filter applies to marker summaries only. Station requests and chart results are cached in memory for the current page load.</p>
-  <p>The map CSV contains one row per displayed station, including station ID, waterbody, latitude, longitude, status, and available fields for the selected measurement. Unavailable measurement fields are blank. For individual sample records, download the City of Cape Coral’s <code>CANALWATCH_WQ</code> dataset through the Water Atlas.</p>
+  <p>The chart CSV contains one row per plotted value for the selected station, measurement, and date range, including values that share a date. The map CSV contains one row per displayed station, including station ID, waterbody, latitude, longitude, status, and available fields for the selected measurement. Unavailable measurement fields are blank. For individual sample records, download the City of Cape Coral’s <code>CANALWATCH_WQ</code> dataset through the Water Atlas.</p>
   <p><a href="https://chnep.wateratlas.usf.edu/programs/canalwatch/">Canalwatch program</a> · <a href="https://chnep.wateratlas.usf.edu/data-download/">Water Atlas data download</a> · <a href="https://api.wateratlas.usf.edu/Docs">Water Atlas API documentation</a></p>
 </details>
