@@ -502,7 +502,7 @@ function soil() {
 }
 function weather() {
   base(
-    '<p>Your mature dikaryotic network has nutrient reserves. Observe changing forest conditions and choose a suitable fruiting window.</p><div class="grid" id="weather"></div><canvas id="cv" width="800" height="260"></canvas><div id="weatherbuttons"></div>',
+    '<p>Your mature dikaryotic network has nutrient reserves. Observe changing forest conditions and choose a suitable fruiting window.</p><div class="grid" id="weather"></div><figure class="fruiting-cutaway"><canvas id="cv" width="800" height="460" role="img" aria-label="Forest floor above branching mycelium underground"></canvas><figcaption>The soil cutaway shows the branching mycelium underground. As fruiting begins, mushrooms emerge above the surface.</figcaption></figure><div id="weatherbuttons"></div>',
   );
   let states = [
       ["Dry afternoon", 25, 45, 29],
@@ -511,38 +511,37 @@ function weather() {
     ],
     s = 0,
     growing = false;
-  let c = $("cv"),
-    x = c.getContext("2d");
-  function paint(m = 0) {
-    x.clearRect(0, 0, 800, 260);
-    x.fillStyle = "#111b145e";
-    x.fillRect(0, 0, 800, 260);
-    x.strokeStyle = "#cbdab7";
-    for (let i = 0; i < 14; i++) {
-      x.beginPath();
-      x.moveTo(400, 155);
-      x.lineTo(i * 60, 210 + (i % 3) * 15);
-      x.lineTo(i * 60 + 25, 250);
-      x.stroke();
+  const canvas = $("cv");
+  const context = canvas.getContext("2d");
+  const scenes = {
+    resting: ["assets/fruiting-cutaway/mycelium.webp", "Forest floor above a branching underground mycelium network"],
+    primordia: ["assets/fruiting-cutaway/primordia.webp", "Tiny mushroom primordia above the soil, with mycelium branching below"],
+    young: ["assets/fruiting-cutaway/young.webp", "Young mushrooms above the soil, with mycelium branching below"],
+    mature: ["assets/fruiting-cutaway/mature.webp", "Mature mushrooms above the soil, with mycelium branching below"]
+  };
+  for (const [src] of Object.values(scenes)) {
+    const image = new Image();
+    image.src = src;
+  }
+
+  function paint(progress = 0) {
+    const stage = progress === 0 ? "resting" : progress < .33 ? "primordia" : progress < .72 ? "young" : "mature";
+    if (canvas.dataset.growth !== stage) {
+      const [src, description] = scenes[stage];
+      canvas.dataset.growth = stage;
+      canvas.style.backgroundImage = 'url("' + src + '")';
+      canvas.setAttribute("aria-label", description);
     }
-    if (s > 0) {
-      x.strokeStyle = "#d0e3ed";
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (s === 1) {
+      context.strokeStyle = "#d0e3ed9e";
       for (let i = 0; i < 60; i++) {
-        let a = (i * 71) % 800,
-          b = (i * 43) % 130;
-        x.beginPath();
-        x.moveTo(a, b);
-        x.lineTo(a - 5, b + 14);
-        x.stroke();
-      }
-    }
-    if (m > 0) {
-      const growthStage =
-        m < 0.33 ? "primordia" : m < 0.72 ? "young" : "mature";
-      if (c.dataset.growth !== growthStage) {
-        c.dataset.growth = growthStage;
-        c.style.backgroundImage =
-          "url(assets/mushroom-growth/" + growthStage + ".webp)";
+        const x = (i * 71) % canvas.width;
+        const y = (i * 43) % 132;
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(x - 5, y + 14);
+        context.stroke();
       }
     }
     let a = states[s];
