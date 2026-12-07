@@ -428,11 +428,16 @@ function growHyphalNetwork(canvas, context, germinate) {
       context.fill();
     }
     function septum(from, to, fraction) {
-      const angle = Math.atan2(to.y - from.y, to.x - from.x) + Math.PI / 2;
-      const lateral = { x: 10 * Math.cos(angle), y: 10 * Math.sin(angle) };
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const length = Math.hypot(dx, dy);
+      if (!length || fraction <= 0) return;
+      // Leave the junction clear so the septum spans only the new branch.
+      const center = interpolate(from, to, Math.min(30 / length, .4));
+      const lateral = { x: -10.5 * dy / length, y: 10.5 * dx / length };
       for (const side of [-1, 1]) {
-        const edge = { x: from.x + side * lateral.x, y: from.y + side * lateral.y };
-        stroke(edge, interpolate(edge, from, fraction), "#f5dc9d", 1.7);
+        const edge = { x: center.x + side * lateral.x, y: center.y + side * lateral.y };
+        stroke(edge, interpolate(edge, center, fraction), "#f5dc9d", 1.7);
       }
     }
     const segments = nodes.slice(1).map(node => [nodes[node.parent], node]);
