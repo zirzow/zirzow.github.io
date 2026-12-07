@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internet’s Hidden Toolbox | Zirzow Lab</title>
+  <meta name="description" content="A searchable directory of online tools for research, study, design, coding, media, and everyday digital tasks.">
+  <link rel="canonical" href="https://zirzowlab.org/learn/toolbox/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=20261126-navhover">
+  <script defer src="/site.js?v=learn-toolbox"></script>
+  <style>
+    .toolbox-hero { background: radial-gradient(ellipse at 84% 12%,#3a426e,transparent 53%),#18253b; color:#f6f8ff; }
+    .toolbox-hero .az-wrap { padding-block:clamp(2.7rem,7vw,5.5rem); }
+    .toolbox-hero a { color:#d7eeff; }
+    .toolbox-hero h1 { color:#fff; font-size:clamp(2.5rem,7vw,5.3rem); line-height:1; margin:.65rem 0; max-width:none; }
+    .toolbox-hero p { max-width:52ch; margin-bottom:0; }
+    .toolbox-page { padding-block:1.5rem 3rem; }
+    .toolbox-page [hidden] { display:none; }
+    .toolbox-controls { border:1px solid var(--az-edge); border-radius:.7rem; background:var(--az-card); padding:1rem; }
+    .toolbox-controls label { display:block; font-weight:700; }
+    .toolbox-controls input { width:min(100%,31rem); margin-top:.35rem; padding:.62rem .7rem; border:1px solid var(--az-edge);
+      border-radius:.35rem; font:inherit; background:var(--az-bg); color:var(--az-ink); }
+    .toolbox-controls output { display:block; margin-top:.35rem; font-size:.9rem; }
+    .toolbox-jump { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem; }
+    .toolbox-jump a { border:1px solid var(--az-edge); border-radius:.4rem; padding:.3rem .55rem; text-decoration:none; }
+    .toolbox-jump a:hover { text-decoration:underline; }
+    .tool-section { margin-top:2rem; scroll-margin-top:6rem; }
+    .tool-section h2 { margin-bottom:.65rem; }
+    .tool-grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.7rem; }
+    .tool-card { min-width:0; border:1px solid var(--az-edge); border-radius:.6rem; padding:.8rem .9rem; background:var(--az-card); }
+    .tool-card h3 { margin:0 0 .28rem; font-size:1.06rem; line-height:1.35; }
+    .tool-card p { font-size:.94rem; margin:0; }
+    .toolbox-notes { border-top:1px solid var(--az-edge); padding-top:1rem; margin-top:2rem; font-size:.9rem; }
+  </style>
+</head>
+<body class="az-site">
+  <a class="az-skip" href="#main-content">Skip to content</a>
+  <header class="az-header">
+    <div class="az-nav">
+      <a class="az-brand" href="/index.html">ZIRZOWLAB<span>.</span></a>
+      <button class="az-theme" type="button">Color theme</button>
+      <nav aria-label="Main navigation">
+        <a href="/research.html">Research</a><a href="/learn.html" aria-current="true">Learn</a><a href="/cycling.html">Endurance</a>
+        <a href="/art.html">Art</a><a href="/blog.html">Journal</a><a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="toolbox-hero" aria-labelledby="toolbox-title">
+      <div class="az-wrap">
+        <a href="/learn.html">← Learn</a>
+        <h1 id="toolbox-title">Internet’s Hidden Toolbox <span aria-hidden="true">🧰</span></h1>
+        <p>Find a research paper, compress an image, or get unstuck on a digital task. Start with what you need to do.</p>
+      </div>
+    </section>
+    <div class="az-wrap toolbox-page">
+      <div class="toolbox-controls">
+        <div id="toolbox-search" hidden>
+          <label for="tool-query">Find a tool</label>
+          <input id="tool-query" type="search" placeholder="Try PDF, flashcards, or diagrams" autocomplete="off" aria-controls="tool-results">
+          <output id="tool-count" aria-live="polite"></output>
+        </div>
+        <nav class="toolbox-jump" aria-label="Tool categories">
+        <a href="#research">Research &amp; reading</a>
+        <a href="#creative">Design &amp; images</a>
+        <a href="#files">Files &amp; video</a>
+        <a href="#code">Code &amp; websites</a>
+        <a href="#privacy">Accounts &amp; privacy</a>
+        <a href="#study">Study &amp; organization</a>
+        <a href="#audio">Audio &amp; entertainment</a>
+        </nav>
+      </div>
+      <div id="tool-results">
+    <section class="tool-section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research &amp; reading</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://unpaywall.org/">Unpaywall <span aria-hidden="true">↗</span></a></h3><p>Find open-access copies of scholarly articles from publishers and repositories.</p></li>
+        <li class="tool-card"><h3><a href="https://core.ac.uk/">CORE <span aria-hidden="true">↗</span></a></h3><p>Search open-access papers and repository copies by title or topic.</p></li>
+        <li class="tool-card"><h3><a href="https://openlibrary.org/">Open Library <span aria-hidden="true">↗</span></a></h3><p>Browse a book catalog and borrow available digital titles with an account.</p></li>
+        <li class="tool-card"><h3><a href="https://www.gutenberg.org/">Project Gutenberg <span aria-hidden="true">↗</span></a></h3><p>Read and download free ebooks, including many public-domain classics.</p></li>
+        <li class="tool-card"><h3><a href="https://www.coursera.org/">Coursera <span aria-hidden="true">↗</span></a></h3><p>Preview the first module of most courses for free. Full access varies by course.</p></li>
+        <li class="tool-card"><h3><a href="https://www.wolframalpha.com/">Wolfram|Alpha <span aria-hidden="true">↗</span></a></h3><p>Compute and explore math, science, and data. Step-by-step solutions are a Pro feature.</p></li>
+        <li class="tool-card"><h3><a href="https://archive.org/">Internet Archive <span aria-hidden="true">↗</span></a></h3><p>Browse digitized books, recordings, software, and other archival material.</p></li>
+        <li class="tool-card"><h3><a href="https://web.archive.org/">Wayback Machine <span aria-hidden="true">↗</span></a></h3><p>Look up saved snapshots of a website or page. Coverage varies by URL and date.</p></li>
+      </ul>
+    </section>
+    <section class="tool-section" id="creative" aria-labelledby="creative-title">
+      <h2 id="creative-title">Design &amp; images</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://www.remove.bg/">remove.bg <span aria-hidden="true">↗</span></a></h3><p>Remove a photo background automatically. Export options vary by plan.</p></li>
+        <li class="tool-card"><h3><a href="https://cleanup.pictures/">Cleanup.pictures <span aria-hidden="true">↗</span></a></h3><p>Brush over an unwanted object to remove it from a photo.</p></li>
+        <li class="tool-card"><h3><a href="https://www.photopea.com/">Photopea <span aria-hidden="true">↗</span></a></h3><p>Edit layered images in your browser, including PSD files.</p></li>
+        <li class="tool-card"><h3><a href="https://squoosh.app/">Squoosh <span aria-hidden="true">↗</span></a></h3><p>Compare image formats and compression settings in your browser.</p></li>
+        <li class="tool-card"><h3><a href="https://tinypng.com/">TinyPNG <span aria-hidden="true">↗</span></a></h3><p>Compress images for the web.</p></li>
+        <li class="tool-card"><h3><a href="https://excalidraw.com/">Excalidraw <span aria-hidden="true">↗</span></a></h3><p>Sketch diagrams, flowcharts, and whiteboard notes.</p></li>
+        <li class="tool-card"><h3><a href="https://miro.com/">Miro <span aria-hidden="true">↗</span></a></h3><p>Collaborate on whiteboards, diagrams, and planning boards.</p></li>
+        <li class="tool-card"><h3><a href="https://www.figma.com/">Figma <span aria-hidden="true">↗</span></a></h3><p>Design interfaces and share interactive prototypes.</p></li>
+        <li class="tool-card"><h3><a href="https://www.canva.com/">Canva <span aria-hidden="true">↗</span></a></h3><p>Create slides, handouts, and graphics from templates. Some assets require a paid plan.</p></li>
+      </ul>
+    </section>
+    <section class="tool-section" id="files" aria-labelledby="files-title">
+      <h2 id="files-title">Files &amp; video</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://tinywow.com/">TinyWow <span aria-hidden="true">↗</span></a></h3><p>Find quick browser tools for everyday document, image, and file tasks.</p></li>
+        <li class="tool-card"><h3><a href="https://www.ilovepdf.com/">iLovePDF <span aria-hidden="true">↗</span></a></h3><p>Merge, split, or compress PDFs.</p></li>
+        <li class="tool-card"><h3><a href="https://cloudconvert.com/">CloudConvert <span aria-hidden="true">↗</span></a></h3><p>Convert between document, image, audio, and video formats.</p></li>
+        <li class="tool-card"><h3><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp <span aria-hidden="true">↗</span></a></h3><p>Open-source command-line downloader for media you have permission to save.</p></li>
+        <li class="tool-card"><h3><a href="https://handbrake.fr/">HandBrake <span aria-hidden="true">↗</span></a></h3><p>Convert and compress video files on your computer.</p></li>
+        <li class="tool-card"><h3><a href="https://localsend.org/">LocalSend <span aria-hidden="true">↗</span></a></h3><p>Transfer files between devices on the same local network.</p></li>
+      </ul>
+    </section>
+    <section class="tool-section" id="code" aria-labelledby="code-title">
+      <h2 id="code-title">Code &amp; websites</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://carbon.now.sh/">Carbon <span aria-hidden="true">↗</span></a></h3><p>Turn code snippets into formatted images.</p></li>
+        <li class="tool-card"><h3><a href="https://regex101.com/">regex101 <span aria-hidden="true">↗</span></a></h3><p>Test regular expressions against sample text and inspect each match.</p></li>
+        <li class="tool-card"><h3><a href="https://jsonformatter.org/">JSON Formatter <span aria-hidden="true">↗</span></a></h3><p>Format and validate JSON samples.</p></li>
+        <li class="tool-card"><h3><a href="https://explainshell.com/">ExplainShell <span aria-hidden="true">↗</span></a></h3><p>Look up the parts of a shell command and what its options mean.</p></li>
+        <li class="tool-card"><h3><a href="https://www.diffchecker.com/">Diffchecker <span aria-hidden="true">↗</span></a></h3><p>Compare two pieces of text and highlight differences.</p></li>
+        <li class="tool-card"><h3><a href="https://obfuscator.io/">Obfuscator.io <span aria-hidden="true">↗</span></a></h3><p>Make JavaScript source harder to read. Keep a readable source copy for editing.</p></li>
+        <li class="tool-card"><h3><a href="https://www.similarweb.com/">Similarweb <span aria-hidden="true">↗</span></a></h3><p>Explore estimated website traffic and audience trends.</p></li>
+        <li class="tool-card"><h3><a href="https://uptimerobot.com/">UptimeRobot <span aria-hidden="true">↗</span></a></h3><p>Monitor a site and receive alerts if it becomes unavailable.</p></li>
+        <li class="tool-card"><h3><a href="https://pagespeed.web.dev/">PageSpeed Insights <span aria-hidden="true">↗</span></a></h3><p>Measure page performance and see suggestions for improvement.</p></li>
+      </ul>
+    </section>
+    <section class="tool-section" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Accounts &amp; privacy</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://alternativeto.net/">AlternativeTo <span aria-hidden="true">↗</span></a></h3><p>Discover alternatives to software you already use.</p></li>
+        <li class="tool-card"><h3><a href="https://haveibeenpwned.com/">Have I Been Pwned <span aria-hidden="true">↗</span></a></h3><p>Check whether an email address appears in known data breaches.</p></li>
+        <li class="tool-card"><h3><a href="https://10minutemail.com/">10 Minute Mail <span aria-hidden="true">↗</span></a></h3><p>Use a short-lived inbox for a low-stakes signup.</p></li>
+        <li class="tool-card"><h3><a href="https://temp-mail.org/">Temp Mail <span aria-hidden="true">↗</span></a></h3><p>Create a disposable inbox for temporary use.</p></li>
+        <li class="tool-card"><h3><a href="https://privnote.com/">Privnote <span aria-hidden="true">↗</span></a></h3><p>Share a note through a link designed to expire after it is read.</p></li>
+      </ul>
+    </section>
+    <section class="tool-section" id="study" aria-labelledby="study-title">
+      <h2 id="study-title">Study &amp; organization</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://www.keybr.com/">keybr <span aria-hidden="true">↗</span></a></h3><p>Practice typing with drills that adapt to the letters you find difficult.</p></li>
+        <li class="tool-card"><h3><a href="https://monkeytype.com/">Monkeytype <span aria-hidden="true">↗</span></a></h3><p>Measure typing speed and accuracy with customizable tests.</p></li>
+        <li class="tool-card"><h3><a href="https://ankiweb.net/">AnkiWeb <span aria-hidden="true">↗</span></a></h3><p>Review and sync spaced-repetition flashcards.</p></li>
+        <li class="tool-card"><h3><a href="https://www.notion.so/">Notion <span aria-hidden="true">↗</span></a></h3><p>Organize notes, documents, and project databases.</p></li>
+        <li class="tool-card"><h3><a href="https://obsidian.md/">Obsidian <span aria-hidden="true">↗</span></a></h3><p>Build a linked collection of local Markdown notes.</p></li>
+        <li class="tool-card"><h3><a href="https://raindrop.io/">Raindrop.io <span aria-hidden="true">↗</span></a></h3><p>Tag, organize, and search bookmarks.</p></li>
+        <li class="tool-card"><h3><a href="https://todoist.com/">Todoist <span aria-hidden="true">↗</span></a></h3><p>Track to-dos and recurring tasks.</p></li>
+        <li class="tool-card"><h3><a href="https://trello.com/">Trello <span aria-hidden="true">↗</span></a></h3><p>Organize work with cards, lists, and boards.</p></li>
+      </ul>
+    </section>
+    <section class="tool-section" id="audio" aria-labelledby="audio-title">
+      <h2 id="audio-title">Audio &amp; entertainment</h2>
+      <ul class="tool-grid">
+        <li class="tool-card"><h3><a href="https://radio.garden/">Radio Garden <span aria-hidden="true">↗</span></a></h3><p>Explore live radio stations around the world using a globe.</p></li>
+        <li class="tool-card"><h3><a href="https://endel.io/">Endel <span aria-hidden="true">↗</span></a></h3><p>Listen to soundscapes designed for focus or relaxation. Access varies by plan.</p></li>
+        <li class="tool-card"><h3><a href="https://mynoise.net/">myNoise <span aria-hidden="true">↗</span></a></h3><p>Customize ambient audio by adjusting individual sound layers.</p></li>
+        <li class="tool-card"><h3><a href="https://www.justwatch.com/">JustWatch <span aria-hidden="true">↗</span></a></h3><p>Find where movies and shows are available to stream, rent, or buy in your region.</p></li>
+      </ul>
+    </section>
+      </div>
+      <p id="tool-empty" hidden>No tools match. Try a different word or clear the search.</p>
+      <p class="toolbox-notes">Free features, account requirements, and usage limits vary by service. Keep student records and other sensitive files out of public upload tools.
+        For current access details, see <a href="https://www.coursera.support/s/article/learner-000002293?language=en_US">Coursera course previews</a> and
+        <a href="https://www.wolframalpha.com/examples/pro-features/step-by-step-solutions/">Wolfram|Alpha step-by-step solutions</a>.
+      </p>
+    </div>
+  </main>
+  <footer class="az-footer"><div class="az-wrap"><a href="/learn.html">More learning resources</a></div></footer>
+  <script>
+    (() => {
+      const query = document.getElementById('tool-query');
+      const count = document.getElementById('tool-count');
+      const empty = document.getElementById('tool-empty');
+      const sections = [...document.querySelectorAll('.tool-section')].map(section => ({
+        section,
+        link: document.querySelector('.toolbox-jump a[href="#' + section.id + '"]'),
+        cards: [...section.querySelectorAll('.tool-card')].map(card => ({
+          card,
+          text: (section.querySelector('h2').textContent + ' ' + card.textContent + ' ' + card.querySelector('a').hostname).toLowerCase()
+        }))
+      }));
+      function filter() {
+        const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let total = 0;
+        for (const { section, link, cards } of sections) {
+          let visible = 0;
+          for (const { card, text } of cards) {
+            card.hidden = !words.every(word => text.includes(word));
+            if (!card.hidden) visible++;
+          }
+          section.hidden = link.hidden = visible === 0;
+          total += visible;
+        }
+        count.textContent = total === 1 ? '1 tool' : total + ' tools';
+        empty.hidden = total !== 0;
+      }
+      query.addEventListener('input', filter);
+      filter();
+      document.getElementById('toolbox-search').hidden = false;
+    })();
+  </script>
+</body>
+</html>
