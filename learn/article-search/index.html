@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open-Access Scholarly Article Search | Zirzow Lab</title>
+  <meta name="description" content="Search for scholarly articles by title or topic and find open-access copies through OpenAlex.">
+  <link rel="canonical" href="https://zirzowlab.org/learn/article-search/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=20261126-navhover">
+  <script defer src="/site.js?v=learn-toolbox"></script>
+  <style>
+    .article-hero { padding:clamp(2rem,6vw,4rem) 0; background:linear-gradient(125deg,#142337,#233854); color:#f2f7ff; }
+    .article-hero .az-wrap { padding-block:0; }
+    .article-hero a { color:#c3eaff; }
+    .article-hero h1 { color:#fff; max-width:20ch; font-size:clamp(2.35rem,6vw,4.5rem); line-height:1.05; margin:.4rem 0 .7rem; }
+    .article-hero p { margin:0; }
+    .article-search { padding-block:1.35rem 3rem; }
+    .article-search label { font-weight:650; }
+    .article-search [hidden] { display:none; }
+    .article-query { display:flex; flex-wrap:wrap; align-items:stretch; gap:.55rem; margin:.4rem 0 .65rem; }
+    .article-query input { min-width:min(100%,14rem); flex:1 1 20rem; font:inherit; color:var(--az-ink); background:var(--az-card);
+      border:1px solid var(--az-edge); border-radius:.45rem; padding:.55rem .7rem; }
+    .article-search button { font:inherit; cursor:pointer; }
+    .article-search button:disabled { opacity:.6; cursor:default; }
+    #article-results { list-style:none; padding:0; display:grid; gap:.75rem; }
+    #article-results li { background:var(--az-card); border:1px solid var(--az-edge); border-radius:.65rem; padding:.9rem 1rem; }
+    #article-results h2 { font-size:1.17rem; line-height:1.3; margin:0 0 .4rem; }
+    #article-results p { margin:.2rem 0; }
+    .article-result-links { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding-top:.35rem; }
+    .article-source { font-size:.9rem; border-top:1px solid var(--az-edge); padding-top:1rem; margin-top:1.5rem; }
+  </style>
+</head>
+<body class="az-site">
+  <a class="az-skip" href="#main-content">Skip to content</a>
+  <header class="az-header"><div class="az-nav">
+    <a class="az-brand" href="/index.html">ZIRZOWLAB<span>.</span></a>
+    <button class="az-theme" type="button">Color theme</button>
+    <nav aria-label="Main navigation"><a href="/research.html">Research</a><a href="/learn.html" aria-current="true">Learn</a><a href="/cycling.html">Endurance</a><a href="/art.html">Art</a><a href="/blog.html">Journal</a><a href="/about.html">About</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="article-hero"><div class="az-wrap">
+      <a href="/learn.html">← Learn</a>
+      <h1>Open-Access Scholarly Article Search</h1>
+      <p>Find papers by title, topic, or keywords. No DOI required.</p>
+    </div></section>
+    <div class="az-wrap article-search">
+      <form id="article-search-form">
+        <label for="article-query">Article title or topic</label>
+        <div class="article-query">
+          <input type="search" id="article-query" name="q" required maxlength="250" placeholder="e.g. seagrass recovery after hurricanes">
+          <button class="az-button" id="article-submit" type="submit">Search papers</button>
+        </div>
+        <label><input id="article-oa" type="checkbox" checked> Open access only</label>
+      </form>
+      <p id="article-status" role="status"></p>
+      <ol id="article-results" aria-label="Article search results"></ol>
+      <button class="az-button" id="article-more" type="button" hidden>Load more papers</button>
+      <noscript><p>Enable JavaScript to search here, or <a href="https://openalex.org/">search OpenAlex directly</a>.</p></noscript>
+      <p class="article-source">Search data and open-access links come from <a href="https://openalex.org/">OpenAlex</a>. Full text opens at the publisher or repository. You can also search <a href="https://core.ac.uk/">CORE</a>.</p>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const form = byId('article-search-form');
+      const query = byId('article-query');
+      const openOnly = byId('article-oa');
+      const status = byId('article-status');
+      const results = byId('article-results');
+      const more = byId('article-more');
+      const submit = byId('article-submit');
+      const perPage = 12;
+      let request;
+      let current;
+
+      function webURL(value) {
+        if (!value) return null;
+        try {
+          const url = new URL(value);
+          return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+        } catch { return null; }
+      }
+
+      function addLink(container, label, href) {
+        if (!href) return;
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = label;
+        container.append(link);
+      }
+
+      function makeResult(work) {
+        const item = document.createElement('li');
+        const heading = document.createElement('h2');
+        const title = work.display_name || 'Untitled article';
+        const article = webURL(work.doi) || webURL(work.primary_location?.landing_page_url) || webURL(work.id);
+        const location = work.best_oa_location;
+        const free = webURL(location?.pdf_url) || webURL(location?.landing_page_url);
+        const authors = (work.authorships ?? []).map(entry => entry.author?.display_name).filter(Boolean);
+        const names = authors.slice(0, 4).join(', ') + (authors.length > 4 ? ', et al.' : '');
+        const details = [names, work.publication_year, work.primary_location?.source?.display_name].filter(Boolean);
+        const meta = document.createElement('p');
+        meta.textContent = details.join(' · ');
+        if (article) addLink(heading, title, article);
+        else heading.textContent = title;
+        item.append(heading);
+        if (details.length) item.append(meta);
+        const actions = document.createElement('div');
+        actions.className = 'article-result-links';
+        addLink(actions, 'Read free version', free);
+        if (article && article !== free) addLink(actions, 'Article record', article);
+        if (actions.childElementCount) item.append(actions);
+        return item;
+      }
+
+      async function load(page, search) {
+        request?.abort();
+        const active = new AbortController();
+        request = active;
+        submit.disabled = more.disabled = true;
+        results.setAttribute('aria-busy', 'true');
+        status.textContent = page === 1 ? 'Searching OpenAlex…' : 'Loading more papers…';
+        const url = new URL('https://api.openalex.org/works');
+        url.search = new URLSearchParams({
+          search: search.query,
+          filter: 'type:article,is_retracted:false' + (search.open ? ',is_oa:true' : ''),
+          per_page: perPage,
+          page,
+          select: 'id,display_name,publication_year,authorships,primary_location,best_oa_location,doi'
+        });
+        const timeout = setTimeout(() => active.abort(), 12000);
+        try {
+          const response = await fetch(url, { signal: active.signal });
+          if (!response.ok) throw new Error(String(response.status));
+          const data = await response.json();
+          if (request !== active) return;
+          const records = data.results ?? [];
+          const count = Number(data.meta?.count) || 0;
+          results.append(...records.map(makeResult));
+          current = { ...search, page };
+          more.hidden = !records.length || page * perPage >= Math.min(count, 10000);
+          status.textContent = count
+            ? 'Showing ' + results.children.length.toLocaleString() + ' of ' + count.toLocaleString() + ' matching articles.'
+            : 'No matching articles. Try fewer keywords or turn off Open access only.';
+        } catch (error) {
+          if (request !== active) return;
+          status.textContent = error.message === '429' ? 'OpenAlex has temporarily limited searches from this network. Try again later.'
+            : 'The article search couldn’t load. Please try again.';
+        } finally {
+          clearTimeout(timeout);
+          if (request === active) {
+            submit.disabled = more.disabled = false;
+            results.removeAttribute('aria-busy');
+          }
+        }
+      }
+
+      function search() {
+        const value = query.value.trim();
+        if (!value) { status.textContent = 'Enter an article title or topic.'; query.focus(); return; }
+        const options = { query: value, open: openOnly.checked };
+        const params = new URLSearchParams({ q: value });
+        if (!options.open) params.set('oa', 'all');
+        history.replaceState(null, '', '?' + params);
+        results.replaceChildren();
+        more.hidden = true;
+        load(1, options);
+      }
+
+      form.addEventListener('submit', event => { event.preventDefault(); search(); });
+      openOnly.addEventListener('change', () => { if (query.value.trim()) search(); });
+      more.addEventListener('click', () => { if (current) load(current.page + 1, current); });
+      const params = new URLSearchParams(location.search);
+      query.value = (params.get('q') || '').slice(0, 250);
+      openOnly.checked = params.get('oa') !== 'all';
+      if (query.value.trim()) search();
+    })();
+  </script>
+</body>
+</html>
