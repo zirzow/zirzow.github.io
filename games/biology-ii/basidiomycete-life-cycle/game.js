@@ -261,7 +261,7 @@ function nuclei(n) {
 function render() {
   if (stage === 0) {
     base(
-      '<p>You are a microscopic spore resting in damp leaf litter. Tap to germinate and watch your first hypha grow.</p><canvas id="cv" width="800" height="300" aria-label="Spore germination animation"></canvas>',
+      '<p>A magnifying lens reveals your resting spore in the damp leaf litter. Select Germinate to watch its first hypha grow.</p><canvas id="cv" width="800" height="300" role="img" aria-label="An ungerminated spore magnified under a lens"></canvas>',
     );
     let c = $("cv"),
       x = c.getContext("2d");
@@ -269,33 +269,75 @@ function render() {
       x.clearRect(0, 0, 800, 300);
       x.fillStyle = "#131b1363";
       x.fillRect(0, 0, 800, 300);
-      x.fillStyle = "#d4b18a";
+      const lensX = 228;
+      const lensY = 138;
+      const radius = 88;
+      x.lineCap = "round";
+      x.strokeStyle = "#162315";
+      x.lineWidth = 24;
       x.beginPath();
-      x.ellipse(170, 150, 38, 24, 0, 0, 7);
+      x.moveTo(166, 201);
+      x.lineTo(113, 255);
+      x.stroke();
+      x.strokeStyle = "#8b7150";
+      x.lineWidth = 12;
+      x.beginPath();
+      x.moveTo(164, 204);
+      x.lineTo(116, 252);
+      x.stroke();
+      const glass = x.createRadialGradient(lensX - 25, lensY - 33, 8, lensX, lensY, radius);
+      glass.addColorStop(0, "#dfedce4d");
+      glass.addColorStop(1, "#122a28a6");
+      x.fillStyle = glass;
+      x.beginPath();
+      x.arc(lensX, lensY, radius, 0, 2 * Math.PI);
       x.fill();
-      if (sporeArt.complete && sporeArt.naturalWidth)
-        x.drawImage(sporeArt, 129, 121, 82, 58);
+      x.strokeStyle = "#d6c391";
+      x.lineWidth = 5;
+      x.stroke();
+      x.strokeStyle = "#f2f8dc85";
+      x.lineWidth = 2.5;
+      x.beginPath();
+      x.arc(lensX, lensY, radius - 9, 3.7, 5.05);
+      x.stroke();
+
+      if (sporeArt.complete && sporeArt.naturalWidth) {
+        x.drawImage(sporeArt, lensX - 61, lensY - 43, 122, 86);
+      } else {
+        x.fillStyle = "#d4b18a";
+        x.beginPath();
+        x.ellipse(lensX, lensY, 48, 29, -.18, 0, 2 * Math.PI);
+        x.fill();
+      }
       x.fillStyle = "#77afe2";
       x.beginPath();
-      x.arc(170, 150, 10, 0, 7);
+      x.arc(lensX, lensY, 11, 0, 2 * Math.PI);
       x.fill();
-      x.strokeStyle = "#e5dfbb";
-      x.lineWidth = 8;
-      x.lineCap = "round";
-      x.beginPath();
-      x.moveTo(202, 150);
-      x.quadraticCurveTo(280, 100, 202 + 440 * t, 150 - 40 * t);
-      x.stroke();
-      if (t > 0.6) {
+
+      if (t > 0) {
+        const startX = lensX + 43;
+        x.strokeStyle = "#e5dfbb";
+        x.lineWidth = 7;
         x.beginPath();
-        x.moveTo(380, 120);
-        x.lineTo(470, 55);
+        x.moveTo(startX, lensY);
+        x.quadraticCurveTo(startX + 160 * t, lensY - 55 * t, startX + 355 * t, lensY - 36 * t);
         x.stroke();
+        if (t > .58) {
+          const branchProgress = (t - .58) / .42;
+          const branchX = startX + 169 * t;
+          const branchY = lensY - 36.5 * t;
+          x.lineWidth = 4;
+          x.beginPath();
+          x.moveTo(branchX, branchY);
+          x.quadraticCurveTo(branchX + 18 * branchProgress, branchY - 32 * branchProgress,
+            branchX + 70 * branchProgress, branchY - 51 * branchProgress);
+          x.stroke();
+        }
       }
       x.fillStyle = "#fff";
       x.font = "18px system-ui";
       x.fillText(
-        t === 0 ? "Haploid spore (n)" : "Mitotic growth · haploid hyphae",
+        t === 0 ? "Ungerminated haploid spore (n)" : "Mitotic growth · haploid hyphae",
         30,
         275,
       );
@@ -310,6 +352,7 @@ function render() {
     );
     let b = button("Germinate", () => {
       b.disabled = true;
+      c.setAttribute("aria-label", "A haploid spore germinating and growing its first branching hypha");
       let t = 0;
       let id = setInterval(() => {
         draw(Math.min(1, (t += 0.035)));
