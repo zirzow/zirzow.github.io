@@ -1,6 +1,6 @@
 ---
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field Journal | Science, Art &amp; Florida Ecology | Zirzow Lab</title><meta name="description" content="Explore Florida field notes, water quality explainers, shell identification, studio stories and science outreach."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/blog.css"><link rel="alternate" type="application/rss+xml" title="ZirzowLab Journal" href="/feed.xml"><script defer src="/site.js?v=20261125-journal"></script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field Journal | Science, Art &amp; Florida Ecology | Zirzow Lab</title><meta name="description" content="Explore Florida field notes, water quality explainers, shell identification, studio stories and science outreach."><link rel="stylesheet" href="/site.css?v=20261126-navhover"><link rel="stylesheet" href="/blog.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&amp;display=swap"><link rel="alternate" type="application/rss+xml" title="ZirzowLab Journal" href="/feed.xml"><script defer src="/site.js?v=20261125-journal"></script><style>
 .journal-hero.has-paddle-photo {
   position:relative; isolation:isolate; overflow:hidden;
   background:#081827 url('/assets/bunche-beach/paddle-0766.webp') center 55% / cover no-repeat;
@@ -17,26 +17,34 @@
   to { opacity:1; transform:translateY(0); }
 }
 .journal-notebook {
-  position:absolute; z-index:0; top:50%; right:clamp(1.25rem,6vw,6rem); transform:translateY(-50%) rotate(-3deg);
+  --journal-notebook-rest:-50%; --journal-notebook-drift:clamp(2rem,5vw,4.5rem);
+  position:absolute; z-index:0; top:50%; right:clamp(1.25rem,6vw,6rem);
+  transform:translateY(var(--journal-notebook-rest)) rotate(-3deg);
+  animation:journal-notebook-scroll 13s linear infinite;
   width:clamp(16rem,32vw,30rem); box-sizing:border-box; padding:clamp(.9rem,2vw,1.45rem);
-  border:1px solid #e7f4d483; border-radius:.65rem; background:#0c2a32b8; color:#eff6dc;
-  box-shadow:0 .9rem 2rem #0517206b,inset 0 0 1.2rem #a3d6c219; pointer-events:none;
+  border:1px solid #e7f4d43d; border-radius:.65rem; background:#0c2a324d; color:#eff6dcba;
+  box-shadow:0 .9rem 2rem #05172033,inset 0 0 1.2rem #a3d6c212; pointer-events:none;
 }
 .journal-notebook-label {
-  display:block; color:#e1ecc9; font:700 .72rem/1.4 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase;
+  display:block; color:#e1ecc9b3; font:700 .72rem/1.4 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase;
   padding-bottom:.55rem; border-bottom:1px solid #e2f0cf61;
 }
 .journal-notebook-entry { position:relative; padding-left:1rem; margin-top:.4rem; border-left:1px solid #f7c88085; }
 .journal-notebook-line { display:block; padding:.22rem 0; border-bottom:1px solid #e2f0cf3c; }
 .journal-notebook-line > span {
-  display:block; font:italic 500 clamp(.87rem,1.55vw,1.23rem)/1.3 Georgia,serif;
-  color:#fff0ca; animation:var(--journal-write) 13s linear infinite;
+  display:block; font:600 clamp(1.02rem,2vw,1.64rem)/1.18 "Dancing Script","Segoe Script","Brush Script MT",cursive;
+  color:#fff0cacc; text-shadow:0 1px 4px #0b202b99; animation:var(--journal-write) 13s linear infinite;
 }
 .journal-notebook-map { display:block; width:100%; height:clamp(3.4rem,7vw,6rem); margin-top:.4rem; overflow:visible; }
 .journal-map-contours { fill:none; stroke:#b6e4d3; stroke-width:1; opacity:.29; }
-.journal-map-route { fill:none; stroke:#f8d48b; stroke-width:2; stroke-linecap:round;
+.journal-map-route { fill:none; stroke:#f8d48ba6; stroke-width:2; stroke-linecap:round;
   stroke-dasharray:100 100; animation:journal-ink-route 13s linear infinite; }
-.journal-map-pins { fill:#f9d58e; stroke:#0c333b; stroke-width:1.5; animation:journal-notebook-pins 13s linear infinite; }
+.journal-map-pins { fill:#f9d58eaa; stroke:#0c333b; stroke-width:1.5; animation:journal-notebook-pins 13s linear infinite; }
+@keyframes journal-notebook-scroll {
+  from { transform:translateY(calc(var(--journal-notebook-rest) + var(--journal-notebook-drift))) rotate(-3deg); opacity:0; }
+  14%, 83% { opacity:1; }
+  to { transform:translateY(calc(var(--journal-notebook-rest) - var(--journal-notebook-drift))) rotate(-3deg); opacity:0; }
+}
 @keyframes journal-write-site {
   0%, 4% { clip-path:inset(0 100% 0 0); } 17%, 91% { clip-path:inset(0); opacity:1; } 100% { opacity:0; }
 }
@@ -52,13 +60,13 @@
 @keyframes journal-notebook-pins {
   0%, 63% { opacity:0; } 76%, 91% { opacity:1; } 100% { opacity:0; }
 }
-html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-notebook-line > span, .journal-map-route, .journal-map-pins) { animation:none; }
+html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-notebook, .journal-notebook-line > span, .journal-map-route, .journal-map-pins) { animation:none; }
 @media (prefers-reduced-motion:reduce) {
-  .has-paddle-photo .az-wrap > *, .journal-notebook-line > span, .journal-map-route, .journal-map-pins { animation:none; }
+  .has-paddle-photo .az-wrap > *, .journal-notebook, .journal-notebook-line > span, .journal-map-route, .journal-map-pins { animation:none; }
 }
 @media (max-width:850px) {
   .journal-hero.has-paddle-photo { padding-bottom:clamp(13.75rem,36vw,15.6rem); }
-  .journal-notebook { top:auto; bottom:1.5rem; right:1.5rem; transform:rotate(-2deg); width:min(29rem,calc(100% - 3rem)); }
+  .journal-notebook { top:auto; bottom:1.5rem; right:1.5rem; --journal-notebook-rest:0px; --journal-notebook-drift:.8rem; width:min(29rem,calc(100% - 3rem)); }
 }
 .has-paddle-photo .az-lead { color:#eff7ff; max-width:44ch; }
 .has-paddle-photo .az-button { background:#c5f7df; color:#10392f!important; }
