@@ -362,6 +362,187 @@ function button(text, fn, parent = G) {
 function nuclei(n) {
   return `<svg viewBox="0 0 420 130" aria-label="Nuclear state diagram"><rect x="30" y="15" width="360" height="95" rx="45" fill="#354d3d" stroke="#9bb69b"/>${n.map(([x, c, t]) => `<circle cx="${x}" cy="62" r="23" fill="${c}"/><text x="${x}" y="68" text-anchor="middle" fill="white" font-size="18">${t}</text>`).join("")}</svg>`;
 }
+function growHyphalNetwork(canvas, context, germinate) {
+  const label = $("germination-step");
+  const controls = document.createElement("div");
+  controls.className = "network-controls";
+  controls.innerHTML = `<p>Click the scene to choose a growth direction, or use the direction buttons. Select an earlier growth point to start a side branch.</p>
+    <label>Growth point <select aria-label="Growth point"></select></label>
+    <div class="choices" aria-label="Grow by mitosis in a direction"></div>
+    <p class="network-count"></p>`;
+  germinate.replaceWith(controls);
+  const select = controls.querySelector("select");
+  const choices = controls.querySelector(".choices");
+  const count = controls.querySelector(".network-count");
+  const nodes = [{ x: 0, y: 0, parent: null }, { x: 96, y: 0, parent: 0 }, { x: 192, y: 0, parent: 1 }];
+  const minimum = 3;
+  let active = 2;
+  let cycles = 0;
+  let pending;
+  let camera;
+  let frame = 0;
+  let shownMessage = "";
+  const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const interpolate = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+  const limit = n => Math.max(0, Math.min(1, n));
+
+  function message(text) {
+    if (text === shownMessage) return;
+    shownMessage = text;
+    label.textContent = text;
+    canvas.setAttribute("aria-label", text + " " + cycles + " additional divisions completed.");
+  }
+
+  function draw(progress = 0) {
+    const width = canvas.width;
+    const height = canvas.height;
+    const points = pending ? [...nodes, interpolate(nodes[active], pending, limit(progress / .55))] : nodes;
+    const xs = points.map(point => point.x);
+    const ys = points.map(point => point.y);
+    const xMin = Math.min(...xs), xMax = Math.max(...xs);
+    const yMin = Math.min(...ys), yMax = Math.max(...ys);
+    const scale = Math.min(2.55 / (1 + (cycles + progress) * .19), (width - 105) / Math.max(1, xMax - xMin), (height - 92) / Math.max(1, yMax - yMin));
+    const originX = width / 2 - (xMin + xMax) / 2 * scale;
+    const originY = (height - 20) / 2 - (yMin + yMax) / 2 * scale;
+    camera = { scale, originX, originY };
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = "#101d16a8";
+    context.fillRect(0, 0, width, height);
+    context.save();
+    context.translate(originX, originY);
+    context.scale(scale, scale);
+    context.lineCap = "round";
+
+    function stroke(from, to, color, width) {
+      context.strokeStyle = color;
+      context.lineWidth = width;
+      context.beginPath();
+      context.moveTo(from.x, from.y);
+      context.lineTo(to.x, to.y);
+      context.stroke();
+    }
+    function circle(point, radius, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.arc(point.x, point.y, radius, 0, Math.PI * 2);
+      context.fill();
+    }
+    function septum(from, to, fraction) {
+      const angle = Math.atan2(to.y - from.y, to.x - from.x) + Math.PI / 2;
+      const lateral = { x: 10 * Math.cos(angle), y: 10 * Math.sin(angle) };
+      for (const side of [-1, 1]) {
+        const edge = { x: from.x + side * lateral.x, y: from.y + side * lateral.y };
+        stroke(edge, interpolate(edge, from, fraction), "#f5dc9d", 1.7);
+      }
+    }
+    const segments = nodes.slice(1).map(node => [nodes[node.parent], node]);
+    if (pending) segments.push([nodes[active], interpolate(nodes[active], pending, limit(progress / .55))]);
+    for (const [from, to] of segments) stroke(from, to, "#d6c387", 23);
+    for (const [from, to] of segments) stroke(from, to, "#30463c", 19);
+    circle(nodes[0], 14, "#e4c895");
+    circle(nodes[0], 11, "#a37c50");
+
+    for (let i = 1; i < nodes.length; i++) {
+      const node = nodes[i], parent = nodes[node.parent];
+      if (!(pending && i === active)) circle(midpoint(parent, node), 4.6, "#a0e3f9");
+      if (i > 1) septum(parent, node, 1);
+    }
+    if (pending) {
+      const division = limit((progress - .25) / .37);
+      const former = midpoint(nodes[nodes[active].parent], nodes[active]);
+      const daughter = midpoint(nodes[active], pending);
+      circle(former, 4.6, "#a0e3f9");
+      if (progress > .25) {
+        const joint = nodes[active];
+        const migrating = division < .5
+          ? interpolate(former, joint, 2 * division)
+          : interpolate(joint, daughter, 2 * division - 1);
+        circle(migrating, 4.6, "#a0e3f9");
+      }
+      if (progress > .63) septum(nodes[active], pending, limit((progress - .63) / .27));
+    }
+    circle(nodes[active], 3.2, "#ffe294");
+    context.restore();
+    context.fillStyle = "#fff3d7";
+    context.font = "16px system-ui";
+    context.fillText("Blue: haploid nuclei (n)     Gold: selected growth point", 16, height - 13);
+  }
+
+  function updateControls() {
+    select.replaceChildren(...nodes.slice(1).map((node, index) => new Option("Point " + (index + 1), String(index + 1))));
+    select.value = String(active);
+    count.textContent = cycles < minimum
+      ? cycles + " of " + minimum + " additional divisions to unlock the knowledge check."
+      : cycles + " additional divisions. Keep growing or open the knowledge check.";
+    checkpoint.disabled = cycles < minimum;
+  }
+
+  function grow(angle) {
+    if (locked || pending) return;
+    const from = nodes[active];
+    const step = Math.round(angle / (Math.PI / 4)) * Math.PI / 4;
+    const next = { x: from.x + 96 * Math.cos(step), y: from.y + 96 * Math.sin(step), parent: active };
+    if (nodes.some(node => Math.hypot(node.x - next.x, node.y - next.y) < 42)) {
+      message("That direction leads into an existing part of the network. Try another direction.");
+      return;
+    }
+    pending = next;
+    const interactive = [...controls.querySelectorAll("button, select")];
+    interactive.forEach(control => { control.disabled = true; });
+    let started;
+    function animate(now) {
+      started ??= now;
+      const progress = motionReduced.matches ? 1 : limit((now - started) / 1350);
+      if (progress < 1) {
+        message(progress < .25 ? "The hyphal tip extends." : progress < .63
+          ? "Mitosis makes two haploid nuclei. A daughter nucleus moves into the new growth."
+          : "A septum forms behind the new tip.");
+        draw(progress);
+        frame = requestAnimationFrame(animate);
+        return;
+      }
+      nodes.push(pending);
+      pending = undefined;
+      active = nodes.length - 1;
+      cycles++;
+      interactive.forEach(control => { control.disabled = false; });
+      updateControls();
+      draw();
+      message("A new hyphal compartment has formed. Choose another direction or growth point.");
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  for (const [direction, angle] of [["Up ↑", -Math.PI / 2], ["Right →", 0], ["Down ↓", Math.PI / 2], ["Left ←", Math.PI]]) {
+    button(direction, () => grow(angle), choices);
+  }
+  const checkpoint = button("Open knowledge check", () => {
+    if (pending || cycles < minimum || locked) return;
+    controls.querySelectorAll("button, select").forEach(control => { control.disabled = true; });
+    canvas.onclick = null;
+    finishTask();
+  }, controls);
+  select.addEventListener("change", () => {
+    active = Number(select.value);
+    draw();
+    message("Growth point " + active + " selected. Choose a direction.");
+  });
+  canvas.onclick = event => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * canvas.width / rect.width;
+    const y = (event.clientY - rect.top) * canvas.height / rect.height;
+    const point = nodes[active];
+    const dx = x - (camera.originX + point.x * camera.scale);
+    const dy = y - (camera.originY + point.y * camera.scale);
+    if (Math.hypot(dx, dy) >= 10) grow(Math.atan2(dy, dx));
+  };
+  cleanup = () => { cancelAnimationFrame(frame); canvas.onclick = null; };
+  updateControls();
+  draw();
+  message("Choose a direction to extend the hypha and repeat mitosis.");
+  select.focus({ preventScroll: true });
+}
+
 function render() {
   if (stage === 0) {
     base(
@@ -550,8 +731,8 @@ function render() {
         }
         if (phase < phases.length) frame = requestAnimationFrame(animate);
         else {
-          say("The germ tube grew from the spore. Mitosis produced two haploid nuclei, and the septum divided the hypha into compartments. This sequence is a simplified model; timing varies by species.");
-          finishTask();
+          say("Continue building the mycelium. This is a simplified model of tip growth, nuclear division, and septum formation.");
+          growHyphalNetwork(c, x, germinate);
         }
       };
       frame = requestAnimationFrame(animate);
