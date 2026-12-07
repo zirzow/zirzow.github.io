@@ -20,7 +20,7 @@
     />
     <link rel="icon" href="/favicon.png" />
     <link rel="stylesheet" href="style.css?v=certificate-emblem" />
-    <script defer src="game.js?v=chapter-research"></script>
+    <script defer src="game.js?v=branching-mitosis"></script>
     <style>
     .mushroom-learning-links { padding:1rem; text-align:center; }
     @media print { body.completed :is([data-shared-footer], .mushroom-learning-links) { display:none; } }
@@ -33,6 +33,12 @@
     .chapter-papers { margin:.8rem 0; padding:.7rem .8rem; border-left:2px solid var(--accent); background:#263527; border-radius:.35rem; }
     .chapter-papers p { margin:.25rem 0; }
     .chapter-papers ul { margin:.2rem 0; padding-inline-start:1.25rem; }
+  </style>
+  <style>
+    #game:has(.network-controls) canvas { cursor:crosshair; }
+    .network-controls label { display:block; margin:.55rem 0; }
+    .network-controls select { padding:.35rem; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:.3rem; }
+    .network-count { color:var(--muted); }
   </style>
 </head>
   <body>
