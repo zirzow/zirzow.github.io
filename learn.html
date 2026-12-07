@@ -16,6 +16,14 @@
   <link rel="stylesheet" href="/site.css?v=20261126-navhover">
   <link rel="stylesheet" href="/learn.css?v=sparkles">
   <script defer src="/site.js?v=research-nav"></script>
+  <style>
+    .learn-paper-search { max-width:40rem; }
+    .learn-paper-search label { display:block; font-weight:650; margin-bottom:.3rem; }
+    .learn-paper-search div { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+    .learn-paper-search input { min-width:min(100%,14rem); flex:1 1 19rem; padding:.65rem .7rem; border:1px solid var(--az-edge);
+      border-radius:.45rem; background:var(--az-card); color:var(--az-ink); font:inherit; }
+    .learn-paper-search button { margin:0; cursor:pointer; font-size:1rem; }
+  </style>
 </head>
 <body class="az-site">
   <a class="az-skip" href="#main-content">Skip to content</a>
@@ -64,6 +72,7 @@
         <a href="#games">Games</a>
         <a href="#study-resources">Study resources</a>
         <a href="#science-explainers">Science explainers</a>
+        <a href="#article-search">Open-access article search</a>
         <a href="/learn/toolbox/">Internet’s Hidden Toolbox</a>
       </div>
     </nav>
@@ -96,6 +105,18 @@
           </a>
         </div>
         <p><a href="/games/biology-ii/basidiomycete-life-cycle/">Play The Secret Life of a Mushroom <span aria-hidden="true">→</span></a></p>
+      </section>
+      <section id="article-search" aria-labelledby="article-search-heading">
+        <h2 id="article-search-heading">Open-Access Scholarly Article Search</h2>
+        <p>Find papers by title or topic and open a free copy when one is available.</p>
+        <form class="learn-paper-search" action="/learn/article-search/">
+          <label for="learn-paper-query">Article title or topic</label>
+          <div>
+            <input id="learn-paper-query" name="q" type="search" placeholder="e.g. seagrass recovery after hurricanes" maxlength="250" required>
+            <button class="az-button" type="submit">Search papers</button>
+          </div>
+        </form>
+        <p><a href="/learn/article-search/">Open the article search</a></p>
       </section>
       <section id="science-explainers" aria-labelledby="explainers-heading">
         <h2 id="explainers-heading">Science explainers</h2>
