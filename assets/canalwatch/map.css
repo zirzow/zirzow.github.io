@@ -27,3 +27,15 @@
 
 /* Leaflet tiles must meet edge to edge inside the rounded map frame. */
 #cw-map img.leaflet-tile { border-radius: 0; }
+
+.cw-figure { margin: 0; }
+.cw-figure figcaption p { margin: .35em 0 0; }
+.cw-plot .cw-axis-title { font-weight: 600; }
+.cw-print-view { max-width: 48rem; margin: 1rem auto; padding: 0 1rem; color: #172b25; background: #fff; font: 14px/1.45 system-ui, sans-serif; }
+
+@media print {
+  .cw-print-view { max-width: none; margin: 0; padding: 0; }
+  .cw-print-view .cw-figure { break-inside: avoid; }
+  .cw-print-view .cw-plot { overflow: visible; }
+  .cw-print-view .cw-plot svg { min-width: 0; }
+}

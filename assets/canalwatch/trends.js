@@ -1,10 +1,15 @@
 window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceValues) {
+  const stylesheetURL = document.querySelector('link[href*="/canalwatch/map.css"]').href;
   const api = 'https://api.wateratlas.usf.edu/datadownload/';
   const choice = panel.querySelector('select');
   const referenceToggle = panel.querySelector('#cw-reference');
   const title = panel.querySelector('h3');
   const status = panel.querySelector('[role="status"]');
-  const plot = panel.querySelector('.cw-plot');
+  const figure = panel.querySelector('.cw-figure');
+  const plot = figure.querySelector('.cw-plot');
+  const figureTitle = figure.querySelector('.cw-figure-title');
+  const caption = figure.querySelector('.cw-figure-caption');
+  const printButton = panel.querySelector('#cw-print');
   const output = panel.querySelector('output');
   const link = panel.querySelector('a');
   const sessions = new Map();
@@ -13,6 +18,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const formatValue = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6 });
   let revision = 0;
   let current;
+  let selectedStation;
   let requestedKey;
 
   async function request(path, body) {
@@ -57,7 +63,7 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   function showPlot(points, parameter) {
     const width = 720;
     const height = 280;
-    const left = 78;
+    const left = 110;
     const right = 690;
     const top = 20;
     const bottom = 225;
@@ -86,6 +92,15 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       chart.append(svg('line', { x1: left, x2: right, y1: y(value), y2: y(value), class: 'cw-grid' }),
         svg('text', { x: left - 8, y: y(value) + 4, 'text-anchor': 'end' }, formatValue.format(value)));
     }
+    const labelX = 21;
+    const labelY = (top + bottom) / 2;
+    const axisLabel = svg('text', { x: labelX, y: labelY, class: 'cw-axis-title',
+      transform: 'rotate(-90 ' + labelX + ' ' + labelY + ')', 'text-anchor': 'middle' });
+    const labelLines = parameter.DisplayName.match(/.{1,30}(?:\s|$)|\S+/g) ?? [parameter.DisplayName];
+    labelLines.forEach((line, index) => axisLabel.append(svg('tspan', {
+      x: labelX, dy: index ? '1.15em' : -0.575 * (labelLines.length - 1) + 'em'
+    }, line.trim())));
+    chart.append(axisLabel);
     const ticks = first === last ? [first] : Array.from({length: 5}, (_, i) => first + (last - first) * i / 4);
     for (const date of ticks) {
       chart.append(svg('text', { x: x(date), y: bottom + 22, 'text-anchor': 'middle' }, formatDate.format(date)));
@@ -110,6 +125,18 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       chart.append(line);
     }
     plot.replaceChildren(chart);
+    const dates = first === last ? formatDate.format(first) : formatDate.format(first) + ' to ' + formatDate.format(last);
+    const dateCount = new Set(points.map(point => point.date)).size;
+    figureTitle.textContent = parameter.DisplayName + ' at ' + selectedStation.name + ' · Station ' + selectedStation.id;
+    caption.textContent = 'Canalwatch sampling history, ' + dates + '. ' + dateCount +
+      (dateCount === 1 ? ' sampling date. ' : ' sampling dates. ') +
+      'The CHNEP Water Atlas averages results from the same date.' +
+      (points.length > 1 ? ' The line connects reported dates across sampling gaps.' : '') +
+      (reference ? ' The dashed red line marks ' + formatValue.format(reference.value) + ' ' + reference.unit +
+        ', the 75th percentile of active-station readings in the map snapshot.' : '') +
+      ' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.';
+    figure.hidden = false;
+    printButton.disabled = false;
     status.textContent = points.length + ' plotted values across ' + new Set(points.map(point => point.date)).size + ' sampling dates · ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
     if (reference) {
       status.textContent += ' Dashed red line: ' + formatValue.format(reference.value) + ' ' + reference.unit +
@@ -119,11 +146,39 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     }
   }
 
+  function clearPlot() {
+    plot.replaceChildren();
+    figure.hidden = true;
+    printButton.disabled = true;
+    output.textContent = '';
+  }
+
+  printButton.addEventListener('click', () => {
+    const printView = window.open('', '_blank');
+    if (!printView) {
+      output.textContent = 'Allow pop-ups for this site to open the printable chart.';
+      return;
+    }
+    printView.opener = null;
+    const printDoc = printView.document;
+    printDoc.title = figureTitle.textContent;
+    printDoc.documentElement.lang = 'en';
+    printDoc.body.className = 'cw-print-view';
+    printDoc.body.append(printDoc.importNode(figure, true));
+    const stylesheet = printDoc.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = stylesheetURL;
+    stylesheet.addEventListener('load', () => {
+      printView.focus();
+      printView.print();
+    }, { once: true });
+    printDoc.head.append(stylesheet);
+  });
+
   async function draw() {
     const token = ++revision;
     const parameter = current?.parameters.find(item => String(item.Id) === choice.value);
-    plot.replaceChildren();
-    output.textContent = '';
+    clearPlot();
     if (!parameter) return;
     status.textContent = 'Loading sampling history…';
     try {
@@ -145,6 +200,8 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   return async (station, key) => {
     const token = ++revision;
     panel.hidden = !station;
+    selectedStation = station;
+    clearPlot();
     if (!station) {
       current = undefined;
       return;
@@ -154,8 +211,6 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     link.href = 'https://chnep.wateratlas.usf.edu/data-download/?stations=' + encodeURIComponent('CANALWATCH_WQ|' + station.id);
     choice.replaceChildren();
     choice.disabled = true;
-    plot.replaceChildren();
-    output.textContent = '';
     status.textContent = 'Loading available measurements…';
     try {
       const data = await loadStation(station.id);
