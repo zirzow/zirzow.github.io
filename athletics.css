@@ -70,15 +70,17 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
   bottom: 0;
   width: var(--size);
   height: auto;
-  max-height: 88%;
+  max-height: 97%;
   opacity: .46;
   animation: endurance-aya-cycle 14s linear var(--phase) infinite;
 }
-.aya-main { width: min(30%, 39vh); height: 88%; }
-.aya-small { opacity: .34; }
+.aya-main { width: min(36%, 59vh); height: 97%; }
+.aya-small { width: calc(var(--size) * 1.5); opacity: .34; }
 .endurance-aya path {
   fill: none;
   stroke: currentColor;
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
   stroke-linecap: butt;
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
@@ -100,8 +102,8 @@ html[data-az-motion-paused] .endurance-aya path { animation: none; stroke-dashof
   .aya-mark, .endurance-aya path { animation: none; stroke-dashoffset: 0; }
 }
 @media (max-width: 700px) {
-  .aya-main { left: 59%; width: 39%; }
-  .aya-small { width: max(9vw, 2.5rem); }
+  .aya-main { left: 48%; width: 52%; }
+  .aya-small { width: max(13vw, 3rem); }
 }
 @keyframes aya-trace-0 { 0% { stroke-dashoffset: 1; } 12%, 100% { stroke-dashoffset: 0; } }
 @keyframes aya-trace-1 { 0%, 9.44% { stroke-dashoffset: 1; } 21.44%, 100% { stroke-dashoffset: 0; } }
