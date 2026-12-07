@@ -71,11 +71,11 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
   width: var(--size);
   height: auto;
   max-height: 97%;
-  opacity: .46;
+  opacity: .27;
   animation: endurance-aya-cycle 14s linear var(--phase) infinite;
 }
 .aya-main { width: min(36%, 59vh); height: 97%; }
-.aya-small { width: calc(var(--size) * 1.5); opacity: .34; }
+.aya-small { width: calc(var(--size) * 1.5); opacity: .20; }
 .endurance-aya path {
   fill: none;
   stroke: currentColor;
@@ -93,7 +93,7 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
 .endurance-aya-credit a { color: inherit; }
 @keyframes endurance-aya-cycle {
   0% { opacity: 0; transform: translateY(46%); }
-  25%, 66% { opacity: .46; }
+  25%, 66% { opacity: .27; }
   100% { opacity: 0; transform: translateY(-110%); }
 }
 html[data-az-motion-paused] .aya-mark,
