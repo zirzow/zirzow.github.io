@@ -23,7 +23,39 @@
     }
     .article-hero a { color:#c3eaff; }
     .article-hero h1 { color:#fff; max-width:20ch; font-size:clamp(2.35rem,6vw,4.5rem); line-height:1.05; margin:.4rem 0 .7rem; }
-    .article-hero p { margin:0; }
+    .article-reading-overlay { position:absolute; inset:0; z-index:0; pointer-events:none; }
+    .article-hero .az-wrap { position:relative; z-index:1; }
+    .research-sheet { position:absolute; top:var(--top); right:var(--right); width:clamp(5rem,13vw,12rem);
+      aspect-ratio:4 / 5; color:var(--paper,#a8dfef); opacity:.31; transform:rotate(var(--tilt)); }
+    .research-sheet-face { position:absolute; inset:0; border:1px solid currentColor; border-radius:.25rem;
+      background:#162a3d4d; box-shadow:0 .6rem 1.3rem #101a2a4d; }
+    .research-sheet-face::before { content:""; position:absolute; inset:17% 14% 20%;
+      background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 15%); }
+    .research-sheet-face::after { content:""; position:absolute; left:13%; right:13%; top:18%; height:2px;
+      background:#f7d998; box-shadow:0 0 .7rem #f7d998; animation:article-scan 8s ease-in-out var(--phase) infinite; }
+    .research-sheet-turn { position:absolute; inset:0; border:1px solid currentColor; border-radius:.25rem;
+      background:linear-gradient(90deg,#8dd6e533,#d0f4ef55); transform-origin:left center;
+      opacity:0; animation:article-page-turn 8s ease-in-out var(--phase) infinite; }
+    @keyframes article-scan {
+      0%, 57%, 100% { opacity:0; }
+      13%, 46% { opacity:1; }
+      0% { top:18%; }
+      57%, 100% { top:76%; }
+    }
+    @keyframes article-page-turn {
+      0%, 57% { opacity:0; transform:perspective(450px) rotateY(0); }
+      63% { opacity:.85; }
+      83%, 100% { opacity:0; transform:perspective(450px) rotateY(-172deg); }
+    }
+    html[data-az-motion-paused] .research-sheet-face::after,
+    html[data-az-motion-paused] .research-sheet-turn { animation:none; opacity:0; }
+    @media(prefers-reduced-motion:reduce) {
+      .research-sheet-face::after, .research-sheet-turn { animation:none; opacity:0; }
+    }
+    @media(max-width:640px) {
+      .research-sheet { opacity:.22; }
+      .research-sheet:nth-child(3) { display:none; }
+    }
     .article-search { padding-block:1.35rem 3rem; }
     .article-search label { font-weight:650; }
     .article-search [hidden] { display:none; }
@@ -54,10 +86,20 @@
   <main id="main-content">
     <section class="article-hero">
       <img src="assets/library-banner.webp" alt="" width="1440" height="600" fetchpriority="high" decoding="async">
+      <div class="article-reading-overlay" aria-hidden="true">
+        <div class="research-sheet" style="--top:14%;--right:15%;--tilt:9deg;--phase:-1s">
+          <div class="research-sheet-face"></div><div class="research-sheet-turn"></div>
+        </div>
+        <div class="research-sheet" style="--top:34%;--right:7%;--tilt:-8deg;--phase:-4s;--paper:#fae1ac">
+          <div class="research-sheet-face"></div><div class="research-sheet-turn"></div>
+        </div>
+        <div class="research-sheet" style="--top:42%;--right:28%;--tilt:-13deg;--phase:-6s">
+          <div class="research-sheet-face"></div><div class="research-sheet-turn"></div>
+        </div>
+      </div>
       <div class="az-wrap">
       <a href="/learn.html">← Learn</a>
       <h1>Open-Access Scholarly Article Search</h1>
-      <p>Find papers by title, topic, or keywords. No DOI required.</p>
     </div></section>
     <div class="az-wrap article-search">
       <form id="article-search-form">
