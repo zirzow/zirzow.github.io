@@ -156,6 +156,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     link.href = href;
     link.textContent = label;
     if (path === href) link.setAttribute('aria-current', 'page');
+    else if (href === '/learn.html' && path.startsWith('/learn/')) link.setAttribute('aria-current', 'true');
     else if (related?.test(path)) link.setAttribute('aria-current', 'true');
     return link;
   }
