@@ -79,14 +79,14 @@ html[data-az-motion-paused] .cause-hero-copy>*{animation:none!important;opacity:
 .endurance-aya path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.2px;
-  vector-effect: non-scaling-stroke;
+  stroke-width: 2.1;
   stroke-linecap: butt;
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
   animation: var(--trace) 14s linear var(--phase) infinite;
 }
+.endurance-aya .aya-main path { stroke-width: .65; }
 .endurance-aya .aya-stem { animation-timing-function: ease-out; }
 .cause-hero-copy { position: relative; z-index: 2; }
 .endurance-aya-credit { margin: .9rem 0 0; color: #d7eaf0; font-size: .8rem; }
