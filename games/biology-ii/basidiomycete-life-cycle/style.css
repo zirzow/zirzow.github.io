@@ -370,6 +370,12 @@ input[type="text"] {
   margin: 1rem 0;
   text-align: center;
 }
+/* Certificate lines share the emblem’s center regardless of the game text measure. */
+#game .cert p {
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
 .cert img {
   display: block;
   width: 4.5rem;
