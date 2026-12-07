@@ -155,6 +155,28 @@ setInterval(() => {
 function say(s) {
   F.textContent = s;
 }
+function celebrateCorrectAnswer() {
+  if (motionReduced.matches) return;
+  document.querySelector(".quiz-confetti")?.remove();
+  const layer = document.createElement("div");
+  layer.className = "quiz-confetti";
+  layer.setAttribute("aria-hidden", "true");
+  const colors = ["#d4ec9e", "#ffd470", "#87d7ff", "#ffa9ce", "#cfb0ff", "#fff5d6"];
+  for (let index = 0; index < 108; index++) {
+    const piece = document.createElement("span");
+    piece.style.left = (index + Math.random()) / 108 * 100 + "%";
+    piece.style.top = -10 + Math.random() * 48 + "vh";
+    piece.style.backgroundColor = colors[index % colors.length];
+    piece.style.setProperty("--drift", (Math.random() - .5) * 28 + "vw");
+    piece.style.setProperty("--spin", (Math.random() - .5) * 1020 + "deg");
+    piece.style.setProperty("--delay", Math.random() * 240 + "ms");
+    piece.style.setProperty("--duration", 1150 + Math.random() * 900 + "ms");
+    layer.append(piece);
+  }
+  document.body.append(layer);
+  window.setTimeout(() => layer.remove(), 2400);
+}
+
 function quiz(i, done = next) {
   if (locked) return;
   locked = true;
@@ -183,7 +205,12 @@ function quiz(i, done = next) {
       } else {
         b.classList.add("correct");
         [...$("answers").children].forEach((x) => (x.disabled = true));
-        $("explain").textContent = ex;
+        const indicator = document.createElement("strong");
+        indicator.className = "quiz-correct-indicator";
+        indicator.textContent = "✓ Correct!";
+        $("explain").replaceChildren(indicator, document.createTextNode(ex));
+        $("explain").classList.add("quiz-correct-feedback");
+        celebrateCorrectAnswer();
         let n = document.createElement("button");
         n.textContent = "Continue →";
         n.onclick = () => {
