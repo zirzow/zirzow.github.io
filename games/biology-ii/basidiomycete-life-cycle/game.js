@@ -379,7 +379,6 @@ function growHyphalNetwork(canvas, context, germinate) {
   const choices = controls.querySelector(".choices");
   const count = controls.querySelector(".network-count");
   const nodes = [{ x: 0, y: 0, parent: null }, { x: 96, y: 0, parent: 0 }, { x: 192, y: 0, parent: 1 }];
-  const minimum = 3;
   let active = 2;
   let cycles = 0;
   let pending;
@@ -481,10 +480,8 @@ function growHyphalNetwork(canvas, context, germinate) {
   function updateControls() {
     select.replaceChildren(...nodes.slice(1).map((node, index) => new Option("Point " + (index + 1), String(index + 1))));
     select.value = String(active);
-    count.textContent = cycles < minimum
-      ? cycles + " of " + minimum + " additional divisions to unlock the knowledge check."
-      : cycles + " additional divisions. Keep growing or open the knowledge check.";
-    checkpoint.disabled = cycles < minimum;
+    count.textContent = cycles === 0 ? "Keep growing or open the knowledge check."
+      : cycles + (cycles === 1 ? " additional division." : " additional divisions.");
   }
 
   function grow(angle) {
@@ -526,8 +523,8 @@ function growHyphalNetwork(canvas, context, germinate) {
   for (const [direction, angle] of [["Up ↑", -Math.PI / 2], ["Right →", 0], ["Down ↓", Math.PI / 2], ["Left ←", Math.PI]]) {
     button(direction, () => grow(angle), choices);
   }
-  const checkpoint = button("Open knowledge check", () => {
-    if (pending || cycles < minimum || locked) return;
+  button("Open knowledge check", () => {
+    if (pending || locked) return;
     controls.querySelectorAll("button, select").forEach(control => { control.disabled = true; });
     canvas.onclick = null;
     finishTask();
