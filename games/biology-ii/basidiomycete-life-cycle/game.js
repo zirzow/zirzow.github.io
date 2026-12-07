@@ -345,11 +345,11 @@ function render() {
 
       x.beginPath();
       x.moveTo(160, y - 28);
-      x.quadraticCurveTo(229, y - 40, 276, y - 37);
+      x.quadraticCurveTo(188, y - 36, Math.min(tip, 225), y - 37);
       x.lineTo(tip, y - 37);
       x.bezierCurveTo(tip + 40, y - 37, tip + 40, y + 37, tip, y + 37);
-      x.lineTo(276, y + 37);
-      x.quadraticCurveTo(228, y + 39, 160, y + 28);
+      x.lineTo(Math.min(tip, 225), y + 37);
+      x.quadraticCurveTo(188, y + 36, 160, y + 28);
       x.closePath();
       x.fillStyle = "#30463c";
       x.strokeStyle = "#d5c78e";
