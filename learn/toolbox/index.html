@@ -6,12 +6,21 @@
   <title>Internet’s Hidden Toolbox | Zirzow Lab</title>
   <meta name="description" content="A searchable directory of online tools for research, study, design, coding, media, and everyday digital tasks.">
   <link rel="canonical" href="https://zirzowlab.org/learn/toolbox/">
+  <meta property="og:image" content="https://zirzowlab.org/learn/toolbox/assets/digital-workbench.webp">
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/site.css?v=20261126-navhover">
   <script defer src="/site.js?v=learn-toolbox"></script>
   <style>
-    .toolbox-hero { background: radial-gradient(ellipse at 84% 12%,#3a426e,transparent 53%),#18253b; color:#f6f8ff; }
-    .toolbox-hero .az-wrap { padding-block:clamp(2.7rem,7vw,5.5rem); }
+    .toolbox-hero { position:relative; isolation:isolate; display:grid; align-items:center;
+      min-height:clamp(20rem,34vw,29rem); overflow:hidden; background:#172138; color:#f6f8ff; }
+    .toolbox-hero img, .toolbox-hero::after { position:absolute; inset:0; width:100%; height:100%; }
+    .toolbox-hero img { z-index:-2; object-fit:cover; object-position:64% center; }
+    .toolbox-hero::after { content:""; z-index:-1; background:linear-gradient(90deg,#101a2cf2 0%,#101a2cc9 46%,#101a2c28 84%); }
+    .toolbox-hero .az-wrap { width:100%; padding-block:clamp(2.7rem,7vw,5.5rem); }
+    @media(max-width:640px) {
+      .toolbox-hero img { object-position:77% center; }
+      .toolbox-hero::after { background:linear-gradient(90deg,#101a2cef 0%,#101a2caa 71%,#101a2c45); }
+    }
     .toolbox-hero a { color:#d7eeff; }
     .toolbox-hero h1 { color:#fff; font-size:clamp(2.5rem,7vw,5.3rem); line-height:1; margin:.65rem 0; max-width:none; }
     .toolbox-hero p { max-width:52ch; margin-bottom:0; }
@@ -48,9 +57,10 @@
   </header>
   <main id="main-content">
     <section class="toolbox-hero" aria-labelledby="toolbox-title">
+      <img src="assets/digital-workbench.webp" alt="" width="1440" height="600" fetchpriority="high" decoding="async">
       <div class="az-wrap">
         <a href="/learn.html">← Learn</a>
-        <h1 id="toolbox-title">Internet’s Hidden Toolbox <span aria-hidden="true">🧰</span></h1>
+        <h1 id="toolbox-title">Internet’s Hidden Toolbox</h1>
         <p>Find a research paper, compress an image, or get unstuck on a digital task. Start with what you need to do.</p>
       </div>
     </section>
