@@ -16,6 +16,18 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
   const series = new Map();
   const formatDate = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' });
   const formatValue = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6 });
+  const highValueMeanings = {
+    TN: 'More nitrogen overall can support excess algal growth when nitrogen limits growth.',
+    TKN: 'Higher values indicate more organic nitrogen and ammonia combined.',
+    NO3: 'Higher values indicate more nitrate, a dissolved nutrient that algae can use.',
+    NOx: 'Higher values indicate more nitrate and nitrite combined.',
+    TP: 'More phosphorus can support excess algal growth when phosphorus limits growth.',
+    Chla: 'Higher chlorophyll a generally indicates more suspended algae.',
+    Secchi: 'Higher values mean the disk was visible deeper in the water, indicating greater clarity.',
+    Salinity: 'Higher values indicate saltier water. Tides and freshwater inflows can shift salinity.',
+    DO: 'Higher values indicate more oxygen dissolved in the water. Low oxygen is usually the concern for aquatic life.',
+    TempW: 'Higher values mean warmer water, which can hold less dissolved oxygen.'
+  };
   let revision = 0;
   let current;
   let selectedStation;
@@ -70,7 +82,16 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     const first = points[0].date;
     const last = points.at(-1).date;
     const values = points.map(point => point.value);
-    const reference = referenceToggle.checked ? referenceValues.get(parameter.Name) : undefined;
+    const snapshotReference = referenceValues.get(parameter.Name);
+    const unit = parameter.DisplayName.match(/\(([^()]*)\)\s*$/)?.[1];
+    let reference;
+    if (referenceToggle.checked) {
+      reference = snapshotReference;
+      if (!reference) {
+        const sorted = [...values].sort((a, b) => a - b);
+        reference = { value: sorted[Math.ceil(sorted.length * .75) - 1], unit };
+      }
+    }
     if (reference) values.push(reference.value);
     const low = Math.min(...values);
     const high = Math.max(...values);
@@ -117,8 +138,9 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
       for (const event of ['focus', 'pointerenter', 'click']) dot.addEventListener(event, () => { output.textContent = label; });
       chart.append(dot);
     }
+    const referenceLabel = reference ? [formatValue.format(reference.value), reference.unit].filter(Boolean).join(' ') : '';
     if (reference) {
-      const label = 'High-value reference: ' + formatValue.format(reference.value) + ' ' + reference.unit;
+      const label = 'High-value reference: ' + referenceLabel;
       const line = svg('line', { x1: left, x2: right, y1: y(reference.value), y2: y(reference.value),
         class: 'cw-reference-line' });
       line.append(svg('title', {}, label));
@@ -128,22 +150,25 @@ window.createCanalwatchTrend = function createCanalwatchTrend(panel, referenceVa
     const dates = first === last ? formatDate.format(first) : formatDate.format(first) + ' to ' + formatDate.format(last);
     const dateCount = new Set(points.map(point => point.date)).size;
     figureTitle.textContent = parameter.DisplayName + ' at ' + selectedStation.name + ' · Station ' + selectedStation.id;
-    caption.textContent = 'Canalwatch sampling history, ' + dates + '. ' + dateCount +
-      (dateCount === 1 ? ' sampling date. ' : ' sampling dates. ') +
-      'The CHNEP Water Atlas averages results from the same date.' +
-      (points.length > 1 ? ' The line connects reported dates across sampling gaps.' : '') +
-      (reference ? ' The dashed red line marks ' + formatValue.format(reference.value) + ' ' + reference.unit +
-        ', the 75th percentile of active-station readings in the map snapshot.' : '') +
-      ' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.';
+    caption.textContent = points.length + (points.length === 1 ? ' plotted value' : ' plotted values') +
+      ' across ' + dateCount + (dateCount === 1 ? ' sampling date, ' : ' sampling dates, ') + dates + '.' +
+      (dateCount > 1 ? ' The graph connects reported dates across sampling gaps.' : '');
+    if (reference) {
+      const basis = snapshotReference ? 'the latest available readings at active stations in the map snapshot'
+        : 'the values plotted for this station';
+      const name = parameter.Name.split('_')[0];
+      const meaning = highValueMeanings[name] || (
+        /ammonia/i.test(parameter.DisplayName) ? 'Higher values indicate more ammonia and ammonium combined.' :
+        /nitrite/i.test(parameter.DisplayName) ? 'Higher values indicate more nitrite in the water.' :
+        'Use the station history to see when readings rose above this comparison value.');
+      caption.textContent += ' The dashed red line marks the high-value reference at ' + referenceLabel +
+        ', the 75th percentile of ' + basis + '. Readings above the line are high relative to that group. ' +
+        meaning + ' This is a data-based comparison. Florida water quality standards use separate criteria.';
+    }
+    caption.textContent += ' Source: City of Cape Coral Canalwatch (CANALWATCH_WQ), via the CHNEP Water Atlas.';
     figure.hidden = false;
     printButton.disabled = false;
-    status.textContent = points.length + ' plotted values across ' + new Set(points.map(point => point.date)).size + ' sampling dates · ' + formatDate.format(first) + ' to ' + formatDate.format(last) + '.';
-    if (reference) {
-      status.textContent += ' Dashed red line: ' + formatValue.format(reference.value) + ' ' + reference.unit +
-        ' (75th percentile of active-station readings in the map snapshot).';
-    } else if (referenceToggle.checked) {
-      status.textContent += ' No high-value reference is available for this measurement.';
-    }
+    status.textContent = '';
   }
 
   function clearPlot() {
