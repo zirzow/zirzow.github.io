@@ -1,3 +1,9 @@
+/* Read aloud is shared by pages, tools, games, and journal layouts. */
+(() => {
+  const reader = document.createElement('script');
+  reader.src = '/read-aloud.js';
+  document.head.append(reader);
+})();
 /* Use the same wordmark in each main navigation header. */
 document.querySelectorAll('.az-header .az-nav .az-brand').forEach(brand => {
   const label = brand.firstChild;
