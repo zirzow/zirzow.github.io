@@ -40,8 +40,11 @@
     <li>
       <a class="journal-recommendation" href="{{ entry.url | relative_url }}">
         <div class="journal-recommendation-cover">
-        {% if entry.image %}
-        {% assign thumb = site.data.optimized_images[entry.image] %}<img src="{{ thumb.large | default: entry.image | relative_url }}" {% if thumb %}srcset="{{ thumb.small | relative_url }} 480w, {{ thumb.large | relative_url }} 960w" sizes="(max-width: 640px) 92vw, 340px"{% endif %} alt="{{ entry.image_alt | default: '' | escape }}" width="960" height="540" loading="lazy" decoding="async">
+        {% assign illustrated_cover = site.data.journal_illustrated_covers[entry.url] %}
+        {% assign recommendation_image = entry.tile_image | default: entry.image | default: illustrated_cover.image %}
+        {% assign recommendation_alt = entry.tile_image_alt | default: entry.image_alt | default: illustrated_cover.alt %}
+        {% if recommendation_image %}
+        {% assign thumb = site.data.optimized_images[recommendation_image] %}<img src="{{ thumb.large | default: recommendation_image | relative_url }}" {% if thumb %}srcset="{{ thumb.small | relative_url }} 480w, {{ thumb.large | relative_url }} 960w" sizes="(max-width: 640px) 92vw, 340px"{% endif %} alt="{{ recommendation_alt | default: '' | escape }}" width="960" height="540" loading="lazy" decoding="async">
         {% else %}
         <div class="journal-recommendation-placeholder" aria-hidden="true"><span>ZIRZOW LAB</span><span>{{ entry.category | escape }}</span></div>
         {% endif %}

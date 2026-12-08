@@ -1,0 +1,38 @@
+{
+  "/journal/exhibitions/arts-for-act-2025/": {
+    "image": "/images/journal/illustrated-covers/arts-for-act-2025.webp",
+    "alt": "An auction paddle raised in an art gallery"
+  },
+  "/journal/exhibitions/something-wild/": {
+    "image": "/images/journal/illustrated-covers/something-wild.webp",
+    "alt": "Paintbrushes and a feather on a wildlife artist’s worktable"
+  },
+  "/journal/exhibitions/paradiso-big-arts/": {
+    "image": "/images/journal/illustrated-covers/paradiso-big-arts.webp",
+    "alt": "A sunlit gallery framed by tropical palms"
+  },
+  "/journal/exhibitions/dark-art-x-ray-expressionism/": {
+    "image": "/images/journal/illustrated-covers/dark-art-x-ray-expressionism.webp",
+    "alt": "Radiograph-inspired animal forms on a light table"
+  },
+  "/journal/exhibitions/starry-night-in-may-retrospective/": {
+    "image": "/images/journal/illustrated-covers/starry-night-in-may-retrospective.webp",
+    "alt": "A softly lit exhibition wall with framed art"
+  },
+  "/journal/exhibitions/starry-night-in-may-announcement/": {
+    "image": "/images/journal/illustrated-covers/starry-night-in-may-announcement.webp",
+    "alt": "Hanging hardware beside an indigo painted panel"
+  },
+  "/journal/behind-the-artwork/espiritu/": {
+    "image": "/images/journal/illustrated-covers/espiritu.webp",
+    "alt": "A brush mixing blue and violet paint"
+  },
+  "/journal/art-community/artistic-souls-gallery/": {
+    "image": "/images/journal/illustrated-covers/artistic-souls-gallery.webp",
+    "alt": "Two people arranging framed art on a studio table"
+  },
+  "/journal/gallery-milestones/franklin-shops/": {
+    "image": "/images/journal/illustrated-covers/franklin-shops.webp",
+    "alt": "A brick storefront with art displayed in the window"
+  }
+}
