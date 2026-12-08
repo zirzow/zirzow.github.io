@@ -30,6 +30,33 @@ layout: null
 @media (max-width:480px) {
   .home-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+.home-tide-light { position:absolute; z-index:-1; right:10%; bottom:25%; width:34%; height:28%; pointer-events:none; }
+.home-tide-light span {
+  position:absolute; inset:0; border-top:1px solid #ffe5a5b3; border-radius:50%;
+  filter:drop-shadow(0 0 3px #ffba63a6); opacity:0;
+  animation:home-tide-shimmer 12s ease-in-out infinite;
+}
+.home-tide-light span:nth-child(2) { inset:15% 9% -8% 7%; animation-delay:.65s; }
+.home-tide-light span:nth-child(3) { inset:29% 17% -15% 14%; animation-delay:1.3s; }
+.home-hero h1, .home-hero p { animation:home-copy-in .8s ease-out backwards; }
+.home-hero p { animation-delay:.16s; }
+@keyframes home-tide-shimmer {
+  0%, 47% { opacity:0; transform:translate(-5%,1rem) rotate(-14deg) scaleX(.82); }
+  60% { opacity:.48; }
+  77%, 100% { opacity:0; transform:translate(3%,-.35rem) rotate(-14deg) scaleX(1.06); }
+}
+@keyframes home-copy-in {
+  from { opacity:0; transform:translateY(.65rem); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (max-width:720px) {
+  .home-tide-light { right:7%; bottom:19%; width:50%; }
+}
+html[data-az-motion-paused] :is(.home-tide-light span, .home-hero h1, .home-hero p) { animation:none; }
+@media (prefers-reduced-motion:reduce) {
+  .home-tide-light span, .home-hero h1, .home-hero p { animation:none; }
+}
 </style><link rel="stylesheet" href="/special-occasions/special-occasions.css?v=4"><script defer src="/special-occasions/seasonal-highlights.js?v=1"></script><link rel="stylesheet" href="/blog.css"><link rel="canonical" href="https://zirzowlab.org/"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research"><meta property="og:description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><meta property="og:url" content="https://zirzowlab.org/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research"><meta name="twitter:description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","@id":"https://zirzowlab.org/#webpage","url":"https://zirzowlab.org/","name":"Zirzow Lab | Amanda Zirzow — Science, Art & Field Research","description":"Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools.","isPartOf":{"@id":"https://zirzowlab.org/#website"}},{"@type":"WebSite","@id":"https://zirzowlab.org/#website","url":"https://zirzowlab.org/","name":"Zirzow Lab","alternateName":"ZirzowLab","publisher":{"@id":"https://zirzowlab.org/#amanda"}},{"@type":"Person","@id":"https://zirzowlab.org/#amanda","name":"Amanda C. Zirzow","url":"https://zirzowlab.org/about.html","image":"https://zirzowlab.org/amanda-portrait.webp","jobTitle":"Professor of Biological Sciences"}]}</script>
 </head>
 <body class="az-site" id="top">
@@ -42,6 +69,7 @@ layout: null
   <main id="main-content">
     <section class="home-hero" aria-labelledby="home-title">
       <img src="/images/home-tidal-flat.webp" alt="" width="1800" height="600" fetchpriority="high">
+      <div class="home-tide-light" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="az-wrap">
         <h1 id="home-title">Zirzow Lab</h1>
         <p>Explore biology through interactive lessons, local research, and stories from Southwest Florida.</p>
