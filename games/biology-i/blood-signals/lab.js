@@ -7,7 +7,7 @@
   const dialog = byId('atlas-detail');
   const parts = {
     rbc: ['Red blood cells', 'Hemoglobin inside these cells binds oxygen. Red cells also help carry carbon dioxide, much of it after conversion to bicarbonate. ABO and RhD antigens are markers on the red-cell surface.'],
-    wbc: ['White blood cells', 'These cells help defend the body. The segmented nucleus in this drawing represents a neutrophil. Another cell type, the B lymphocyte, can differentiate into an antibody-secreting plasma cell.'],
+    wbc: ['White blood cells', 'These cells help defend the body. This SEM shows the textured outer surface of a T lymphocyte. T lymphocytes help coordinate immune responses or destroy infected cells. B lymphocytes can differentiate into antibody-secreting plasma cells.'],
     platelet: ['Platelets', 'These small cell fragments collect at damaged blood vessels and help form a plug. Clotting proteins in the plasma help reinforce the plug with fibrin.'],
     plasma: ['Plasma', 'The pale fluid carries cells, salts, nutrients, antibodies, and clotting proteins. An antibody in plasma and an antigen on a red cell are different things.']
   };

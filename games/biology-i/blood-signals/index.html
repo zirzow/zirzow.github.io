@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=sem">
 <script defer src="/site.js"></script>
-<script defer src="lab.js"></script>
+<script defer src="lab.js?v=sem"></script>
 </head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
@@ -30,22 +30,23 @@
     <section id="atlas" class="lab-panel" aria-labelledby="atlas-title">
       <p class="lab-kicker">Background</p>
       <h2 id="atlas-title">Inside a drop of blood</h2>
-      <p>Open a glowing hotspot to see what each component does. The illustration is schematic.</p>
+      <p>Open a glowing hotspot to identify the cells and platelet in this real scanning electron micrograph (SEM).</p>
       <label class="atlas-toggle"><input id="atlas-labels" type="checkbox"> Show leader lines and labels</label>
-      <div class="atlas-view" id="atlas-view">
-        <div class="atlas-art" aria-hidden="true">
-          <i class="red-cell atlas-rbc"></i><i class="red-cell atlas-rbc-small"></i><i class="red-cell atlas-rbc-far"></i>
-          <i class="white-cell"><b></b><b></b><b></b></i>
-          <i class="platelet"></i><i class="platelet platelet-small"></i>
+      <figure class="atlas-figure">
+        <div class="atlas-view" id="atlas-view">
+          <img src="blood-atlas-sem.jpg" width="500" height="326" alt="False-colored scanning electron micrograph of a pink, disc-shaped red blood cell on the left, a yellow platelet near the center, and a blue T lymphocyte on the right." loading="lazy">
+          <svg class="atlas-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27 49 L19 23 H8 M79 28 L66 17 H55 M63 65 L78 86 H92"/></svg>
+          <span class="atlas-label label-rbc" aria-hidden="true">Red blood cell</span>
+          <span class="atlas-label label-wbc" aria-hidden="true">T lymphocyte</span>
+          <span class="atlas-label label-platelet" aria-hidden="true">Platelet</span>
+          <button class="hotspot spot-rbc" type="button" data-atlas="rbc" aria-label="Red blood cell" aria-haspopup="dialog">1</button>
+          <button class="hotspot spot-wbc" type="button" data-atlas="wbc" aria-label="T lymphocyte, a white blood cell" aria-haspopup="dialog">2</button>
+          <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-label="Platelet" aria-haspopup="dialog">3</button>
         </div>
-        <svg class="atlas-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 42 L16 23 H8 M72 36 L84 22 H92 M64 69 L80 84 H92 M28 77 L18 88 H8"/></svg>
-        <span class="atlas-label label-rbc" aria-hidden="true">Red cells</span><span class="atlas-label label-wbc" aria-hidden="true">White cell</span>
-        <span class="atlas-label label-platelet" aria-hidden="true">Platelets</span><span class="atlas-label label-plasma" aria-hidden="true">Plasma</span>
-        <button class="hotspot spot-rbc" type="button" data-atlas="rbc" aria-label="Red blood cells" aria-haspopup="dialog">1</button>
-        <button class="hotspot spot-wbc" type="button" data-atlas="wbc" aria-label="White blood cells" aria-haspopup="dialog">2</button>
-        <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-label="Platelets" aria-haspopup="dialog">3</button>
-        <button class="hotspot spot-plasma" type="button" data-atlas="plasma" aria-label="Plasma" aria-haspopup="dialog">4</button>
-      </div>
+        <figcaption>False-colored scanning electron micrograph. Credit to the Electron Microscopy Facility, National Cancer Institute at Frederick. U.S. public domain. <a href="https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg" target="_blank" rel="noopener">Original image and credit</a>.</figcaption>
+      </figure>
+      <p>Plasma is the liquid portion of blood. The dark background in this prepared SEM does not identify plasma.</p>
+      <button class="lab-button" type="button" data-atlas="plasma" aria-haspopup="dialog">Explore plasma</button>
       <dialog id="atlas-detail" aria-labelledby="atlas-detail-title">
         <form method="dialog"><button class="lab-button" aria-label="Close component detail">Close</button></form>
         <h3 id="atlas-detail-title"></h3><p id="atlas-detail-text"></p>

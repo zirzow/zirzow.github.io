@@ -17,29 +17,24 @@
 .lab-panel{background:var(--panel);border:1px solid var(--edge);border-radius:1rem;padding:clamp(1rem,4vw,2rem);scroll-margin:1rem}
 .lab-panel h2{margin:.15rem 0 .65rem;font-size:clamp(1.65rem,4vw,2.6rem)}
 .atlas-toggle{display:inline-flex;align-items:center;gap:.55rem;margin:.2rem 0 .75rem;min-height:44px}
-.atlas-view{position:relative;isolation:isolate;overflow:hidden;height:clamp(15rem,44vw,25rem);border:1px solid var(--edge);border-radius:.85rem;background:radial-gradient(ellipse at 67% 28%,#ab754a 0%,#54314b 55%,#24233a 100%)}
-.atlas-art,.atlas-lines{position:absolute;inset:0;width:100%;height:100%}
+.atlas-figure{margin:0;max-width:50rem}
+.atlas-figure figcaption{margin:.65rem 0;color:var(--muted);font-size:.9rem}
+.atlas-view{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--edge);border-radius:.85rem;background:#151b23}
+.atlas-view > img{display:block;width:100%;height:auto;border-radius:0}
+.atlas-lines{position:absolute;inset:0;width:100%;height:100%}
 .red-cell{display:block;position:absolute;width:28%;aspect-ratio:1.45;border-radius:50%;background:radial-gradient(ellipse at 50% 46%,#611228 0%,#9a2540 18%,#ca3f56 35%,#ff8d86 51%,#bb264b 64%,#671631 81%);box-shadow:inset 0 -6px 10px #561228a8,0 .5rem 1.2rem #140d245e}
 .hero-cells{position:absolute;inset:0 0 0 49%;z-index:-1;pointer-events:none}
 .hero-cells .red-cell{opacity:.48;animation:cell-drift 8s ease-in-out infinite alternate;width:35%;left:42%;top:22%;transform:rotate(-20deg)}
 .hero-cells .red-cell:nth-child(2){left:65%;top:57%;width:23%;opacity:.65;animation-delay:-5s}
 .hero-cells .red-cell:nth-child(3){left:15%;top:65%;width:18%;opacity:.5;animation-delay:-3s}
 .hero-cells .red-cell:nth-child(4){left:75%;top:8%;width:13%;opacity:.45;animation-delay:-1s}
-.atlas-rbc{left:12%;top:25%;transform:rotate(-17deg)}
-.atlas-rbc-small{left:39%;top:44%;width:18%;transform:rotate(29deg);opacity:.7}
-.atlas-rbc-far{left:43%;top:8%;width:12%;opacity:.62;transform:rotate(-16deg)}
-.white-cell{position:absolute;left:62%;top:15%;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 33%,#e1edff,#a2bcdd 51%,#627fa5 76%);box-shadow:inset 0 0 0 4px #e4eaff43,0 8px 24px #120e2690}
-.white-cell b{position:absolute;top:35%;left:22%;width:31%;height:34%;border-radius:48%;background:#51427d;box-shadow:inset 0 0 8px #a58fd6}
-.white-cell b:nth-child(2){left:48%;top:25%}.white-cell b:nth-child(3){left:49%;top:51%}
-.platelet{position:absolute;left:60%;top:63%;width:8%;aspect-ratio:1.45;border-radius:45% 55% 63% 37%;transform:rotate(-22deg);background:radial-gradient(ellipse,#ae7db5,#70518c);box-shadow:inset 0 0 0 2px #e5bcec77}
-.platelet-small{left:76%;top:64%;width:4%;transform:rotate(17deg)}
 .atlas-lines,.atlas-label{visibility:hidden;pointer-events:none}
 .atlas-view.show-labels :is(.atlas-lines,.atlas-label){visibility:visible}
 .atlas-lines path{fill:none;stroke:#fff1bd;stroke-width:1.4;vector-effect:non-scaling-stroke}
 .atlas-label{position:absolute;padding:.15rem .4rem;border-radius:.3rem;background:#101a2f;color:white;font-size:clamp(.75rem,2vw,.96rem)}
-.label-rbc{left:4%;top:10%}.label-wbc{right:4%;top:9%}.label-platelet{right:3%;bottom:7%}.label-plasma{left:3%;bottom:3%}
+.label-rbc{left:3%;top:10%}.label-wbc{left:39%;top:7%}.label-platelet{right:3%;bottom:4%}
 .hotspot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:2px solid #b9fff6;background:#0b2e40;color:white;font:800 1rem system-ui;cursor:pointer;animation:beacon 2.6s ease-out infinite}
-.spot-rbc{left:25%;top:42%}.spot-wbc{left:72%;top:36%;animation-delay:-.6s}.spot-platelet{left:64%;top:69%;animation-delay:-1.2s}.spot-plasma{left:28%;top:77%;animation-delay:-1.8s}
+.spot-rbc{left:27%;top:49%}.spot-wbc{left:79%;top:28%;animation-delay:-.6s}.spot-platelet{left:63%;top:65%;animation-delay:-1.2s}
 dialog{width:min(30rem,calc(100% - 2rem));border:1px solid var(--edge);border-radius:1rem;background:var(--panel);color:var(--ink);padding:1.35rem}
 dialog::backdrop{background:#020b17ba}dialog form{display:flex;justify-content:flex-end}
 .lab-reference{margin-top:1rem}.lab-reference summary{cursor:pointer;font-weight:750;min-height:34px}
