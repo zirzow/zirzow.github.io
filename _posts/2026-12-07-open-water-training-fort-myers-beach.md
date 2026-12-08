@@ -4,10 +4,23 @@ title: "The Exhilaration of Open-Water Training at Fort Myers Beach"
 date: "2026-12-07 00:00:00 -0500"
 category: Field Notes
 author: Amanda Zirzow
+image: /images/field-notes/fort-myers-beach-open-water.webp
+hero_image: /images/field-notes/fort-myers-beach-open-water.webp
+image_alt: "Illustration of a swimmer in an orange cap training in the Gulf off Fort Myers Beach"
+hero_caption: "AI-generated illustration"
 description: "What a Gulf swim asks of you, and what research on exercise, mood, cold-water immersion, and the skin microbiome can tell us about how it feels."
 permalink: /journal/field-notes/open-water-training-fort-myers-beach/
 tags: [Fort Myers Beach, open-water swimming, triathlon, endurance, exercise science, water quality]
 ---
+
+<style>
+.field-note-photo-hero:has(> img[src="/images/field-notes/fort-myers-beach-open-water.webp"])::after { background:linear-gradient(90deg,#081827f2,#081827b8 45%,#08182718); }
+.field-note-photo-hero:has(> img[src="/images/field-notes/fort-myers-beach-open-water.webp"]) .field-note-photo-copy { margin-left:0; }
+@media(max-width:640px) {
+  .field-note-photo-hero:has(> img[src="/images/field-notes/fort-myers-beach-open-water.webp"]) > img { object-position:76% center; }
+  .field-note-photo-hero:has(> img[src="/images/field-notes/fort-myers-beach-open-water.webp"])::after { background:#081827b8; }
+}
+</style>
 
 At Fort Myers Beach, the shoreline takes the place of the black line at the bottom of the pool. There’s no wall coming up to tell you how far you’ve gone. A quick look toward shore helps you stay on course before you settle back into your stroke. Breathing, direction, and effort all need your attention.
 
