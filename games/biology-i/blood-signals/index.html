@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Signals | Zirzow Lab</title>
+<meta name="description" content="An animated Biology I lab on blood components, ABO inheritance, RhD typing, and red-cell matching.">
+<link rel="canonical" href="https://zirzowlab.org/games/biology-i/blood-signals/">
+<meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="/site.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/learn.html">Learn</a><a href="/games.html">Games</a></nav></div></header>
+<main id="main-content" class="blood-lab">
+  <section class="blood-hero">
+    <div class="blood-wrap">
+      <p class="lab-kicker">Zirzow Lab · Biology I</p>
+      <h1>Blood Signals</h1>
+      <p>Read the reactions. Trace the genes. Match the red cells.</p>
+      <div class="lab-actions"><a class="lab-button primary" href="#mission">Enter the lab</a><a class="lab-button" href="#atlas">Explore the blood atlas</a></div>
+    </div>
+    <div class="hero-cells" aria-hidden="true"><i class="red-cell"></i><i class="red-cell"></i><i class="red-cell"></i><i class="red-cell"></i></div>
+  </section>
+  <div class="blood-wrap lab-content">
+    <section id="atlas" class="lab-panel" aria-labelledby="atlas-title">
+      <p class="lab-kicker">Background</p>
+      <h2 id="atlas-title">Inside a drop of blood</h2>
+      <p>Open a glowing hotspot to see what each component does. The illustration is schematic.</p>
+      <label class="atlas-toggle"><input id="atlas-labels" type="checkbox"> Show leader lines and labels</label>
+      <div class="atlas-view" id="atlas-view">
+        <div class="atlas-art" aria-hidden="true">
+          <i class="red-cell atlas-rbc"></i><i class="red-cell atlas-rbc-small"></i><i class="red-cell atlas-rbc-far"></i>
+          <i class="white-cell"><b></b><b></b><b></b></i>
+          <i class="platelet"></i><i class="platelet platelet-small"></i>
+        </div>
+        <svg class="atlas-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 42 L16 23 H8 M72 36 L84 22 H92 M64 69 L80 84 H92 M28 77 L18 88 H8"/></svg>
+        <span class="atlas-label label-rbc" aria-hidden="true">Red cells</span><span class="atlas-label label-wbc" aria-hidden="true">White cell</span>
+        <span class="atlas-label label-platelet" aria-hidden="true">Platelets</span><span class="atlas-label label-plasma" aria-hidden="true">Plasma</span>
+        <button class="hotspot spot-rbc" type="button" data-atlas="rbc" aria-label="Red blood cells" aria-haspopup="dialog">1</button>
+        <button class="hotspot spot-wbc" type="button" data-atlas="wbc" aria-label="White blood cells" aria-haspopup="dialog">2</button>
+        <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-label="Platelets" aria-haspopup="dialog">3</button>
+        <button class="hotspot spot-plasma" type="button" data-atlas="plasma" aria-label="Plasma" aria-haspopup="dialog">4</button>
+      </div>
+      <dialog id="atlas-detail" aria-labelledby="atlas-detail-title">
+        <form method="dialog"><button class="lab-button" aria-label="Close component detail">Close</button></form>
+        <h3 id="atlas-detail-title"></h3><p id="atlas-detail-text"></p>
+      </dialog>
+      <details class="lab-reference">
+        <summary>Review ABO, RhD, and the simplified matching rules</summary>
+        <p>A and B are carbohydrate markers on the red-cell surface. RhD is a protein antigen. A positive or negative suffix indicates whether the D antigen is detected in this model. Type O red cells lack A and B markers and can carry many other antigens.</p>
+        <p>People with type A usually have anti-B in plasma, type B usually have anti-A, type O usually have both, and type AB usually have neither. RhD-negative people do not automatically have anti-D. Exposure to D-positive red cells, including during pregnancy or transfusion, can lead to anti-D formation.</p>
+        <p>I<sup>A</sup> and I<sup>B</sup> are codominant. In the usual three-allele ABO model, both are dominant over <i>i</i>. A phenotype can sometimes come from more than one genotype.</p>
+        <p>The cases model basic ABO/RhD matching of <strong>red cells</strong>. Plasma uses different rules. Clinical selection also uses patient history, antibody screening, compatibility testing, and local protocols. This simulation is for learning, not clinical decisions.</p>
+        <div class="table-wrap"><table><caption>ABO phenotypes in the classroom model</caption><thead><tr><th scope="col">Group</th><th scope="col">Red-cell A/B antigens</th><th scope="col">Usual plasma antibodies</th><th scope="col">Possible genotypes</th></tr></thead>
+        <tbody><tr><th scope="row">A</th><td>A</td><td>Anti-B</td><td>IᴬIᴬ or Iᴬi</td></tr><tr><th scope="row">B</th><td>B</td><td>Anti-A</td><td>IᴮIᴮ or Iᴮi</td></tr><tr><th scope="row">AB</th><td>A and B</td><td>Neither anti-A nor anti-B</td><td>IᴬIᴮ</td></tr><tr><th scope="row">O</th><td>Neither A nor B</td><td>Anti-A and anti-B</td><td>ii</td></tr></tbody></table></div>
+      </details>
+    </section>
+    <section class="lab-panel" id="mission" aria-labelledby="mission-title">
+      <p class="lab-kicker">Simulation · Fictional samples</p>
+      <h2 id="mission-title">The case bench</h2>
+      <p id="mission-intro">Solve four cases, then complete an inheritance cross and a final knowledge check. Each run draws four of the eight common ABO/RhD types.</p>
+      <button id="start-lab" type="button" class="lab-button primary">Start a lab run</button>
+      <noscript><p>JavaScript is required to run the simulation. The background reading above is available without it.</p></noscript>
+      <div id="run" hidden>
+        <div class="run-meta"><span id="case-progress"></span><progress id="progress" max="6" value="0" aria-label="Lab checkpoints complete"></progress></div>
+        <div id="stage"></div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <button id="continue-lab" type="button" class="lab-button primary" hidden>Continue</button>
+      </div>
+    </section>
+    <section class="lab-panel certificate-controls" id="finish" hidden aria-labelledby="finish-title">
+      <h2 id="finish-title" tabindex="-1">Lab complete</h2>
+      <p id="score-summary"></p>
+      <label for="certificate-name">Name on certificate</label>
+      <input id="certificate-name" maxlength="90" autocomplete="off" placeholder="Enter your name">
+      <p>Your name stays in this page. Use your browser’s print dialog to save a PDF.</p>
+      <div class="lab-actions"><button id="print-certificate" class="lab-button primary" type="button">Print / Save certificate as PDF</button><button id="replay" class="lab-button" type="button">Start a new run</button></div>
+      <article class="certificate" id="certificate">
+        <p>Zirzow Lab · Biology I</p><h2>Certificate of Completion</h2><p>This certifies that</p>
+        <strong id="printed-name">Student</strong><p>completed</p><h3>Blood Signals</h3>
+        <p>ABO inheritance, RhD typing, and red-cell matching</p>
+        <p id="printed-score"></p><p id="printed-date"></p>
+        <p>zirzowlab.org/games/biology-i/blood-signals/</p>
+      </article>
+    </section>
+    <details class="lab-panel lab-reference">
+      <summary>References and further reading</summary>
+      <ul>
+        <li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood" target="_blank" rel="noopener">OpenStax Anatomy and Physiology 2e · An Overview of Blood</a></li>
+        <li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing" target="_blank" rel="noopener">OpenStax Anatomy and Physiology 2e · Blood Typing</a></li>
+        <li><a href="https://profedu.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing" target="_blank" rel="noopener">Canadian Blood Services · Pre-transfusion testing</a></li>
+      </ul>
+    </details>
+  </div>
+</main>
+<div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/learn.html">Learn</a> · <a href="/games.html">All games</a></div></footer></div>
+</body>
+</html>
