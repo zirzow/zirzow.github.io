@@ -115,9 +115,9 @@
     </div></section>
     <div class="az-wrap article-search">
       <form id="article-search-form">
-        <label for="article-query">Article title or topic</label>
+        <label for="article-query">Article title, topic, or DOI</label>
         <div class="article-query">
-          <input type="search" id="article-query" name="q" required maxlength="250" placeholder="e.g. seagrass recovery after hurricanes">
+          <input type="search" id="article-query" name="q" required maxlength="250" placeholder="e.g. seagrass recovery or https://doi.org/10.1111/1752-1688.70172">
           <button class="az-button" id="article-submit" type="submit">Search papers</button>
         </div>
         <div class="article-filters">
@@ -198,6 +198,11 @@
         return item;
       }
 
+      function parseDoi(value) {
+        const candidate = value.replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i, '');
+        return /^10\.\d{4,}\/[^\s,|]+$/i.test(candidate) ? candidate : null;
+      }
+
       async function load(page, search) {
         request?.abort();
         const active = new AbortController();
@@ -206,18 +211,20 @@
         results.setAttribute('aria-busy', 'true');
         status.textContent = page === 1 ? 'Searching OpenAlex…' : 'Loading more papers…';
         const url = new URL('https://api.openalex.org/works');
-        const filters = ['type:article', 'is_retracted:false'];
+        const filters = ['is_retracted:false'];
+        if (search.doi) filters.push('doi:' + search.doi);
+        else filters.push('type:article');
         if (search.open) filters.push('is_oa:true');
         if (search.from) filters.push('from_publication_date:' + search.from);
         if (search.through) filters.push('to_publication_date:' + search.through);
         const parameters = new URLSearchParams({
-          search: search.query,
           filter: filters.join(','),
           per_page: perPage,
           page,
           select: 'id,display_name,publication_year,authorships,primary_location,best_oa_location,doi'
         });
-        if (order[search.sort]) parameters.set('sort', order[search.sort]);
+        if (!search.doi) parameters.set('search', search.query);
+        if (!search.doi && order[search.sort]) parameters.set('sort', order[search.sort]);
         url.search = parameters;
         const timeout = setTimeout(() => active.abort(), 12000);
         try {
@@ -232,11 +239,21 @@
           more.hidden = !records.length || page * perPage >= Math.min(count, 10000);
           status.textContent = count
             ? 'Showing ' + results.children.length.toLocaleString() + ' of ' + count.toLocaleString() + ' matching articles.'
-            : 'No matching articles. Try fewer keywords or turn off Open access only.';
+            : search.doi
+              ? 'No indexed record matched this DOI and the selected filters. '
+              : 'No matching articles. Try fewer keywords or turn off Open access only.';
+          if (search.doi && !count) {
+            if (search.open) status.append('Try turning off Open access only. ');
+            appendDoiLink(search.doi);
+          }
         } catch (error) {
           if (request !== active) return;
           status.textContent = error.message === '429' ? 'OpenAlex has temporarily limited searches from this network. Try again later.'
             : 'The article search couldn’t load. Please try again.';
+          if (search.doi) {
+            status.append(' ');
+            appendDoiLink(search.doi);
+          }
         } finally {
           clearTimeout(timeout);
           if (request === active) {
@@ -246,15 +263,20 @@
         }
       }
 
+      function appendDoiLink(doi) {
+        const path = doi.split('/').map(encodeURIComponent).join('/');
+        addLink(status, 'Open DOI at the publisher', 'https://doi.org/' + path);
+      }
+
       function search() {
         const value = query.value.trim();
-        if (!value) { status.textContent = 'Enter an article title or topic.'; query.focus(); return; }
+        if (!value) { status.textContent = 'Enter an article title, topic, or DOI.'; query.focus(); return; }
         if (from.value && through.value && from.value > through.value) {
           status.textContent = 'The end date must be on or after the start date.';
           through.focus();
           return;
         }
-        const options = { query: value, open: openOnly.checked, sort: sort.value, from: from.value, through: through.value };
+        const options = { query: value, doi: parseDoi(value), open: openOnly.checked, sort: sort.value, from: from.value, through: through.value };
         const params = new URLSearchParams({ q: value });
         if (!options.open) params.set('oa', 'all');
         if (order[options.sort]) params.set('sort', options.sort);
