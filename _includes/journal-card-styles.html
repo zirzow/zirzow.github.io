@@ -1,0 +1,14 @@
+#journal-posts .journal-card:not([hidden]) { display:flex; flex-direction:column; padding:0; overflow:hidden; }
+#journal-posts .journal-card-cover, #journal-posts .journal-visual { display:block; aspect-ratio:16/9; flex:none; width:100%; }
+#journal-posts .journal-card-cover { position:relative; overflow:hidden; }
+#journal-posts .journal-card-cover img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; border-radius:0; }
+#journal-posts .journal-card-cover img[src$="/eyes-on-seagrass/img-0623.webp"] { object-position:center bottom; }
+#journal-posts .journal-card-cover img[src$="/a-flower-for-my-lovebird.webp"] { object-position:center 15%; }
+#journal-posts .journal-card-cover img[src$="/dancing-with-the-stars.webp"] { object-position:center top; }
+#journal-posts .journal-card-cover img[src$="/the-hermit-crab-in-the-starry-night.webp"],
+#journal-posts .journal-card-cover img[src$="/manatee-park-in-the-starry-night.webp"] { object-position:center 88%; }
+#journal-posts .journal-card-cover img[src$="/flamingos-in-the-starry-night.webp"] { object-position:center 27%; }
+#journal-posts .journal-card-cover:focus-visible { outline-offset:-5px; }
+#journal-posts .journal-card-body { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:clamp(1rem,2.3vw,1.9rem); }
+#journal-posts .journal-card-body .az-kicker { margin-top:0; }
+#journal-posts .journal-card-body .az-button { margin-top:auto; }

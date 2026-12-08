@@ -77,25 +77,24 @@ html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-noteboo
   }
 }
 
-#journal-posts .journal-card:not([hidden]) { display:flex; flex-direction:column; padding:0; overflow:hidden; }
-#journal-posts .journal-card-cover, #journal-posts .journal-visual { display:block; aspect-ratio:16/9; flex:none; width:100%; }
-#journal-posts .journal-card-cover { position:relative; overflow:hidden; }
-#journal-posts .journal-card-cover img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; border-radius:0; }
-#journal-posts .journal-card-cover img[src$="/eyes-on-seagrass/img-0623.webp"] { object-position:center bottom; }
-#journal-posts .journal-card-cover img[src$="/a-flower-for-my-lovebird.webp"] { object-position:center 15%; }
-#journal-posts .journal-card-cover img[src$="/dancing-with-the-stars.webp"] { object-position:center top; }
-#journal-posts .journal-card-cover img[src$="/the-hermit-crab-in-the-starry-night.webp"],
-#journal-posts .journal-card-cover img[src$="/manatee-park-in-the-starry-night.webp"] { object-position:center 88%; }
-#journal-posts .journal-card-cover img[src$="/flamingos-in-the-starry-night.webp"] { object-position:center 27%; }
-#journal-posts .journal-card-cover:focus-visible { outline-offset:-5px; }
-#journal-posts .journal-card-body { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:clamp(1rem,2.3vw,1.9rem); }
-#journal-posts .journal-card-body .az-kicker { margin-top:0; }
-#journal-posts .journal-card-body .az-button { margin-top:auto; }
+{% include journal-card-styles.html %}
 #journal-category { font:inherit; color:var(--az-ink); background:var(--az-card); border:1px solid var(--az-edge); border-radius:8px; padding:.4rem .65rem; margin:.15rem 0 .8rem; }
 .journal-section-links{display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;margin-block:.5rem 1.25rem}
 .journal-group{margin-block:2rem;scroll-margin-top:1rem}
 .journal-group > h3{font-size:clamp(1.5rem,3vw,2.3rem);margin-bottom:.8rem}
 .journal-card-body h4{font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.15;margin:.5rem 0}
+
+.studio-notes-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1rem; }
+.studio-notes-carousel { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.35rem; }
+.studio-notes-carousel .studio-notes-track { --studio-gap:clamp(.65rem,2vw,1.5rem); grid-column:2; grid-row:1; min-width:0; display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - 2 * var(--studio-gap)) / 3); gap:var(--studio-gap); overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.studio-notes-track::-webkit-scrollbar { display:none; }
+.studio-notes-track .journal-card { min-width:0; scroll-snap-align:start; }
+.studio-notes-arrow { grid-row:1; width:2.25rem; min-height:2.75rem; padding:0; font:inherit; font-weight:bold; border:1px solid var(--az-edge); border-radius:.5rem; color:var(--az-ink); background:var(--az-card); cursor:pointer; }
+.studio-notes-arrow:first-child { grid-column:1; }
+.studio-notes-arrow:last-child { grid-column:3; }
+.studio-notes-arrow[hidden] { display:block; visibility:hidden; }
+@media (max-width:850px) { .studio-notes-carousel .studio-notes-track { grid-auto-columns:calc((100% - var(--studio-gap)) / 2); } }
+@media (max-width:560px) { .studio-notes-carousel .studio-notes-track { grid-auto-columns:100%; } }
 </style><link rel="canonical" href="https://zirzowlab.org/blog.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Field Journal | Science, Art &amp; Florida Ecology | Zirzow Lab"><meta property="og:description" content="Explore Florida field notes, water quality explainers, shell identification, studio stories and science outreach."><meta property="og:url" content="https://zirzowlab.org/blog.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Field Journal | Science, Art &amp; Florida Ecology | Zirzow Lab"><meta name="twitter:description" content="Explore Florida field notes, water quality explainers, shell identification, studio stories and science outreach."><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://zirzowlab.org/blog.html#webpage","url":"https://zirzowlab.org/blog.html","name":"Field Journal | Science, Art & Florida Ecology | Zirzow Lab","description":"Explore Florida field notes, water quality explainers, shell identification, studio stories and science outreach.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="/index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/index.html">Home</a><a href="/about.html">My story</a><a href="/science.html">Science</a><a href="/art.html">Art</a><a href="/nature.html">Nature</a><a href="/cycling.html">Cycling & racing</a><a href="/diving.html">Diving</a><a href="/water-map.html">Water map</a><a href="/games.html">Games</a><a href="/blog.html">Journal</a><a href="/support.html">Support</a></nav></div></header><main id="main-content"><section class="journal-hero has-paddle-photo"><div class="journal-notebook" aria-hidden="true">
   <span class="journal-notebook-label">Field notebook</span>
   <div class="journal-notebook-entry">
@@ -112,9 +111,15 @@ html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-noteboo
 {% assign journal_groups = 'Field Notes|Studio Notes|Science & Outreach|Water Quality Explained|Exhibitions|Awards & Recognition|Behind the Artwork|Public Art|Art & Community|Gallery Milestones|Live Painting|Holidays' | split: '|' %}
 {% for group in journal_groups %}
 <section class="journal-group" id="{{ group | replace: " & ", " " | slugify }}" aria-labelledby="{{ group | replace: " & ", " " | slugify }}-heading">
+  {% if group == "Studio Notes" %}<div class="studio-notes-heading">{% endif %}
   <h3 id="{{ group | replace: " & ", " " | slugify }}-heading">{{ group | escape }}</h3>
+  {% if group == "Studio Notes" %}<a href="/studio-notes/">View all Studio Notes</a></div>{% endif %}
   {% if group == "Water Quality Explained" %}<p>Understand the science, terminology and restoration policies behind Florida’s waterways. <a href="/water-glossary.html">Search the Water Quality Glossary</a>.</p>{% endif %}
-  <div class="journal-grid">
+  {% if group == "Studio Notes" %}
+  <div class="studio-notes-carousel">
+    <button class="studio-notes-arrow" type="button" aria-controls="studio-notes-track" aria-label="Previous Studio Notes" hidden>&lt;</button>
+  {% endif %}
+  <div class="journal-grid{% if group == "Studio Notes" %} studio-notes-track" id="studio-notes-track" tabindex="0" role="region" aria-labelledby="studio-notes-heading{% endif %}">
   {% for post in site.posts %}
     {% case post.category %}
       {% when 'Studio Notes' %}{% assign post_group = 'Studio Notes' %}
@@ -124,13 +129,14 @@ html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-noteboo
         {% else %}{% assign post_group = 'Field Notes' %}{% endif %}
     {% endcase %}
     {% if post_group == group %}
-    {% assign illustrated_cover = site.data.journal_illustrated_covers[post.url] %}
-    {% assign cover_image = post.tile_image | default: post.image | default: illustrated_cover.image %}
-    {% assign cover_alt = post.tile_image_alt | default: post.image_alt | default: illustrated_cover.alt %}
-    <article class="journal-card" data-category="{{ group | replace: " & ", " " | slugify }}" data-search="{{ post.tags | join: ' ' | escape }} {{ cover_alt | escape }} {{ post.content | replace: '><', '> <' | strip_html | normalize_whitespace | escape }}">{% if cover_image %}<a class="journal-card-cover" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}" tabindex="-1">{% assign thumb = site.data.optimized_images[cover_image] %}<img src="{{ thumb.large | default: cover_image | relative_url }}" {% if thumb %}srcset="{{ thumb.small | relative_url }} 480w, {{ thumb.large | relative_url }} 960w" sizes="(max-width: 640px) 92vw, 340px"{% endif %} alt="{{ cover_alt | default: '' | escape }}" width="960" height="540" loading="lazy" decoding="async" style="aspect-ratio:16/9;object-fit:cover"></a>{% endif %}<div class="journal-card-body"><p class="az-kicker">{{ post.date | date: "%B %d, %Y" }} · {{ post.category | escape }}</p><h4><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h4><p>{{ post.description | escape }}</p></div></article>
+    {% include journal-card.html group=group searchable=true %}
     {% endif %}
   {% endfor %}
   </div>
+  {% if group == "Studio Notes" %}
+    <button class="studio-notes-arrow" type="button" aria-controls="studio-notes-track" aria-label="Next Studio Notes" hidden>&gt;</button>
+  </div>
+  {% endif %}
 </section>
 {% endfor %}
 </div></section><section class="az-wrap"><h2>Photography &amp; prints</h2><p>Explore my photography collections as they become available, or follow the public RSS feed to keep up with new stories.</p><a class="az-button" href="/art.html#prints">Explore photography</a><a class="az-button secondary" href="/feed.xml">Follow RSS</a></section></main><script>
@@ -151,6 +157,28 @@ html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-noteboo
     category: card.dataset.category,
     text: normalize(card.textContent + ' ' + (card.dataset.search || ''))
   }));
+  const track = document.getElementById('studio-notes-track');
+  const [previous, next] = track.parentElement.querySelectorAll('button');
+  function showArrow(button, show) {
+    if (!show && document.activeElement === button) track.focus({ preventScroll: true });
+    button.hidden = !show;
+  }
+  function updateArrows() {
+    showArrow(previous, track.scrollLeft > 1);
+    showArrow(next, track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+  }
+  function moveStudio(direction) {
+    const card = track.querySelector('.journal-card:not([hidden])');
+    if (!card) return;
+    const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.hasAttribute('data-az-motion-paused');
+    track.scrollBy({ left: direction * step, behavior: reduce ? 'instant' : 'smooth' });
+  }
+  previous.addEventListener('click', () => moveStudio(-1));
+  next.addEventListener('click', () => moveStudio(1));
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
   function filter() {
     const terms = normalize(input.value).split(' ').filter(Boolean);
     let count = 0;
@@ -162,6 +190,8 @@ html[data-az-motion-paused] :is(.has-paddle-photo .az-wrap > *, .journal-noteboo
     for (const group of document.querySelectorAll('.journal-group')) {
       group.hidden = !group.querySelector('.journal-card:not([hidden])');
     }
+    track.scrollLeft = 0;
+    updateArrows();
     status.textContent = terms.length || category.value ? (count === 0 ? 'No posts match your search.' :
       count + (count === 1 ? ' matching post' : ' matching posts')) : count + ' posts';
   }

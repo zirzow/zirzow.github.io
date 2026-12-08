@@ -1,0 +1,38 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studio Notes | Zirzow Lab</title>
+  <meta name="description" content="Browse Amanda Zirzow’s latest Studio Notes on paintings, wildlife, and the stories behind the work.">
+  <link rel="canonical" href="https://zirzowlab.org/studio-notes/">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/blog.css">
+  <script defer src="/site.js"></script>
+  <style>{% include journal-card-styles.html %}</style>
+</head>
+<body class="az-site">
+  <a class="az-skip" href="#main-content">Skip to content</a>
+  <header class="az-header"><div class="az-nav"><a class="az-brand" href="/index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/index.html">Home</a><a href="/about.html">My story</a><a href="/science.html">Science</a><a href="/art.html">Art</a><a href="/nature.html">Nature</a><a href="/cycling.html">Cycling & racing</a><a href="/diving.html">Diving</a><a href="/water-map.html">Water map</a><a href="/games.html">Games</a><a href="/blog.html">Journal</a><a href="/support.html">Support</a></nav></div></header>
+  <main id="main-content">
+    <section class="journal-hero"><div class="az-wrap">
+      <p><a href="/blog.html#studio-notes">← Field Journal</a></p>
+      <h1>Studio Notes</h1>
+      <p class="az-lead">Paintings, wildlife, and the stories behind the work.</p>
+    </div></section>
+    <section class="az-wrap" id="journal-posts" aria-label="All Studio Notes">
+      <div class="journal-grid">
+        {% for post in site.posts %}
+          {% if post.category == 'Studio Notes' %}
+            {% include journal-card.html group='Studio Notes' heading='h2' %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/blog.html">Journal</a> · <a href="/subscribe.html">Subscribe</a></div></footer></div>
+</body>
+</html>
