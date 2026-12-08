@@ -53,3 +53,60 @@ The water-quality side of my work gives me another question to think about. At H
 At Fort Myers Beach, check official beach advisories, posted flags, and surf conditions before getting in. Lee County monitors enterococci at public beaches and issues advisories when results warrant them. Swim with a buddy, choose a lifeguarded area when available, and keep coastal water out of open wounds, as the CDC advises. [Lee County Healthy Beaches](https://lee.floridahealth.gov/programs-and-services/environmental-health/healthy-beaches/) · [National Weather Service beach safety](https://www.weather.gov/mob/social_ripcurrent) · [CDC guidance on *Vibrio*](https://www.cdc.gov/vibrio/prevention/)
 
 What I like most about open-water training is how simple the task becomes once you find a rhythm. There’s a point on the shore, an effort you can hold, and room to get a little more comfortable each time you go out. That’s a good reason to train, and it’s what makes me want to come back.
+
+<aside class="swim-safety-sign" aria-labelledby="swim-safety-heading">
+  <p class="swim-safety-kicker">A friendly yell from the shore</p>
+  <h2 id="swim-safety-heading">Be a fish. Bring a buddy.</h2>
+  <p>Even fish know the buddy system. They call it school.</p>
+  <ul>
+    <li><strong>Swim with a buddy.</strong> Choose a lifeguarded area when available.</li>
+    <li><strong>Read the beach.</strong> Check flags, surf conditions, and water-quality advisories before you get in.</li>
+    <li><strong>Practice your swim skills.</strong> Build confidence in a pool or supervised setting before training in open water.</li>
+    <li><strong>Sit out with an open wound.</strong> Keep coastal water away from cuts and scrapes.</li>
+  </ul>
+</aside>
+
+<style>
+.swim-safety-sign {
+  margin: 2rem 0 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 3px solid #81251d;
+  border-radius: 1rem;
+  background: #ffda42;
+  color: #321b14;
+}
+.journal-story .swim-safety-sign h2 {
+  margin: 0 0 .5rem;
+  color: #81251d;
+  font-size: clamp(1.65rem, 5vw, 2.55rem);
+}
+.swim-safety-sign .swim-safety-kicker {
+  margin: 0 0 .3rem;
+  font-weight: 750;
+}
+.swim-safety-sign li + li { margin-top: .45rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .swim-safety-sign.is-in-view h2 {
+    transform-origin: left center;
+    animation: swim-safety-nudge .85s ease-out both;
+  }
+}
+@keyframes swim-safety-nudge {
+  0%, 100% { transform: none; }
+  30% { transform: translateY(-.16em) rotate(-1deg); }
+  65% { transform: rotate(.5deg); }
+}
+</style>
+
+<script>
+(() => {
+  const sign = document.querySelector('.swim-safety-sign');
+  if (!sign || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    sign.classList.add('is-in-view');
+    observer.disconnect();
+  });
+  observer.observe(sign.querySelector('h2'));
+})();
+</script>
