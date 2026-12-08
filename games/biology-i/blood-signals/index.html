@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=sem">
+<link rel="stylesheet" href="lab.css?v=blood-guide">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=sem"></script>
+<script defer src="lab.js?v=blood-guide"></script>
 </head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
@@ -51,15 +51,171 @@
         <form method="dialog"><button class="lab-button" aria-label="Close component detail">Close</button></form>
         <h3 id="atlas-detail-title"></h3><p id="atlas-detail-text"></p>
       </dialog>
-      <details class="lab-reference">
-        <summary>Review ABO, RhD, and the simplified matching rules</summary>
-        <p>A and B are carbohydrate markers on the red-cell surface. RhD is a protein antigen. A positive or negative suffix indicates whether the D antigen is detected in this model. Type O red cells lack A and B markers and can carry many other antigens.</p>
-        <p>People with type A usually have anti-B in plasma, type B usually have anti-A, type O usually have both, and type AB usually have neither. RhD-negative people do not automatically have anti-D. Exposure to D-positive red cells, including during pregnancy or transfusion, can lead to anti-D formation.</p>
-        <p>I<sup>A</sup> and I<sup>B</sup> are codominant. In the usual three-allele ABO model, both are dominant over <i>i</i>. A phenotype can sometimes come from more than one genotype.</p>
-        <p>The cases model basic ABO/RhD matching of <strong>red cells</strong>. Plasma uses different rules. Clinical selection also uses patient history, antibody screening, compatibility testing, and local protocols. This simulation is for learning, not clinical decisions.</p>
-        <div class="table-wrap"><table><caption>ABO phenotypes in the classroom model</caption><thead><tr><th scope="col">Group</th><th scope="col">Red-cell A/B antigens</th><th scope="col">Usual plasma antibodies</th><th scope="col">Possible genotypes</th></tr></thead>
-        <tbody><tr><th scope="row">A</th><td>A</td><td>Anti-B</td><td>IᴬIᴬ or Iᴬi</td></tr><tr><th scope="row">B</th><td>B</td><td>Anti-A</td><td>IᴮIᴮ or Iᴮi</td></tr><tr><th scope="row">AB</th><td>A and B</td><td>Neither anti-A nor anti-B</td><td>IᴬIᴮ</td></tr><tr><th scope="row">O</th><td>Neither A nor B</td><td>Anti-A and anti-B</td><td>ii</td></tr></tbody></table></div>
-      </details>
+      <div class="blood-guide" id="blood-guide">
+        <nav class="guide-nav" aria-label="Background topics"><a href="#components">Blood components</a><a href="#eight-types">Eight types</a><a href="#blood-inheritance">Inheritance</a><a href="#typing-results">Typing results</a><a href="#red-cell-matching">Red-cell matching</a><a href="#blood-glossary">Glossary</a></nav>
+        <section id="components">
+          <h3>What blood is made of</h3>
+          <dl class="guide-components">
+            <div><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The markers used in this game sit on the cell’s outer membrane.</dd></div>
+            <div><dt>White blood cells</dt><dd>A <button class="term-link" type="button" data-term="leukocyte" aria-haspopup="dialog"><strong>Leukocyte</strong></button> is part of the immune system. T cells can coordinate immune responses or kill infected cells. Some B cells become antibody-producing plasma cells.</dd></div>
+            <div><dt>Platelets</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
+            <div><dt>Plasma</dt><dd><button class="term-link" type="button" data-term="plasma-guide" aria-haspopup="dialog"><strong>Plasma</strong></button> is the fluid that carries the formed elements. It also contains clotting proteins and antibodies. Plasma cells are immune cells that make antibodies.</dd></div>
+          </dl>
+        </section>
+        <section id="eight-types">
+          <h3>Compare all eight common blood types</h3>
+          <p>Read the letter group and the sign separately. In the <button class="term-link" type="button" data-term="abo" aria-haspopup="dialog"><strong>ABO blood group</strong></button> system, A and B markers are carbohydrate structures. An <button class="term-link" type="button" data-term="antigen" aria-haspopup="dialog"><strong>Antigen</strong></button> is a target that an <button class="term-link" type="button" data-term="antibody" aria-haspopup="dialog"><strong>Antibody</strong></button> can recognize. The plus or minus sign tells you whether the <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>RhD antigen</strong></button> is detected. These diagrams show just A, B, and D on the red-cell membrane.</p>
+          <p class="guide-callout"><strong>RhD-negative does not mean anti-D positive.</strong> A D-negative person can develop <button class="term-link" type="button" data-term="anti-d" aria-haspopup="dialog"><strong>Anti-D</strong></button> after exposure to D-positive red cells through transfusion or pregnancy. This is an example of <button class="term-link" type="button" data-term="alloimmunization" aria-haspopup="dialog"><strong>Alloimmunization</strong></button>. The cards show the usual <em>ABO</em> antibodies and omit other antibodies. Type O− still has red-cell antigens outside A, B, and D.</p>
+          <p class="type-key"><strong>Diagram key</strong> <span class="key-a">A marker</span><span class="key-b">B marker</span><span class="key-d">D marker</span><span>Y shapes represent antibodies in plasma</span></p>
+          <div class="type-grid">
+          <article class="type-card">
+            <h4>A+</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span><span class="marker marker-d">D</span></div>
+              <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>A, D</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Anti-B</dd></div>
+              <div><dt>Possible ABO genotypes</dt><dd>IᴬIᴬ or Iᴬi</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>A−</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span></div>
+              <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>A</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Anti-B</dd></div>
+              <div><dt>Possible ABO genotypes</dt><dd>IᴬIᴬ or Iᴬi</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>B+</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-b">B</span><span class="marker marker-d">D</span></div>
+              <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>B, D</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Anti-A</dd></div>
+              <div><dt>Possible ABO genotypes</dt><dd>IᴮIᴮ or Iᴮi</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>B−</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-b">B</span></div>
+              <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>B</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Anti-A</dd></div>
+              <div><dt>Possible ABO genotypes</dt><dd>IᴮIᴮ or Iᴮi</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>AB+</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span><span class="marker marker-b">B</span><span class="marker marker-d">D</span></div>
+              <div class="type-plasma"><span>Neither anti-A nor anti-B</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>A, B, D</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Neither anti-A nor anti-B</dd></div>
+              <div><dt>Possible ABO genotype</dt><dd>IᴬIᴮ</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>AB−</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span><span class="marker marker-b">B</span></div>
+              <div class="type-plasma"><span>Neither anti-A nor anti-B</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>A, B</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Neither anti-A nor anti-B</dd></div>
+              <div><dt>Possible ABO genotype</dt><dd>IᴬIᴮ</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>O+</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-d">D</span></div>
+              <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>D</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Anti-A and Anti-B</dd></div>
+              <div><dt>Possible ABO genotype</dt><dd>ii</dd></div>
+            </dl>
+          </article>
+          <article class="type-card">
+            <h4>O−</h4>
+            <div class="type-picture" aria-hidden="true">
+              <div class="type-membrane"><i class="red-cell"></i></div>
+              <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
+            </div>
+            <dl>
+              <div><dt>Red-cell markers shown</dt><dd>Neither A, B, nor D</dd></div>
+              <div><dt>Usual ABO antibodies in plasma</dt><dd>Anti-A and Anti-B</dd></div>
+              <div><dt>Possible ABO genotype</dt><dd>ii</dd></div>
+            </dl>
+          </article>
+          </div>
+        </section>
+        <section id="blood-inheritance">
+          <h3>From genotype to blood type</h3>
+          <p>In the standard classroom model, one ABO <button class="term-link" type="button" data-term="allele" aria-haspopup="dialog"><strong>Allele</strong></button> comes from each parent. Iᴬ and Iᴮ are both expressed when inherited together, an example of <button class="term-link" type="button" data-term="codominance" aria-haspopup="dialog"><strong>Codominance</strong></button>. The <i>i</i> allele typically produces neither A nor B marker. Iᴬi and IᴬIᴬ are different examples of a <button class="term-link" type="button" data-term="genotype" aria-haspopup="dialog"><strong>Genotype</strong></button> that can give the same type A <button class="term-link" type="button" data-term="phenotype" aria-haspopup="dialog"><strong>Phenotype</strong></button>.</p>
+          <p>A <button class="term-link" type="button" data-term="punnett" aria-haspopup="dialog"><strong>Punnett square</strong></button> for Iᴬi × Iᴮi gives IᴬIᴮ, Iᴬi, Iᴮi, and ii, each with a 25% probability per child in this model. That yields AB, A, B, and O. These probabilities apply to each inheritance event. The ABO cross does not predict whether a child is RhD-positive.</p>
+        </section>
+        <section id="typing-results">
+          <h3>How to interpret a typing reaction</h3>
+          <ol>
+            <li><strong>Read the anti-A and anti-B wells.</strong> In <button class="term-link" type="button" data-term="forward" aria-haspopup="dialog"><strong>Forward typing</strong></button>, each reagent tests for its matching marker on the sample’s red cells. Anti-A and anti-B are the reagents here, distinct from the sample’s own plasma antibodies.</li>
+            <li><strong>Look for <button class="term-link" type="button" data-term="agglutination" aria-haspopup="dialog"><strong>Agglutination</strong></button>.</strong> Antibodies can link cells with matching markers. An anti-B well with visible clumps and a smooth anti-A well gives the B pattern in this simulation.</li>
+            <li><strong>Read anti-D separately.</strong> For that same B pattern, clumping with anti-D yields B+. A smooth anti-D reaction yields B− in the classroom model.</li>
+          </ol>
+          <p>Clinical ABO testing also uses <button class="term-link" type="button" data-term="reverse" aria-haspopup="dialog"><strong>Reverse grouping</strong></button> when appropriate. Testing for unexpected antibodies is a separate <button class="term-link" type="button" data-term="screen" aria-haspopup="dialog"><strong>Antibody screen</strong></button>. The game uses clear-cut reactions to help you learn the pattern.</p>
+        </section>
+        <section id="red-cell-matching">
+          <h3>Why red-cell matching matters</h3>
+          <p>Ask which markers the donor red cells bring into the recipient’s circulation. A recipient with type A usually has anti-B, so the model excludes donor red cells with B markers. Binding of incompatible antibodies can lead to <button class="term-link" type="button" data-term="hemolysis" aria-haspopup="dialog"><strong>Hemolysis</strong></button>. RhD selection also considers whether the recipient could become sensitized to D.</p>
+          <p>In the game, match ABO and RhD for red cells only. Plasma is a different <button class="term-link" type="button" data-term="component" aria-haspopup="dialog"><strong>Blood component</strong></button> and uses different compatibility rules. A clinical transfusion service also reviews patient history, checks for other antibodies, and performs a <button class="term-link" type="button" data-term="crossmatch" aria-haspopup="dialog"><strong>Crossmatch</strong></button> as appropriate.</p>
+          <p><a href="https://profedu.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing" target="_blank" rel="noopener">Canadian Blood Services · How clinical pre-transfusion testing works</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing" target="_blank" rel="noopener">OpenStax · Blood typing</a></p>
+        </section>
+        <section id="blood-glossary">
+          <h3>Glossary</h3>
+          <p>Bold, underlined terms in the guide open these same definitions.</p>
+          <dl class="glossary-list">
+          <div><dt id="term-abo">ABO blood group</dt><dd>The blood group system that classifies red cells as A, B, AB, or O based on their A and B markers.</dd></div>
+          <div><dt id="term-agglutination">Agglutination</dt><dd>Visible clumping when antibodies link cells bearing a matching antigen.</dd></div>
+          <div><dt id="term-allele">Allele</dt><dd>A version of a gene. The standard introductory ABO model uses Iᴬ, Iᴮ, and i.</dd></div>
+          <div><dt id="term-alloimmunization">Alloimmunization</dt><dd>An immune response to another person’s antigens. It can occur after exposure to red cells through transfusion or pregnancy.</dd></div>
+          <div><dt id="term-anti-d">Anti-D</dt><dd>An antibody against the D antigen. Some D-negative people develop it after exposure to D-positive red cells.</dd></div>
+          <div><dt id="term-antibody">Antibody</dt><dd>An immune protein that binds a specific target. Anti-A binds the A antigen, for example.</dd></div>
+          <div><dt id="term-screen">Antibody screen</dt><dd>Testing plasma to look for clinically significant red-cell antibodies beyond the expected ABO antibodies.</dd></div>
+          <div><dt id="term-antigen">Antigen</dt><dd>A structure that an antibody can recognize. A, B, and D are examples of markers on red-cell surfaces.</dd></div>
+          <div><dt id="term-component">Blood component</dt><dd>A portion of donated blood prepared for use, such as red cells, plasma, or platelets.</dd></div>
+          <div><dt id="term-codominance">Codominance</dt><dd>Both alleles contribute to the phenotype in a heterozygote. IᴬIᴮ results in both A and B markers.</dd></div>
+          <div><dt id="term-crossmatch">Crossmatch</dt><dd>A laboratory compatibility check for a particular recipient and donor red-cell unit. Depending on the situation, this can be serologic or electronic.</dd></div>
+          <div><dt id="term-erythrocyte">Erythrocyte</dt><dd>A red blood cell. Its hemoglobin carries oxygen, and the cell helps move carbon dioxide away from tissues.</dd></div>
+          <div><dt id="term-forward">Forward typing</dt><dd>Testing red cells with known reagents to detect markers on those cells.</dd></div>
+          <div><dt id="term-genotype">Genotype</dt><dd>The allele combination an individual carries. Iᴬi is one possible ABO genotype.</dd></div>
+          <div><dt id="term-hemoglobin">Hemoglobin</dt><dd>The oxygen-binding protein inside red blood cells.</dd></div>
+          <div><dt id="term-hemolysis">Hemolysis</dt><dd>Rupture or destruction of red blood cells. An incompatible transfusion can cause a serious hemolytic reaction.</dd></div>
+          <div><dt id="term-leukocyte">Leukocyte</dt><dd>A white blood cell. Different leukocytes carry out different immune functions.</dd></div>
+          <div><dt id="term-phenotype">Phenotype</dt><dd>An observable trait. In this activity, A, B, AB, and O are the four ABO phenotypes.</dd></div>
+          <div><dt id="term-plasma-guide">Plasma</dt><dd>The liquid part of blood that carries cells, nutrients, salts, antibodies, and clotting proteins.</dd></div>
+          <div><dt id="term-platelet-guide">Platelet</dt><dd>A small cell fragment that helps form the initial plug at a damaged blood vessel.</dd></div>
+          <div><dt id="term-punnett">Punnett square</dt><dd>A grid showing possible allele combinations from a genetic cross and their expected probabilities.</dd></div>
+          <div><dt id="term-reverse">Reverse grouping</dt><dd>Testing plasma with known A and B red cells to check for expected ABO antibodies.</dd></div>
+          <div><dt id="term-rhd">RhD antigen</dt><dd>The D protein in the Rh blood group system. The positive or negative suffix in this activity refers to D.</dd></div>
+          </dl>
+        </section>
+      </div>
     </section>
     <section class="lab-panel" id="mission" aria-labelledby="mission-title">
       <p class="lab-kicker">Simulation · Fictional samples</p>

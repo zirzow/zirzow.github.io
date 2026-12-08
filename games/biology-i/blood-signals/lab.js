@@ -23,6 +23,15 @@
     });
   }
 
+  for (const term of document.querySelectorAll('[data-term]')) {
+    term.addEventListener('click', () => {
+      const entry = byId('term-' + term.dataset.term);
+      byId('atlas-detail-title').textContent = entry.textContent;
+      byId('atlas-detail-text').textContent = entry.nextElementSibling.textContent;
+      dialog.showModal();
+    });
+  }
+
   const groups = ['A', 'B', 'AB', 'O'];
   const reagents = ['A', 'B', 'D'];
   const types = groups.flatMap(abo => [false, true].map(d => ({ abo, d })));
