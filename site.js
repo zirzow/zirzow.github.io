@@ -201,7 +201,12 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
       if (!group.contains(event.target)) setOpen(false);
     });
     group.append(researchLink, toggle, submenu);
-    nav.replaceChildren(group, ...links.map(makeLink));
+    const [learn, endurance, art, journal, about] = links.map(makeLink);
+    if (nav.hasAttribute('data-home-navigation')) {
+      nav.replaceChildren(learn, group, journal, art, endurance, about);
+    } else {
+      nav.replaceChildren(group, learn, endurance, art, journal, about);
+    }
   }
 })();
 

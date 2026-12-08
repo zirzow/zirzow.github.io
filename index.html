@@ -1,104 +1,101 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research</title><meta name="description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=research-nav"></script><style>
-/* Original animated hero, isolated from shared site styles. */
-.az-original{--hero-ink:#f2f1e7;--hero-accent:#9bdcff;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,rgba(4,18,28,.94),rgba(6,24,35,.78)),url('burrowing-owls.webp') center 30%/cover;color:var(--hero-ink)}
-.az-original .hero{max-width:1170px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;padding:64px 24px 84px;min-height:600px}
-.az-original .hero-copy{min-width:0;padding:clamp(18px,3vw,34px);background:rgba(7,23,32,.7);border:1px solid #ffffff30;border-radius:26px;box-shadow:0 24px 60px #0004}
-.az-original .eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--hero-accent)}
-.az-original h1{font-size:clamp(3rem,7.4vw,8rem);font-weight:950;letter-spacing:-.075em;line-height:.88;margin:26px 0;max-width:none;color:var(--hero-ink)}
-.az-original .outline{color:var(--hero-ink);-webkit-text-stroke:1px var(--hero-ink);-webkit-text-fill-color:transparent}
-.az-original .tagline{font-size:clamp(1.1rem,2vw,1.55rem);font-weight:750;line-height:1.35}
-.az-original .tagline em{color:var(--hero-accent);font-style:normal}
-.az-original .sub{color:#d1e3e8;margin:16px 0 28px}
-.az-original .btns{display:flex;flex-wrap:wrap;gap:12px}
-.az-original .btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none}
-.az-original .btn-primary{background:var(--hero-accent);color:#09283c}
-.az-original .btn-secondary{border:1px solid #b5e6ff;color:#fff}
-.az-original .orbit a{color:var(--hero-ink)}
-.az-original .orbit{min-width:0}
-    .orbit { aspect-ratio:1; width:min(100%,500px); position:relative; margin:auto; display:grid; place-items:center; isolation:isolate; }
-    /* Slow rings create motion without rotating your portrait. */
-    .orbit-ring { position:absolute; width:92%; aspect-ratio:1; border-radius:50%; border:1px solid rgba(155,220,255,.45); box-shadow:inset 0 0 34px #9bdcff0c,0 0 32px #9bdcff14; pointer-events:none; }
-    .orbit-ring:nth-child(1) { animation:spin 58s linear infinite; border-style:dashed; }
-    .orbit-ring:nth-child(2) { width:73%; border:2px dotted rgba(155,220,255,.55); animation:spin-reverse 38s linear infinite; }
-    .orbit-ring:nth-child(3) { width:51%; border:1px solid rgba(155,220,255,.55); animation:breath 5s ease-in-out infinite; }
-    /* Small orbiting blue points add an astronomical, starry-night feel. */
-    .satellite-track { position:absolute; width:85%; aspect-ratio:1; border-radius:50%; animation:spin 27s linear infinite; pointer-events:none; }
-    .satellite-track.reverse { width:65%; animation:spin-reverse 21s linear infinite; }
-    .satellite-track::before { content:""; position:absolute; left:50%; top:-5px; width:10px; height:10px; border-radius:50%; background:#d0edff; box-shadow:0 0 0 5px #9bdcff22,0 0 24px #9bdcff; }
-    .satellite-track.reverse::before { width:7px; height:7px; background:#58bbfa; }
-    /* PORTRAIT: this image remains still while the rings animate around it.
-       To use a different picture, upload that file and change the filename below in the HTML img tag. */
-    .center-mark { position:relative; z-index:2; width:37%; aspect-ratio:1; display:grid; place-items:center; overflow:hidden; border:4px solid #b5e6ff; border-radius:50%; background:#0d2a35; box-shadow:0 0 0 9px #9bdcff24,0 0 54px #9bdcff55,0 10px 32px #0006; }
-    .center-mark img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
-    /* The four interest badges are positioned around the portrait. */
-    .orb { position:absolute; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; width:104px; aspect-ratio:1; border-radius:50%; background:#173744ee; border:1px solid rgba(155,220,255,.5); box-shadow:0 14px 30px #0005; text-align:center; font-size:1.9rem; backdrop-filter:blur(6px); animation:float 5.6s ease-in-out infinite; }
-    /* CIRCLE LINKS: click/tap to scroll to the matching section. */
-    .orb { color:var(--hero-ink); text-decoration:none; cursor:pointer;
-           transition:border-color .2s ease,box-shadow .2s ease; }
-    .orb:hover,.orb:focus-visible { border-color:var(--hero-accent);
-      box-shadow:0 0 0 4px rgba(155,220,255,.15),0 15px 35px rgba(0,0,0,.42); }
-    /* SCROLL TARGETS: leave breathing room at the top after jumping. */
-    #art,#science,#nature,#cycling,#water-map,#about,#causes,#jersey-reveal,#wishlists { scroll-margin-top:28px; }
-    .orb small { font-size:.63rem; font-weight:900; text-transform:uppercase; letter-spacing:.11em; }
-    .orb.art { top:6%; right:10%; animation-delay:-1s; }
-    .orb.water { left:0; top:34%; animation-delay:-2.2s; }
-    .orb.ride { right:0; bottom:18%; animation-delay:-3.4s; }
-    .orb.science { bottom:0; left:23%; animation-delay:-4.5s; }
-    /* Decorative sparkling dots fade in and out without obstructing buttons. */
-    .spark { position:absolute; z-index:1; width:5px; height:5px; border-radius:50%; background:#e2f5ff; box-shadow:0 0 12px #9bdcff; animation:twinkle 3s ease-in-out infinite; pointer-events:none; }
-    .spark.one { top:18%; left:25%; }
-    .spark.two { top:68%; right:17%; animation-delay:-1.4s; }
-    .spark.three { bottom:16%; left:15%; animation-delay:-2.1s; }
-    /* PROMPT below the hero. */
-    .scroll-note { font-size:.74rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#b3c4ca; margin-top:-58px; padding-bottom:32px; }
-    /* MOTION: adjust durations on .orbit-ring, .satellite-track, and .orb above. */
-    @keyframes spin { to { transform:rotate(360deg); } }
-    @keyframes spin-reverse { to { transform:rotate(-360deg); } }
-    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-11px); } }
-    @keyframes twinkle { 0%,100% { opacity:.18; transform:scale(.65); } 50% { opacity:1; transform:scale(1.6); } }
-    @keyframes breath { 0%,100% { transform:scale(1); opacity:.7; } 50% { transform:scale(1.04); opacity:1; } }
-
-.az-original .center-mark img{max-width:none;max-height:none;aspect-ratio:1;object-fit:cover;border-radius:50%}
-
-.az-original[data-paused] *,.az-original[data-paused] *::before{animation-play-state:paused!important}
-@media(max-width:850px){.az-original .hero{grid-template-columns:1fr;padding:36px 20px}.az-original .orbit{max-width:460px}.az-original h1{font-size:clamp(3rem,12vw,6rem)}}
-@media(max-width:480px){.az-original .orb{width:68px;font-size:1.3rem}.az-original .orb small{font-size:.49rem;letter-spacing:.04em}.az-original .center-mark{border-width:2px}}
-@media(prefers-reduced-motion:reduce){.az-original *,.az-original *::before{animation:none!important;transition:none!important}}
-
-</style><link rel="stylesheet" href="/athletics.css?v=1"><link rel="stylesheet" href="/special-occasions/special-occasions.css?v=4"><script defer src="/special-occasions/seasonal-highlights.js?v=1"></script><link rel="canonical" href="https://zirzowlab.org/"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research"><meta property="og:description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><meta property="og:url" content="https://zirzowlab.org/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research"><meta name="twitter:description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","@id":"https://zirzowlab.org/#webpage","url":"https://zirzowlab.org/","name":"Zirzow Lab | Amanda Zirzow — Science, Art & Field Research","description":"Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools.","isPartOf":{"@id":"https://zirzowlab.org/#website"}},{"@type":"WebSite","@id":"https://zirzowlab.org/#website","url":"https://zirzowlab.org/","name":"Zirzow Lab","alternateName":"ZirzowLab","publisher":{"@id":"https://zirzowlab.org/#amanda"}},{"@type":"Person","@id":"https://zirzowlab.org/#amanda","name":"Amanda C. Zirzow","url":"https://zirzowlab.org/about.html","image":"https://zirzowlab.org/amanda-portrait.webp","jobTitle":"Professor of Biological Sciences"}]}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="/research.html">Research</a><a href="/learn.html">Learn</a><a href="/cycling.html">Endurance</a><a href="/art.html">Art</a><a href="/blog.html">Journal</a><a href="/about.html">About</a></nav></div></header><main id="main-content"><!-- Original animated homepage hero restored. -->
-<section class="az-original" aria-label="Welcome">
-<div class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">A little bit of everything wild</span>
-          <h1>STAY<br><span class="outline">CURIOUS.</span></h1>
-          <p class="tagline">Science-minded. Art-driven. <em>Always exploring.</em></p>
-          <p class="sub">I’m Amanda Zirzow—biologist, artist, educator, cyclist, and lifelong explorer. From microscopic life to Florida’s waterways, I follow curiosity wherever it leads, then share what I learn and create along the way.</p>
-          <div class="btns">
-            <a class="btn btn-primary" href="#explore">Explore my world <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="about.html">Get to know me <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <!-- ANIMATED WHEEL: portrait in the middle, four interest icons around it. -->
-        <div class="orbit" aria-label="Amanda Zirzow portrait surrounded by art, water, cycling, and science icons">
-          <div class="orbit-ring" aria-hidden="true"></div><div class="orbit-ring" aria-hidden="true"></div><div class="orbit-ring" aria-hidden="true"></div>
-          <!-- Two dots orbit the center while the three rings spin or pulse. -->
-          <div class="satellite-track" aria-hidden="true"></div>
-          <div class="satellite-track reverse" aria-hidden="true"></div>
-          <!-- Change amanda-portrait.webp here to replace the center photo. -->
-          <div class="center-mark"><img src="amanda-portrait.webp" alt="Illustrated portrait of Amanda Zirzow with science, art, and ocean themes" width="720" height="720" fetchpriority="high"></div>
-          <span class="spark one" aria-hidden="true"></span><span class="spark two" aria-hidden="true"></span><span class="spark three" aria-hidden="true"></span>
-          <!-- LINK: this circle scrolls to the section whose ID matches its href. -->
-          <a class="orb art" href="art.html" aria-label="Explore art">🎨<small>Art</small></a>
-          <!-- LINK: this circle scrolls to the section whose ID matches its href. -->
-          <a class="orb water" href="water-map.html" aria-label="Explore water quality map">🌊<small>Water</small></a>
-          <!-- LINK: this circle scrolls to the section whose ID matches its href. -->
-          <a class="orb ride" href="cycling.html" aria-label="Explore cycling and training">🚴<small>Cycling</small></a>
-          <!-- LINK: this circle scrolls to the section whose ID matches its href. -->
-          <a class="orb science" href="science.html" aria-label="Explore science">🔬<small>Science</small></a>
-        </div>
+---
+layout: null
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research</title><meta name="description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><script defer src="site.js?v=home-navigation"></script><style>
+.home-hero { position:relative; isolation:isolate; overflow:hidden; background:#092330; color:#f5fbff; }
+.home-hero img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:center; }
+.home-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#071b29f5,#071b29ba 48%,#071b2933); }
+.home-hero .az-wrap { padding-block:clamp(3rem,8vw,7rem); }
+.home-hero h1 { color:inherit; font-size:clamp(2.8rem,8vw,6rem); line-height:1; margin:0 0 .75rem; }
+.home-hero p { font-size:clamp(1.1rem,2.3vw,1.45rem); max-width:38ch; margin:0; }
+.home-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.9rem,2.2vw,1.5rem); }
+.home-grid-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.home-card.az-card { padding:0; overflow:hidden; }
+.home-card > img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:0; }
+.home-card-copy { padding:clamp(1rem,2.2vw,1.45rem); }
+.home-card-copy h3 { margin:0 0 .45rem; }
+.home-card-copy p { margin:0; }
+.home-section-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1rem; margin-bottom:1rem; }
+.home-section-heading h2 { margin:0; }
+.home-about { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(1rem,4vw,2.25rem); align-items:center; }
+.home-about img { width:clamp(5rem,18vw,10rem); height:auto; border-radius:50%; }
+.home-about h2 { margin-top:0; }
+{% include journal-card-styles.html %}
+#journal-posts .journal-card-body h3 { margin:0 0 .5rem; }
+@media (max-width:720px) {
+  .home-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-hero::after { background:#071b29b8; }
+}
+@media (max-width:480px) {
+  .home-grid { grid-template-columns:minmax(0,1fr); }
+}
+</style><link rel="stylesheet" href="/special-occasions/special-occasions.css?v=4"><script defer src="/special-occasions/seasonal-highlights.js?v=1"></script><link rel="stylesheet" href="/blog.css"><link rel="canonical" href="https://zirzowlab.org/"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research"><meta property="og:description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><meta property="og:url" content="https://zirzowlab.org/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zirzow Lab | Amanda Zirzow — Science, Art &amp; Field Research"><meta name="twitter:description" content="Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","@id":"https://zirzowlab.org/#webpage","url":"https://zirzowlab.org/","name":"Zirzow Lab | Amanda Zirzow — Science, Art & Field Research","description":"Explore Amanda Zirzow’s biology education, shell research, Southwest Florida water quality maps, original artwork and interactive science tools.","isPartOf":{"@id":"https://zirzowlab.org/#website"}},{"@type":"WebSite","@id":"https://zirzowlab.org/#website","url":"https://zirzowlab.org/","name":"Zirzow Lab","alternateName":"ZirzowLab","publisher":{"@id":"https://zirzowlab.org/#amanda"}},{"@type":"Person","@id":"https://zirzowlab.org/#amanda","name":"Amanda C. Zirzow","url":"https://zirzowlab.org/about.html","image":"https://zirzowlab.org/amanda-portrait.webp","jobTitle":"Professor of Biological Sciences"}]}</script>
+</head>
+<body class="az-site" id="top">
+  <a class="az-skip" href="#main-content">Skip to content</a>
+  <header class="az-header"><div class="az-nav">
+    <a class="az-brand" href="/">ZIRZOW<span>.</span></a>
+    <button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button>
+    <nav aria-label="Main navigation" data-home-navigation><a href="/learn.html">Learn</a><a href="/research.html">Research</a><a href="/blog.html">Journal</a><a href="/art.html">Art</a><a href="/cycling.html">Endurance</a><a href="/about.html">About</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="home-hero" aria-labelledby="home-title">
+      <img src="/images/water/estuary-banner.webp" alt="" width="1600" height="533" fetchpriority="high">
+      <div class="az-wrap">
+        <h1 id="home-title">Zirzow Lab</h1>
+        <p>Explore biology through interactive lessons, local research, and stories from Southwest Florida.</p>
       </div>
-
-</section><div data-seasonal-highlights hidden></div>
+    </section>
+    <section class="az-wrap" id="explore">
+      <h2>Explore Zirzow Lab</h2>
+      <div class="home-grid">
+        <article class="az-card home-card">
+          <img src="/images/learn/biology-lab-banner.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <div class="home-card-copy"><h3><a href="/learn.html">Learn</a></h3><p>Play biology games, review for class, and find open-access research.</p></div>
+        </article>
+        <article class="az-card home-card" id="science">
+          <img src="/images/water/journal/cape-coral-canalwatch.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <div class="home-card-copy"><h3><a href="/research.html">Research</a></h3><p>Explore water-quality maps, compare shells in 3D, and learn how seagrass is monitored.</p></div>
+        </article>
+        <article class="az-card home-card">
+          <img src="/assets/bunche-beach/paddle-0766.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <div class="home-card-copy"><h3><a href="/blog.html">Journal</a></h3><p>Read field notes, water-quality explainers, and stories from the studio.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="az-wrap" id="journal" aria-labelledby="home-journal-title">
+      <div class="home-section-heading">
+        <h2 id="home-journal-title">Latest from the Journal</h2>
+        <a href="/blog.html">View the Journal</a>
+      </div>
+      <div class="home-grid" id="journal-posts">
+        {% for post in site.posts limit:3 %}
+          {% include journal-card.html group=post.category heading='h3' %}
+        {% endfor %}
+      </div>
+    </section>
+    <section class="az-wrap">
+      <h2>Art and Endurance</h2>
+      <div class="home-grid home-grid-two">
+        <article class="az-card home-card" id="art">
+          <img src="/images/art/dream-chasers.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <div class="home-card-copy"><h3><a href="/art.html">Art</a></h3><p>Browse original paintings, exhibitions, and prints.</p></div>
+        </article>
+        <article class="az-card home-card" id="cycling">
+          <img src="/images/athletics/captiva-triathlon-bike.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <div class="home-card-copy"><h3><a href="/cycling.html">Endurance</a></h3><p>Explore running, cycling, and open-water training in Southwest Florida.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="az-wrap home-about" id="about">
+      <img src="/amanda-portrait.webp" alt="Illustrated portrait of Amanda Zirzow" width="160" height="160" loading="lazy" decoding="async">
+      <div>
+        <h2>About Amanda</h2>
+        <p>I’m Amanda Zirzow, a biology professor, researcher, and artist. I teach at Florida SouthWestern State College and share what I learn from the lab, the studio, and Southwest Florida’s waterways.</p>
+        <a href="/about.html">Read more about Amanda</a>
+      </div>
+    </section>
+    <div data-seasonal-highlights hidden></div>
 <template id="seasonal-highlight-template">
   <section class="az-wrap so-section" aria-labelledby="seasonal-highlight-title">
     <article class="so-card">
@@ -112,4 +109,7 @@
     </article>
   </section>
 </template>
-<section class="az-wrap" id="explore"><h2>Pick your adventure</h2><div class="az-grid"><article class="az-card" id="science"><span class="az-icon" aria-hidden="true">🔬</span><h3>Science under the lens</h3><p>Discover the extraordinary in everyday biology.</p><a class="az-button" href="science.html">Explore science</a><a class="az-button secondary" href="/shells.html">Shells &amp; marine biology</a><a class="az-button secondary" href="/shell-research.html">3D shell research lab</a></article><article class="az-card" id="art"><span class="az-icon" aria-hidden="true">🎨</span><h3>Art in motion</h3><p>See how the natural world becomes art.</p><a class="az-button" href="art.html">Explore art</a></article><article class="az-card" id="nature"><span class="az-icon" aria-hidden="true">🦉</span><h3>Wild things &amp; wonder</h3><p>Discover the wildlife around you.</p><a class="az-button" href="nature.html">Explore nature</a></article><article class="az-card" id="cycling"><figure class="race-photo race-card-photo"><img src="/images/athletics/captiva-triathlon-bike.webp" alt="Cyclist on the Captiva Island Triathlon course" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"></figure><span class="az-icon" aria-hidden="true">🚴</span><h3>Ride. Run. Repeat.</h3><p>Find your next challenge, race for good causes and celebrate every mile.</p><a class="az-button" href="cycling.html">Explore cycling</a></article><article class="az-card" id="water-map"><span class="az-icon" aria-hidden="true">🌊</span><h3>Know your water</h3><p>Explore local monitoring data and protect our waterways.</p><a class="az-button" href="water-map.html">Explore water quality</a></article><article class="az-card" id="diving"><span class="az-icon" aria-hidden="true">🤿</span><h3>Into the blue</h3><p>Explore life beneath the surface.</p><a class="az-button" href="diving.html">Explore diving</a></article><article class="az-card" id="models"><span class="az-icon" aria-hidden="true">◈</span><h3>Explore in 3D</h3><p>Look at the natural world from another angle.</p><a class="az-button" href="models.html">Explore models</a></article><article class="az-card" id="games"><span class="az-icon" aria-hidden="true">🎮</span><h3>Play to learn</h3><p>Challenge yourself with interactive games.</p><a class="az-button" href="games.html">Explore games</a></article></div></section><section class="az-wrap" id="journal"><p class="az-kicker">The Curious Life</p><h2>Field notes from a life of exploration.</h2><p>Wild encounters, scientific discoveries, creative adventures and the little things worth noticing.</p><div class="az-grid az-action-grid"><article class="az-card"><h3>Field journal</h3><p>Follow my outdoor adventures and discoveries.</p><a class="az-button" href="/blog.html">Explore the journal</a></article><article class="az-card"><h3>Nature photography</h3><p>See the wildlife, landscapes and details behind my field notes.</p><a class="az-button" href="/art.html#prints">Explore photography</a></article><article class="az-card"><h3>Keep in touch</h3><p>Share your interests or follow the public RSS feed. No automatic emails are sent by this website.</p><a class="az-button" href="/subscribe.html">Keep in touch</a><a class="az-button secondary" href="/feed.xml">RSS feed</a></article></div></section><section class="az-wrap"><h2>Curiosity can lead to action</h2><div class="az-grid"><article class="az-card" id="causes"><span class="az-icon" aria-hidden="true">🌊</span><h3>Clean water matters</h3><p>Learn why I volunteer and how you can help.</p><a class="az-button" href="calusa-waterkeeper.html">Get involved</a></article><article class="az-card" id="jersey-reveal"><span class="az-icon" aria-hidden="true">🚲</span><h3>Art meets the road</h3><p>A special cycling jersey is coming.</p><a class="az-button" href="cycling.html#jersey-reveal">See the teaser</a><a class="az-button secondary" href="/subscribe.html?interest=jersey#signup">Get jersey updates</a></article><article class="az-card" id="get-involved"><span class="az-icon" aria-hidden="true">✳</span><h3>Help make more possible</h3><p>Support the projects you care about.</p><a class="az-button" href="support.html">Explore ways to help</a></article><article class="az-card" id="about"><h3>Not one thing. And that’s the point.</h3><p>Science, art, movement and conservation meet here.</p><a class="az-button" href="about.html">Read my story</a></article></div></section></main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
+  </main>
+  <div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/subscribe.html">Subscribe</a> · <a href="/support.html">Support Zirzow Lab</a></div></footer></div>
+</body>
+</html>
