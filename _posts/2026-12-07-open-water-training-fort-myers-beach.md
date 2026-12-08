@@ -7,7 +7,6 @@ author: Amanda Zirzow
 image: /images/field-notes/fort-myers-beach-open-water.webp
 hero_image: /images/field-notes/fort-myers-beach-open-water.webp
 image_alt: "Illustration of a swimmer in an orange cap training in the Gulf off Fort Myers Beach"
-hero_caption: "AI-generated illustration"
 description: "What a Gulf swim asks of you, and what research on exercise, mood, cold-water immersion, and the skin microbiome can tell us about how it feels."
 permalink: /journal/field-notes/open-water-training-fort-myers-beach/
 tags: [Fort Myers Beach, open-water swimming, triathlon, endurance, exercise science, water quality]
