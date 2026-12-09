@@ -82,6 +82,9 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
 .antibody-anatomy svg { display:block; width:100%; height:auto; background:#172940; border-radius:.65rem; }
 .antibody-anatomy figcaption { margin-top:.5rem; }
 #antibody-a path,#antibody-b path { stroke-linecap:butt; stroke-linejoin:round; }
+</style><style>
+.type-membrane .surface-marker{position:absolute;left:var(--sx);top:var(--sy);width:.48rem;height:.48rem;transform:translate(-50%,-50%);border:1px solid #263446}
+.surface-a{background:#a4eafa;border-radius:50%}.surface-b{background:#ffd480;border-radius:.08rem}.surface-d{background:#b8f6ab;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 </style></head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
@@ -166,6 +169,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
                 <text x="240" y="27" text-anchor="middle">Surrounding fluid</text>
                 <ellipse cx="94" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/>
                 <ellipse cx="386" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/>
+                <circle cx="46" cy="66" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="77" cy="54" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="118" cy="63" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="142" cy="81" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="32" cy="93" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="50" cy="119" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="73" cy="136" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="113" cy="130" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="142" cy="123" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="338" cy="66" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="369" cy="54" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="410" cy="63" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="434" cy="81" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="324" cy="93" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="342" cy="119" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="365" cy="136" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="405" cy="130" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/><circle cx="434" cy="123" r="4.2" fill="#a4eafa" stroke="#164657" stroke-width="1"/>
                 <circle cx="176" cy="92" r="13" fill="#a4eafa"/><circle cx="304" cy="92" r="13" fill="#a4eafa"/>
                 <text class="binding-mark" x="176" y="97" text-anchor="middle">A</text><text class="binding-mark" x="304" y="97" text-anchor="middle">A</text>
                 <text x="94" y="104" text-anchor="middle">Red cell</text><text x="386" y="104" text-anchor="middle">Red cell</text>
@@ -204,14 +208,14 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
         </section>
         <section id="eight-types">
           <h3>Compare all eight common blood types</h3>
-          <p>Read the letter group and the sign separately. In the <button class="term-link" type="button" data-term="abo" aria-haspopup="dialog"><strong>ABO blood group</strong></button> system, A and B markers are carbohydrate structures. An <button class="term-link" type="button" data-term="antigen" aria-haspopup="dialog"><strong>Antigen</strong></button> is a target that an <button class="term-link" type="button" data-term="antibody" aria-haspopup="dialog"><strong>Antibody</strong></button> can recognize. The plus or minus sign tells you whether the <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>RhD antigen</strong></button> is detected. These diagrams show just A, B, and D on the red-cell membrane.</p>
+          <p>Read the letter group and the sign separately. In the <button class="term-link" type="button" data-term="abo" aria-haspopup="dialog"><strong>ABO blood group</strong></button> system, A and B markers are carbohydrate structures. An <button class="term-link" type="button" data-term="antigen" aria-haspopup="dialog"><strong>Antigen</strong></button> is a target that an <button class="term-link" type="button" data-term="antibody" aria-haspopup="dialog"><strong>Antibody</strong></button> can recognize. The plus or minus sign tells you whether the <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>RhD antigen</strong></button> is detected. These diagrams show repeated copies of A, B, and D across the red-cell surface. The number and spacing of the symbols are illustrative.</p>
           <p class="guide-callout"><strong>RhD-negative does not mean anti-D positive.</strong> A D-negative person can develop <button class="term-link" type="button" data-term="anti-d" aria-haspopup="dialog"><strong>Anti-D</strong></button> after exposure to D-positive red cells through transfusion or pregnancy. This is an example of <button class="term-link" type="button" data-term="alloimmunization" aria-haspopup="dialog"><strong>Alloimmunization</strong></button>. The cards show the usual <em>ABO</em> antibodies and omit other antibodies. Type O− still has red-cell antigens outside A, B, and D.</p>
           <p class="type-key"><strong>Diagram key</strong> <span class="key-a">A marker</span><span class="key-b">B marker</span><span class="key-d">D marker</span><span>Y shapes represent antibodies in plasma</span></p>
           <div class="type-grid">
           <article class="type-card">
             <h4>A+</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span><span class="marker marker-d">D</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-a" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-a" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-d" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-d" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-a" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-d" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-a" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-d" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-d" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-a" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-d" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
             </div>
             <dl>
@@ -223,7 +227,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <article class="type-card">
             <h4>A−</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-a" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-a" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-a" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-a" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-a" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-a" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-a" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-a" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-a" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-a" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-a" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-a" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-a" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
             </div>
             <dl>
@@ -235,7 +239,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <article class="type-card">
             <h4>B+</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-b">B</span><span class="marker marker-d">D</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-b" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-b" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-d" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-b" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-b" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-d" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-b" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-d" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-b" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-d" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-b" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-d" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-b" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-d" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span></div>
             </div>
             <dl>
@@ -247,7 +251,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <article class="type-card">
             <h4>B−</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-b">B</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-b" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-b" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-b" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-b" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-b" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-b" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-b" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-b" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-b" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-b" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-b" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-b" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-b" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-b" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-b" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-b" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span></div>
             </div>
             <dl>
@@ -259,7 +263,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <article class="type-card">
             <h4>AB+</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span><span class="marker marker-b">B</span><span class="marker marker-d">D</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-a" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-b" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-d" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-a" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-b" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-b" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-d" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-a" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-b" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-d" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-b" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-d" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-a" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span>Neither anti-A nor anti-B</span></div>
             </div>
             <dl>
@@ -271,7 +275,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <article class="type-card">
             <h4>AB−</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-a">A</span><span class="marker marker-b">B</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-a" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-b" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-a" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-b" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-b" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-b" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-a" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-b" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-a" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-b" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-a" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-b" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-a" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-b" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span>Neither anti-A nor anti-B</span></div>
             </div>
             <dl>
@@ -283,7 +287,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <article class="type-card">
             <h4>O+</h4>
             <div class="type-picture" aria-hidden="true">
-              <div class="type-membrane"><i class="red-cell"></i><span class="marker marker-d">D</span></div>
+              <div class="type-membrane"><i class="red-cell"></i><span class="surface-marker surface-d" style="--sx:16%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:29%;--sy:25%"></span><span class="surface-marker surface-d" style="--sx:46%;--sy:23%"></span><span class="surface-marker surface-d" style="--sx:65%;--sy:26%"></span><span class="surface-marker surface-d" style="--sx:81%;--sy:35%"></span><span class="surface-marker surface-d" style="--sx:88%;--sy:48%"></span><span class="surface-marker surface-d" style="--sx:81%;--sy:62%"></span><span class="surface-marker surface-d" style="--sx:65%;--sy:70%"></span><span class="surface-marker surface-d" style="--sx:46%;--sy:72%"></span><span class="surface-marker surface-d" style="--sx:28%;--sy:67%"></span><span class="surface-marker surface-d" style="--sx:15%;--sy:58%"></span><span class="surface-marker surface-d" style="--sx:11%;--sy:48%"></span><span class="surface-marker surface-d" style="--sx:29%;--sy:44%"></span><span class="surface-marker surface-d" style="--sx:69%;--sy:52%"></span><span class="surface-marker surface-d" style="--sx:42%;--sy:60%"></span><span class="surface-marker surface-d" style="--sx:58%;--sy:36%"></span></div>
               <div class="type-plasma"><span class="plasma-marker"><i aria-hidden="true"></i>Anti-A</span><span class="plasma-marker"><i aria-hidden="true"></i>Anti-B</span></div>
             </div>
             <dl>
