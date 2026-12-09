@@ -38,8 +38,8 @@
 .binding-demo svg text{fill:#fff;font:700 16px system-ui,sans-serif}
 .binding-demo svg .binding-mark{fill:#152a3b}
 .binding-demo figcaption{margin-top:.65rem}
-.binding-demo .binding-mismatch,.binding-demo:has([value="mismatch"]:checked) .binding-match{display:none}
-.binding-demo:has([value="mismatch"]:checked) .binding-mismatch{display:revert}
+
+
 </style><style>
 .blood-mode-switch { display:inline-flex; align-items:center; gap:.45rem; white-space:nowrap; }
 .blood-mode-switch > span { font-size:.85rem; }
@@ -86,6 +86,20 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
 .type-membrane .surface-marker{position:absolute;left:var(--sx);top:var(--sy);display:grid;place-items:center;width:1.05rem;height:1.05rem;transform:translate(-50%,-50%);border:1px solid #263446;color:#122434;font:800 .67rem/1 system-ui,sans-serif}
 .binding-demo svg text.binding-extra-marker{font-size:9px}
 .surface-a{background:#a4eafa;border-radius:50%}.surface-b{background:#ffd480;border-radius:.08rem}.surface-d{background:#b8f6ab;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+</style><style>
+.binding-demo :is(.binding-match,.binding-mismatch,.binding-control){display:none}
+.binding-demo:has([value="match"]:checked) .binding-match,
+.binding-demo:has([value="mismatch"]:checked) .binding-mismatch,
+.binding-demo:has([value="control"]:checked) .binding-control{display:revert}
+.binding-demo:has([value="match"]:checked) .binding-separated{display:none}
+.binding-clump-left{animation:binding-close-left .65s ease-out both}
+.binding-clump-right{animation:binding-close-right .65s ease-out both}
+.binding-bridges{animation:binding-appear .45s .25s ease-out both}
+@keyframes binding-close-left{from{transform:translateX(-24px)}}
+@keyframes binding-close-right{from{transform:translateX(24px)}}
+@keyframes binding-appear{from{opacity:0}to{opacity:1}}
+html[data-az-motion-paused] :is(.binding-clump-cell,.binding-bridges){animation:none}
+@media(prefers-reduced-motion:reduce){.binding-clump-cell,.binding-bridges{animation:none}}
 </style></head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
@@ -142,11 +156,12 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
           <p>An <strong>antigen</strong> is a structure an antibody can recognize. In this example, the A marker is on the outside of each red blood cell. An <strong>antibody</strong> is a protein that can bind a matching marker. The diagram shows antibodies drifting in the surrounding fluid. Each Y shows two lavender heavy chains and two shorter light chains. Each arm is a <strong>Fab region</strong> made from part of a heavy chain and a light chain. The antigen-binding site is at the tip. Blue and gold distinguish the light chains in this model, and the tip shapes represent differences in the binding sites. Both tips of each antibody have the same specificity.</p>
           <fieldset class="binding-demo">
             <legend>Compare which antibody can attach to these type A cells</legend>
-            <label><input type="radio" name="binding-mode" value="match" checked> Anti-A antibody</label>
+            <label><input type="radio" name="binding-mode" value="control" checked> No added antibodies</label>
+            <label><input type="radio" name="binding-mode" value="match"> Anti-A antibody</label>
             <label><input type="radio" name="binding-mode" value="mismatch"> Anti-B antibody</label>
             <figure>
               <svg viewBox="0 0 480 210" role="img" aria-labelledby="binding-title">
-                <title id="binding-title">Two type A red cells with A antigens on their surfaces. Compare a matching anti-A antibody with a nonmatching anti-B antibody using the controls above.</title>
+                <title id="binding-title">Two type A red cells with A antigens on their surfaces. Compare a no-antibody control with matching anti-A and nonmatching anti-B using the controls above.</title>
                 <defs><radialGradient id="binding-cell"><stop stop-color="#711d38"/><stop offset=".72" stop-color="#fa7784"/><stop offset="1" stop-color="#a22f53"/></radialGradient>
                   <g id="antibody-a">
                     <path d="M-4 27V16 M-4 13V3 M4 27V16 M4 13V3 M-6 0L-14 -8 M6 0L14 -8" fill="none" stroke="#aa8ce9" stroke-width="5"/>
@@ -168,16 +183,25 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
                   <g id="floating-anti-b"><use href="#antibody-b" transform="scale(.43)"/></g>
                 </defs>
                 <text x="240" y="27" text-anchor="middle">Surrounding fluid</text>
+                <g class="binding-separated">
                 <ellipse cx="94" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/>
                 <ellipse cx="386" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/>
                 <circle cx="33" cy="64" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="33" y="67" text-anchor="middle">A</text><circle cx="122" cy="48" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="122" y="51" text-anchor="middle">A</text><circle cx="33" cy="130" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="33" y="133" text-anchor="middle">A</text><circle cx="122" cy="146" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="122" y="149" text-anchor="middle">A</text><circle cx="325" cy="64" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="325" y="67" text-anchor="middle">A</text><circle cx="414" cy="48" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="414" y="51" text-anchor="middle">A</text><circle cx="325" cy="130" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="325" y="133" text-anchor="middle">A</text><circle cx="414" cy="146" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="414" y="149" text-anchor="middle">A</text>
                 <circle cx="176" cy="92" r="8" fill="#a4eafa"/><circle cx="304" cy="92" r="8" fill="#a4eafa"/>
                 <text class="binding-mark binding-extra-marker" x="176" y="95" text-anchor="middle">A</text><text class="binding-mark binding-extra-marker" x="304" y="95" text-anchor="middle">A</text>
                 <text x="94" y="104" text-anchor="middle">Red cell</text><text x="386" y="104" text-anchor="middle">Red cell</text>
-                <g class="binding-match"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-4.7s"/></g></g><use href="#antibody-a" transform="translate(205 105) scale(.76)"/><use href="#antibody-a" transform="translate(275 79) rotate(180) scale(.76)"/><text x="240" y="183" text-anchor="middle">One anti-A binds each A marker</text></g>
+                </g>
+                <text class="binding-control" x="240" y="183" text-anchor="middle">No agglutination</text>
+                <g class="binding-match">
+                  <g class="binding-clump-cell binding-clump-left"><ellipse cx="142" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/><circle cx="81" cy="64" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="81" y="67" text-anchor="middle">A</text><circle cx="118" cy="47" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="118" y="50" text-anchor="middle">A</text><circle cx="81" cy="130" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="81" y="133" text-anchor="middle">A</text><circle cx="121" cy="147" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="121" y="150" text-anchor="middle">A</text><circle cx="209" cy="67" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="209" y="70" text-anchor="middle">A</text><circle cx="209" cy="128" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="209" y="131" text-anchor="middle">A</text><text x="142" y="104" text-anchor="middle">Red cell</text></g>
+                  <g class="binding-clump-cell binding-clump-right"><ellipse cx="338" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/><circle cx="399" cy="64" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="399" y="67" text-anchor="middle">A</text><circle cx="362" cy="47" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="362" y="50" text-anchor="middle">A</text><circle cx="399" cy="130" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="399" y="133" text-anchor="middle">A</text><circle cx="359" cy="147" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="359" y="150" text-anchor="middle">A</text><circle cx="271" cy="67" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="271" y="70" text-anchor="middle">A</text><circle cx="271" cy="128" r="8" fill="#a4eafa"/><text class="binding-mark binding-extra-marker" x="271" y="131" text-anchor="middle">A</text><text x="338" y="104" text-anchor="middle">Red cell</text></g>
+                  <g class="binding-bridges"><use href="#antibody-a" transform="translate(240 54) rotate(180)"/><use href="#antibody-a" transform="translate(240 141)"/></g>
+                  <text x="240" y="190" text-anchor="middle">Agglutination</text>
+                </g>
                 <g class="binding-mismatch"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.7s"/></g></g><use href="#antibody-b" transform="translate(240 121) scale(.82)"/><text x="240" y="183" text-anchor="middle">Anti-B stays unbound</text></g>
               </svg>
-              <figcaption><span class="binding-match"><strong>Match.</strong> Two separate anti-A antibodies bind here, one antibody per A marker. Each has an unused binding arm. When antibodies cross-link multiple red cells, the resulting clumps are called <strong>agglutination</strong>.</span>
+              <figcaption><span class="binding-control"><strong>Control.</strong> No antibodies were added. The red cells stay separate.</span>
+              <span class="binding-match"><strong>Agglutination.</strong> Every anti-A antibody shown binds A antigens. Each bridges two red cells. Many such bridges produce visible clumps.</span>
               <span class="binding-mismatch"><strong>No match.</strong> Anti-B recognizes B markers. These red cells show A markers, so anti-B cannot link them in this example.</span></figcaption>
             </figure>
           </fieldset>
