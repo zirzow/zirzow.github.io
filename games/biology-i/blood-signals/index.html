@@ -41,17 +41,44 @@
 .binding-demo figcaption{margin-top:.65rem}
 .binding-demo .binding-mismatch,.binding-demo:has([value="mismatch"]:checked) .binding-match{display:none}
 .binding-demo:has([value="mismatch"]:checked) .binding-mismatch{display:revert}
+</style><style>
+.blood-mode-switch { display:inline-flex; align-items:center; gap:.45rem; white-space:nowrap; }
+.blood-mode-switch > span { font-size:.85rem; }
+.lab-entry { gap:.75rem; }
+.lab-entry .lab-button { display:inline-flex; align-items:center; }
+html[data-az-theme="light"] .blood-lab {
+  --ink:#173044; --muted:#3f566b; --blue:#005e69; --pink:#9b304b; --edge:#99aebc; --panel:#fff;
+  color:var(--ink); background:#edf5f8;
+}
+html[data-az-theme="light"] .blood-hero {
+  --ink:#f3f8ff; --blue:#8cefe7; --edge:#7d9cb1; color:var(--ink);
+}
+html[data-az-theme="light"] .blood-lab :is(.lab-button,.assay,.reaction-lab select) {
+  color:#173044!important; background:#e5eff5; border-color:#829fae;
+}
+html[data-az-theme="light"] .blood-lab .lab-button.primary { color:#fff!important; background:#006570; border-color:#006570; }
+html[data-az-theme="light"] .blood-lab .lab-button:hover,html[data-az-theme="light"] .blood-lab .assay:hover { border-color:#005e69; }
+html[data-az-theme="light"] .blood-lab :is(.reaction-lab,.type-card,.guide-components > div,.glossary-list > div) { background:#f4f8fb; }
+html[data-az-theme="light"] .blood-lab :is(.guide-callout,.reaction-feedback) { background:#e9f2f6; }
+html[data-az-theme="light"] .blood-lab .certificate-controls input { background:#fff; }
+html[data-az-theme="light"] .blood-lab .feedback[data-kind="correct"] { color:#006441!important; }
+html[data-az-theme="light"] .blood-lab .feedback[data-kind="retry"] { color:#8c3b0a!important; }
+html[data-az-theme="light"] .blood-lab .term-link:hover { color:#823600; }
+html[data-az-theme="light"] .blood-lab .type-key .key-a { color:#056779; }
+html[data-az-theme="light"] .blood-lab .type-key .key-b { color:#775000; }
+html[data-az-theme="light"] .blood-lab .type-key .key-d { color:#206441; }
+html[data-az-theme="light"] .blood-lab :focus-visible { outline-color:#076779; }
 </style></head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
-<header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/learn.html">Learn</a><a href="/games.html">Games</a></nav></div></header>
+<header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOW<span>.</span></a><div class="blood-mode-switch"><span aria-hidden="true">Light / Dark</span><button class="az-theme" type="button">Color theme</button></div><nav aria-label="Main navigation"><a href="/learn.html">Learn</a><a href="/games.html">Games</a></nav></div></header>
 <main id="main-content" class="blood-lab">
   <section class="blood-hero">
     <div class="blood-wrap">
       <p class="lab-kicker">Zirzow Lab · Biology I</p>
       <h1>Blood Signals</h1>
       <p>Read the reactions. Trace the genes. Match the red cells.</p>
-      <div class="lab-actions"><a class="lab-button primary" href="#mission">Enter the lab</a><a class="lab-button" href="#atlas">Explore the blood atlas</a></div>
+      <div class="lab-actions lab-entry"><a class="lab-button" href="#atlas">Background Info / Knowledge Check</a><a class="lab-button primary" id="play-blood-signals" href="#mission">Play Game</a></div>
     </div>
     <div class="hero-cells" aria-hidden="true"><i class="red-cell"></i><i class="red-cell"></i><i class="red-cell"></i><i class="red-cell"></i></div>
   </section>
@@ -59,6 +86,7 @@
     <section id="atlas" class="lab-panel" aria-labelledby="atlas-title">
       <p class="lab-kicker">Background</p>
       <h2 id="atlas-title">Inside a drop of blood</h2>
+      <p><a href="#reaction-practice">Jump to the optional knowledge check</a></p>
       <p>Open a glowing hotspot to identify the cells and platelet in this real scanning electron micrograph (SEM).</p>
       <label class="atlas-toggle"><input id="atlas-labels" type="checkbox"> Show leader lines and labels</label>
       <figure class="atlas-figure">
@@ -416,5 +444,10 @@
       (positive.length ? 'Clumping appears in ' + positive.map(reagent => 'anti-' + reagent).join(', ') + '.' : 'All three spots are smooth.');
   });
 })();
+</script><script>
+document.getElementById('play-blood-signals').addEventListener('click', () => {
+  const start = document.getElementById('start-lab');
+  if (!start.hidden) start.click();
+});
 </script></body>
 </html>
