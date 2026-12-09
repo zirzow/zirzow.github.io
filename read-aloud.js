@@ -8,7 +8,7 @@
   panel.setAttribute('aria-label', 'Read aloud');
   panel.innerHTML = '<button type="button" class="zirzow-reader-start">Read aloud</button>' +
     '<button type="button" class="zirzow-reader-choose" aria-pressed="false" hidden>Start from…</button>' +
-    '<button type="button" class="zirzow-reader-speed" aria-label="2× reading speed" aria-pressed="false" hidden>2×</button>' +
+    '<button type="button" class="zirzow-reader-speed" aria-label="1.5× reading speed" aria-pressed="false" hidden>1.5×</button>' +
     '<select class="zirzow-reader-voice" aria-label="Reading voice" hidden><option value="">Voice: default</option></select>' +
     '<button type="button" class="zirzow-reader-stop" hidden>Stop</button>' +
     '<p class="zirzow-reader-status" role="status" hidden></p>';
@@ -274,10 +274,10 @@
     if (state !== 'idle') announce(voices.get(voiceMenu.value)?.name || 'Default reading voice.');
   });
   speed.addEventListener('click', () => {
-    rate = rate === 1 ? 2 : 1;
-    speed.setAttribute('aria-pressed', String(rate === 2));
+    rate = rate === 1 ? 1.5 : 1;
+    speed.setAttribute('aria-pressed', String(rate === 1.5));
     applyPlaybackPreference();
-    if (state !== 'idle') announce(rate === 2 ? 'Double reading speed.' : 'Normal reading speed.');
+    if (state !== 'idle') announce(rate === 1.5 ? 'Reading at 1.5 times normal speed.' : 'Normal reading speed.');
   });
   stop.addEventListener('click', () => finish('Reading stopped.'));
   window.addEventListener('pagehide', () => {
