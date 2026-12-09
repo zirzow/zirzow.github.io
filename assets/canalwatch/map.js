@@ -32,6 +32,10 @@
   let stationMarkers = new Map();
   let sampleDate = '';
   let availableDates = [];
+  let readingsByStation = new Map();
+  let measurementRequest = 0;
+  const measurements = new Map();
+  const cachedReadings = new Map();
   const dateFormat = new Intl.DateTimeFormat('en-US', {
     month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
   });
@@ -39,7 +43,7 @@
   const navigation = document.createElement('div');
   navigation.className = 'cw-controls';
   navigation.setAttribute('role', 'group');
-  navigation.setAttribute('aria-label', 'Browse map snapshot sampling dates');
+  navigation.setAttribute('aria-label', 'Browse sampling dates');
   function dateButton(label, name = label) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -54,7 +58,10 @@
   const dateStatus = document.createElement('span');
   dateStatus.setAttribute('role', 'status');
   dateStatus.textContent = 'Loading sampling dates…';
-  navigation.append(older, dateStatus, newer, allDates);
+  const datePicker = document.createElement('select');
+  datePicker.setAttribute('aria-label', 'Choose a sampling date');
+  datePicker.disabled = true;
+  navigation.append(older, dateStatus, newer, datePicker, allDates);
   byId('map').before(navigation);
 
   function stepDate(direction) {
@@ -64,6 +71,10 @@
     redraw();
   }
 
+  datePicker.addEventListener('change', () => {
+    sampleDate = datePicker.value;
+    redraw();
+  });
   older.addEventListener('click', () => stepDate(-1));
   newer.addEventListener('click', () => stepDate(1));
   allDates.addEventListener('click', () => {
@@ -77,14 +88,20 @@
     title.textContent = station.name + ' · Station ' + station.id + '. ';
     details.append(title);
     if (reading) {
-      const range = reading.min == null || reading.max == null ? '' :
-        ' Summary range: ' + number.format(reading.min) + '–' + number.format(reading.max) + ' ' + reading.unit + '.';
-      details.append((sampleDate ? 'Result on selected date: ' : 'Latest result: ') + number.format(reading.value) + ' ' + reading.unit + ' on ' +
-        (reading.date || 'an unlisted date') + (reading.qualifier ? ' (qualifier: ' + reading.qualifier + ')' : '') +
-        '.' + range + (reading.count == null ? '' : ' Samples in summary: ' + reading.count + '.'));
+      const heading = sampleDate ? 'Result on selected date: ' : 'Latest result: ';
+      details.append(heading + formatDate(reading.date) + '. ');
+      details.append(reading.samples.map(([value, qualifier = '', time = '', depth = '', depthUnit = '']) =>
+        [number.format(value), reading.unit].filter(Boolean).join(' ') +
+        (qualifier ? ' (qualifier: ' + qualifier + ')' : '') +
+        (depth !== '' ? ' at ' + depth + ' ' + depthUnit : '') +
+        (time && time !== '1/0/1900' ? ' · ' + time : '')
+      ).join('; ') + '.');
+      if (reading.samples.length > 1) {
+        details.append(' Marker color uses the median of the ' + reading.samples.length + ' reported values.');
+      }
     } else {
-      details.append(sampleDate ? 'No matching snapshot reading on ' + formatDate(sampleDate) + '.' :
-        station.active ? 'No matching reading in this snapshot.' : 'Historical station.');
+      details.append(sampleDate ? 'No matching reading on ' + formatDate(sampleDate) + '.' :
+        'No matching result within the selected filters.');
     }
     const link = document.createElement('a');
     link.href = 'https://chnep.wateratlas.usf.edu/data-download/?stations=' + encodeURIComponent('CANALWATCH_WQ|' + station.id);
@@ -92,22 +109,47 @@
     details.append(' ', link, '.');
   }
 
+  function summarize(date, samples, measurement) {
+    if (!samples?.length) return undefined;
+    const values = samples.map(([value]) => value).sort((a, b) => a - b);
+    const middle = Math.floor(values.length / 2);
+    const value = (values[middle] + values[Math.floor((values.length - 1) / 2)]) / 2;
+    return { ...measurement, date, value, samples };
+  }
+
   function redraw() {
-    const cutoff = new Date(Date.UTC(2026, 11, 6) - Number(recency.value) * 86400000).toISOString().slice(0, 10);
-    const snapshot = rows.filter(station => station.active || history.checked).map(station => ({
-      station, reading: station.readings?.find(item =>
-        readingKey(item) === parameter.value && (recency.value === '0' || item.date >= cutoff))
+    const cutoff = new Date(Date.now() - Number(recency.value) * 86400000).toISOString().slice(0, 10);
+    const eligible = rows.filter(station => station.active || history.checked).map(station => ({
+      station,
+      dates: [...(readingsByStation.get(station.id)?.keys() ?? [])]
+        .filter(date => recency.value === '0' || date >= cutoff)
     }));
-    availableDates = [...new Set(snapshot.flatMap(({reading}) => reading?.date ? [reading.date] : []))].sort();
-    if (sampleDate && !availableDates.includes(sampleDate)) sampleDate = availableDates.at(-1) ?? '';
+    availableDates = [...new Set(eligible.flatMap(({dates}) => dates))].sort();
+    if (sampleDate && !availableDates.includes(sampleDate)) {
+      sampleDate = availableDates.findLast(date => date <= sampleDate) ?? availableDates[0] ?? '';
+    }
     const dateIndex = availableDates.indexOf(sampleDate);
     older.disabled = sampleDate ? dateIndex <= 0 : !availableDates.length;
     newer.disabled = !sampleDate || dateIndex >= availableDates.length - 1;
     allDates.disabled = !sampleDate;
     dateStatus.textContent = sampleDate ? 'Sampling date: ' + formatDate(sampleDate) :
       availableDates.length ? 'Latest readings by station · dates vary' : 'No matching sampling dates';
-    displayed = sampleDate ? snapshot.map(({station, reading}) => ({
-      station, reading: reading?.date === sampleDate ? reading : undefined
+    if (datePicker.options.length !== availableDates.length + 1 ||
+        availableDates.some((date, index) => datePicker.options[availableDates.length - index].value !== date)) {
+      datePicker.replaceChildren(new Option('Choose a sampling date', ''),
+        ...availableDates.slice().reverse().map(date => new Option(formatDate(date), date)));
+    }
+    datePicker.value = sampleDate;
+    datePicker.disabled = !availableDates.length;
+    const measurement = measurements.get(parameter.value);
+    const summarizeStation = (station, date) => summarize(
+      date, readingsByStation.get(station.id)?.get(date), measurement
+    );
+    const snapshot = eligible.map(({station, dates}) => ({
+      station, reading: summarizeStation(station, dates.at(-1))
+    }));
+    displayed = sampleDate ? eligible.map(({station, dates}) => ({
+      station, reading: dates.includes(sampleDate) ? summarizeStation(station, sampleDate) : undefined
     })) : snapshot;
     const matchingCount = displayed.filter(({reading}) => reading).length;
     const values = snapshot.flatMap(({reading}) => reading ? [reading.value] : []).sort((a,b) => a-b);
@@ -134,7 +176,7 @@
       marker.on('click', () => {
         selector.value = station.id;
         describe(station, reading);
-        openTrend(station, parameter.value.split('|')[0]);
+        openTrend(station, measurements.get(parameter.value).chartKey ?? measurements.get(parameter.value).key);
       });
       stationMarkers.set(station.id, marker);
       options.push(new Option(station.name + ' · ' + station.id, station.id));
@@ -142,6 +184,7 @@
     selector.replaceChildren(...options);
     selector.value = stationMarkers.has(selected) ? selected : '';
     const match = displayed.find(({station}) => station.id === selector.value);
+    exportButton.disabled = !matchingCount;
     if (match) describe(match.station, match.reading);
     else {
       details.textContent = 'Select a station to see its available data.';
@@ -152,7 +195,7 @@
       colors[index], index === 0 ? '≤ ' + number.format(value) :
         '> ' + number.format(cutoffs[index - 1]) + ' to ' + number.format(value)
     ]).concat([[colors[3], '> ' + number.format(cutoffs[2])]]) : [];
-    labels.push([gray, 'Historical or no matching reading']);
+    labels.push([gray, 'No matching reading']);
     for (const [color, label] of labels) {
       const item = document.createElement('span');
       const swatch = document.createElement('i');
@@ -176,18 +219,58 @@
       openTrend(null);
     }
   });
-  [recency, history, stationLabels].forEach(control => control.addEventListener('change', redraw));
-  parameter.addEventListener('change', () => {
-    redraw();
-    const selected = displayed.find(({station}) => station.id === selector.value);
-    if (selected) openTrend(selected.station, parameter.value.split('|')[0]);
-  });
+  [recency, history, stationLabels].forEach(control => control.addEventListener('change', () => {
+    if (cachedReadings.has(parameter.value)) redraw();
+  }));
+  async function loadMeasurement() {
+    const key = parameter.value;
+    const token = ++measurementRequest;
+    const measurement = measurements.get(key);
+    dateStatus.textContent = 'Loading sampling dates…';
+    older.disabled = newer.disabled = allDates.disabled = datePicker.disabled = exportButton.disabled = true;
+    readingsByStation = new Map();
+    markers.clearLayers();
+    legend.replaceChildren();
+    details.textContent = 'Loading station readings…';
+    try {
+      if (!cachedReadings.has(key)) {
+        const file = new URL(measurement.file, new URL(figure.dataset.measurements, location.href));
+        const response = await fetch(file);
+        if (!response.ok) throw new Error('Measurement data unavailable');
+        const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+        const records = await new Response(stream).json();
+        const indexed = new Map();
+        for (const [stationId, date, ...sample] of records) {
+          if (!indexed.has(stationId)) indexed.set(stationId, new Map());
+          const stationDates = indexed.get(stationId);
+          if (!stationDates.has(date)) stationDates.set(date, []);
+          if (measurement.scale) sample[0] *= measurement.scale;
+          stationDates.get(date).push(sample);
+        }
+        cachedReadings.set(key, indexed);
+      }
+      if (token !== measurementRequest) return;
+      readingsByStation = cachedReadings.get(key);
+      redraw();
+      const selected = displayed.find(({station}) => station.id === selector.value);
+      if (selected) openTrend(selected.station, measurement.chartKey ?? measurement.key);
+    } catch {
+      if (token !== measurementRequest) return;
+      dateStatus.textContent = 'Sampling dates unavailable';
+      details.textContent = 'This measurement could not load. Choose another measurement and return to this one, or open the Water Atlas.';
+    }
+  }
+
+  parameter.addEventListener('change', loadMeasurement);
   byId('reset').addEventListener('click', () => { if (bounds) map.fitBounds(bounds, { padding: [20, 20] }); });
   exportButton.addEventListener('click', () => {
-    const fields = [['station_id','waterbody','latitude','longitude','status','measurement','unit','sample_date','latest_value','qualifier','sample_count','summary_min','summary_max']];
-    for (const {station, reading: r} of displayed) {
-      fields.push([station.id,station.name,station.lat,station.lon,station.active ? 'Active' : 'Historical',
-        r?.label,r?.unit,r?.date,r?.value,r?.qualifier,r?.count,r?.min,r?.max]);
+    const fields = [['station_id','waterbody','latitude','longitude','status','measurement','unit','sample_date',
+      'result_value','qualifier','sample_time','activity_depth','depth_unit']];
+    for (const {station, reading} of displayed) {
+      for (const sample of reading?.samples ?? []) {
+        fields.push([station.id, station.name, station.lat, station.lon, station.active ? 'Active' : 'Historical',
+          reading.label, reading.unit, reading.date, ...Array.from({ length: 5 }, (_, index) => sample[index] ?? '')]);
+      }
     }
     const csv = fields.map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
@@ -197,15 +280,18 @@
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  fetch(figure.dataset.stations).then(response => {
-    if (!response.ok) throw new Error('Station data unavailable');
+  async function loadJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Map data unavailable');
     return response.json();
-  }).then(stations => {
+  }
+
+  Promise.all([loadJson(figure.dataset.stations), loadJson(figure.dataset.measurements)]).then(([stations, catalog]) => {
     rows = stations.sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-    const measurements = new Map();
-    rows.forEach(station => station.readings?.forEach(reading => measurements.set(readingKey(reading), reading)));
+    const overviewMeasurements = new Map();
+    rows.forEach(station => station.readings?.forEach(reading => overviewMeasurements.set(readingKey(reading), reading)));
     // Match the article's 75th percentile using the latest reading per active station.
-    for (const [key, measurement] of measurements) {
+    for (const [key, measurement] of overviewMeasurements) {
       const values = rows.filter(station => station.active).flatMap(station =>
         (station.readings ?? []).filter(reading => readingKey(reading) === key && Number.isFinite(reading.value))
           .map(reading => reading.value)).sort((a, b) => a - b);
@@ -213,16 +299,16 @@
         referenceValues.set(measurement.key, { value: values[Math.ceil(values.length * .75) - 1], unit: measurement.unit });
       }
     }
+    for (const measurement of catalog.measurements) measurements.set(readingKey(measurement), measurement);
     const options = [...measurements].sort(([,a],[,b]) => a.label.localeCompare(b.label));
-    parameter.replaceChildren(...options.map(([key, reading]) => new Option(reading.label + ' (' + reading.unit + ')', key)));
+    parameter.replaceChildren(...options.map(([key, reading]) => new Option(reading.unit ? reading.label + ' (' + reading.unit + ')' : reading.label, key)));
     const nitrogen = options.find(([, reading]) => reading.key === 'TN_mgl');
     if (nitrogen) parameter.value = nitrogen[0];
     bounds = L.latLngBounds(rows.filter(station => station.active).map(station => [station.lat, station.lon]));
     map.fitBounds(bounds, { padding: [20, 20] });
     parameter.disabled = !options.length;
     selector.disabled = false;
-    exportButton.disabled = false;
-    redraw();
+    return loadMeasurement();
   }).catch(() => {
     dateStatus.textContent = 'Sampling dates unavailable';
     details.textContent = 'Station data could not load. Use the Water Atlas link in the caption to explore the source.';
