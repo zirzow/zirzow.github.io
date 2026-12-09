@@ -9,3 +9,12 @@
 @media print{.zirzow-reader{display:none!important}.zirzow-reader-current{outline:0!important;box-shadow:none!important}}
 
 .zirzow-reader-status:not(.zirzow-reader-notice){width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;white-space:nowrap}
+
+.zirzow-reader{box-sizing:border-box;flex-wrap:wrap;justify-content:flex-end}
+.zirzow-reader-speed[aria-pressed="true"]{background:#d8f5ff;color:#102f43}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-az-motion-paused]) .zirzow-reader button:not(.zirzow-reader-start):not([hidden]){
+    animation:zirzow-reader-slide .2s ease-out backwards;
+  }
+  @keyframes zirzow-reader-slide{from{transform:translateX(-.65rem);opacity:0}}
+}

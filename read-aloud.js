@@ -7,17 +7,18 @@
   panel.dataset.zirzowReader = '';
   panel.setAttribute('aria-label', 'Read aloud');
   panel.innerHTML = '<button type="button" class="zirzow-reader-start">Read aloud</button>' +
-    '<button type="button" class="zirzow-reader-choose" aria-pressed="false">Start from…</button>' +
+    '<button type="button" class="zirzow-reader-choose" aria-pressed="false" hidden>Start from…</button>' +
+    '<button type="button" class="zirzow-reader-speed" aria-label="2× reading speed" aria-pressed="false" hidden>2×</button>' +
     '<button type="button" class="zirzow-reader-stop" hidden>Stop</button>' +
     '<p class="zirzow-reader-status" role="status" hidden></p>';
   const primary = panel.querySelector('.zirzow-reader-start');
   const choose = panel.querySelector('.zirzow-reader-choose');
-  choose.hidden = !supported;
+  const speed = panel.querySelector('.zirzow-reader-speed');
   const stop = panel.querySelector('.zirzow-reader-stop');
   const status = panel.querySelector('.zirzow-reader-status');
   const theme = document.createElement('link');
   theme.rel = 'stylesheet';
-  theme.href = '/read-aloud.css';
+  theme.href = '/read-aloud.css?v=reader-speed';
   document.head.append(theme);
   document.body.append(panel);
 
@@ -27,6 +28,7 @@
   let items = [];
   let index = 0;
   let offset = 0;
+  let rate = 1;
   let cursor = 0;
   let utterance = null;
   let highlighted = null;
@@ -121,7 +123,7 @@
 
   function controls() {
     primary.textContent = state === 'reading' ? 'Pause' : state === 'paused' ? 'Resume' : 'Read aloud';
-    stop.hidden = state === 'idle';
+    choose.hidden = speed.hidden = stop.hidden = state === 'idle';
   }
 
   function mark(element) {
@@ -142,7 +144,7 @@
   }
 
   function finish(message) {
-    const focusPrimary = document.activeElement === stop;
+    const focusPrimary = [choose, speed, stop].includes(document.activeElement);
     state = 'idle';
     selectMode(false);
     cancelCurrent();
@@ -166,6 +168,7 @@
     mark(current.element);
     cursor = offset;
     const speech = new SpeechSynthesisUtterance(current.text.slice(offset));
+    speech.rate = rate;
     speech.lang = current.element.closest('[lang]')?.lang || document.documentElement.lang || 'en';
     utterance = speech;
     speech.onboundary = event => {
@@ -239,6 +242,16 @@
     selectMode(false);
     choose.focus();
     announce('Start point selection canceled.');
+  });
+  speed.addEventListener('click', () => {
+    rate = rate === 1 ? 2 : 1;
+    speed.setAttribute('aria-pressed', String(rate === 2));
+    if (state === 'reading') {
+      offset = cursor;
+      cancelCurrent();
+      speakCurrent();
+    }
+    if (state !== 'idle') announce(rate === 2 ? 'Double reading speed.' : 'Normal reading speed.');
   });
   stop.addEventListener('click', () => finish('Reading stopped.'));
   window.addEventListener('pagehide', () => {
