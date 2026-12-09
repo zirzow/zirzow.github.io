@@ -7,9 +7,12 @@
   panel.dataset.zirzowReader = '';
   panel.setAttribute('aria-label', 'Read aloud');
   panel.innerHTML = '<button type="button" class="zirzow-reader-start">Read aloud</button>' +
+    '<button type="button" class="zirzow-reader-choose" aria-pressed="false">Start from…</button>' +
     '<button type="button" class="zirzow-reader-stop" hidden>Stop</button>' +
     '<p class="zirzow-reader-status" role="status" hidden></p>';
   const primary = panel.querySelector('.zirzow-reader-start');
+  const choose = panel.querySelector('.zirzow-reader-choose');
+  choose.hidden = !supported;
   const stop = panel.querySelector('.zirzow-reader-stop');
   const status = panel.querySelector('.zirzow-reader-status');
   const theme = document.createElement('link');
@@ -27,6 +30,8 @@
   let cursor = 0;
   let utterance = null;
   let highlighted = null;
+  let choosing = false;
+  let pointerSelection = null;
 
   function visible(element) {
     if (!element.isConnected || element.closest(excluded)) return false;
@@ -37,31 +42,75 @@
   function collect() {
     const root = document.querySelector('main,[role="main"],#main-content') || document.body;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const groups = [];
+    const chunks = [];
     const visibility = new Map();
+    let chunk;
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (!node.data.trim()) continue;
       const parent = node.parentElement;
       if (!visibility.has(parent)) visibility.set(parent, visible(parent));
       if (!visibility.get(parent)) continue;
       const element = parent.closest(blocks) || parent;
-      if (groups.at(-1)?.element === element) groups.at(-1).text += ' ' + node.data;
-      else groups.push({ element, text:node.data });
-    }
-    return groups.flatMap(({element,text}) => {
-      const words = text.trim().split(/\s+/);
-      const chunks = [];
-      let chunk = '';
-      for (const word of words) {
-        if (chunk && chunk.length + word.length > 220) {
-          chunks.push({ element, text:chunk });
-          chunk = '';
+      for (const word of node.data.matchAll(/\S+/g)) {
+        const text = word[0];
+        if (!chunk || chunk.element !== element || chunk.text.length + 1 + text.length > 220) {
+          chunk = { element, text:'', words:[] };
+          chunks.push(chunk);
         }
-        chunk += (chunk ? ' ' : '') + word;
+        if (chunk.text) chunk.text += ' ';
+        chunk.words.push({ node, start:word.index, end:word.index + text.length, offset:chunk.text.length });
+        chunk.text += text;
       }
-      if (chunk) chunks.push({element,text:chunk});
-      return chunks;
-    });
+    }
+    return chunks;
+  }
+
+  function selectedPoint() {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed) return null;
+    const range = selection.getRangeAt(0);
+    if (range.startContainer.nodeType === Node.TEXT_NODE) {
+      return { node:range.startContainer, offset:range.startOffset };
+    }
+    return null;
+  }
+
+  function locate(chunks, point) {
+    if (!point) return null;
+    for (const [position, chunk] of chunks.entries()) {
+      const word = chunk.words.find(word => word.node === point.node && point.offset < word.end);
+      if (word) return { index:position, offset:word.offset };
+    }
+    return null;
+  }
+
+  function selectMode(active) {
+    choosing = active;
+    choose.setAttribute('aria-pressed', String(active));
+    choose.textContent = active ? 'Cancel' : 'Start from…';
+  }
+
+  function startReading(point, requirePoint = false) {
+    const chunks = collect();
+    const start = locate(chunks, point);
+    if (requirePoint && !start) {
+      announce('Click a word in the page text to start reading there.', true);
+      return false;
+    }
+    if (!chunks.length) {
+      announce('No visible text found.', true);
+      return false;
+    }
+    cancelCurrent();
+    selectMode(false);
+    items = chunks;
+    index = start?.index ?? 0;
+    offset = start?.offset ?? 0;
+    state = 'reading';
+    controls();
+    announce('Reading page text.');
+    speakCurrent();
+    return true;
   }
 
   function announce(message, show = false) {
@@ -95,6 +144,7 @@
   function finish(message) {
     const focusPrimary = document.activeElement === stop;
     state = 'idle';
+    selectMode(false);
     cancelCurrent();
     mark(null);
     items = [];
@@ -137,12 +187,20 @@
     }
   }
 
-  primary.addEventListener('click', () => {
+  primary.addEventListener('pointerdown', () => { pointerSelection = selectedPoint(); });
+  primary.addEventListener('click', event => {
+    const point = selectedPoint() ?? (event.detail ? pointerSelection : null);
+    pointerSelection = null;
     if (!supported) {
       announce('Read aloud is unavailable in this browser.', true);
       return;
     }
+    if (point && startReading(point, true)) {
+      window.getSelection()?.removeAllRanges();
+      return;
+    }
     if (state === 'reading') {
+      selectMode(false);
       state = 'paused';
       offset = cursor;
       cancelCurrent();
@@ -151,18 +209,36 @@
       return;
     }
     if (state === 'idle') {
-      items = collect();
-      index = 0;
-      offset = 0;
-      if (!items.length) {
-        announce('No visible text found.', true);
-        return;
-      }
+      startReading(null);
+      return;
     }
+    selectMode(false);
     state = 'reading';
     controls();
     announce('Reading page text.');
     speakCurrent();
+  });
+  choose.addEventListener('click', () => {
+    selectMode(!choosing);
+    announce(choosing ? 'Click a word to start there. You can also select text and press Read aloud.' :
+      'Start point selection canceled.', choosing);
+  });
+  document.addEventListener('click', event => {
+    if (!choosing || panel.contains(event.target) || !event.detail) return;
+    const caret = document.caretPositionFromPoint?.(event.clientX, event.clientY);
+    const range = caret ? null : document.caretRangeFromPoint?.(event.clientX, event.clientY);
+    const node = caret?.offsetNode ?? range?.startContainer;
+    if (node?.nodeType !== Node.TEXT_NODE || !event.target.contains(node)) return;
+    if (startReading({ node, offset:caret?.offset ?? range.startOffset }, true)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (!choosing || event.key !== 'Escape') return;
+    selectMode(false);
+    choose.focus();
+    announce('Start point selection canceled.');
   });
   stop.addEventListener('click', () => finish('Reading stopped.'));
   window.addEventListener('pagehide', () => {
