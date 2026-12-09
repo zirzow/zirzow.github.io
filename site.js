@@ -13,10 +13,6 @@
   header.innerHTML = `<div class="az-nav">
     <a class="az-brand" href="/">ZIRZOWLAB<span>.</span></a>
     <button class="az-theme" type="button">Color theme</button>
-    <details class="az-translate">
-      <summary>Translate page</summary>
-      <ul aria-label="Translation languages"></ul>
-    </details>
     <nav aria-label="Main navigation"></nav>
   </div>`;
   if (mount) mount.replaceWith(header);
@@ -26,43 +22,28 @@
     else document.body.prepend(header);
   }
 
-  const languages = [
-    ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'], ['ht', 'Kreyòl ayisyen'],
-    ['zh-CN', '简体中文'], ['zh-TW', '繁體中文'], ['ar', 'العربية'], ['hi', 'हिन्दी'],
-    ['bn', 'বাংলা'], ['ru', 'Русский'], ['de', 'Deutsch'], ['vi', 'Tiếng Việt'],
-    ['ja', '日本語'], ['ko', '한국어'], ['tl', 'Filipino']
-  ];
-  const menu = header.querySelector('.az-translate');
-  const list = menu.querySelector('ul');
-  const page = new URL('https://zirzowlab.org/');
-  page.pathname = location.pathname;
-  for (const [language, name] of languages) {
+  const translatedHost = location.hostname.endsWith('.translate.goog');
+  if (!translatedHost) {
+    const page = new URL('https://zirzowlab.org/');
+    page.pathname = location.pathname;
     const url = new URL('https://translate.google.com/translate');
-    url.search = new URLSearchParams({ sl: 'en', tl: language, u: page.href });
+    url.search = new URLSearchParams({ sl: 'en', tl: 'es', u: page.href });
+
     const link = document.createElement('a');
+    link.className = 'az-translate';
     link.href = url.href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.lang = language === 'tl' ? 'fil' : language;
-    link.dir = 'auto';
-    link.translate = false;
-    link.textContent = name;
-    const item = document.createElement('li');
-    item.append(link);
-    list.append(item);
+    link.setAttribute('aria-label', 'Translate page with Google Translate (opens in a new tab)');
+    link.dataset.azTooltip = 'Google Translate';
+
+    const icon = document.createElement('img');
+    icon.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADe0lEQVR4AWJABqNgFABYLQclOZcAjOYR8gh5hNzYurZt23a8tm3bjm1jjagUO5M9+aa7/qr6KztI1XTVWW+f0xjMCGPJtDD+f2gt6/0xbS1xc8KYElK5xB9ocoJijWXaal4M2cqDlJqvpzmsYTgkAZpoeYAAl3i6ULTh2xo+LzzEYsNxN6UTMGGAJt8QaPXTxHQJZ4bDLH2eLebq688rofCopUgUH7OUCAkNZaL8hKXiBEOVvUwNOuCNHEjfBFGd8FaO5OESR8A8sUA8kxJQSOVJS5WXXqju5ULdEJP9BiyKhd3D3Dc29lrxokhYIpaJ3AMBhdR46YNaUedlgB/8Bpw4hxmNh+DTYkuzvn4vV3IFLI2CR8Rj4s9mRyiZL2E/1IsGLwPQNEi+z4CoLgC09a4LaC7dvHDJI+HRaHgiBp4WH+XfL/yx5BZPr7qGZIZGKzU0i5YhNvgM2DMCYI/B+dn/TZCxGbK3QMFW+L0Cno2F5+Pglfhx4jd6SBCJFiOf/t0VkjZ5SBYpmy2tQ9A2LIIJcP1sGNco3QYvxUsu3kiA+X9cN8JApG3x0KH5O4f9BKw/iRlPp7gfDZ8VQ3w3ZpRvh9clfisR3kuCrwvGie66YySvRF4nVatNE9/m3zQ/+06f07d66BrFwWeAuXBgL6JzDA4bbBy/lMC7En+YDJ8o9MtMaB/WzxLtTlQcumtEz66+xvxfr9DYO+6IAwcIc/sBTl+A4l32QuprMzoOw6vxkivgc8m/ToMf0qGhFzK0SgUY8e/lt5zVO9LgA5yLd+YiOOPyDYjpso+C1xLgM8m/k/jnDPg9EyLbzMSO2PCMLqNbHHyA60lJmK+ni4WR9vJ9lQq/Svx3lmKz4b8SzFZ/X2DO3fBq1HUqD98NGJAvCBLzXPBiHHyjgH8kX5ULYSIiHx7596ojdu3EZ5k3TNyEAXqS+SFY+TQxWwHPxNqAlTkQnQfxBZBSBC+vvcn/dbccibkTijERCpo4YEkckzX5xWAjZobB4zHwZYpdeXKhRMWQWwJxDY7ATcEej88dMGNmJFM1+bAgENPFsij4JBkiFJAleaHkJWUKEEYQmA0+3x0FYnYESxdH8+jPFfycuQWyN2PZBI0ngwwYYfmkUAxNNOxD4p8xloQkoHuUFx5U3jPKB5NCOdafZUr3GPHec/WLtv3e0H0+CkYBABm6UVoMXEHwAAAAAElFTkSuQmCC';
+    icon.alt = '';
+    icon.width = icon.height = 25;
+    link.append(icon);
+    header.querySelector('.az-nav nav').before(link);
   }
-  menu.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary').focus();
-    event.stopPropagation();
-  });
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a')) menu.open = false;
-  });
-  document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) menu.open = false;
-  });
 })();
 
 /* Shared theme and motion control styling. */
@@ -71,20 +52,11 @@ headerControlsStyle.textContent = `
 .az-header.az-shared-header { display:block; position:relative; z-index:40; width:100%;
   margin:0; padding:0; max-width:none; text-align:start; }
 .az-shared-header .az-nav { justify-content:flex-start; }
-.az-shared-header .az-translate { position:relative; }
-.az-shared-header .az-translate summary { box-sizing:border-box; min-height:44px; padding:.65rem .75rem;
-  border:1px solid var(--az-edge); border-radius:.6rem; color:var(--az-ink); cursor:pointer;
-  font:600 15px/1.35 system-ui,sans-serif; white-space:nowrap; }
-.az-shared-header .az-translate ul { position:absolute; z-index:35; inset:calc(100% + .25rem) 0 auto auto;
-  width:min(15rem,80vw); max-height:min(24rem,60vh); overflow-y:auto; margin:0; padding:.35rem;
-  list-style:none; border:1px solid var(--az-edge); border-radius:.6rem; background:var(--az-card);
-  box-shadow:0 .5rem 1.25rem #0003; }
-.az-shared-header .az-translate a { display:flex; align-items:center; min-height:44px; padding:.35rem .65rem;
-  border-radius:.35rem; color:var(--az-ink); text-decoration:none; font:600 15px/1.35 system-ui,sans-serif; }
-.az-shared-header .az-translate a:is(:hover,:focus-visible) { background:var(--az-soft); }
-@media (max-width:520px) {
-  .az-shared-header .az-translate ul { inset-inline-end:auto; inset-inline-start:0; }
-}
+.az-shared-header .az-translate { position:relative; display:grid; place-items:center; flex:0 0 44px;
+  width:44px; height:44px; box-sizing:border-box; padding:0; border:1px solid var(--az-edge);
+  border-radius:50%; background:#fff; }
+.az-shared-header .az-translate:hover { border-color:var(--az-accent); }
+.az-shared-header .az-translate img { display:block; width:25px; height:25px; border-radius:0; }
 
 .az-header .az-theme,.az-header .az-motion { position:relative; justify-content:center; }
 .az-header .az-theme { min-width:48px; padding-inline:0; border:0; background:transparent; }
