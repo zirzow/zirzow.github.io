@@ -210,12 +210,18 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 .gg-photo.gg-scene{display:block;position:relative;overflow:hidden}
 .gg-scene .gg-main-photo{position:absolute;inset:0}
 .gg-scene img{position:absolute;inset:0;object-position:center}
-.gg-mushroom-scene .gg-growth-stage{opacity:0}
+
+.gg-spore-field{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.gg-spore{position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;border-radius:50%;background:#fff4c5;box-shadow:0 0 4px 1px #ffdf95,0 0 11px #ffc370;opacity:.65}
 @media (prefers-reduced-motion:no-preference){
-  .gg-mushroom-scene.gg-scene-playing .gg-growth-buds{animation:gg-growth-buds 4.8s linear}
-  .gg-mushroom-scene.gg-scene-playing .gg-growth-young{animation:gg-growth-young 4.8s linear}
+  .gg-spore{animation:gg-spore-float var(--duration) ease-in-out var(--delay) infinite alternate}
 }
-[data-az-motion-paused] .gg-scene img{animation:none!important}
+[data-az-motion-paused] .gg-spore{animation:none!important}
+@keyframes gg-spore-float{
+  0%{transform:translate(0,0) scale(.8);opacity:.35}
+  48%{transform:translate(var(--sway),-11px) scale(1.1);opacity:.9}
+  100%{transform:translate(var(--drift),-33px) scale(.92);opacity:.55}
+}
 .gg-red-cell{display:block;position:absolute;width:28%;aspect-ratio:1.45;border-radius:50%;background:radial-gradient(ellipse at 50% 46%,#611228 0%,#9a2540 18%,#ca3f56 35%,#ff8d86 51%,#bb264b 64%,#671631 81%);box-shadow:inset 0 -6px 10px #561228a8,0 .5rem 1.2rem #140d245e}
 .gg-floating-cells{position:absolute;inset:0;pointer-events:none}
 .gg-floating-cells .gg-red-cell{opacity:.48;animation:gg-cell-drift 8s ease-in-out infinite alternate;width:35%;left:42%;top:22%;transform:rotate(-20deg)}
@@ -225,15 +231,6 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 @keyframes gg-cell-drift{from{translate:0 -5%;rotate:-5deg}to{translate:-12% 15%;rotate:14deg}}
 @media (prefers-reduced-motion:reduce){.gg-floating-cells .gg-red-cell{animation:none}}
 [data-az-motion-paused] .gg-floating-cells .gg-red-cell{animation:none!important}
-@keyframes gg-growth-buds{
-  0%,21%{opacity:1}
-  38%,100%{opacity:0}
-}
-@keyframes gg-growth-young{
-  0%{opacity:1}
-  48%{opacity:1;transform:scale(1)}
-  75%,100%{opacity:0;transform:scale(1.045)}
-}
 </style><style>
 .gg-gallery .gg-vocab-medallion { overflow: visible; }
 .gg-vocab-medallion img { border-radius: inherit; }
@@ -353,8 +350,48 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 <article class="gg-tile gg-feature">
   <div class="gg-photo gg-scene gg-mushroom-scene"><div class="gg-main-photo">
     <img src="/games/biology-ii/basidiomycete-life-cycle/assets/mushroom-growth/mature.webp" alt="Mature gilled mushrooms growing on a decaying log" loading="lazy" decoding="async">
-    <img class="gg-growth-stage gg-growth-young" src="/games/biology-ii/basidiomycete-life-cycle/assets/mushroom-growth/young.webp" alt="" aria-hidden="true" loading="lazy">
-    <img class="gg-growth-stage gg-growth-buds" src="/games/biology-ii/basidiomycete-life-cycle/assets/mushroom-growth/primordia.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="gg-spore-field" aria-hidden="true">
+      <i class="gg-spore" style="--x:35%;--y:39%;--size:4px;--sway:11px;--drift:17px;--duration:9s;--delay:-1s"></i>
+      <i class="gg-spore" style="--x:73%;--y:59%;--size:3px;--sway:7px;--drift:-6px;--duration:12s;--delay:-11s"></i>
+      <i class="gg-spore" style="--x:35%;--y:81%;--size:4px;--sway:1px;--drift:6px;--duration:13s;--delay:-4s"></i>
+      <i class="gg-spore" style="--x:22%;--y:59%;--size:4px;--sway:-12px;--drift:21px;--duration:13s;--delay:-1s"></i>
+      <i class="gg-spore" style="--x:54%;--y:75%;--size:5px;--sway:-2px;--drift:18px;--duration:9s;--delay:-8s"></i>
+      <i class="gg-spore" style="--x:53%;--y:63%;--size:3px;--sway:-6px;--drift:9px;--duration:11s;--delay:-14s"></i>
+      <i class="gg-spore" style="--x:37%;--y:81%;--size:5px;--sway:15px;--drift:28px;--duration:10s;--delay:-10s"></i>
+      <i class="gg-spore" style="--x:21%;--y:74%;--size:3px;--sway:7px;--drift:25px;--duration:13s;--delay:-13s"></i>
+      <i class="gg-spore" style="--x:88%;--y:72%;--size:3px;--sway:6px;--drift:3px;--duration:12s;--delay:-1s"></i>
+      <i class="gg-spore" style="--x:83%;--y:42%;--size:3px;--sway:8px;--drift:29px;--duration:9s;--delay:-5s"></i>
+      <i class="gg-spore" style="--x:94%;--y:65%;--size:3px;--sway:16px;--drift:6px;--duration:13s;--delay:-14s"></i>
+      <i class="gg-spore" style="--x:74%;--y:40%;--size:4px;--sway:16px;--drift:28px;--duration:7s;--delay:-3s"></i>
+      <i class="gg-spore" style="--x:44%;--y:70%;--size:2px;--sway:9px;--drift:20px;--duration:12s;--delay:-14s"></i>
+      <i class="gg-spore" style="--x:89%;--y:56%;--size:5px;--sway:-11px;--drift:20px;--duration:10s;--delay:-5s"></i>
+      <i class="gg-spore" style="--x:80%;--y:44%;--size:4px;--sway:17px;--drift:-5px;--duration:12s;--delay:-7s"></i>
+      <i class="gg-spore" style="--x:50%;--y:43%;--size:3px;--sway:-14px;--drift:24px;--duration:8s;--delay:-6s"></i>
+      <i class="gg-spore" style="--x:86%;--y:78%;--size:3px;--sway:18px;--drift:-3px;--duration:9s;--delay:-3s"></i>
+      <i class="gg-spore" style="--x:58%;--y:44%;--size:4px;--sway:13px;--drift:6px;--duration:7s;--delay:-11s"></i>
+      <i class="gg-spore" style="--x:77%;--y:38%;--size:4px;--sway:3px;--drift:24px;--duration:7s;--delay:-3s"></i>
+      <i class="gg-spore" style="--x:65%;--y:92%;--size:3px;--sway:-11px;--drift:-13px;--duration:14s;--delay:-11s"></i>
+      <i class="gg-spore" style="--x:15%;--y:61%;--size:3px;--sway:10px;--drift:-2px;--duration:10s;--delay:-3s"></i>
+      <i class="gg-spore" style="--x:21%;--y:37%;--size:3px;--sway:-7px;--drift:-2px;--duration:7s;--delay:-13s"></i>
+      <i class="gg-spore" style="--x:25%;--y:91%;--size:3px;--sway:-4px;--drift:28px;--duration:9s;--delay:-7s"></i>
+      <i class="gg-spore" style="--x:74%;--y:62%;--size:2px;--sway:14px;--drift:14px;--duration:6s;--delay:-8s"></i>
+      <i class="gg-spore" style="--x:82%;--y:72%;--size:5px;--sway:-2px;--drift:20px;--duration:11s;--delay:-2s"></i>
+      <i class="gg-spore" style="--x:56%;--y:62%;--size:5px;--sway:9px;--drift:-4px;--duration:10s;--delay:-5s"></i>
+      <i class="gg-spore" style="--x:64%;--y:50%;--size:5px;--sway:-9px;--drift:-18px;--duration:9s;--delay:-5s"></i>
+      <i class="gg-spore" style="--x:80%;--y:48%;--size:3px;--sway:12px;--drift:29px;--duration:11s;--delay:-10s"></i>
+      <i class="gg-spore" style="--x:5%;--y:56%;--size:4px;--sway:0px;--drift:9px;--duration:14s;--delay:-4s"></i>
+      <i class="gg-spore" style="--x:78%;--y:27%;--size:4px;--sway:-6px;--drift:-3px;--duration:7s;--delay:-2s"></i>
+      <i class="gg-spore" style="--x:24%;--y:89%;--size:3px;--sway:-7px;--drift:7px;--duration:7s;--delay:-12s"></i>
+      <i class="gg-spore" style="--x:55%;--y:54%;--size:3px;--sway:-6px;--drift:26px;--duration:13s;--delay:-9s"></i>
+      <i class="gg-spore" style="--x:63%;--y:40%;--size:4px;--sway:13px;--drift:-7px;--duration:7s;--delay:-10s"></i>
+      <i class="gg-spore" style="--x:65%;--y:80%;--size:5px;--sway:-5px;--drift:27px;--duration:11s;--delay:-11s"></i>
+      <i class="gg-spore" style="--x:8%;--y:75%;--size:4px;--sway:-9px;--drift:-6px;--duration:10s;--delay:-13s"></i>
+      <i class="gg-spore" style="--x:90%;--y:11%;--size:4px;--sway:-4px;--drift:-8px;--duration:7s;--delay:-13s"></i>
+      <i class="gg-spore" style="--x:80%;--y:46%;--size:4px;--sway:2px;--drift:9px;--duration:8s;--delay:-1s"></i>
+      <i class="gg-spore" style="--x:60%;--y:47%;--size:2px;--sway:9px;--drift:25px;--duration:10s;--delay:-5s"></i>
+      <i class="gg-spore" style="--x:7%;--y:27%;--size:4px;--sway:-1px;--drift:-18px;--duration:6s;--delay:-5s"></i>
+      <i class="gg-spore" style="--x:78%;--y:33%;--size:2px;--sway:14px;--drift:24px;--duration:7s;--delay:-1s"></i>
+    </div>
   </div></div>
   <div class="gg-body"><p class="az-kicker">Biology II · Fungi</p><h3>The Secret Life of a Mushroom</h3>
     <p>Grow a mycelium, find a compatible mate, and produce the next generation of spores.</p>
@@ -408,21 +445,5 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
     observer.disconnect();
   }, { threshold: .35 });
   observer.observe(cover);
-})();
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < .35) continue;
-      observer.unobserve(entry.target);
-      const scene = entry.target;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
-          document.documentElement.hasAttribute('data-az-motion-paused')) continue;
-      Promise.all([...scene.querySelectorAll('img')].map(image => image.decode()))
-        .then(() => scene.classList.add('gg-scene-playing'))
-        .catch(() => { /* Keep the still cover if a frame could not load. */ });
-    }
-  }, { threshold: .35 });
-  document.querySelectorAll('.gg-mushroom-scene').forEach(scene => observer.observe(scene));
 })();
 </script></body></html>
