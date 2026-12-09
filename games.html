@@ -174,6 +174,10 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 .gg-vocab-medallion img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gg-vocab-link { display: grid; transform-style: preserve-3d; text-decoration: none; border-radius: 1.2rem; }
 .gg-vocab-link:hover { text-decoration: none; }
+@media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-az-motion-paused]) .gg-vocab-link { transition: translate .2s; }
+  html:not([data-az-motion-paused]) .gg-vocab-link:hover { translate: 0 -3px; }
+}
 .gg-vocab-link:focus-visible { outline: 3px solid var(--az-accent); outline-offset: 5px; }
 .gg-vocab-link > * { grid-area: 1 / 1; backface-visibility: hidden; }
 .gg-vocab-link > .gg-vocab { transform: none; }
