@@ -205,6 +205,32 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
     animation:ggPedigreeReveal .36s ease-out var(--gg-build-delay) both;
   }
 }
+
+/* Single-image features use the whole media column. */
+.gg-photo.gg-scene{display:block;position:relative;overflow:hidden}
+.gg-scene .gg-main-photo{position:absolute;inset:0}
+.gg-scene img{position:absolute;inset:0;object-position:center}
+.gg-mushroom-scene .gg-growth-stage{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .gg-blood-scene.gg-scene-playing img{animation:gg-blood-drift 4.8s ease-in-out}
+  .gg-mushroom-scene.gg-scene-playing .gg-growth-buds{animation:gg-growth-buds 4.8s linear}
+  .gg-mushroom-scene.gg-scene-playing .gg-growth-young{animation:gg-growth-young 4.8s linear}
+}
+[data-az-motion-paused] .gg-scene img{animation:none!important}
+@keyframes gg-blood-drift{
+  0%,100%{transform:scale(1)}
+  25%{transform:scale(1.1) translate(-2%,1%) rotate(-1.5deg)}
+  65%{transform:scale(1.13) translate(2%,-2%) rotate(1deg)}
+}
+@keyframes gg-growth-buds{
+  0%,21%{opacity:1}
+  38%,100%{opacity:0}
+}
+@keyframes gg-growth-young{
+  0%{opacity:1}
+  48%{opacity:1;transform:scale(1)}
+  75%,100%{opacity:0;transform:scale(1.045)}
+}
 </style><style>
 .gg-gallery .gg-vocab-medallion { overflow: visible; }
 .gg-vocab-medallion img { border-radius: inherit; }
@@ -317,12 +343,16 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 </a>
 </div><div class="gg-grid">
 <article class="gg-tile gg-feature">
-  <div class="gg-photo"><div class="gg-main-photo"><img src="/games/biology-i/blood-signals/cover.webp" alt="Illustrated red cells drifting in a dark field" width="1200" height="675" loading="lazy"></div></div>
+  <div class="gg-photo gg-scene gg-blood-scene"><div class="gg-main-photo"><img src="/games/biology-i/blood-signals/cover.webp" alt="Illustrated red cells drifting in a dark field" width="1200" height="675" loading="lazy"></div></div>
   <div class="gg-body"><p class="az-kicker">Biology I · Genetics</p><h3>Blood Signals</h3>
   <p>Run simulated blood-typing reactions, solve an ABO inheritance cross, and earn a printable certificate.</p><a class="az-button" href="/games/biology-i/blood-signals/">Play Blood Signals</a></div>
 </article>
 <article class="gg-tile gg-feature">
-  <div class="gg-photo"><div class="gg-main-photo"><img src="/games/biology-ii/basidiomycete-life-cycle/assets/decaying-wood.webp" alt="Gilled mushrooms growing on a decaying log" width="762" height="506" loading="lazy"></div></div>
+  <div class="gg-photo gg-scene gg-mushroom-scene"><div class="gg-main-photo">
+    <img src="/games/biology-ii/basidiomycete-life-cycle/assets/mushroom-growth/mature.webp" alt="Mature gilled mushrooms growing on a decaying log" loading="lazy" decoding="async">
+    <img class="gg-growth-stage gg-growth-young" src="/games/biology-ii/basidiomycete-life-cycle/assets/mushroom-growth/young.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="gg-growth-stage gg-growth-buds" src="/games/biology-ii/basidiomycete-life-cycle/assets/mushroom-growth/primordia.webp" alt="" aria-hidden="true" loading="lazy">
+  </div></div>
   <div class="gg-body"><p class="az-kicker">Biology II · Fungi</p><h3>The Secret Life of a Mushroom</h3>
     <p>Grow a mycelium, find a compatible mate, and produce the next generation of spores.</p>
     <a class="az-button" href="/games/biology-ii/basidiomycete-life-cycle/">Play the life cycle</a>
@@ -375,5 +405,21 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
     observer.disconnect();
   }, { threshold: .35 });
   observer.observe(cover);
+})();
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .35) continue;
+      observer.unobserve(entry.target);
+      const scene = entry.target;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          document.documentElement.hasAttribute('data-az-motion-paused')) continue;
+      Promise.all([...scene.querySelectorAll('img')].map(image => image.decode()))
+        .then(() => scene.classList.add('gg-scene-playing'))
+        .catch(() => { /* Keep the still cover if a frame could not load. */ });
+    }
+  }, { threshold: .35 });
+  document.querySelectorAll('.gg-scene').forEach(scene => observer.observe(scene));
 })();
 </script></body></html>
