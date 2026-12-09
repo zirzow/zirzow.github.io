@@ -1,0 +1,134 @@
+{
+  "source": "CHNEP Water Atlas / CANALWATCH_WQ",
+  "retrieved": "2026-12-09",
+  "first": "1995-05-03",
+  "last": "2025-12-03",
+  "records": 86468,
+  "stations": 301,
+  "measurements": [
+    {
+      "key": "TN_mgl",
+      "label": "Total nitrogen",
+      "unit": "mg/l",
+      "file": "readings/TN_mgl.json.gz"
+    },
+    {
+      "key": "TN_ugl",
+      "label": "Total nitrogen",
+      "unit": "ug/l",
+      "file": "readings/TN_mgl.json.gz",
+      "scale": 1000,
+      "chartKey": "TN_mgl"
+    },
+    {
+      "key": "TKN_mgl",
+      "label": "Nitrogen, Kjeldahl",
+      "unit": "mg/l",
+      "file": "readings/TKN_mgl.json.gz"
+    },
+    {
+      "key": "TKN_ugl",
+      "label": "Nitrogen, Kjeldahl",
+      "unit": "ug/l",
+      "file": "readings/TKN_mgl.json.gz",
+      "scale": 1000,
+      "chartKey": "TKN_mgl"
+    },
+    {
+      "key": "NO3_mgl",
+      "label": "Nitrogen, Nitrate (NO3) as N",
+      "unit": "mg/l",
+      "file": "readings/NO3_mgl.json.gz"
+    },
+    {
+      "key": "NO3_ugl",
+      "label": "Nitrogen, Nitrate (NO3) as N",
+      "unit": "ug/l",
+      "file": "readings/NO3_mgl.json.gz",
+      "scale": 1000,
+      "chartKey": "NO3_mgl"
+    },
+    {
+      "key": "NO2_mgl",
+      "label": "Nitrogen, Nitrite (NO2) as N",
+      "unit": "mg/l",
+      "file": "readings/NO2_mgl.json.gz"
+    },
+    {
+      "key": "NOx_mgl",
+      "label": "Nitrogen, Nitrite (NO2) + Nitrate (NO3) as N",
+      "unit": "mg/l",
+      "file": "readings/NOx_mgl.json.gz"
+    },
+    {
+      "key": "NOx_ugl",
+      "label": "Nitrogen, Nitrite (NO2) + Nitrate (NO3) as N",
+      "unit": "ug/l",
+      "file": "readings/NOx_mgl.json.gz",
+      "scale": 1000,
+      "chartKey": "NOx_mgl"
+    },
+    {
+      "key": "NH4_mgl",
+      "label": "Nitrogen, ammonia (NH3) + ammonium (NH4)",
+      "unit": "mg/l",
+      "file": "readings/NH4_mgl.json.gz"
+    },
+    {
+      "key": "TP_mgl",
+      "label": "Phosphorus as P",
+      "unit": "mg/l",
+      "file": "readings/TP_mgl.json.gz"
+    },
+    {
+      "key": "TP_ugl",
+      "label": "Phosphorus as P",
+      "unit": "ug/l",
+      "file": "readings/TP_mgl.json.gz",
+      "scale": 1000,
+      "chartKey": "TP_mgl"
+    },
+    {
+      "key": "Secchi_ft",
+      "label": "Secchi disk depth",
+      "unit": "ft",
+      "file": "readings/Secchi_ft.json.gz"
+    },
+    {
+      "key": "Chla_ugl",
+      "label": "Chlorophyll a, uncorrected for pheophytin",
+      "unit": "ug/l",
+      "file": "readings/Chla_ugl.json.gz"
+    },
+    {
+      "key": "TempW_F",
+      "label": "Temperature, water",
+      "unit": "deg F",
+      "file": "readings/TempW_F.json.gz"
+    },
+    {
+      "key": "TempW_C",
+      "label": "Temperature, water",
+      "unit": "deg C",
+      "file": "readings/TempW_C.json.gz"
+    },
+    {
+      "key": "Salinity_ppt",
+      "label": "Salinity",
+      "unit": "ppt",
+      "file": "readings/Salinity_ppt.json.gz"
+    },
+    {
+      "key": "pH",
+      "label": "pH",
+      "unit": "",
+      "file": "readings/pH.json.gz"
+    },
+    {
+      "key": "DO_mgl",
+      "label": "Dissolved oxygen (DO)",
+      "unit": "mg/l",
+      "file": "readings/DO_mgl.json.gz"
+    }
+  ]
+}
