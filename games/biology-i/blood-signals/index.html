@@ -69,9 +69,11 @@ html[data-az-theme="light"] .blood-lab .type-key .key-b { color:#775000; }
 html[data-az-theme="light"] .blood-lab .type-key .key-d { color:#206441; }
 html[data-az-theme="light"] .blood-lab :focus-visible { outline-color:#076779; }
 </style><style>
-.binding-demo svg path.binding-a-shape { stroke:#9aebfa; }
-.binding-demo svg path.binding-b-shape { stroke:#f4c28a; }
-.binding-demo svg .binding-floaters path { stroke-width:2.7; }
+.binding-demo svg path.binding-heavy { stroke:#b6a3f3; stroke-width:4.5; }
+.binding-demo svg path.binding-light,.binding-demo svg path.binding-tip { stroke-width:4; }
+.binding-demo svg path.binding-light[stroke="#80e4ff"],.binding-demo svg path.binding-tip[stroke="#80e4ff"] { stroke:#80e4ff; }
+.binding-demo svg path.binding-light[stroke="#ffd06e"],.binding-demo svg path.binding-tip[stroke="#ffd06e"] { stroke:#ffd06e; }
+
 .binding-floaters { opacity:.63; pointer-events:none; }
 .binding-drift { transform-box:fill-box; transform-origin:center; animation:binding-drift 7s ease-in-out infinite alternate; }
 @keyframes binding-drift {
@@ -133,7 +135,7 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
         </section>
                 <section id="antigens-antibodies">
           <h3>Antigens and antibodies, side by side</h3>
-          <p>An <strong>antigen</strong> is a structure an antibody can recognize. In this example, the A marker is on the outside of each red blood cell. An <strong>antibody</strong> is a protein that can bind a matching marker. The diagram shows antibodies drifting in the surrounding fluid. Rounded tips represent anti-A and angled tips represent anti-B. The tip shapes are simplified to show binding specificity.</p>
+          <p>An <strong>antigen</strong> is a structure an antibody can recognize. In this example, the A marker is on the outside of each red blood cell. An <strong>antibody</strong> is a protein that can bind a matching marker. The diagram shows antibodies drifting in the surrounding fluid. Each Y shows two lavender heavy chains and two shorter light chains. Each arm is a <strong>Fab region</strong> made from part of a heavy chain and a light chain. The antigen-binding site is at the tip. Blue and gold distinguish the light chains in this model, and the tip shapes represent differences in the binding sites. Both tips of each antibody have the same specificity.</p>
           <fieldset class="binding-demo">
             <legend>Compare which antibody can attach to these type A cells</legend>
             <label><input type="radio" name="binding-mode" value="match" checked> Anti-A antibody</label>
@@ -142,8 +144,18 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
               <svg viewBox="0 0 480 210" role="img" aria-labelledby="binding-title">
                 <title id="binding-title">Two type A red cells with A antigens on their surfaces. Compare a matching anti-A antibody with a nonmatching anti-B antibody using the controls above.</title>
                 <defs><radialGradient id="binding-cell"><stop stop-color="#711d38"/><stop offset=".72" stop-color="#fa7784"/><stop offset="1" stop-color="#a22f53"/></radialGradient>
-                  <g id="floating-anti-a"><path class="binding-a-shape" d="M-9 -8 L0 0 L9 -8 M0 0 V11 M-12 -10 Q-9 -5 -6 -10 M6 -10 Q9 -5 12 -10"/></g>
-                  <g id="floating-anti-b"><path class="binding-b-shape" d="M-9 -8 L0 0 L9 -8 M0 0 V11 M-12 -11 L-6 -7 M6 -7 L12 -11"/></g>
+                  <g id="antibody-a">
+                    <path class="binding-heavy" d="M-3 28 V5 Q-3 0 -7 -4 L-22 -23 M3 28 V5 Q3 0 7 -4 L22 -23"/>
+                    <path class="binding-light" stroke="#80e4ff" d="M-14 -7 L-27 -21 M14 -7 L27 -21"/>
+                    <path class="binding-tip" stroke="#80e4ff" d="M-27 -21 Q-23 -29 -20 -24 M27 -21 Q23 -29 20 -24"/>
+                  </g>
+                  <g id="antibody-b">
+                    <path class="binding-heavy" d="M-3 28 V5 Q-3 0 -7 -4 L-22 -23 M3 28 V5 Q3 0 7 -4 L22 -23"/>
+                    <path class="binding-light" stroke="#ffd06e" d="M-14 -7 L-27 -21 M14 -7 L27 -21"/>
+                    <path class="binding-tip" stroke="#ffd06e" d="M-27 -21 L-25 -27 L-19 -25 M27 -21 L25 -27 L19 -25"/>
+                  </g>
+                  <g id="floating-anti-a"><use href="#antibody-a" transform="scale(.43)"/></g>
+                  <g id="floating-anti-b"><use href="#antibody-b" transform="scale(.43)"/></g>
                 </defs>
                 <text x="240" y="27" text-anchor="middle">Surrounding fluid</text>
                 <ellipse cx="108" cy="97" rx="81" ry="52" fill="url(#binding-cell)"/>
@@ -151,13 +163,14 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
                 <circle cx="190" cy="92" r="13" fill="#a4eafa"/><circle cx="290" cy="92" r="13" fill="#a4eafa"/>
                 <text class="binding-mark" x="190" y="97" text-anchor="middle">A</text><text class="binding-mark" x="290" y="97" text-anchor="middle">A</text>
                 <text x="108" y="104" text-anchor="middle">Red cell</text><text x="372" y="104" text-anchor="middle">Red cell</text>
-                <g class="binding-match"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-4.7s"/></g></g><path class="binding-a-shape" d="M205 92 L240 123 L275 92 M240 123 V152 M201 83 Q209 92 201 101 M279 83 Q271 92 279 101"/><text x="240" y="183" text-anchor="middle">Anti-A links the cells</text></g>
-                <g class="binding-mismatch"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.7s"/></g></g><path class="binding-b-shape" d="M220 104 L240 122 L260 104 M240 122 V152 M215 105 L222 100 M258 100 L265 105"/><text x="240" y="183" text-anchor="middle">Anti-B stays unbound</text></g>
+                <g class="binding-match"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-a" class="binding-drift" style="animation-delay:-4.7s"/></g></g><use href="#antibody-a" transform="translate(221 111) scale(.76)"/><use href="#antibody-a" transform="translate(259 73) rotate(180) scale(.76)"/><text x="240" y="183" text-anchor="middle">One anti-A binds each A marker</text></g>
+                <g class="binding-mismatch"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.7s"/></g></g><use href="#antibody-b" transform="translate(240 121) scale(.82)"/><text x="240" y="183" text-anchor="middle">Anti-B stays unbound</text></g>
               </svg>
-              <figcaption><span class="binding-match"><strong>Match.</strong> Anti-A can bind A markers on two cells at once. Many such links can produce the visible clumps called <strong>agglutination</strong>.</span>
+              <figcaption><span class="binding-match"><strong>Match.</strong> Two separate anti-A antibodies bind here, one antibody per A marker. Each has an unused binding arm. When antibodies cross-link multiple red cells, the resulting clumps are called <strong>agglutination</strong>.</span>
               <span class="binding-mismatch"><strong>No match.</strong> Anti-B recognizes B markers. These red cells show A markers, so anti-B cannot link them in this example.</span></figcaption>
             </figure>
           </fieldset>
+          <p><a href="https://openstax.org/books/biology/pages/42-3-antibodies">OpenStax Biology · Antibody structure</a></p>
           <p>During a typing test, the lab adds a known antibody reagent to find out what antigens are on the sample’s red cells. <a href="#reaction-gallery">Compare clumping and smooth reactions on a real typing card.</a></p>
         </section>
         <section id="eight-types">
