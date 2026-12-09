@@ -12,7 +12,25 @@
 <link rel="stylesheet" href="lab.css?v=blood-guide">
 <script defer src="/site.js"></script>
 <script defer src="lab.js?v=blood-guide"></script>
-</head>
+
+<style>
+.reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
+.reaction-lab h4 { margin:.15rem 0 .6rem; color:var(--ink); font-size:1.25rem; }
+.reaction-photo { position:relative; max-width:37rem; }
+.reaction-photo img { display:block; width:100%; height:auto; border-radius:.5rem; }
+.reaction-ring { position:absolute; top:2%; width:28%; height:75%; border:3px solid #074355; border-radius:50%; box-shadow:0 0 0 2px #f4fbff; pointer-events:none; }
+.reaction-ring[data-well="A"] { left:1%; }
+.reaction-ring[data-well="B"] { left:36%; }
+.reaction-ring[data-well="D"] { left:70%; }
+.reaction-lab figure { margin:.8rem 0; }
+.reaction-lab figcaption { margin:.45rem 0; font-size:.84rem; color:var(--muted); }
+.reaction-feedback { padding:.65rem; border-inline-start:3px solid var(--blue); background:#172940; }
+.reaction-samples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; max-width:25rem; }
+.reaction-samples > div { text-align:center; min-width:0; }
+.reaction-drop { display:block; aspect-ratio:1; width:min(100%,5.3rem); margin:.35rem auto; border-radius:46% 54% 52% 48%; background:radial-gradient(ellipse at 42% 42%,#a55440,#71301f 70%,#9e5540); box-shadow:inset 0 0 0 .15rem #d7997655; }
+.reaction-drop.clumps { background:radial-gradient(ellipse at 22% 27%,#512019 0 7%,transparent 8%),radial-gradient(ellipse at 71% 25%,#6c291e 0 10%,transparent 11%),radial-gradient(ellipse at 34% 55%,#59231d 0 13%,transparent 14%),radial-gradient(ellipse at 73% 67%,#4e201a 0 11%,transparent 12%),radial-gradient(ellipse at 41% 83%,#7d3c29 0 9%,transparent 10%),#e7b397; }
+.reaction-lab select { font:inherit; margin:.4rem; padding:.45rem; color:#fff; background:#152b43; border:1px solid var(--edge); border-radius:.4rem; }
+</style></head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
 <header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOW<span>.</span></a><button class="az-theme" type="button">Color theme</button><nav aria-label="Main navigation"><a href="/learn.html">Learn</a><a href="/games.html">Games</a></nav></div></header>
@@ -173,6 +191,39 @@
         </section>
         <section id="typing-results">
           <h3>How to interpret a typing reaction</h3>
+          <div class="reaction-lab" id="reaction-gallery">
+            <h4>Inspect a real typing card</h4>
+            <p>Look at the texture. A positive spot shows dark clumps separated by lighter spaces. A negative spot looks more uniform. Reagent and lighting colors can vary.</p>
+            <figure>
+              <div class="reaction-photo">
+                <img src="typing-card-reactions.webp" width="539" height="209" loading="lazy" alt="A photographed typing card with three spots. Anti-A and anti-D have separated clumps. Anti-B has a smooth, uniform appearance.">
+                <span class="reaction-ring" hidden aria-hidden="true"></span>
+              </div>
+              <figcaption>Apers0n, <a href="https://commons.wikimedia.org/wiki/File:Bedside_card.jpg">Bedside card</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Cropped to the three reagent wells and converted to WebP.</figcaption>
+            </figure>
+            <div class="choice-grid" aria-label="Choose a photographed reaction">
+              <button type="button" class="lab-button" data-photo-well="A" aria-pressed="false">Inspect anti-A</button>
+              <button type="button" class="lab-button" data-photo-well="B" aria-pressed="false">Inspect anti-B</button>
+              <button type="button" class="lab-button" data-photo-well="D" aria-pressed="false">Inspect anti-D</button>
+            </div>
+            <p class="reaction-feedback" id="photo-reading" role="status">Choose a well to trace its outline and check what it shows.</p>
+            <details><summary>Reveal the card’s pattern</summary><p>Anti-A and anti-D show clumping. Anti-B is smooth. In the classroom model, the pattern is A+. This historical photo is a visual example, and the source notes that its control area was unused.</p></details>
+          </div>
+          <div class="reaction-lab" id="reaction-practice">
+            <h4>Practice with a different sample</h4>
+            <p>Compare the three simulated spots and choose a blood type. The text under each spot describes its pattern.</p>
+            <div class="reaction-samples">
+              <div><strong>Anti-A</strong><span class="reaction-drop" aria-hidden="true"></span><small>Smooth</small></div>
+              <div><strong>Anti-B</strong><span class="reaction-drop clumps" aria-hidden="true"></span><small>Clumped</small></div>
+              <div><strong>Anti-D</strong><span class="reaction-drop" aria-hidden="true"></span><small>Smooth</small></div>
+            </div>
+            <form id="reaction-practice-form">
+              <label for="reaction-answer">Blood type</label>
+              <select id="reaction-answer" required><option value="">Select a type</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option></select>
+              <button type="submit" class="lab-button">Check answer</button>
+            </form>
+            <p class="reaction-feedback" id="practice-reading" role="status">Choose the type supported by the pattern.</p>
+          </div>
           <ol>
             <li><strong>Read the anti-A and anti-B wells.</strong> In <button class="term-link" type="button" data-term="forward" aria-haspopup="dialog"><strong>Forward typing</strong></button>, each reagent tests for its matching marker on the sample’s red cells. Anti-A and anti-B are the reagents here, distinct from the sample’s own plasma antibodies.</li>
             <li><strong>Look for <button class="term-link" type="button" data-term="agglutination" aria-haspopup="dialog"><strong>Agglutination</strong></button>.</strong> Antibodies can link cells with matching markers. An anti-B well with visible clumps and a smooth anti-A well gives the B pattern in this simulation.</li>
@@ -256,5 +307,32 @@
   </div>
 </main>
 <div data-shared-footer><footer class="az-footer"><div class="az-wrap"><a href="/learn.html">Learn</a> · <a href="/games.html">All games</a></div></footer></div>
-</body>
+
+<script>
+(() => {
+  const readings = {
+    A: 'Positive. The anti-A spot breaks into dark clumps with pale gaps. A antigen was detected.',
+    B: 'Negative. The anti-B spot forms a smooth, fairly even film. B antigen was not detected.',
+    D: 'Positive. The anti-D spot has dense dark clumps separated by pale gaps. D antigen was detected.'
+  };
+  const ring = document.querySelector('.reaction-ring');
+  const controls = document.querySelectorAll('[data-photo-well]');
+  for (const button of controls) {
+    button.addEventListener('click', () => {
+      const well = button.dataset.photoWell;
+      ring.dataset.well = well;
+      ring.hidden = false;
+      controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      document.getElementById('photo-reading').textContent = readings[well];
+    });
+  }
+  document.getElementById('reaction-practice-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const correct = document.getElementById('reaction-answer').value === 'B−';
+    document.getElementById('practice-reading').textContent = correct
+      ? 'Correct. Only anti-B clumps, so the B antigen is detected and the D antigen is not.'
+      : 'Try again. Identify the ABO group from anti-A and anti-B, then get the sign from anti-D.';
+  });
+})();
+</script></body>
 </html>
