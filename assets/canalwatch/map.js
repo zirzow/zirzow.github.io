@@ -30,6 +30,46 @@
   let displayed = [];
   let bounds;
   let stationMarkers = new Map();
+  let sampleDate = '';
+  let availableDates = [];
+  const dateFormat = new Intl.DateTimeFormat('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+  });
+  const formatDate = date => dateFormat.format(new Date(date + 'T00:00:00Z'));
+  const navigation = document.createElement('div');
+  navigation.className = 'cw-controls';
+  navigation.setAttribute('role', 'group');
+  navigation.setAttribute('aria-label', 'Browse map snapshot sampling dates');
+  function dateButton(label, name = label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-label', name);
+    button.disabled = true;
+    return button;
+  }
+  const older = dateButton('←', 'Previous sampling date');
+  const newer = dateButton('→', 'Next sampling date');
+  const allDates = dateButton('Latest per station');
+  const dateStatus = document.createElement('span');
+  dateStatus.setAttribute('role', 'status');
+  dateStatus.textContent = 'Loading sampling dates…';
+  navigation.append(older, dateStatus, newer, allDates);
+  byId('map').before(navigation);
+
+  function stepDate(direction) {
+    const index = sampleDate ? availableDates.indexOf(sampleDate) + direction : availableDates.length - 1;
+    if (!availableDates[index]) return;
+    sampleDate = availableDates[index];
+    redraw();
+  }
+
+  older.addEventListener('click', () => stepDate(-1));
+  newer.addEventListener('click', () => stepDate(1));
+  allDates.addEventListener('click', () => {
+    sampleDate = '';
+    redraw();
+  });
 
   function describe(station, reading) {
     details.replaceChildren();
@@ -39,11 +79,12 @@
     if (reading) {
       const range = reading.min == null || reading.max == null ? '' :
         ' Summary range: ' + number.format(reading.min) + '–' + number.format(reading.max) + ' ' + reading.unit + '.';
-      details.append('Latest result: ' + number.format(reading.value) + ' ' + reading.unit + ' on ' +
+      details.append((sampleDate ? 'Result on selected date: ' : 'Latest result: ') + number.format(reading.value) + ' ' + reading.unit + ' on ' +
         (reading.date || 'an unlisted date') + (reading.qualifier ? ' (qualifier: ' + reading.qualifier + ')' : '') +
         '.' + range + (reading.count == null ? '' : ' Samples in summary: ' + reading.count + '.'));
     } else {
-      details.append(station.active ? 'No matching reading in this snapshot.' : 'Historical station.');
+      details.append(sampleDate ? 'No matching snapshot reading on ' + formatDate(sampleDate) + '.' :
+        station.active ? 'No matching reading in this snapshot.' : 'Historical station.');
     }
     const link = document.createElement('a');
     link.href = 'https://chnep.wateratlas.usf.edu/data-download/?stations=' + encodeURIComponent('CANALWATCH_WQ|' + station.id);
@@ -53,11 +94,23 @@
 
   function redraw() {
     const cutoff = new Date(Date.UTC(2026, 11, 6) - Number(recency.value) * 86400000).toISOString().slice(0, 10);
-    displayed = rows.filter(station => station.active || history.checked).map(station => ({
+    const snapshot = rows.filter(station => station.active || history.checked).map(station => ({
       station, reading: station.readings?.find(item =>
         readingKey(item) === parameter.value && (recency.value === '0' || item.date >= cutoff))
     }));
-    const values = displayed.flatMap(({reading}) => reading ? [reading.value] : []).sort((a,b) => a-b);
+    availableDates = [...new Set(snapshot.flatMap(({reading}) => reading?.date ? [reading.date] : []))].sort();
+    if (sampleDate && !availableDates.includes(sampleDate)) sampleDate = availableDates.at(-1) ?? '';
+    const dateIndex = availableDates.indexOf(sampleDate);
+    older.disabled = sampleDate ? dateIndex <= 0 : !availableDates.length;
+    newer.disabled = !sampleDate || dateIndex >= availableDates.length - 1;
+    allDates.disabled = !sampleDate;
+    dateStatus.textContent = sampleDate ? 'Sampling date: ' + formatDate(sampleDate) :
+      availableDates.length ? 'Latest readings by station · dates vary' : 'No matching sampling dates';
+    displayed = sampleDate ? snapshot.map(({station, reading}) => ({
+      station, reading: reading?.date === sampleDate ? reading : undefined
+    })) : snapshot;
+    const matchingCount = displayed.filter(({reading}) => reading).length;
+    const values = snapshot.flatMap(({reading}) => reading ? [reading.value] : []).sort((a,b) => a-b);
     const cutoffs = [.25, .5, .75].map(fraction => values[Math.ceil(values.length * fraction) - 1]);
     const selected = selector.value;
     const options = [new Option('Select a station', '')];
@@ -70,9 +123,10 @@
         fillColor: colors[bucket] ?? gray, fillOpacity: .9
       }).addTo(markers);
       const tooltip = document.createElement('span');
-      tooltip.textContent = station.name + ' · ' + station.id;
+      const dateLabel = reading?.date ? ' · ' + formatDate(reading.date) : '';
+      tooltip.textContent = station.name + ' · ' + station.id + dateLabel;
       if (stationLabels.checked) {
-        tooltip.textContent = station.id;
+        tooltip.textContent = station.id + (sampleDate ? dateLabel : '');
         marker.bindTooltip(tooltip, { permanent: true, direction: 'top', offset: [0, -7], className: 'cw-station-label' });
       } else {
         marker.bindTooltip(tooltip);
@@ -107,7 +161,8 @@
       item.append(swatch, label);
       legend.append(item);
     }
-    legend.append(document.createElement('br'), values.length + ' of ' + displayed.length + ' displayed stations have a matching reading.');
+    legend.append(document.createElement('br'), matchingCount + ' of ' + displayed.length + ' displayed stations have a matching reading' +
+      (sampleDate ? ' on ' + formatDate(sampleDate) : '') + '.');
   }
 
   selector.addEventListener('change', () => {
@@ -138,7 +193,7 @@
     const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'cape-coral-canalwatch-stations.csv';
+    link.download = 'cape-coral-canalwatch-stations' + (sampleDate ? '-' + sampleDate : '') + '.csv';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
@@ -168,5 +223,8 @@
     selector.disabled = false;
     exportButton.disabled = false;
     redraw();
-  }).catch(() => { details.textContent = 'Station data could not load. Use the Water Atlas link in the caption to explore the source.'; });
+  }).catch(() => {
+    dateStatus.textContent = 'Sampling dates unavailable';
+    details.textContent = 'Station data could not load. Use the Water Atlas link in the caption to explore the source.';
+  });
 })();
