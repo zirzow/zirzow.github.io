@@ -255,8 +255,13 @@
             <details><summary>Reveal the card’s pattern</summary><p>Anti-A and anti-D show clumping. Anti-B is smooth. In the classroom model, the pattern is A+. This historical photo is a visual example, and the source notes that its control area was unused.</p></details>
           </div>
           <div class="reaction-lab" id="reaction-practice">
-            <h4>Practice with a different sample</h4>
-            <p>Compare the three simulated spots and choose a blood type. The text under each spot describes its pattern.</p>
+            <h4>Practice with simulated samples</h4>
+            <p>Compare the three simulated spots and choose a blood type. The text under each spot describes its pattern. These examples are optional. You can browse them in any order without checking an answer.</p>
+            <div class="lab-actions" aria-label="Practice example navigation">
+              <button id="reaction-previous" type="button" class="lab-button">Previous example</button>
+              <span id="reaction-example-number" role="status">Example 1 of 8</span>
+              <button id="reaction-next" type="button" class="lab-button">Next example</button>
+            </div>
             <div class="reaction-samples">
               <div><strong>Anti-A</strong><span class="reaction-drop" aria-hidden="true"></span><small>Smooth</small></div>
               <div><strong>Anti-B</strong><span class="reaction-drop clumps" aria-hidden="true"></span><small>Clumped</small></div>
@@ -371,12 +376,44 @@
       document.getElementById('photo-reading').textContent = readings[well];
     });
   }
-  document.getElementById('reaction-practice-form').addEventListener('submit', event => {
+  const examples = ['B−', 'A+', 'O−', 'AB+', 'A−', 'B+', 'AB−', 'O+'];
+  const form = document.getElementById('reaction-practice-form');
+  const answer = document.getElementById('reaction-answer');
+  const feedback = document.getElementById('practice-reading');
+  const spots = document.querySelectorAll('#reaction-practice .reaction-samples > div');
+  const reagents = ['A', 'B', 'D'];
+  let activeExample = 0;
+
+  function clumps(type, reagent) {
+    return reagent === 'D' ? type.endsWith('+') : type.startsWith(reagent) || type.startsWith('AB');
+  }
+
+  function showExample(direction) {
+    activeExample = (activeExample + direction + examples.length) % examples.length;
+    const type = examples[activeExample];
+    spots.forEach((spot, index) => {
+      const positive = clumps(type, reagents[index]);
+      spot.querySelector('.reaction-drop').classList.toggle('clumps', positive);
+      spot.querySelector('small').textContent = positive ? 'Clumped' : 'Smooth';
+    });
+    form.reset();
+    feedback.textContent = 'Choose the type supported by the pattern.';
+    document.getElementById('reaction-example-number').textContent =
+      'Example ' + (activeExample + 1) + ' of ' + examples.length;
+  }
+
+  document.getElementById('reaction-previous').addEventListener('click', () => showExample(-1));
+  document.getElementById('reaction-next').addEventListener('click', () => showExample(1));
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    const correct = document.getElementById('reaction-answer').value === 'B−';
-    document.getElementById('practice-reading').textContent = correct
-      ? 'Correct. Only anti-B clumps, so the B antigen is detected and the D antigen is not.'
-      : 'Try again. Identify the ABO group from anti-A and anti-B, then get the sign from anti-D.';
+    const type = examples[activeExample];
+    if (answer.value !== type) {
+      feedback.textContent = 'Try again. Identify the ABO group from anti-A and anti-B, then get the sign from anti-D.';
+      return;
+    }
+    const positive = reagents.filter(reagent => clumps(type, reagent));
+    feedback.textContent = 'Correct. The sample is ' + type + '. ' +
+      (positive.length ? 'Clumping appears in ' + positive.map(reagent => 'anti-' + reagent).join(', ') + '.' : 'All three spots are smooth.');
   });
 })();
 </script></body>
