@@ -4,17 +4,88 @@
   reader.src = '/read-aloud.js';
   document.head.append(reader);
 })();
-/* Use the same wordmark in each main navigation header. */
-document.querySelectorAll('.az-header .az-nav .az-brand').forEach(brand => {
-  const label = brand.firstChild;
-  if (label?.nodeType === Node.TEXT_NODE && label.textContent.trim() === 'ZIRZOW') {
-    label.textContent = label.textContent.replace('ZIRZOW', 'ZIRZOWLAB');
+/* One site masthead. Product-specific menus and game controls stay in the page. */
+(() => {
+  const mount = document.querySelector('[data-site-header-mount]');
+  const existing = document.querySelector('.az-header');
+  const header = existing || document.createElement('header');
+  header.classList.add('az-header', 'az-shared-header');
+  header.innerHTML = `<div class="az-nav">
+    <a class="az-brand" href="/">ZIRZOWLAB<span>.</span></a>
+    <button class="az-theme" type="button">Color theme</button>
+    <details class="az-translate">
+      <summary>Translate page</summary>
+      <ul aria-label="Translation languages"></ul>
+    </details>
+    <nav aria-label="Main navigation"></nav>
+  </div>`;
+  if (mount) mount.replaceWith(header);
+  else if (!existing) {
+    const skip = document.body.firstElementChild;
+    if (skip?.classList.contains('az-skip')) skip.after(header);
+    else document.body.prepend(header);
   }
-});
+
+  const languages = [
+    ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'], ['ht', 'Kreyòl ayisyen'],
+    ['zh-CN', '简体中文'], ['zh-TW', '繁體中文'], ['ar', 'العربية'], ['hi', 'हिन्दी'],
+    ['bn', 'বাংলা'], ['ru', 'Русский'], ['de', 'Deutsch'], ['vi', 'Tiếng Việt'],
+    ['ja', '日本語'], ['ko', '한국어'], ['tl', 'Filipino']
+  ];
+  const menu = header.querySelector('.az-translate');
+  const list = menu.querySelector('ul');
+  const page = new URL('https://zirzowlab.org/');
+  page.pathname = location.pathname;
+  for (const [language, name] of languages) {
+    const url = new URL('https://translate.google.com/translate');
+    url.search = new URLSearchParams({ sl: 'en', tl: language, u: page.href });
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.lang = language === 'tl' ? 'fil' : language;
+    link.dir = 'auto';
+    link.translate = false;
+    link.textContent = name;
+    const item = document.createElement('li');
+    item.append(link);
+    list.append(item);
+  }
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+    event.stopPropagation();
+  });
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+})();
 
 /* Shared theme and motion control styling. */
 const headerControlsStyle = document.createElement('style');
 headerControlsStyle.textContent = `
+.az-header.az-shared-header { display:block; position:relative; z-index:40; width:100%;
+  margin:0; padding:0; max-width:none; text-align:start; }
+.az-shared-header .az-nav { justify-content:flex-start; }
+.az-shared-header .az-translate { position:relative; }
+.az-shared-header .az-translate summary { box-sizing:border-box; min-height:44px; padding:.65rem .75rem;
+  border:1px solid var(--az-edge); border-radius:.6rem; color:var(--az-ink); cursor:pointer;
+  font:600 15px/1.35 system-ui,sans-serif; white-space:nowrap; }
+.az-shared-header .az-translate ul { position:absolute; z-index:35; inset:calc(100% + .25rem) 0 auto auto;
+  width:min(15rem,80vw); max-height:min(24rem,60vh); overflow-y:auto; margin:0; padding:.35rem;
+  list-style:none; border:1px solid var(--az-edge); border-radius:.6rem; background:var(--az-card);
+  box-shadow:0 .5rem 1.25rem #0003; }
+.az-shared-header .az-translate a { display:flex; align-items:center; min-height:44px; padding:.35rem .65rem;
+  border-radius:.35rem; color:var(--az-ink); text-decoration:none; font:600 15px/1.35 system-ui,sans-serif; }
+.az-shared-header .az-translate a:is(:hover,:focus-visible) { background:var(--az-soft); }
+@media (max-width:520px) {
+  .az-shared-header .az-translate ul { inset-inline-end:auto; inset-inline-start:0; }
+}
+
 .az-header .az-theme,.az-header .az-motion { position:relative; justify-content:center; }
 .az-header .az-theme { min-width:48px; padding-inline:0; border:0; background:transparent; }
 .az-header .az-theme:focus:not(:focus-visible) { outline:none; }
@@ -140,7 +211,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 })();
 
 /* Load newsletter after shared footer insertion, including nested posts. */
-(()=>{let pending;function setup(){document.querySelectorAll('[data-newsletter]:not([data-loaded])').forEach(async host=>{host.dataset.loaded='true';try{if(!document.querySelector('link[href="/blog.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/blog.css';document.head.append(css)}pending ||= Promise.all([fetch('/newsletter.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.text()}),fetch('/newsletter-config.json',{cache:'no-cache'}).then(r=>r.json())]);const [html,config]=await pending;host.innerHTML=html;const form=host.querySelector('form');form.elements.source.value=location.pathname;const jerseyRequested=location.pathname.endsWith('/subscribe.html')&&new URLSearchParams(location.search).get('interest')==='jersey'&&host.id==='signup';if(jerseyRequested){const pref=form.querySelector('input[name="interests"][value="Caloosa Riders jersey updates"]');if(pref)pref.checked=true;const heading=host.querySelector('h2');if(heading)heading.textContent='Be part of the jersey reveal.';const intro=host.querySelector('.journal-signup > p:not(.az-kicker)');if(intro)intro.textContent='Register your interest in the upcoming Caloosa Riders jersey. Your preference will be saved with your regular signup; you can change it before submitting.';form.elements.source.value=location.pathname+'?interest=jersey';}const endpoint=config.endpoint;if(typeof endpoint==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){form.action=endpoint;form.querySelector('button').disabled=false;form.querySelector('[data-newsletter-status]').textContent='Your details will be saved privately. No automatic emails are sent.'}}catch(e){console.warn('Newsletter unavailable',e)}})}setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});const nav=document.querySelector('.az-header nav');if(nav&&!nav.querySelector('a[href="/blog.html"],a[href="blog.html"]')){const a=document.createElement('a');a.href='/blog.html';a.textContent='Journal';nav.append(a)}})();
+(()=>{let pending;function setup(){document.querySelectorAll('[data-newsletter]:not([data-loaded])').forEach(async host=>{host.dataset.loaded='true';try{if(!document.querySelector('link[href="/blog.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/blog.css';document.head.append(css)}pending ||= Promise.all([fetch('/newsletter.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.text()}),fetch('/newsletter-config.json',{cache:'no-cache'}).then(r=>r.json())]);const [html,config]=await pending;host.innerHTML=html;const form=host.querySelector('form');form.elements.source.value=location.pathname;const jerseyRequested=location.pathname.endsWith('/subscribe.html')&&new URLSearchParams(location.search).get('interest')==='jersey'&&host.id==='signup';if(jerseyRequested){const pref=form.querySelector('input[name="interests"][value="Caloosa Riders jersey updates"]');if(pref)pref.checked=true;const heading=host.querySelector('h2');if(heading)heading.textContent='Be part of the jersey reveal.';const intro=host.querySelector('.journal-signup > p:not(.az-kicker)');if(intro)intro.textContent='Register your interest in the upcoming Caloosa Riders jersey. Your preference will be saved with your regular signup; you can change it before submitting.';form.elements.source.value=location.pathname+'?interest=jersey';}const endpoint=config.endpoint;if(typeof endpoint==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){form.action=endpoint;form.querySelector('button').disabled=false;form.querySelector('[data-newsletter-status]').textContent='Your details will be saved privately. No automatic emails are sent.'}}catch(e){console.warn('Newsletter unavailable',e)}})}setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});})();
 
 /* Shared primary navigation. */
 (() => {
@@ -208,11 +279,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     });
     group.append(researchLink, toggle, submenu);
     const [learn, endurance, art, journal, about] = links.map(makeLink);
-    if (nav.hasAttribute('data-home-navigation')) {
-      nav.replaceChildren(learn, group, journal, art, endurance, about);
-    } else {
-      nav.replaceChildren(group, learn, endurance, art, journal, about);
-    }
+    nav.replaceChildren(learn, group, journal, art, endurance, about);
   }
 })();
 
