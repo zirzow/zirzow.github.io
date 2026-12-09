@@ -18,3 +18,6 @@
   }
   @keyframes zirzow-reader-slide{from{transform:translateX(-.65rem);opacity:0}}
 }
+
+.zirzow-reader-voice{box-sizing:border-box;min-height:44px;width:9rem;max-width:100%;padding:.35rem .45rem;border:1px solid #7694a8;border-radius:.7rem;background:#102f43;color:#fff;font:inherit}
+.zirzow-reader-voice:focus-visible{outline:2px solid #ffc868;outline-offset:2px}
