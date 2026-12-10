@@ -145,6 +145,8 @@ function exportCsv(name, rows) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const panelLetter = index => 'ABCDEFGH'[index];
+
 function plot(series, bins, fit) {
   const count = bins.groups[0].length;
   const shares = bins.groups.map((group,i) => group.map(count => count / series[i].n * 100));
@@ -171,7 +173,7 @@ function plot(series, bins, fit) {
   const height = separate ? Math.ceil(series.length / 2) * 214 + 45 : 336;
   svg.setAttribute('viewBox','0 0 740 ' + height);
   svg.setAttribute('role','img');
-  svg.setAttribute('aria-label', separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map(item => item.name).join(', ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
+  svg.setAttribute('aria-label', separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map((item, i) => panelLetter(i) + ', ' + item.name).join('; ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
   function shape(tag, attrs, parent = svg, label) {
     const node = document.createElementNS(svg.namespaceURI,tag);
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
@@ -204,7 +206,9 @@ function plot(series, bins, fit) {
 
     if (separate) {
       const name = series[indices[0]].name;
-      const text = shape('text', {x:left, y:22}, panel, name.length > 39 ? name.slice(0, 38) + '…' : name);
+      const letter = shape('text', {x:left, y:22}, panel, panelLetter(panelIndex));
+      letter.style.fontWeight = 'bold';
+      const text = shape('text', {x:left+20, y:22}, panel, name.length > 35 ? name.slice(0, 34) + '…' : name);
       shape('title', {}, text, name);
     }
 
@@ -232,6 +236,7 @@ function plot(series, bins, fit) {
   shape('text', {x:separate ? 52 : 64, y:18}, svg, 'Share of scores');
   shape('text', {x:370, y:height-10, 'text-anchor':'middle'}, svg, 'Assignment score (%)');
   byId('chart').replaceChildren(svg);
+  byId('legend').hidden = separate;
   byId('legend').replaceChildren(...series.map((item,i) => {
     const li = document.createElement('li');
     const swatch = document.createElement('i');
@@ -297,26 +302,33 @@ function boxPlot(series, maximum) {
   byId('box-chart').replaceChildren(svg);
 }
 
-export function describeDistribution({name, values, n, mean, deviation, min, max}) {
-  if (min === max) return name + ' — Degenerate distribution (all scores identical).';
-  if (n < 8) return name + ' — Small sample (n = ' + n + '). Skewness classification is withheld below eight scores.';
-  if (!(deviation > 0) || !Number.isFinite(deviation)) return name + ' — Skewness unavailable.';
+export function describeDistribution({values, n, mean, deviation, min, max}) {
+  if (min === max) return 'all scores were identical';
+  if (n < 8) return 'skewness was not classified because fewer than eight scores were available';
+  if (!(deviation > 0) || !Number.isFinite(deviation)) return 'skewness could not be calculated';
   const cubes = values.reduce((sum, value) => sum + ((value - mean) / deviation) ** 3, 0);
   const skew = n * cubes / (n - 1) / (n - 2);
   const magnitude = Math.abs(skew);
-  const label = magnitude < 0.5 ? 'Low skewness' :
-    (magnitude < 1 ? 'Moderately' : 'Strongly') + (skew > 0 ? ' right-skewed' : ' left-skewed');
-  return name + ' — ' + label + ' (adjusted Fisher–Pearson skewness = ' + display.format(skew) + ').';
+  const label = magnitude < 0.5 ? 'showed low skewness' :
+    'was ' + (magnitude < 1 ? 'moderately' : 'strongly') + (skew > 0 ? ' right-skewed' : ' left-skewed');
+  return label + ' (G₁ = ' + display.format(skew) + ')';
 }
 
-function figureCaption(method, accessed, series) {
+function figureCaption(method, accessed, series, lettered = false) {
   const timestamp = new Intl.DateTimeFormat('en-US', {
     year:'numeric', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short'
   }).format(accessed);
+  const findings = series.map((item, index) => {
+    const identifier = (lettered ? 'Panel ' + panelLetter(index) + ' (' + item.name + ')' : item.name) +
+      ', with n = ' + item.n + ' scores,';
+    const result = describeDistribution(item);
+    return /^(showed|was) /.test(result) ? identifier + ' ' + result + '.' :
+      (lettered ? 'In panel ' + panelLetter(index) + ' (' + item.name + ', n = ' + item.n + '), ' :
+        'For ' + item.name + ' (n = ' + item.n + '), ') + result + '.';
+  });
   return [
-    method,
-    ...series.map(describeDistribution),
-    'Skewness describes asymmetry. Normality and the number of peaks require separate assessment.',
+    'Note. ' + method,
+    'Distribution asymmetry was summarized using adjusted Fisher–Pearson skewness (G₁). ' + findings.join(' '),
     ['Zirzow, A. C. (n.d.). ', 'Grade distribution analyzer', '. Zirzow Lab. ' +
       'https://zirzowlab.org/learn/grade-analysis/'],
     'Accessed ' + timestamp + '.'
@@ -339,7 +351,7 @@ async function savePng(svg, series, caption, filename, figure) {
     return lines;
   }
   ctx.font = '14px system-ui, sans-serif';
-  const legend = series.map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
+  const legend = (figure.lettered ? [] : series).map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
   const lines = caption.flatMap(line => Array.isArray(line) ? [line] : wrap(line, 680));
   ctx.font = 'italic 16px system-ui, sans-serif';
   const titleLines = wrap(figure.title, 680);
@@ -361,7 +373,8 @@ async function savePng(svg, series, caption, filename, figure) {
   copy.setAttribute('height',String(chartHeight));
   for (const label of copy.querySelectorAll('text')) {
     label.setAttribute('fill','#162f41');
-    label.style.font = '13px system-ui, sans-serif';
+    label.style.fontSize = '13px';
+    label.style.fontFamily = 'system-ui, sans-serif';
   }
   for (const line of copy.querySelectorAll('.axis')) line.setAttribute('stroke','#8193a0');
   const chartUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], {type:'image/svg+xml;charset=utf-8'}));
@@ -459,9 +472,13 @@ function setup() {
     const count = Number(binCount.value);
     bins = histogram(current, count);
     plot(current, bins, normal.checked);
-    caption = figureCaption((current.length >= 3 ? 'Each assignment has its own panel with the same score and share scales. ' : '') +
-      'Bars show the percentage of scores in each of ' + count + ' shared bins.' +
-      (normal.checked ? ' Patterned lines show fitted normal curves where scores vary.' : ''), accessed, current);
+    const lettered = current.length >= 3;
+    const fitted = normal.checked && current.some(item => item.deviation > 0 && Number.isFinite(item.deviation));
+    caption = figureCaption((lettered ? 'Panels A–' + panelLetter(current.length - 1) +
+      ' show assignment score distributions on common horizontal and vertical scales. ' : '') +
+      'Bars give the percentage of scores within each of ' + count + ' equal-width score bins.' +
+      (fitted ? ' Dashed lines show normal distributions fitted to the observed scores for assignments with nonzero variance.' : ''),
+      accessed, current, lettered);
     renderCaption('caption', caption);
   }
 
@@ -625,6 +642,7 @@ function setup() {
       const names = current.length <= 2 ? current.map(item => item.name).join(' and ') : current.length + ' Assignments';
       histogramFigure = renderFigureTitle('figure-title', 1, 'Score Distribution for ' + names);
       boxFigure = renderFigureTitle('box-title', 2, 'Box-and-Whisker Plot for ' + names);
+      histogramFigure.lettered = current.length >= 3;
       refreshPlot();
       renderBoxPlot();
       results.hidden = false;
