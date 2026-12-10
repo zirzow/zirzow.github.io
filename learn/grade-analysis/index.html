@@ -7,7 +7,7 @@
 <meta name="description" content="Summarize assignment grades and compare two score distributions in your browser.">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/site.js"></script>
-<script type="module" src="./analyzer.js?v=box-plot"></script>
+<script type="module" src="./analyzer.js?v=pasted-header"></script>
 <style>
 .grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
 .grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
@@ -52,7 +52,7 @@
         <legend>Assignment A</legend>
         <label>Assignment name (optional) <input class="grade-name" type="text" maxlength="90"></label>
         <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option></select></label>
-        <label class="grade-paste-label">Scores, one per line <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
+        <label class="grade-paste-label">Scores, one per line (optional assignment name on the first line) <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
         <label class="grade-file-label" hidden>Score CSV <input type="file" accept=".csv,text/csv" disabled required></label>
         <label class="grade-column-label" hidden>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
         <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
@@ -62,7 +62,7 @@
         <legend>Assignment B</legend>
         <label>Assignment name (optional) <input class="grade-name" type="text" maxlength="90"></label>
         <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option><option value="same" disabled>Use Assignment A’s CSV</option></select></label>
-        <label class="grade-paste-label">Scores, one per line <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
+        <label class="grade-paste-label">Scores, one per line (optional assignment name on the first line) <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
         <label class="grade-file-label" hidden>Score CSV <input type="file" accept=".csv,text/csv" disabled required></label>
         <label class="grade-column-label" hidden>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
         <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
