@@ -71,6 +71,11 @@
 .tutorial-final-check label{display:inline-flex;align-items:center;gap:.3rem;margin-inline-end:.9rem;padding:.2rem 0}
 .tutorial-final-check p:empty{display:none}
 .tutorial-final-check p{margin:.35rem 0 0}
+.blood-components-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.blood-components-image > p:first-child,.blood-components-notes h4{margin-top:0}
+#atlas .blood-components-layout .atlas-figure{max-inline-size:min(100%,29rem)}
+.blood-components-notes .guide-components{grid-template-columns:minmax(0,1fr);gap:.45rem;margin-top:.45rem}
+@media(max-width:720px){.blood-components-layout{grid-template-columns:minmax(0,1fr)}}
 </style><style>
 .binding-demo{min-inline-size:0;padding:.75rem;border:1px solid var(--edge);border-radius:.75rem}
 .binding-demo label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-inline-end:1rem}
@@ -166,10 +171,12 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       <h2 id="atlas-title">Get ready for Blood Signals</h2>
       <p><a href="#reaction-practice">Jump to the optional knowledge check</a></p>
       <div class="blood-guide" id="blood-guide">
-        <nav class="guide-nav" aria-label="Tutorial chapters"><a href="#blood-atlas">Blood atlas &amp; components</a><a href="#antigens-antibodies">Antigens and antibodies</a><a href="#eight-types">Eight types</a><a href="#blood-inheritance">Inheritance</a><a href="#typing-results">Typing results</a><a href="#red-cell-matching">Red-cell matching</a></nav>
+        <nav class="guide-nav" aria-label="Tutorial chapters"><a href="#blood-atlas">Blood Components</a><a href="#antigens-antibodies">Antigens and antibodies</a><a href="#eight-types">Eight types</a><a href="#blood-inheritance">Inheritance</a><a href="#typing-results">Typing results</a><a href="#red-cell-matching">Red-cell matching</a></nav>
         <p class="tutorial-progress" tabindex="-1" aria-live="polite" hidden></p>
         <section id="blood-atlas">
-          <h3>Inside a drop of blood</h3>
+          <h3>Blood Components</h3>
+          <div class="blood-components-layout">
+            <div class="blood-components-image">
       <p>Open a glowing hotspot to identify the cells and platelet in this real scanning electron micrograph (SEM).</p>
       <label class="atlas-toggle"><input id="atlas-labels" type="checkbox"> Show leader lines and labels</label>
       <figure class="atlas-figure">
@@ -187,6 +194,8 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       </figure>
       <p>Plasma is the liquid portion of blood. The dark background in this prepared SEM does not identify plasma.</p>
       <button class="lab-button" type="button" data-atlas="plasma" aria-haspopup="dialog">Explore plasma</button>
+          </div>
+            <div class="blood-components-notes">
           <h4 id="components">What blood is made of</h4>
           <dl class="guide-components">
             <div><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The A, B, and D markers used in this game sit on the red cell’s outer membrane.</dd></div>
@@ -194,6 +203,8 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
             <div><dt>Platelets</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
             <div><dt>Plasma</dt><dd><button class="term-link" type="button" data-term="plasma-guide" aria-haspopup="dialog"><strong>Plasma</strong></button> is the fluid that carries the formed elements. It also contains clotting proteins and antibodies. Plasma cells are immune cells that make antibodies.</dd></div>
           </dl>
+            </div>
+          </div>
         </section>
                 <section id="antigens-antibodies">
           <h3>Antigens and antibodies, side by side</h3>
