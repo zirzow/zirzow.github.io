@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="/site.js"></script>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="./explorer.js?v=local-species"></script>
+<script type="module" src="./explorer.js?v=multi-species-years"></script>
 <style>
 .mollusk-hero{background:linear-gradient(90deg,#092631f5,#09263173),url('/images/shells/shell-sunrise-768.webp') center 55%/cover;color:#f4fbff}
 .mollusk-hero .az-wrap{padding-block:clamp(2.4rem,6vw,4.8rem)}
@@ -22,6 +22,10 @@
 .mollusk-controls :is(input,select){width:100%;min-height:2.65rem;padding:.45rem .55rem;border:1px solid var(--az-edge);border-radius:.45rem;background:var(--az-bg);color:var(--az-ink);font:inherit}
 .mollusk-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.85rem}
 .mollusk-main [hidden]{display:none!important}
+.mollusk-picks,.mollusk-key{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin:.5rem 0;padding:0;list-style:none}
+.mollusk-picks button{font:inherit;color:var(--az-ink);background:var(--az-bg);border:1px solid var(--az-edge);border-radius:.5rem;padding:.3rem .5rem;cursor:pointer}
+.mollusk-key i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-inline-end:.35rem}
+#map-year{font:inherit;margin-inline-start:.35rem}
 #observation-map{height:clamp(19rem,54vh,33rem);border:1px solid var(--az-edge);border-radius:.65rem;z-index:0;background:#d9e9e9}
 .mollusk-chart{display:flex;align-items:stretch;overflow-x:auto;gap:.25rem;padding:.6rem .2rem .4rem}
 .mollusk-bar{flex:1 0 3rem;display:grid;grid-template-rows:1.35rem 8rem auto;align-items:end;gap:.15rem;min-width:0;text-align:center;border:1px solid transparent;border-radius:.35rem;background:none;color:var(--az-ink);cursor:pointer;font:inherit;font-size:.78rem;padding:.2rem}
@@ -42,10 +46,10 @@
 </div></section>
 <div class="az-wrap mollusk-main">
 <form id="mollusk-form" class="az-card">
-<h2>Choose a species and date range</h2>
+<h2>Choose species and a date range</h2>
 <div class="mollusk-controls">
 <label>Find a mollusk species<input id="species-search" type="search" placeholder="Common or scientific name" autocomplete="off"></label>
-<label>Selected species<select id="species"><optgroup label="Marine snails"><option value="253547">Florida Horse Conch · Triplofusus giganteus</option><option value="193896">Fighting Conch · Strombus pugilis</option><option value="503453">Lightning Whelk · Sinistrofulgur sinistrum</option><option value="366322">Eastern Banded Tulip · Cinctura hunteria</option><option value="208733">Lettered Olive · Oliva sayana</option><option value="125343">Common Atlantic Slippersnail · Crepidula fornicata</option><option value="465555">Apple Murex · Phyllonotus pomum</option><option value="199203">American Crown Conch · Melongena corona</option><option value="1105876">Eastern Auger · Neoterebra dislocata</option><option value="1092964">Florida Pear Whelk · Fulguropsis pyruloides</option><option value="59360">Shark Eye · Neverita duplicata</option></optgroup>
+<label>Species to add<select id="species"><optgroup label="Marine snails"><option value="253547">Florida Horse Conch · Triplofusus giganteus</option><option value="193896">Fighting Conch · Strombus pugilis</option><option value="503453">Lightning Whelk · Sinistrofulgur sinistrum</option><option value="366322">Eastern Banded Tulip · Cinctura hunteria</option><option value="208733">Lettered Olive · Oliva sayana</option><option value="125343">Common Atlantic Slippersnail · Crepidula fornicata</option><option value="465555">Apple Murex · Phyllonotus pomum</option><option value="199203">American Crown Conch · Melongena corona</option><option value="1105876">Eastern Auger · Neoterebra dislocata</option><option value="1092964">Florida Pear Whelk · Fulguropsis pyruloides</option><option value="59360">Shark Eye · Neverita duplicata</option></optgroup>
 <optgroup label="Bivalves"><option value="214128">Atlantic Calico Scallop · Argopecten gibbus</option><option value="83354">Giant Atlantic Cockle · Dinocardium robustum</option><option value="253635">Florida Cross-barred Venus · Chione elevata</option><option value="208873">Ponderous Ark · Noetia ponderosa</option><option value="214591">Stiff Pen Shell · Atrina rigida</option><option value="208860">Spiny Jewel Box · Arcinella cornuta</option><option value="122241">Coquina · Donax variabilis</option><option value="208732">Southern Quahog · Mercenaria campechiensis</option><option value="47585">Eastern Oyster · Crassostrea virginica</option><option value="208735">Sunray Venus Clam · Macrocallista nimbosa</option></optgroup>
 <optgroup label="Land and freshwater snails"><option value="233921">Cuban Brown Snail · Zachrysia provisoria</option><option value="461265">Island Apple Snail · Pomacea maculata</option></optgroup></select></label>
 <label>Area<select id="area"><option value="lee">Lee County, Florida</option><option value="coast">Lee County and nearby coastal waters</option></select></label>
@@ -54,20 +58,24 @@
 <label>Group chart by<select id="interval"><option value="year">Year</option><option value="month">Month</option></select></label>
 <label>Identification quality<select id="quality"><option value="research,needs_id">Research grade and needs ID</option><option value="research">Research grade only</option><option value="research,needs_id,casual">All quality grades</option></select></label>
 </div>
-<p>Choose a commonly reported Lee County species from the dropdown, or search for another mollusk by common or scientific name.</p>
+<p><button id="add-species" class="az-button secondary" type="button">Add species</button></p>
+<ul id="selected-species" class="mollusk-picks" aria-label="Selected species"></ul>
+<p>Choose up to eight species. The chart combines their observations, and the map colors locations by species.</p>
 <p id="species-status" role="status"></p>
 <div class="mollusk-actions"><button type="submit" class="az-button">Explore observations</button><span id="observation-status" role="status"></span></div>
 </form>
-<section class="az-card" aria-labelledby="trends-heading">
-<div class="mollusk-chart-head"><h2 id="trends-heading">Observations over time</h2><button class="az-button secondary" id="reset-period" type="button" hidden>Show full date range on map</button></div>
-<p id="trend-note">Select a bar to see observations from that period on the map.</p>
-<div id="observation-chart" class="mollusk-chart" role="group" aria-label="Observation counts by period"></div>
-</section>
 <section class="az-card" aria-labelledby="map-heading">
 <h2 id="map-heading">Observation map</h2>
+<label>Map year <select id="map-year" disabled><option value="">All selected years</option></select></label>
+<ul id="map-species-key" class="mollusk-key" aria-label="Map species legend"></ul>
 <p id="map-status" role="status"></p>
 <div id="observation-map" aria-label="Map of public iNaturalist observation locations"></div>
 <p><a id="inat-results" href="https://www.inaturalist.org/observations">View the filtered records on iNaturalist</a></p>
+</section>
+<section class="az-card" aria-labelledby="trends-heading">
+<div class="mollusk-chart-head"><h2 id="trends-heading">Observations over time</h2></div>
+<p id="trend-note">Select a bar to see observations from that period on the map.</p>
+<div id="observation-chart" class="mollusk-chart" role="group" aria-label="Observation counts by period"></div>
 </section>
 <section class="az-card" aria-labelledby="project-heading">
 <h2 id="project-heading">Featured local project</h2>
