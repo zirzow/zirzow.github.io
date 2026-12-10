@@ -399,6 +399,17 @@ function figureCaption(method, accessed, series, lettered = false) {
   ];
 }
 
+function captionParts(figure, caption) {
+  return [
+    {text:'Figure ' + figure.number + '. ', style:'bold', tag:'strong'},
+    {text:figure.title, style:'italic', tag:'em'},
+    {text:'. '},
+    ...caption.flatMap(line => Array.isArray(line)
+      ? [{text:line[0]}, {text:line[1], style:'italic', tag:'cite'}, {text:line[2] + ' '}]
+      : [{text:line + ' '}])
+  ];
+}
+
 async function savePng(svg, series, caption, filename, figure) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -416,12 +427,20 @@ async function savePng(svg, series, caption, filename, figure) {
   }
   ctx.font = '14px system-ui, sans-serif';
   const legend = (figure.hasInternalLabels ? [] : series).map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
-  const lines = caption.flatMap(line => Array.isArray(line) ? [line] : wrap(line, 680));
-  ctx.font = 'italic 16px system-ui, sans-serif';
-  const titleLines = wrap(figure.title, 680);
-  const titleHeight = 36 + 22 * titleLines.length;
+  const words = [];
+  let x = 27, row = 0;
+  for (const part of captionParts(figure, caption)) {
+    const font = (part.style ? part.style + ' ' : '') + '14px system-ui, sans-serif';
+    ctx.font = font;
+    for (const word of part.text.match(/\S+\s*|\s+/g) ?? []) {
+      const width = ctx.measureText(word.trimEnd()).width;
+      if (width && x > 27 && x + width > 713) { x = 27; row++; }
+      if (width) words.push({text:word.trimEnd(), x, row, font});
+      if (width || x > 27) x += ctx.measureText(word).width;
+    }
+  }
   const chartHeight = Number(svg.getAttribute('viewBox').split(' ')[3]);
-  const height = titleHeight + chartHeight + 36 + 21 * (lines.length + legend.flat().length);
+  const height = chartHeight + 55 + row * 19 + 21 * legend.flat().length;
   canvas.width = 1480;
   canvas.height = height * 2;
   ctx.scale(2, 2);
@@ -452,27 +471,10 @@ async function savePng(svg, series, caption, filename, figure) {
     ctx.fillStyle = '#162f41';
     for (const label of labels) { ctx.fillText(label,47,y,660); y += 21; }
   }
-  y += 12;
-  ctx.font = 'bold 16px system-ui, sans-serif';
-  ctx.fillText('Figure ' + figure.number, 27, y);
-  y += 24;
-  ctx.font = 'italic 16px system-ui, sans-serif';
-  for (const title of titleLines) {
-    ctx.fillText(title, 27, y, 680);
-    y += 22;
-  }
-  y += 6;
-  ctx.font = '14px system-ui, sans-serif';
-  for (const line of lines) {
-    if (Array.isArray(line)) {
-      let x = 27;
-      line.forEach((part, i) => {
-        ctx.font = (i === 1 ? 'italic ' : '') + '14px system-ui, sans-serif';
-        ctx.fillText(part, x, y, 713 - x);
-        x += ctx.measureText(part).width;
-      });
-    } else ctx.fillText(line, 27, y, 686);
-    y += 21;
+  y += 8;
+  for (const word of words) {
+    ctx.font = word.font;
+    ctx.fillText(word.text, word.x, y + word.row * 19, 713 - word.x);
   }
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('The figure could not be saved.');
@@ -566,20 +568,11 @@ function setup() {
   }
 
   function renderCaption(id, figure, lines) {
-    const heading = document.createElement('p');
-    const label = document.createElement('strong');
-    label.textContent = 'Figure ' + figure.number;
-    const title = document.createElement('em');
-    title.textContent = figure.title;
-    heading.append(label, document.createElement('br'), title);
-    byId(id).replaceChildren(heading, ...lines.map(line => {
-      const p = document.createElement('p');
-      if (Array.isArray(line)) {
-        const title = document.createElement('cite');
-        title.textContent = line[1];
-        p.append(line[0], title, line[2]);
-      } else p.textContent = line;
-      return p;
+    byId(id).replaceChildren(...captionParts(figure, lines).map(part => {
+      if (!part.tag) return part.text;
+      const element = document.createElement(part.tag);
+      element.textContent = part.text;
+      return element;
     }));
   }
 
