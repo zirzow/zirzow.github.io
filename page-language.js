@@ -22,8 +22,8 @@ function savedSpanish() {
 }
 
 export function setupPageLanguage(control) {
-  const english = control.querySelector('[data-language="en"]');
-  const spanish = control.querySelector('[data-language="es"]');
+  const button = control.querySelector('button');
+  const label = button.querySelector('[data-language-label]');
   const status = control.querySelector('[role="status"]');
   const originalLanguage = document.documentElement.lang;
   const translated = new Map();
@@ -40,8 +40,9 @@ export function setupPageLanguage(control) {
   }
 
   function showLanguage(language) {
-    english.setAttribute('aria-pressed', String(language === 'en'));
-    spanish.setAttribute('aria-pressed', String(language === 'es'));
+    const target = language === 'es' ? 'en' : 'es';
+    label.lang = target;
+    label.textContent = target === 'en' ? 'English' : 'Español';
   }
 
   function restore() {
@@ -203,12 +204,15 @@ export function setupPageLanguage(control) {
     scan();
   }
 
-  english.addEventListener('click', () => {
+  button.addEventListener('click', () => {
+    if (!active) {
+      translatePage();
+      return;
+    }
     restore();
     remember('en');
     announce();
   });
-  spanish.addEventListener('click', translatePage);
-  spanish.disabled = false;
+  button.disabled = false;
   if (savedSpanish()) translatePage();
 }
