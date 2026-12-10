@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grade Distribution Analyzer | Zirzow Lab</title>
-<meta name="description" content="Summarize assignment grades and compare two score distributions in your browser.">
+<meta name="description" content="Summarize assignment grades and compare up to eight score distributions in your browser.">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/site.js"></script>
-<script type="module" src="./analyzer.js?v=distribution-captions"></script>
+<script type="module" src="./analyzer.js?v=eight-assignments"></script>
 <style>
 .grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
 .grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
@@ -44,10 +44,10 @@
 <main class="grade-main" id="main-content">
   <p class="az-kicker">Educator Tools</p>
   <h1>Grade Distribution Analyzer</h1>
-  <p class="az-lead">See where scores cluster, summarize an assignment, or compare two assignments on the same percentage scale.</p>
+  <p class="az-lead">See where scores cluster, summarize an assignment, or compare up to eight assignments on the same percentage scale.</p>
   <p>Paste a single column of scores from a spreadsheet, or choose a score-only CSV with a header row. Leave out names, IDs, and emails. Scores stay on your device, and downloads contain aggregate results.</p>
   <form id="grade-form">
-    <div class="grade-fields">
+    <div class="grade-fields" id="grade-fields">
       <fieldset class="az-card" id="grade-a">
         <legend>Assignment A</legend>
         <label>Assignment name (optional) <input class="grade-name" type="text" maxlength="90"></label>
@@ -58,8 +58,9 @@
         <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
         <label class="grade-max-label">Points possible <input class="grade-max" type="number" min="0" step="any" value="100" required></label>
       </fieldset>
-      <fieldset class="az-card" id="grade-b" hidden disabled>
-        <legend>Assignment B</legend>
+      <template id="grade-assignment-template">
+      <fieldset class="az-card">
+        <legend></legend>
         <label>Assignment name (optional) <input class="grade-name" type="text" maxlength="90"></label>
         <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option><option value="same" disabled>Use Assignment A’s CSV</option></select></label>
         <label class="grade-paste-label">Scores, one per line (optional assignment name on the first line) <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
@@ -67,10 +68,13 @@
         <label class="grade-column-label" hidden>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
         <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
         <label class="grade-max-label">Points possible <input class="grade-max" type="number" min="0" step="any" value="100" required></label>
+              <button class="az-button secondary grade-remove" type="button">Remove assignment</button>
       </fieldset>
+      </template>
     </div>
     <div class="grade-actions">
-      <label><input type="checkbox" id="grade-compare"> Compare two assignments</label>
+      <button class="az-button secondary" id="grade-add" type="button">Add assignment</button>
+      <span id="grade-count" role="status"></span>
       <button class="az-button" type="submit">Analyze grades</button>
     </div>
     <p id="grade-status" class="grade-status" role="status"></p>
