@@ -250,18 +250,33 @@ function boxPlot(series, maximum) {
   byId('box-chart').replaceChildren(svg);
 }
 
-function figureCaption(method, accessed) {
+export function describeDistribution({name, values, n, mean, deviation, min, max}) {
+  if (min === max) return name + ' — Degenerate distribution (all scores identical).';
+  if (n < 8) return name + ' — Small sample (n = ' + n + '). Skewness classification is withheld below eight scores.';
+  if (!(deviation > 0) || !Number.isFinite(deviation)) return name + ' — Skewness unavailable.';
+  const cubes = values.reduce((sum, value) => sum + ((value - mean) / deviation) ** 3, 0);
+  const skew = n * cubes / (n - 1) / (n - 2);
+  const magnitude = Math.abs(skew);
+  const label = magnitude < 0.5 ? 'Low skewness' :
+    (magnitude < 1 ? 'Moderately' : 'Strongly') + (skew > 0 ? ' right-skewed' : ' left-skewed');
+  return name + ' — ' + label + ' (adjusted Fisher–Pearson skewness = ' + display.format(skew) + ').';
+}
+
+function figureCaption(method, accessed, series) {
   const timestamp = new Intl.DateTimeFormat('en-US', {
     year:'numeric', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short'
   }).format(accessed);
   return [
     method,
-    'Source: Zirzow, A. C. (n.d.). Grade Distribution Analyzer. Zirzow Lab.',
-    'Accessed ' + timestamp + ' · https://zirzowlab.org/learn/grade-analysis/'
+    ...series.map(describeDistribution),
+    'Skewness describes asymmetry. Normality and the number of peaks require separate assessment.',
+    ['Zirzow, A. C. (n.d.). ', 'Grade distribution analyzer', '. Zirzow Lab. ' +
+      'https://zirzowlab.org/learn/grade-analysis/'],
+    'Accessed ' + timestamp + '.'
   ];
 }
 
-async function savePng(svg, series, caption, filename) {
+async function savePng(svg, series, caption, filename, figure) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx || !svg) throw new Error('The figure could not be saved.');
@@ -278,14 +293,22 @@ async function savePng(svg, series, caption, filename) {
   }
   ctx.font = '14px system-ui, sans-serif';
   const legend = series.map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
-  const lines = caption.flatMap(line => wrap(line, 680));
+  const lines = caption.flatMap(line => Array.isArray(line) ? [line] : wrap(line, 680));
+  ctx.font = 'italic 16px system-ui, sans-serif';
+  const titleLines = wrap(figure.title, 680);
+  const chartTop = 36 + 22 * titleLines.length;
   const chartHeight = 336;
-  const height = chartHeight + 36 + 21 * (lines.length + legend.flat().length);
+  const height = chartTop + chartHeight + 36 + 21 * (lines.length + legend.flat().length);
   canvas.width = 1480;
   canvas.height = height * 2;
   ctx.scale(2, 2);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0,0,740,height);
+  ctx.fillStyle = '#162f41';
+  ctx.font = 'bold 16px system-ui, sans-serif';
+  ctx.fillText('Figure ' + figure.number, 27, 24);
+  ctx.font = 'italic 16px system-ui, sans-serif';
+  titleLines.forEach((title, i) => ctx.fillText(title, 27, 48 + i * 22, 680));
   const copy = svg.cloneNode(true);
   copy.setAttribute('width','740');
   copy.setAttribute('height',String(chartHeight));
@@ -299,10 +322,10 @@ async function savePng(svg, series, caption, filename) {
     const image = new Image();
     image.src = chartUrl;
     await image.decode();
-    ctx.drawImage(image,0,0);
+    ctx.drawImage(image,0,chartTop);
   } finally { URL.revokeObjectURL(chartUrl); }
   ctx.font = '14px system-ui, sans-serif';
-  let y = chartHeight + 15;
+  let y = chartTop + chartHeight + 15;
   for (const [index, labels] of legend.entries()) {
     ctx.fillStyle = colors[index];
     ctx.fillRect(27,y-11,12,12);
@@ -310,7 +333,17 @@ async function savePng(svg, series, caption, filename) {
     for (const label of labels) { ctx.fillText(label,47,y,660); y += 21; }
   }
   y += 8;
-  for (const line of lines) { ctx.fillText(line,27,y,686); y += 21; }
+  for (const line of lines) {
+    if (Array.isArray(line)) {
+      let x = 27;
+      line.forEach((part, i) => {
+        ctx.font = (i === 1 ? 'italic ' : '') + '14px system-ui, sans-serif';
+        ctx.fillText(part, x, y, 713 - x);
+        x += ctx.measureText(part).width;
+      });
+    } else ctx.fillText(line, 27, y, 686);
+    y += 21;
+  }
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('The figure could not be saved.');
   const url = URL.createObjectURL(blob);
@@ -332,6 +365,8 @@ function setup() {
   let bins;
   let caption;
   let boxCaption;
+  let histogramFigure;
+  let boxFigure;
   const accessed = new Date();
   const binCount = byId('bin-count');
   const statOptions = statistics.map(stat => {
@@ -378,22 +413,37 @@ function setup() {
     bins = histogram(current, count);
     plot(current, bins, normal.checked);
     caption = figureCaption('Bars show the percentage of scores in each of ' + count + ' shared bins.' +
-      (normal.checked ? ' Dashed lines show fitted normal curves where scores vary.' : ''), accessed);
+      (normal.checked ? ' Dashed lines show fitted normal curves where scores vary.' : ''), accessed, current);
     renderCaption('caption', caption);
   }
 
   function renderBoxPlot() {
     boxPlot(current, bins.width * bins.groups[0].length);
-    boxCaption = figureCaption('Boxes span the middle 50% of scores. The line marks the median. Whiskers extend to the outermost scores within 1.5 times the interquartile range of the box. Circles mark outlier scores.', accessed);
+    boxCaption = figureCaption('Boxes span the middle 50% of scores. The line marks the median. Whiskers extend to the outermost scores within 1.5 times the interquartile range of the box. Circles mark outlier scores.', accessed, current);
     renderCaption('box-caption', boxCaption);
   }
 
   function renderCaption(id, lines) {
     byId(id).replaceChildren(...lines.map(line => {
       const p = document.createElement('p');
-      p.textContent = line;
+      if (Array.isArray(line)) {
+        const title = document.createElement('cite');
+        title.textContent = line[1];
+        p.append(line[0], title, line[2]);
+      } else p.textContent = line;
       return p;
     }));
+  }
+
+  function renderFigureTitle(id, number, title) {
+    const label = document.createElement('strong');
+    label.textContent = 'Figure ' + number;
+    const heading = document.createElement('h3');
+    const italic = document.createElement('em');
+    italic.textContent = title;
+    heading.append(italic);
+    byId(id).replaceChildren(label, heading);
+    return {number, title};
   }
 
   const sourceFor = item => item === b && item.mode.value === 'same' ? a.source : item.source;
@@ -480,6 +530,9 @@ function setup() {
         } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
       });
       renderStats();
+      const names = current.map(item => item.name).join(' and ');
+      histogramFigure = renderFigureTitle('figure-title', 1, 'Score Distribution for ' + names);
+      boxFigure = renderFigureTitle('box-title', 2, 'Box-and-Whisker Plot for ' + names);
       refreshPlot();
       renderBoxPlot();
       results.hidden = false;
@@ -492,11 +545,11 @@ function setup() {
   normal.addEventListener('change', refreshPlot);
   binCount.addEventListener('change', refreshPlot);
   byId('stat-options').addEventListener('change', renderStats);
-  async function downloadFigure(button, chart, lines, filename) {
+  async function downloadFigure(button, chart, lines, filename, figure) {
     if (!current.length) return;
     button.disabled = true;
     try {
-      await savePng(byId(chart).querySelector('svg'), current, lines, filename);
+      await savePng(byId(chart).querySelector('svg'), current, lines, filename, figure);
       status.textContent = 'Figure saved as PNG.';
     } catch (error) {
       status.textContent = describeError(error);
@@ -504,8 +557,8 @@ function setup() {
       button.disabled = false;
     }
   }
-  byId('png').addEventListener('click', event => downloadFigure(event.currentTarget, 'chart', caption, 'grade-distribution.png'));
-  byId('box-png').addEventListener('click', event => downloadFigure(event.currentTarget, 'box-chart', boxCaption, 'grade-box-plot.png'));
+  byId('png').addEventListener('click', event => downloadFigure(event.currentTarget, 'chart', caption, 'grade-distribution.png', histogramFigure));
+  byId('box-png').addEventListener('click', event => downloadFigure(event.currentTarget, 'box-chart', boxCaption, 'grade-box-plot.png', boxFigure));
   byId('summary-export').addEventListener('click', () => {
     const visible = selectedStats();
     exportCsv('grade-summary.csv', [
