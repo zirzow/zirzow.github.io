@@ -7,7 +7,7 @@
 <meta name="description" content="Summarize assignment grades and compare two score distributions in your browser.">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/site.js"></script>
-<script type="module" src="./analyzer.js"></script>
+<script type="module" src="./analyzer.js?v=paste-column"></script>
 <style>
 .grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
 .grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
@@ -17,7 +17,8 @@
 .grade-fields fieldset{display:grid;align-content:start;gap:.65rem;margin:0;min-width:0}
 .grade-fields legend{padding-inline:.45rem;font-weight:750}
 .grade-fields label:not(.grade-inline){display:grid;gap:.2rem}
-.grade-main :is(input:not([type=checkbox]),select){width:100%;min-height:42px;padding:.4rem;color:var(--az-ink);background:var(--az-bg);border:1px solid var(--az-edge);border-radius:.5rem;font:inherit}
+.grade-main :is(input:not([type=checkbox]),select,textarea){width:100%;min-height:42px;padding:.4rem;color:var(--az-ink);background:var(--az-bg);border:1px solid var(--az-edge);border-radius:.5rem;font:inherit}
+.grade-main textarea{resize:vertical;min-height:7rem}
 .grade-main input[type=file]{font-size:.9rem}
 .grade-main [hidden]{display:none!important}
 .grade-main button{cursor:pointer;border:0;font:inherit}
@@ -42,21 +43,24 @@
   <p class="az-kicker">Educator Tools</p>
   <h1>Grade Distribution Analyzer</h1>
   <p class="az-lead">See where scores cluster, summarize an assignment, or compare two assignments on the same percentage scale.</p>
-  <p>Choose a score-only CSV with a header row. Leave out names, IDs, and emails. The analyzer reads the file on your device and exports aggregate results.</p>
+  <p>Paste a single column of scores from a spreadsheet, or choose a score-only CSV with a header row. Leave out names, IDs, and emails. Scores stay on your device, and downloads contain aggregate results.</p>
   <form id="grade-form">
     <div class="grade-fields">
       <fieldset class="az-card" id="grade-a">
         <legend>Assignment A</legend>
-        <label>Score CSV <input type="file" accept=".csv,text/csv" required></label>
-        <label>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
+        <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option></select></label>
+        <label class="grade-paste-label">Scores, one per line <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
+        <label class="grade-file-label" hidden>Score CSV <input type="file" accept=".csv,text/csv" disabled required></label>
+        <label class="grade-column-label" hidden>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
         <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
         <label class="grade-max-label">Points possible <input class="grade-max" type="number" min="0" step="any" value="100" required></label>
       </fieldset>
       <fieldset class="az-card" id="grade-b" hidden disabled>
         <legend>Assignment B</legend>
-        <label class="grade-inline"><input type="checkbox" class="grade-same"> Use another column from Assignment A’s file</label>
-        <label class="grade-file-label">Score CSV <input type="file" accept=".csv,text/csv" required></label>
-        <label>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
+        <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option><option value="same" disabled>Use Assignment A’s CSV</option></select></label>
+        <label class="grade-paste-label">Scores, one per line <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
+        <label class="grade-file-label" hidden>Score CSV <input type="file" accept=".csv,text/csv" disabled required></label>
+        <label class="grade-column-label" hidden>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
         <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
         <label class="grade-max-label">Points possible <input class="grade-max" type="number" min="0" step="any" value="100" required></label>
       </fieldset>

@@ -33,6 +33,16 @@ export function parseCsv(text) {
   return {header:rows[0], rows:rows.slice(1)};
 }
 
+export function parsePastedColumn(text) {
+  const lines = text.replace(/^\uFEFF/, '').trim().split(/\r\n|\n|\r/);
+  if (lines.some(line => line.includes('\t') || line.includes(','))) {
+    throw new Error('Paste one column with one score per line.');
+  }
+  if (/^(?:scores?|grades?|points(?: earned)?|percent(?:age)?s?|marks?)(?:\s*\(%\))?$/i.test(lines[0].trim())) lines.shift();
+  if (!lines.some(line => line.trim())) throw new Error('Paste at least one score.');
+  return lines.map(line => [line]);
+}
+
 export function analyze(rows, column, format, maximum) {
   if (format === 'points' && !(Number.isFinite(maximum) && maximum > 0)) {
     throw new Error('Enter a points-possible value greater than zero.');
@@ -80,7 +90,7 @@ const percent = value => display.format(value) + '%';
 function assignment(letter) {
   const field = byId(letter);
   return {file:field.querySelector('input[type=file]'), column:field.querySelector('.grade-column'),
-    field, format:field.querySelector('.grade-format'), max:field.querySelector('.grade-max'),
+    field, mode:field.querySelector('.grade-input-mode'), paste:field.querySelector('.grade-paste'), format:field.querySelector('.grade-format'), max:field.querySelector('.grade-max'),
     source:null, revision:0, name:'Assignment ' + letter.toUpperCase()};
 }
 
@@ -169,19 +179,20 @@ function plot(series, bins, fit) {
 function setup() {
   const a = assignment('a'), b = assignment('b');
   const form = byId('form'), results = byId('results'), status = byId('status');
-  const compare = byId('compare'), same = b.field.querySelector('.grade-same');
+  const compare = byId('compare');
+  const sameOption = b.mode.querySelector('[value="same"]');
   const normal = byId('normal');
   let current = [];
   let bins;
 
-  const sourceFor = item => item === b && same.checked ? a.source : item.source;
+  const sourceFor = item => item === b && item.mode.value === 'same' ? a.source : item.source;
   const invalidate = () => { current = []; results.hidden = true; };
 
   function fillColumns(item) {
     const source = sourceFor(item);
     item.column.replaceChildren(new Option(source ? 'Choose score column' : 'Choose a file',''));
     source?.header.forEach((name,i) => item.column.add(new Option(name.trim() || 'Column ' + (i+1),String(i))));
-    item.column.disabled = !source;
+    item.column.disabled = item.mode.value === 'paste' || !source;
     if (source?.header.length === 1) item.column.value = '0';
   }
 
@@ -189,7 +200,7 @@ function setup() {
     const revision = ++item.revision;
     item.source = null;
     fillColumns(item);
-    if (item === a && same.checked) fillColumns(b);
+    if (item === a && b.mode.value === 'same') fillColumns(b);
     invalidate();
     const file = item.file.files[0];
     if (!file) { status.textContent = ''; return; }
@@ -199,7 +210,7 @@ function setup() {
       if (revision !== item.revision) return;
       item.source = next;
       fillColumns(item);
-      if (item === a && same.checked) fillColumns(b);
+      if (item === a && b.mode.value === 'same') fillColumns(b);
       status.textContent = item.name + ' loaded. Choose its score column.';
     } catch (error) {
       if (revision === item.revision) status.textContent = describeError(error);
@@ -217,10 +228,28 @@ function setup() {
     b.field.hidden = b.field.disabled = !compare.checked;
     invalidate();
   });
-  same.addEventListener('change', () => {
-    b.file.disabled = same.checked;
-    b.file.closest('label').hidden = same.checked;
-    fillColumns(b);
+  function updateInput(item) {
+    const paste = item.mode.value === 'paste';
+    const ownFile = item.mode.value === 'csv';
+    item.paste.disabled = item.paste.closest('label').hidden = !paste;
+    item.file.disabled = item.file.closest('label').hidden = !ownFile;
+    item.column.closest('label').hidden = paste;
+    fillColumns(item);
+  }
+
+  a.mode.addEventListener('change', () => {
+    updateInput(a);
+    sameOption.disabled = a.mode.value !== 'csv';
+    if (sameOption.disabled && b.mode.value === 'same') {
+      b.mode.value = 'paste';
+      updateInput(b);
+    }
+    status.textContent = '';
+    invalidate();
+  });
+  b.mode.addEventListener('change', () => {
+    updateInput(b);
+    status.textContent = '';
     invalidate();
   });
   form.addEventListener('input', invalidate);
@@ -230,9 +259,12 @@ function setup() {
     try {
       current = (compare.checked ? [a,b] : [a]).map(item => {
         const source = sourceFor(item);
-        if (!source || item.column.value === '') throw new Error('Choose a CSV and a score column for ' + item.name + '.');
+        const paste = item.mode.value === 'paste';
+        if (!paste && (!source || item.column.value === '')) throw new Error('Choose a CSV and a score column for ' + item.name + '.');
         try {
-          return {name:item.name,...analyze(source.rows,Number(item.column.value),item.format.value,item.max.valueAsNumber)};
+          const rows = paste ? parsePastedColumn(item.paste.value) : source.rows;
+          const column = paste ? 0 : Number(item.column.value);
+          return {name:item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
         } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
       });
       bins = histogram(current);
