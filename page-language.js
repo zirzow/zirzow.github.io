@@ -1,5 +1,5 @@
 const preference = 'az-page-language';
-const excluded = 'script,style,code,pre,kbd,samp,textarea,input:not([placeholder]),[contenteditable]:not([contenteditable="false"]),[translate="no"],.notranslate,[data-no-translate]';
+const excluded = '[aria-hidden="true"],script,style,code,pre,kbd,samp,textarea,input:not([placeholder]),[contenteditable]:not([contenteditable="false"]),[translate="no"],.notranslate,[data-no-translate]';
 const attributes = ['alt', 'title', 'aria-label', 'placeholder', 'data-az-tooltip'];
 const labels = new Map(Object.entries({
   'Learn':'Aprender', 'Research':'Investigación', 'Research submenu':'Submenú de investigación',
@@ -47,6 +47,7 @@ export function setupPageLanguage(control) {
   function restore() {
     active = false;
     observer.disconnect();
+    window.removeEventListener('scroll', schedule);
     clearTimeout(timer);
     timer = undefined;
     worker?.terminate();
@@ -108,17 +109,28 @@ export function setupPageLanguage(control) {
     for (const node of translated.keys()) if (!node.isConnected) translated.delete(node);
     for (const option of fixedOptions) if (!option.isConnected) fixedOptions.delete(option);
     const waiting = new Map();
+    const later = new Map();
+    const position = new Map();
+
     function enqueue(entry) {
+      const element = entry.key === 'text' ? entry.node.parentElement : entry.node;
+      const box = element.closest('select') || element;
+      if (!position.has(box)) {
+        const rect = box.getBoundingClientRect();
+        position.set(box, rect.width && rect.height ? rect.bottom > 0 && rect.top < innerHeight ? waiting : later : null);
+      }
+      const bucket = position.get(box);
+      if (!bucket) return;
       const original = entry.read();
       const text = original?.trim();
       if (!text || !/[A-Za-z]{2}/.test(text) || translated.get(entry.node)?.get(entry.key)?.output === original) return;
       entry.original = original;
       if (cache.has(text)) {
         apply(entry, cache.get(text));
-      } else if (waiting.has(text)) {
-        waiting.get(text).push(entry);
-      } else if (waiting.size < 12) {
-        waiting.set(text, [entry]);
+      } else if (bucket.has(text)) {
+        bucket.get(text).push(entry);
+      } else if (bucket.size < 12) {
+        bucket.set(text, [entry]);
       }
     }
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -131,6 +143,10 @@ export function setupPageLanguage(control) {
       if (node.nodeType === Node.TEXT_NODE) enqueue(textEntry(node));
       else for (const name of attributes) if (node.hasAttribute(name)) enqueue(attributeEntry(node, name));
       if (waiting.size >= 12) break;
+    }
+    for (const [text, entries] of later) {
+      if (waiting.has(text)) waiting.get(text).push(...entries);
+      else if (waiting.size < 12) waiting.set(text, entries);
     }
     if (!waiting.size) {
       document.documentElement.lang = 'es';
@@ -181,8 +197,9 @@ export function setupPageLanguage(control) {
     showLanguage('es');
     observer.observe(document.body, {
       subtree:true, childList:true, characterData:true, attributes:true,
-      attributeFilter:['hidden', ...attributes]
+      attributeFilter:['hidden', 'class', 'aria-hidden', ...attributes]
     });
+    window.addEventListener('scroll', schedule, {passive:true});
     scan();
   }
 
