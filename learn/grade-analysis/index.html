@@ -47,7 +47,14 @@
 @keyframes grade-curve-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 html[data-az-motion-paused] .grade-hero-chart :is(rect,path){animation:none}
 @media(prefers-reduced-motion:reduce){.grade-hero-chart :is(rect,path){animation:none}}
-.grade-hero-content{max-width:1100px;margin-inline:auto;padding:clamp(3rem,8vw,6rem) 1rem}
+.grade-hero-traces{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.24;mask-image:linear-gradient(90deg,#0005,#000c 45%,#000 70%)}
+.grade-hero-traces path{stroke:#bff5ff;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:10 6;animation:grade-trace-flow 16s linear infinite}
+.grade-hero-traces path:nth-child(2){stroke:#f3daa5;stroke-dasharray:4 12;animation-duration:21s;animation-direction:reverse}
+.grade-hero-traces path:nth-child(3){stroke-dasharray:1 3;animation-duration:13s}
+@keyframes grade-trace-flow{to{stroke-dashoffset:-16}}
+html[data-az-motion-paused] .grade-hero-traces path{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.grade-hero-traces path{animation:none}}
+.grade-hero-content{position:relative;max-width:1100px;margin-inline:auto;padding:clamp(3rem,8vw,6rem) 1rem}
 .grade-hero .az-kicker{color:#b7e8eb}
 .grade-hero h1{color:inherit;max-width:16ch;margin:.5rem 0 .85rem;font-size:clamp(2.45rem,7vw,5rem);line-height:1.04;letter-spacing:-.045em}
 .grade-hero .az-lead{color:#e1f1f7;max-width:41ch;margin:0;font-size:clamp(1.05rem,2.2vw,1.3rem)}
@@ -87,6 +94,13 @@ html[data-az-motion-paused] .grade-hero :is(h1,.az-lead){animation:none}
           <rect x="228" y="-7" width="17" height="7" style="--index:12"/>
         </g>
         <path class="grade-hero-curve" pathLength="1" d="M0 -3 C20 -4 42 -10 61 -29 C80 -48 97 -83 112 -99 C129 -119 143 -113 158 -92 C173 -72 185 -43 204 -24 C218 -10 235 -6 251 -4" fill="none" stroke="#d58d17" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <svg class="grade-hero-traces" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g fill="none" vector-effect="non-scaling-stroke">
+        <path d="M-30 332 C100 290 146 353 262 305 S430 170 526 221 S678 313 776 230 S905 52 1030 98 S1150 159 1230 63" pathLength="100"/>
+        <path d="M-30 377 C92 385 144 322 264 345 S390 293 510 302 S662 172 772 176 S880 255 1004 172 S1140 101 1230 112" pathLength="100"/>
+        <path d="M-30 317 L101 303 167 313 245 284 320 295 417 246 466 260 554 217 622 236 690 187 759 197 813 154 894 165 965 102 1044 122 1128 72 1230 87" pathLength="100"/>
       </g>
     </svg>
     <div class="grade-hero-content">
