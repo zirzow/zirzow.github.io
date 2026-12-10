@@ -7,7 +7,7 @@
 <meta name="description" content="Summarize assignment grades and compare up to eight score distributions in your browser.">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/site.js"></script>
-<script type="module" src="./analyzer.js?v=captions-below"></script>
+<script type="module" src="./analyzer.js?v=assignment-heatmap"></script>
 <style>
 .grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
 .grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
@@ -134,15 +134,14 @@
     </figure>
     <button class="az-button secondary" id="grade-box-png" type="button">Save box plot as PNG</button>
     <figure style="margin:1.5rem 0 0">
-      <div class="grade-chart" id="grade-trend-chart"></div>
-      <ul class="grade-legend" id="grade-trend-legend"></ul>
-      <figcaption id="grade-trend-caption"></figcaption>
+      <div class="grade-chart" id="grade-heatmap-chart"></div>
+      <figcaption id="grade-heatmap-caption"></figcaption>
     </figure>
     <details open>
-      <summary>How to read the trend lines</summary>
-      <p>Follow each line from left to right to see where that assignment’s scores cluster. A higher point means a larger share of that assignment’s scores fell in that range. Using percentages lets you compare assignments with different numbers of scores. Change the bin count to see how grouping affects the shape.</p>
+      <summary>How to read the heatmap</summary>
+      <p>Read across a row to see where an assignment’s scores cluster. Compare the same column across rows to see which assignments had a larger share of scores in that range. Each row uses percentages based on that assignment’s own number of scores.</p>
     </details>
-    <button class="az-button secondary" id="grade-trend-png" type="button">Save trend comparison as PNG</button>
+    <button class="az-button secondary" id="grade-heatmap-png" type="button">Save heatmap as PNG</button>
   </section>
   <p class="az-note">Blank, nonnumeric, and negative entries are skipped. Zero counts as a score. Extra credit can extend the chart above 100%. Downloaded summaries contain no individual scores.</p>
 </main>
