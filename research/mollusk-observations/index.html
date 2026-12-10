@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mollusk Observation Explorer | Zirzow Lab</title>
+<meta name="description" content="Map Southwest Florida mollusk observations and compare reporting over time using public iNaturalist records.">
+<link rel="canonical" href="https://zirzowlab.org/research/mollusk-observations/">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="/site.js"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./explorer.js"></script>
+<style>
+.mollusk-hero{background:linear-gradient(90deg,#092631f5,#09263173),url('/images/shells/shell-sunrise-768.webp') center 55%/cover;color:#f4fbff}
+.mollusk-hero .az-wrap{padding-block:clamp(2.4rem,6vw,4.8rem)}
+.mollusk-hero :is(h1,p,a){color:inherit}
+.mollusk-main{padding-block:1.3rem 3rem;display:grid;gap:1.2rem}
+.mollusk-main h2{margin:0 0 .6rem}
+.mollusk-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}
+.mollusk-controls label{display:grid;gap:.3rem;align-content:start;font-weight:600}
+.mollusk-controls :is(input,select){width:100%;min-height:2.65rem;padding:.45rem .55rem;border:1px solid var(--az-edge);border-radius:.45rem;background:var(--az-bg);color:var(--az-ink);font:inherit}
+.mollusk-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.85rem}
+.mollusk-main [hidden]{display:none!important}
+#observation-map{height:clamp(19rem,54vh,33rem);border:1px solid var(--az-edge);border-radius:.65rem;z-index:0;background:#d9e9e9}
+.mollusk-chart{display:flex;align-items:stretch;overflow-x:auto;gap:.25rem;padding:.6rem .2rem .4rem}
+.mollusk-bar{flex:1 0 3rem;display:grid;grid-template-rows:1.35rem 8rem auto;align-items:end;gap:.15rem;min-width:0;text-align:center;border:1px solid transparent;border-radius:.35rem;background:none;color:var(--az-ink);cursor:pointer;font:inherit;font-size:.78rem;padding:.2rem}
+.mollusk-bar:is(:hover,:focus-visible,[aria-pressed="true"]){border-color:var(--az-accent)}
+.mollusk-bar span:nth-child(2){display:block;height:var(--bar);min-height:2px;background:#168779;border-radius:.25rem .25rem 0 0}
+.mollusk-bar[aria-pressed="true"] span:nth-child(2){background:#b76a28}
+.mollusk-chart-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+</style>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOWLAB<span>.</span></a><nav aria-label="Main navigation"><a href="/learn.html">Learn</a><a href="/research.html">Research</a><a href="/blog.html">Journal</a><a href="/about.html">About</a></nav></div></header>
+<main id="main-content">
+<section class="mollusk-hero"><div class="az-wrap">
+<p><a href="/research.html">Research</a> / Biodiversity</p>
+<h1>Mollusk Observation Explorer</h1>
+<p class="az-lead">Explore where mollusks have been reported in Southwest Florida and how the number of observations changes over time.</p>
+</div></section>
+<div class="az-wrap mollusk-main">
+<form id="mollusk-form" class="az-card">
+<h2>Choose a species and date range</h2>
+<div class="mollusk-controls">
+<label>Find a mollusk species<input id="species-search" type="search" placeholder="Common or scientific name" autocomplete="off"></label>
+<label>Selected species<select id="species"><option value="253547">Florida Horse Conch · Triplofusus giganteus</option></select></label>
+<label>Area<select id="area"><option value="lee">Lee County, Florida</option><option value="coast">Lee County and nearby coastal waters</option></select></label>
+<label>From<input id="from" type="date" value="2015-01-01" required></label>
+<label>Through<input id="through" type="date" required></label>
+<label>Group chart by<select id="interval"><option value="year">Year</option><option value="month">Month</option></select></label>
+<label>Identification quality<select id="quality"><option value="research,needs_id">Research grade and needs ID</option><option value="research">Research grade only</option><option value="research,needs_id,casual">All quality grades</option></select></label>
+</div>
+<p id="species-status" role="status"></p>
+<div class="mollusk-actions"><button type="submit" class="az-button">Explore observations</button><span id="observation-status" role="status"></span></div>
+</form>
+<section class="az-card" aria-labelledby="trends-heading">
+<div class="mollusk-chart-head"><h2 id="trends-heading">Observations over time</h2><button class="az-button secondary" id="reset-period" type="button" hidden>Show full date range on map</button></div>
+<p id="trend-note">Select a bar to see observations from that period on the map.</p>
+<div id="observation-chart" class="mollusk-chart" role="group" aria-label="Observation counts by period"></div>
+</section>
+<section class="az-card" aria-labelledby="map-heading">
+<h2 id="map-heading">Observation map</h2>
+<p id="map-status" role="status"></p>
+<div id="observation-map" aria-label="Map of public iNaturalist observation locations"></div>
+<p><a id="inat-results" href="https://www.inaturalist.org/observations">View the filtered records on iNaturalist</a></p>
+</section>
+<section class="az-card" aria-labelledby="project-heading">
+<h2 id="project-heading">Featured local project</h2>
+<p><a href="https://www.inaturalist.org/projects/snail-search-of-lee-county"><strong>Snail Search of Lee County</strong></a> is an iNaturalist collection project for local snail observations. Explore its records or follow the project on iNaturalist.</p>
+</section>
+<section aria-labelledby="methods-heading">
+<h2 id="methods-heading">Reading the results</h2>
+<p>Counts come from the <a href="https://api.inaturalist.org/v1/docs/">iNaturalist API</a> and use the date each observation was made. The chart includes matching records returned for the area. The map shows up to 200 of the most recent publicly mapped records for the selected period and leaves out obscured and private locations. The coastal option uses a rectangular area, including nearby waters and parts of neighboring counties.</p>
+<p>These are counts of reports, not estimates of population size. Observer effort, access, season, and identification can change the number of reports. A zero means the API returned no matching reports for that period. The first and last periods may represent only part of a month or year.</p>
+</section>
+</div>
+</main>
+<div data-shared-footer></div>
+</body>
+</html>
