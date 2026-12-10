@@ -70,7 +70,7 @@ headerControlsStyle.textContent = `
 .az-header .az-nav-disclosure { position: relative; display: inline-flex; align-items: stretch; }
 .az-header .az-nav-disclosure > a { padding-inline-end: 2px; }
 .az-header .az-nav-disclosure > button { min-width: 32px; padding: 0; text-align: start; border: 0; color: var(--az-ink);
-  background: transparent; font: inherit; cursor: pointer; }
+  background: transparent; font: inherit; font-size: 1.2em; cursor: pointer; }
 .az-header .az-nav-disclosure > button:is(:hover, :focus-visible) { color: var(--az-nav-hover, var(--az-accent)); }
 .az-header .az-nav-disclosure > ul { position: absolute; z-index: 30; inset: 100% auto auto 0; min-width: 13rem;
   margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--az-edge); border-radius: .5rem;
