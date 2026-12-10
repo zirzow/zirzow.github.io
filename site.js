@@ -67,15 +67,15 @@ headerControlsStyle.textContent = `
   font:600 12px/1.4 system-ui,sans-serif; pointer-events:none; opacity:0;
 }
 .az-header [data-az-tooltip]:hover::after,.az-header [data-az-tooltip]:focus-visible::after { opacity:1; }
-.az-header .az-research-nav { position: relative; display: inline-flex; align-items: stretch; }
-.az-header .az-research-nav > a { padding-inline-end: 4px; }
-.az-header .az-research-nav > button { min-width: 32px; padding: 0; border: 0; color: var(--az-ink);
+.az-header .az-nav-disclosure { position: relative; display: inline-flex; align-items: stretch; }
+.az-header .az-nav-disclosure > a { padding-inline-end: 4px; }
+.az-header .az-nav-disclosure > button { min-width: 32px; padding: 0; border: 0; color: var(--az-ink);
   background: transparent; font: inherit; cursor: pointer; }
-.az-header .az-research-nav > button:is(:hover, :focus-visible) { color: var(--az-nav-hover, var(--az-accent)); }
-.az-header .az-research-nav > ul { position: absolute; z-index: 30; inset: 100% auto auto 0; min-width: 13rem;
+.az-header .az-nav-disclosure > button:is(:hover, :focus-visible) { color: var(--az-nav-hover, var(--az-accent)); }
+.az-header .az-nav-disclosure > ul { position: absolute; z-index: 30; inset: 100% auto auto 0; min-width: 13rem;
   margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--az-edge); border-radius: .5rem;
   background: var(--az-card); box-shadow: 0 .5rem 1.25rem #0003; }
-.az-header .az-research-nav li a { width: 100%; }
+.az-header .az-nav-disclosure li a { width: 100%; }
 .az-theme-track { position:relative; display:block; width:48px; height:24px; border:1px solid var(--az-edge); border-radius:20px; background:var(--az-soft); }
 .az-theme-thumb { position:absolute; inset:2px auto auto 2px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--az-accent); color:var(--az-card); font:700 14px/1 system-ui,sans-serif; }
 .az-theme[aria-checked="true"] .az-theme-thumb { transform:translateX(24px); }
@@ -189,8 +189,13 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Shell Research Lab', '/shell-research.html', /^\/(?:shells|shell-.+|models)\.html$/],
     ['Seagrass', '/seagrass.html', /^\/eyes-on-seagrass\.html$/]
   ];
+  const learnPages = [
+    ['Biology Games & Virtual Labs', '/games.html', /^\/games\//],
+    ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
+    ['Educator Tools', '/learn.html#educator-tools', /^\/learn\/grade-analysis\//],
+    ['Open-Access Article Search', '/learn/article-search/']
+  ];
   const links = [
-    ['Learn', '/learn.html', /^\/(?:games(?:\.html|\/)|(?:biology-i{1,2}|microbiology)-vocab\.html$)/],
     ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
     ['Art', '/art.html'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
@@ -202,28 +207,31 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     link.href = href;
     link.textContent = label;
     if (path === href) link.setAttribute('aria-current', 'page');
+    else if (href.includes('#') && path + location.hash === href) link.setAttribute('aria-current', 'location');
     else if (href === '/learn.html' && path.startsWith('/learn/')) link.setAttribute('aria-current', 'true');
     else if (related?.test(path)) link.setAttribute('aria-current', 'true');
     return link;
   }
 
-  for (const [index, nav] of [...document.querySelectorAll('.az-header .az-nav nav')].entries()) {
+  function makeDisclosure(label, href, pages, index) {
     const group = document.createElement('div');
-    group.className = 'az-research-nav';
-    const researchLink = makeLink(['Research', '/research.html']);
-    if (researchPages.some(([, href, related]) => path === href || related?.test(path))) {
-      researchLink.setAttribute('aria-current', 'true');
+    group.className = label === 'Research' ? 'az-nav-disclosure az-research-nav' : 'az-nav-disclosure';
+    const parentLink = makeLink([label, href]);
+    if (pages.some(([, url, related]) => path === url || related?.test(path))) {
+      parentLink.setAttribute('aria-current', 'true');
     }
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.textContent = '▾';
-    toggle.setAttribute('aria-label', 'Research submenu');
+    toggle.setAttribute('aria-label', label + ' submenu');
     const submenu = document.createElement('ul');
-    submenu.id = 'az-research-submenu-' + index;
+    submenu.id = 'az-' + label.toLowerCase() + '-submenu-' + index;
     toggle.setAttribute('aria-controls', submenu.id);
-    for (const page of researchPages) {
+    for (const page of pages) {
       const item = document.createElement('li');
-      item.append(makeLink(page));
+      const link = makeLink(page);
+      link.addEventListener('click', () => setOpen(false));
+      item.append(link);
       submenu.append(item);
     }
 
@@ -246,9 +254,15 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     document.addEventListener('click', event => {
       if (!group.contains(event.target)) setOpen(false);
     });
-    group.append(researchLink, toggle, submenu);
-    const [learn, endurance, art, journal, about] = links.map(makeLink);
-    nav.replaceChildren(learn, group, journal, art, endurance, about);
+    group.append(parentLink, toggle, submenu);
+    return group;
+  }
+
+  for (const [index, nav] of [...document.querySelectorAll('.az-header .az-nav nav')].entries()) {
+    const learn = makeDisclosure('Learn', '/learn.html', learnPages, index);
+    const research = makeDisclosure('Research', '/research.html', researchPages, index);
+    const [endurance, art, journal, about] = links.map(makeLink);
+    nav.replaceChildren(learn, research, journal, art, endurance, about);
   }
 })();
 
