@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="lab.css?v=blood-guide">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=blood-guide"></script>
+<script defer src="lab.js?v=component-highlights"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -76,6 +76,7 @@
 #atlas .blood-components-layout .atlas-figure{max-inline-size:min(100%,29rem)}
 .blood-components-notes .guide-components{grid-template-columns:minmax(0,1fr);gap:.45rem;margin-top:.45rem}
 @media(max-width:720px){.blood-components-layout{grid-template-columns:minmax(0,1fr)}}
+ #atlas .blood-components-notes [data-blood-component].is-highlighted{outline:2px solid var(--blue);outline-offset:-2px}
 </style><style>
 .binding-demo{min-inline-size:0;padding:.75rem;border:1px solid var(--edge);border-radius:.75rem}
 .binding-demo label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-inline-end:1rem}
@@ -177,7 +178,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <h3>Blood Components</h3>
           <div class="blood-components-layout">
             <div class="blood-components-image">
-      <p>Open a glowing hotspot to identify the cells and platelet in this real scanning electron micrograph (SEM).</p>
+      <p>Select a numbered hotspot to highlight its matching description beside this scanning electron micrograph (SEM).</p>
       <label class="atlas-toggle"><input id="atlas-labels" type="checkbox"> Show leader lines and labels</label>
       <figure class="atlas-figure">
         <div class="atlas-view" id="atlas-view">
@@ -186,22 +187,22 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <span class="atlas-label label-rbc" aria-hidden="true">Red blood cell</span>
           <span class="atlas-label label-wbc" aria-hidden="true">T lymphocyte</span>
           <span class="atlas-label label-platelet" aria-hidden="true">Platelet</span>
-          <button class="hotspot spot-rbc" type="button" data-atlas="rbc" aria-label="Red blood cell" aria-haspopup="dialog">1</button>
-          <button class="hotspot spot-wbc" type="button" data-atlas="wbc" aria-label="T lymphocyte, a white blood cell" aria-haspopup="dialog">2</button>
-          <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-label="Platelet" aria-haspopup="dialog">3</button>
+          <button class="hotspot spot-rbc" type="button" data-atlas="rbc" aria-controls="blood-component-rbc" aria-pressed="false" aria-label="Red blood cell">1</button>
+          <button class="hotspot spot-wbc" type="button" data-atlas="wbc" aria-controls="blood-component-wbc" aria-pressed="false" aria-label="T lymphocyte, a white blood cell">2</button>
+          <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-controls="blood-component-platelet" aria-pressed="false" aria-label="Platelet">3</button>
         </div>
         <figcaption>False-colored scanning electron micrograph. Credit to the Electron Microscopy Facility, National Cancer Institute at Frederick. U.S. public domain. <a href="https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg" target="_blank" rel="noopener">Original image and credit</a>.</figcaption>
       </figure>
       <p>Plasma is the liquid portion of blood. The dark background in this prepared SEM does not identify plasma.</p>
-      <button class="lab-button" type="button" data-atlas="plasma" aria-haspopup="dialog">Explore plasma</button>
+      <button class="lab-button" type="button" data-atlas="plasma" aria-controls="blood-component-plasma" aria-pressed="false">Explore plasma</button>
           </div>
             <div class="blood-components-notes">
           <h4 id="components">What blood is made of</h4>
           <dl class="guide-components">
-            <div><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The A, B, and D markers used in this game sit on the red cell’s outer membrane.</dd></div>
-            <div><dt>White blood cells</dt><dd>A <button class="term-link" type="button" data-term="leukocyte" aria-haspopup="dialog"><strong>Leukocyte</strong></button> is part of the immune system. T cells can coordinate immune responses or kill infected cells. Some B cells become antibody-producing plasma cells.</dd></div>
-            <div><dt>Platelets</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
-            <div><dt>Plasma</dt><dd><button class="term-link" type="button" data-term="plasma-guide" aria-haspopup="dialog"><strong>Plasma</strong></button> is the fluid that carries the formed elements. It also contains clotting proteins and antibodies. Plasma cells are immune cells that make antibodies.</dd></div>
+            <div id="blood-component-rbc" data-blood-component><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The A, B, and D markers used in this game sit on the red cell’s outer membrane.</dd></div>
+            <div id="blood-component-wbc" data-blood-component><dt>White blood cells</dt><dd>A <button class="term-link" type="button" data-term="leukocyte" aria-haspopup="dialog"><strong>Leukocyte</strong></button> is part of the immune system. T cells can coordinate immune responses or kill infected cells. Some B cells become antibody-producing plasma cells.</dd></div>
+            <div id="blood-component-platelet" data-blood-component><dt>Platelets</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
+            <div id="blood-component-plasma" data-blood-component><dt>Plasma</dt><dd><button class="term-link" type="button" data-term="plasma-guide" aria-haspopup="dialog"><strong>Plasma</strong></button> is the fluid that carries the formed elements. It also contains clotting proteins and antibodies. Plasma cells are immune cells that make antibodies.</dd></div>
           </dl>
             </div>
           </div>
