@@ -6,6 +6,9 @@ const status = id('observation-status');
 const mapStatus = id('map-status');
 const search = id('species-search');
 const species = id('species');
+const searchOptions = document.createElement('optgroup');
+searchOptions.label = 'Species search results';
+species.append(searchOptions);
 const reset = id('reset-period');
 const maximumMarkers = 200;
 const today = new Date();
@@ -49,9 +52,11 @@ search.addEventListener('input', () => {
         id('species-status').textContent = 'No matching mollusk species. Try a different common or scientific name.';
         return;
       }
-      species.replaceChildren(...results.map(taxon => new Option(
+      const curatedIds = new Set([...species.options].filter(option => option.parentNode !== searchOptions).map(option => option.value));
+      searchOptions.replaceChildren(...results.filter(taxon => !curatedIds.has(String(taxon.id))).map(taxon => new Option(
         taxon.preferred_common_name ? taxon.preferred_common_name + ' · ' + taxon.name : taxon.name,String(taxon.id))));
-      id('species-status').textContent = results.length + ' species found. Choose one, then select Explore observations.';
+      species.value = String(results[0].id);
+      id('species-status').textContent = results.length + ' species found. The first match is selected. Additional matches are available in the dropdown.';
     } catch (error) {
       if (!signal.aborted) id('species-status').textContent = error.message;
     }
