@@ -9,7 +9,44 @@ const species = id('species');
 const searchOptions = document.createElement('optgroup');
 searchOptions.label = 'Species search results';
 species.append(searchOptions);
-const reset = id('reset-period');
+const yearSelect = id('map-year');
+const chosen = new Map([[species.value,species.selectedOptions[0].text]]);
+const mapColors = ['#007d74','#a73362','#235cac','#a95905','#6444a2','#427435','#943f2c','#344d64'];
+let mappedSpecies = new Map();
+let years = [];
+let chartPeriod = null;
+
+function renderPicked() {
+  const list = id('selected-species');
+  list.replaceChildren(...Array.from(chosen, ([key,name]) => {
+    const item = document.createElement('li');
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = name + ' ×';
+    remove.setAttribute('aria-label','Remove ' + name);
+    remove.addEventListener('click',() => {
+      chosen.delete(key);
+      renderPicked();
+      species.focus();
+    });
+    item.append(remove);
+    return item;
+  }));
+}
+id('add-species').addEventListener('click',() => {
+  if (chosen.has(species.value)) {
+    id('species-status').textContent = 'That species is already selected.';
+    return;
+  }
+  if (chosen.size >= 8) {
+    id('species-status').textContent = 'Remove a species before adding another. The maximum is eight.';
+    return;
+  }
+  chosen.set(species.value,species.selectedOptions[0].text);
+  renderPicked();
+  id('species-status').textContent = 'Species added. Select Explore observations to update the map and chart.';
+});
+renderPicked();
 const maximumMarkers = 200;
 const today = new Date();
 id('through').value = [today.getFullYear(), today.getMonth()+1, today.getDate()]
@@ -56,7 +93,7 @@ search.addEventListener('input', () => {
       searchOptions.replaceChildren(...results.filter(taxon => !curatedIds.has(String(taxon.id))).map(taxon => new Option(
         taxon.preferred_common_name ? taxon.preferred_common_name + ' · ' + taxon.name : taxon.name,String(taxon.id))));
       species.value = String(results[0].id);
-      id('species-status').textContent = results.length + ' species found. The first match is selected. Additional matches are available in the dropdown.';
+      id('species-status').textContent = results.length + ' species found. Choose a match from the dropdown, then select Add species.';
     } catch (error) {
       if (!signal.aborted) id('species-status').textContent = error.message;
     }
@@ -82,7 +119,13 @@ function periods(start, end, interval, counts) {
 
 function choosePeriod(button, bucket) {
   chart.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
-  reset.hidden = !bucket;
+  yearSelect.querySelector('[value="chart-period"]')?.remove();
+  chartPeriod = null;
+  if (bucket && bucket.label.length > 4) {
+    chartPeriod = bucket;
+    yearSelect.add(new Option(bucket.label + ' (chart selection)','chart-period'));
+  }
+  yearSelect.value = chartPeriod ? 'chart-period' : bucket?.label ?? '';
   loadMap(bucket);
 }
 
@@ -92,6 +135,7 @@ function renderChart(buckets) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'mollusk-bar';
+    button.dataset.period = bucket.label;
     button.setAttribute('aria-pressed','false');
     button.setAttribute('aria-label',bucket.label + ', ' + bucket.count + ' observations. Filter map to this period.');
     const count = document.createElement('span');
@@ -135,8 +179,11 @@ async function loadMap(bucket) {
       const link = document.createElement('a');
       link.href = 'https://www.inaturalist.org/observations/' + item.id;
       link.textContent = 'View observation on iNaturalist';
-      popup.append((item.observed_on || 'Observation date unavailable') + ' · ', link);
-      leaflet.circleMarker(point,{radius:5,color:'#07544d',weight:1.5,fillColor:'#35ad92',fillOpacity:.8})
+      const match = mappedSpecies.get(String(item.taxon?.id)) ??
+        [...mappedSpecies].find(([taxon]) => item.taxon?.ancestor_ids?.includes(Number(taxon)))?.[1];
+      popup.append((match?.name || item.taxon?.name || 'Mollusk') + ' · ' +
+        (item.observed_on || 'Observation date unavailable') + ' · ', link);
+      leaflet.circleMarker(point,{radius:5,color:'#243a42',weight:1,fillColor:match?.color || '#62747d',fillOpacity:.9})
         .bindPopup(popup).addTo(markers);
       shown.push(point);
     }
@@ -155,6 +202,7 @@ async function explore(event) {
   const d1 = id('from').value;
   const d2 = id('through').value;
   const interval = id('interval').value;
+  if (!chosen.size) { status.textContent = 'Add at least one species.'; return; }
   if (!d1 || !d2 || d1 > d2) { status.textContent = 'Choose an end date on or after the start date.'; return; }
   if (interval === 'month' && Number(d2.slice(0,4))-Number(d1.slice(0,4)) > 20) {
     status.textContent = 'Choose a range of 20 years or less for monthly counts, or group by year.';
@@ -165,11 +213,23 @@ async function explore(event) {
   analysisRequest = new AbortController();
   const {signal} = analysisRequest;
   filters = {
-    taxon_id:species.value,d1,d2,quality_grade:id('quality').value,
+    taxon_id:[...chosen.keys()].join(','),d1,d2,quality_grade:id('quality').value,
     ...(id('area').value === 'lee' ? {place_id:2583} : sea)
   };
   chart.replaceChildren();
-  reset.hidden = true;
+  mappedSpecies = new Map([...chosen].map(([key,name],i) => [key,{name,color:mapColors[i]}]));
+  id('map-species-key').replaceChildren(...[...mappedSpecies.values()].map(({name,color}) => {
+    const item = document.createElement('li');
+    const dot = document.createElement('i');
+    dot.style.background = color;
+    dot.setAttribute('aria-hidden','true');
+    item.append(dot,name);
+    return item;
+  }));
+  chartPeriod = null;
+  years = periods(d1,d2,'year',{});
+  yearSelect.replaceChildren(new Option('All selected years',''), ...years.map(year => new Option(year.label,year.label)));
+  yearSelect.disabled = false;
   status.textContent = 'Loading observation counts…';
   loadMap();
   try {
@@ -184,6 +244,12 @@ async function explore(event) {
   }
 }
 
-reset.addEventListener('click',() => choosePeriod(null,null));
+yearSelect.addEventListener('change',() => {
+  const bucket = yearSelect.value === 'chart-period' ? chartPeriod : years.find(year => year.label === yearSelect.value);
+  chart.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed',String(button.dataset.period === bucket?.label));
+  });
+  loadMap(bucket);
+});
 id('mollusk-form').addEventListener('submit',explore);
 explore();
