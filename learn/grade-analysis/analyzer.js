@@ -147,7 +147,6 @@ function exportCsv(name, rows) {
 
 function plot(series, bins, fit) {
   const count = bins.groups[0].length;
-  const x = value => 64 + value / (bins.width * count) * 648;
   const shares = bins.groups.map((group,i) => group.map(count => count / series[i].n * 100));
   const curves = series.map(item => {
     if (!fit || !(item.deviation > 0) || !Number.isFinite(item.deviation)) return [];
@@ -167,11 +166,12 @@ function plot(series, bins, fit) {
   });
   const peak = Math.max(5, ...shares.flat(), ...curves.flat().map(([,share]) => share));
   const ceiling = Math.min(100, Math.ceil(peak / 5) * 5);
-  const y = value => 278 - value / ceiling * 243;
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 740 336');
+  const separate = series.length >= 3;
+  const height = separate ? Math.ceil(series.length / 2) * 214 + 45 : 336;
+  svg.setAttribute('viewBox','0 0 740 ' + height);
   svg.setAttribute('role','img');
-  svg.setAttribute('aria-label','Histogram of score percentages. Use the histogram CSV for exact bin values.');
+  svg.setAttribute('aria-label', separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map(item => item.name).join(', ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
   function shape(tag, attrs, parent = svg, label) {
     const node = document.createElementNS(svg.namespaceURI,tag);
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
@@ -179,33 +179,58 @@ function plot(series, bins, fit) {
     parent.append(node);
     return node;
   }
-  for (let i=0;i<=4;i++) {
-    const tick = ceiling*i/4;
-    shape('line',{x1:64,x2:712,y1:y(tick),y2:y(tick),class:'axis',opacity:.55});
-    shape('text',{x:56,y:y(tick)+4,'text-anchor':'end'},svg,percent(tick));
+  function drawPanel(indices, panelIndex) {
+    const offsetX = separate ? panelIndex % 2 * 370 : 0;
+    const offsetY = separate ? Math.floor(panelIndex / 2) * 214 + 21 : 0;
+    const panel = shape('g', {transform:'translate(' + offsetX + ',' + offsetY + ')'});
+    const left = separate ? 52 : 64;
+    const width = separate ? 294 : 648;
+    const bottom = separate ? 171 : 278;
+    const chartHeight = separate ? 132 : 243;
+    const maximum = bins.width * count;
+    const x = score => left + score / maximum * width;
+    const y = share => bottom - share / ceiling * chartHeight;
+    const tickCount = separate ? 2 : 4;
+    for (let i = 0; i <= tickCount; i++) {
+      const tick = ceiling * i / tickCount;
+      shape('line', {x1:left, x2:left+width, y1:y(tick), y2:y(tick), class:'axis', opacity:.55}, panel);
+      shape('text', {x:left-7, y:y(tick)+4, 'text-anchor':'end'}, panel, percent(tick));
+    }
+    const tickInterval = Math.ceil(count / (separate ? 4 : 10));
+    for (let i = 0; i < count; i += tickInterval) {
+      shape('text', {x:x(bins.width*i), y:bottom+20, 'text-anchor':'middle'}, panel, display.format(bins.width*i));
+    }
+    shape('text', {x:x(maximum), y:bottom+20, 'text-anchor':'middle'}, panel, display.format(maximum));
+
+    if (separate) {
+      const name = series[indices[0]].name;
+      const text = shape('text', {x:left, y:22}, panel, name.length > 39 ? name.slice(0, 38) + '…' : name);
+      shape('title', {}, text, name);
+    }
+
+    const binGap = separate ? 2 : 6;
+    const barWidth = (width / count - binGap) / indices.length;
+    indices.forEach((seriesIndex, position) => {
+      shares[seriesIndex].forEach((share, i) => {
+        if (!share) return;
+        const bar = shape('rect', {x:x(i*bins.width)+binGap/2+position*barWidth, y:y(share),
+          width:barWidth-Math.min(1,barWidth/4), height:bottom-y(share), fill:colors[seriesIndex], rx:2}, panel);
+        shape('title', {}, bar, series[seriesIndex].name + ' · ' + display.format(i*bins.width) + '–' +
+          display.format((i+1)*bins.width) + '% · ' + bins.groups[seriesIndex][i] + ' scores (' + percent(share) + ')');
+      });
+      const points = curves[seriesIndex];
+      if (points.length) {
+        shape('polyline', {points:points.map(([score,share]) => x(score)+','+y(share)).join(' '),
+          fill:'none', stroke:colors[seriesIndex], 'stroke-width':separate ? 2 : 3,
+          'stroke-dasharray':position === 0 ? '7 4' : '3 3'}, panel);
+      }
+    });
   }
-  const tickInterval = Math.ceil(count / 10);
-  for (let i=0;i<=count;i += tickInterval) {
-    const tick = bins.width*i;
-    shape('text',{x:x(tick),y:299,'text-anchor':'middle'},svg,display.format(tick));
-  }
-  if (count % tickInterval) {
-    shape('text',{x:x(bins.width*count),y:299,'text-anchor':'middle'},svg,display.format(bins.width*count));
-  }
-  shape('text',{x:64,y:18},svg,'Share of scores');
-  shape('text',{x:388,y:326,'text-anchor':'middle'},svg,'Assignment score (%)');
-  shares.forEach((group,seriesIndex) => group.forEach((share,i) => {
-    if (!share) return;
-    const width = (648 / count - 6) / series.length;
-    const bar = shape('rect',{x:x(i*bins.width)+3+seriesIndex*width,y:y(share),
-      width:width - Math.min(1, width / 4),height:278-y(share),fill:colors[seriesIndex],rx:2});
-    shape('title',{},bar,series[seriesIndex].name + ' · ' + display.format(i*bins.width) + '–' +
-      display.format((i+1)*bins.width) + '% · ' + bins.groups[seriesIndex][i] + ' scores (' + percent(share) + ')');
-  }));
-  curves.forEach((points,i) => {
-    if (points.length) shape('polyline',{points:points.map(([score,share]) => x(score)+','+y(share)).join(' '),
-      fill:'none',stroke:colors[i],'stroke-width':3,'stroke-dasharray':['7 4','3 3','10 4','2 5','12 3 3 3','6 2 2 2','8 2 2 2 2 2','1 3'][i]});
-  });
+
+  if (separate) series.forEach((_, i) => drawPanel([i], i));
+  else drawPanel(series.map((_, i) => i), 0);
+  shape('text', {x:separate ? 52 : 64, y:18}, svg, 'Share of scores');
+  shape('text', {x:370, y:height-10, 'text-anchor':'middle'}, svg, 'Assignment score (%)');
   byId('chart').replaceChildren(svg);
   byId('legend').replaceChildren(...series.map((item,i) => {
     const li = document.createElement('li');
@@ -434,7 +459,8 @@ function setup() {
     const count = Number(binCount.value);
     bins = histogram(current, count);
     plot(current, bins, normal.checked);
-    caption = figureCaption('Bars show the percentage of scores in each of ' + count + ' shared bins.' +
+    caption = figureCaption((current.length >= 3 ? 'Each assignment has its own panel with the same score and share scales. ' : '') +
+      'Bars show the percentage of scores in each of ' + count + ' shared bins.' +
       (normal.checked ? ' Patterned lines show fitted normal curves where scores vary.' : ''), accessed, current);
     renderCaption('caption', caption);
   }
