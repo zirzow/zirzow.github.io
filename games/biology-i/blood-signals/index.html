@@ -185,7 +185,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
         <section id="components">
           <h3>What blood is made of</h3>
           <dl class="guide-components">
-            <div><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The markers used in this game sit on the cell’s outer membrane.</dd></div>
+            <div><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The A, B, and D markers used in this game sit on the red cell’s outer membrane.</dd></div>
             <div><dt>White blood cells</dt><dd>A <button class="term-link" type="button" data-term="leukocyte" aria-haspopup="dialog"><strong>Leukocyte</strong></button> is part of the immune system. T cells can coordinate immune responses or kill infected cells. Some B cells become antibody-producing plasma cells.</dd></div>
             <div><dt>Platelets</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
             <div><dt>Plasma</dt><dd><button class="term-link" type="button" data-term="plasma-guide" aria-haspopup="dialog"><strong>Plasma</strong></button> is the fluid that carries the formed elements. It also contains clotting proteins and antibodies. Plasma cells are immune cells that make antibodies.</dd></div>
@@ -278,8 +278,15 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
         </section>
         <section id="eight-types">
           <h3>Compare all eight common blood types</h3>
-          <p>Read the letter group and the sign separately. In the <button class="term-link" type="button" data-term="abo" aria-haspopup="dialog"><strong>ABO blood group</strong></button> system, A and B markers are carbohydrate structures. An <button class="term-link" type="button" data-term="antigen" aria-haspopup="dialog"><strong>Antigen</strong></button> is a target that an <button class="term-link" type="button" data-term="antibody" aria-haspopup="dialog"><strong>Antibody</strong></button> can recognize. The plus or minus sign tells you whether the <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>RhD antigen</strong></button> is detected. These diagrams show repeated copies of A, B, and D across the red-cell surface. The number and spacing of the symbols are illustrative.</p>
-          <p class="guide-callout"><strong>RhD-negative does not mean anti-D positive.</strong> A D-negative person can develop <button class="term-link" type="button" data-term="anti-d" aria-haspopup="dialog"><strong>Anti-D</strong></button> after exposure to D-positive red cells through transfusion or pregnancy. This is an example of <button class="term-link" type="button" data-term="alloimmunization" aria-haspopup="dialog"><strong>Alloimmunization</strong></button>. The cards show the usual <em>ABO</em> antibodies and omit other antibodies. Type O− still has red-cell antigens outside A, B, and D.</p>
+          <p>A blood type such as A+ gives you two pieces of information. The <button class="term-link" type="button" data-term="abo" aria-haspopup="dialog"><strong>ABO group</strong></button> tells you which A and B markers are on the red cells. The sign tells you whether the cells have the <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>D antigen</strong></button>.</p>
+          <p>The <button class="term-link" type="button" data-term="rh-system" aria-haspopup="dialog"><strong>Rh blood group system</strong></button> is a family of red-cell antigens that includes D. In everyday blood typing, “Rh factor” usually means D status. RhD-positive means D is detected. RhD-negative means D is not detected in the classroom test. A person who is D-negative can still have other Rh antigens.</p>
+          <dl class="guide-components">
+            <div><dt>A+ · A and D on the red cells</dt><dd>Type A for ABO. The plus sign means D is present.</dd></div>
+            <div><dt>A− · A on the red cells, without D</dt><dd>Still type A for ABO. The minus sign means D is absent in this model.</dd></div>
+          </dl>
+          <details class="tutorial-reference"><summary>Quick check · What changes from O− to O+?</summary><p>The D marker changes. Both are type O because their red cells lack A and B markers. O+ has D, and O− lacks D in this model.</p></details>
+          <p><a href="https://www.ncbi.nlm.nih.gov/books/NBK2269/">NCBI Bookshelf · The Rh blood group</a></p>
+          <p class="guide-callout"><strong>D status describes red cells. Anti-D is an antibody.</strong> A D-negative person can develop <button class="term-link" type="button" data-term="anti-d" aria-haspopup="dialog"><strong>Anti-D</strong></button> after exposure to D-positive red cells through transfusion or pregnancy. This is an example of <button class="term-link" type="button" data-term="alloimmunization" aria-haspopup="dialog"><strong>Alloimmunization</strong></button>. The cards show the usual <em>ABO</em> antibodies and omit other antibodies. Type O− still has red-cell antigens outside A, B, and D.</p>
           <p class="type-key"><strong>Diagram key</strong> <span class="key-a">A marker</span><span class="key-b">B marker</span><span class="key-d">D marker</span><span>Y shapes represent antibodies in plasma</span></p>
           <details class="tutorial-reference"><summary>View the eight blood type cards</summary>
           <div class="type-grid">
@@ -385,10 +392,13 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
         <section id="blood-inheritance">
           <h3>From genotype to blood type</h3>
           <p>In the standard classroom model, one ABO <button class="term-link" type="button" data-term="allele" aria-haspopup="dialog"><strong>Allele</strong></button> comes from each parent. Iᴬ and Iᴮ are both expressed when inherited together, an example of <button class="term-link" type="button" data-term="codominance" aria-haspopup="dialog"><strong>Codominance</strong></button>. The <i>i</i> allele typically produces neither A nor B marker. Iᴬi and IᴬIᴬ are different examples of a <button class="term-link" type="button" data-term="genotype" aria-haspopup="dialog"><strong>Genotype</strong></button> that can give the same type A <button class="term-link" type="button" data-term="phenotype" aria-haspopup="dialog"><strong>Phenotype</strong></button>.</p>
-          <p>A <button class="term-link" type="button" data-term="punnett" aria-haspopup="dialog"><strong>Punnett square</strong></button> for Iᴬi × Iᴮi gives IᴬIᴮ, Iᴬi, Iᴮi, and ii, each with a 25% probability per child in this model. That yields AB, A, B, and O. These probabilities apply to each inheritance event. The ABO cross does not predict whether a child is RhD-positive.</p>
+          <p>A <button class="term-link" type="button" data-term="punnett" aria-haspopup="dialog"><strong>Punnett square</strong></button> for Iᴬi × Iᴮi gives IᴬIᴮ, Iᴬi, Iᴮi, and ii, each with a 25% probability per child in this model. That yields AB, A, B, and O. These probabilities apply to each inheritance event. The ABO cross answers only the A, B, AB, or O question.</p>
+          <p>RhD status is inherited separately from ABO. The <button class="term-link" type="button" data-term="rhd-gene" aria-haspopup="dialog"><strong>RHD gene</strong></button> provides instructions for making the RhD protein. This game uses clear D-positive and D-negative patterns. D variants exist and can require additional testing.</p>
+          <p><a href="https://www.ncbi.nlm.nih.gov/books/NBK2269/">NCBI Bookshelf · Rh genetics and D variants</a></p>
         </section>
         <section id="typing-results">
           <h3>How to interpret a typing reaction</h3>
+          <p>Read anti-A and anti-B for the ABO letter group. Then read the anti-D well for the sign. The tester adds anti-D reagent to probe for D on the sample’s red cells. Clumping means D was detected and gives a +. A smooth result gives a − in this classroom model.</p>
           <div class="reaction-lab" id="reaction-gallery">
             <h4>Inspect a real typing card</h4>
             <p><strong>What you’re looking at.</strong> This is a photograph of an ABO and RhD <button class="term-link" type="button" data-term="typing-card" aria-haspopup="dialog"><strong>blood-typing card after the reactions</strong></button>. Each circle is a separate test spot. All three spots received blood from the same sample.</p>
@@ -444,7 +454,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
         </section>
         <section id="red-cell-matching">
           <h3>Why red-cell matching matters</h3>
-          <p>Ask which markers the donor red cells bring into the recipient’s circulation. A recipient with type A usually has anti-B, so the model excludes donor red cells with B markers. Binding of incompatible antibodies can lead to <button class="term-link" type="button" data-term="hemolysis" aria-haspopup="dialog"><strong>Hemolysis</strong></button>. RhD selection also considers whether the recipient could become sensitized to D.</p>
+          <p>Ask which markers the donor red cells bring into the recipient’s circulation. A recipient with type A usually has anti-B, so the model excludes donor red cells with B markers. Binding of incompatible antibodies can lead to <button class="term-link" type="button" data-term="hemolysis" aria-haspopup="dialog"><strong>Hemolysis</strong></button>. D matters separately from ABO. A D-negative person can make anti-D after exposure to D-positive red cells. If anti-D is present, it can react with D-positive donor red cells.</p>
           <p>In the game, match ABO and RhD for red cells only. Plasma is a different <button class="term-link" type="button" data-term="component" aria-haspopup="dialog"><strong>Blood component</strong></button> and uses different compatibility rules. A clinical transfusion service also reviews patient history, checks for other antibodies, and performs a <button class="term-link" type="button" data-term="crossmatch" aria-haspopup="dialog"><strong>Crossmatch</strong></button> as appropriate.</p>
           <p><a href="https://profedu.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing" target="_blank" rel="noopener">Canadian Blood Services · How clinical pre-transfusion testing works</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing" target="_blank" rel="noopener">OpenStax · Blood typing</a></p>
         </section>
@@ -463,7 +473,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <div><dt id="term-agglutination">Agglutination</dt><dd>Visible clumping when antibodies link cells bearing a matching antigen.</dd></div>
           <div><dt id="term-allele">Allele</dt><dd>A version of a gene. The standard introductory ABO model uses Iᴬ, Iᴮ, and i.</dd></div>
           <div><dt id="term-alloimmunization">Alloimmunization</dt><dd>An immune response to another person’s antigens. It can occur after exposure to red cells through transfusion or pregnancy.</dd></div>
-          <div><dt id="term-anti-d">Anti-D</dt><dd>An antibody against the D antigen. Some D-negative people develop it after exposure to D-positive red cells.</dd></div>
+          <div><dt id="term-anti-d">Anti-D</dt><dd>An antibody that binds D. In the game, the tester adds anti-D to detect D on red cells. A person can also make anti-D after exposure to D-positive red cells.</dd></div>
           <div><dt id="term-antibody">Antibody</dt><dd>An immune protein that binds a specific target. Anti-A binds the A antigen, for example.</dd></div>
           <div><dt id="term-screen">Antibody screen</dt><dd>Testing plasma to look for clinically significant red-cell antibodies beyond the expected ABO antibodies.</dd></div>
           <div><dt id="term-antigen">Antigen</dt><dd>A structure that an antibody can recognize. A, B, and D are examples of markers on red-cell surfaces.</dd></div>
@@ -481,7 +491,9 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <div><dt id="term-platelet-guide">Platelet</dt><dd>A small cell fragment that helps form the initial plug at a damaged blood vessel.</dd></div>
           <div><dt id="term-punnett">Punnett square</dt><dd>A grid showing possible allele combinations from a genetic cross and their expected probabilities.</dd></div>
           <div><dt id="term-reverse">Reverse grouping</dt><dd>Testing plasma with known A and B red cells to check for expected ABO antibodies.</dd></div>
-          <div><dt id="term-rhd">RhD antigen</dt><dd>The D protein in the Rh blood group system. The positive or negative suffix in this activity refers to D.</dd></div>
+          <div><dt id="term-rhd">D antigen (RhD)</dt><dd>A marker on the RhD protein in the red-cell membrane. The plus or minus sign in a blood type refers to this marker.</dd></div>
+          <div><dt id="term-rh-system">Rh blood group system</dt><dd>A family of red-cell antigens that includes D, C, c, E, and e. In a blood type such as A+, the sign refers specifically to D.</dd></div>
+          <div><dt id="term-rhd-gene">RHD gene</dt><dd>The gene that provides instructions for making RhD, the red-cell membrane protein that carries the D antigen.</dd></div>
           </dl>
         </section>
       </div>
@@ -668,7 +680,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
   const readings = {
     A: 'Positive. The anti-A spot breaks into dark clumps with pale gaps. A antigen was detected.',
     B: 'Negative. The anti-B spot forms a smooth, fairly even film. B antigen was not detected.',
-    D: 'Positive. The anti-D spot has dense dark clumps separated by pale gaps. D antigen was detected.'
+    D: 'Positive. The anti-D spot has dense dark clumps separated by pale gaps. D antigen was detected, so the blood type gets a plus sign.'
   };
   const ring = document.querySelector('.reaction-ring');
   const controls = document.querySelectorAll('[data-photo-well]');
