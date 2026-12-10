@@ -491,7 +491,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
         <button class="lab-button primary" type="button">Next chapter</button>
         <a class="lab-button primary" href="#mission" hidden>Play Game</a>
       </div>
-      <dialog id="atlas-detail" aria-labelledby="atlas-detail-title">
+      <dialog id="atlas-detail" closedby="any" aria-labelledby="atlas-detail-title">
         <form method="dialog"><button class="lab-button" aria-label="Close component detail">Close</button></form>
         <h3 id="atlas-detail-title"></h3><p id="atlas-detail-text"></p>
       </dialog>
@@ -545,6 +545,21 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
 
 <script>
 (() => {
+  const definition = document.getElementById('atlas-detail');
+  if (!('closedBy' in definition)) {
+    const outside = event => {
+      const bounds = definition.getBoundingClientRect();
+      return event.target === definition && (event.clientX < bounds.left ||
+        event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom);
+    };
+    let startedOutside = false;
+    definition.addEventListener('pointerdown', event => { startedOutside = outside(event); });
+    definition.addEventListener('click', event => {
+      if (definition.open && startedOutside && outside(event)) definition.close();
+      startedOutside = false;
+    });
+  }
+
   const guide = document.getElementById('blood-guide');
   const atlas = document.getElementById('atlas');
   const glossary = document.getElementById('blood-glossary');
