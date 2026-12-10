@@ -147,7 +147,7 @@ function exportCsv(name, rows) {
 
 const panelLetter = index => 'ABCDEFGH'[index];
 
-function plot(series, bins, fit) {
+function plot(series, bins, fit, trendsOnly = false) {
   const count = bins.groups[0].length;
   const shares = bins.groups.map((group,i) => group.map(count => count / series[i].n * 100));
   const curves = series.map(item => {
@@ -169,11 +169,11 @@ function plot(series, bins, fit) {
   const peak = Math.max(5, ...shares.flat(), ...curves.flat().map(([,share]) => share));
   const ceiling = Math.min(100, Math.ceil(peak / 5) * 5);
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  const separate = series.length >= 3;
+  const separate = !trendsOnly && series.length >= 3;
   const height = separate ? Math.ceil(series.length / 2) * 214 + 45 : 336;
   svg.setAttribute('viewBox','0 0 740 ' + height);
   svg.setAttribute('role','img');
-  svg.setAttribute('aria-label', separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map((item, i) => panelLetter(i) + ', ' + item.name).join('; ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
+  svg.setAttribute('aria-label', trendsOnly ? 'Frequency polygons comparing the observed distributions of all assignments. Use the histogram CSV for exact bin percentages.' : separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map((item, i) => panelLetter(i) + ', ' + item.name).join('; ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
   function shape(tag, attrs, parent = svg, label) {
     const node = document.createElementNS(svg.namespaceURI,tag);
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
@@ -215,6 +215,15 @@ function plot(series, bins, fit) {
     const binGap = separate ? 2 : 6;
     const barWidth = (width / count - binGap) / indices.length;
     indices.forEach((seriesIndex, position) => {
+      if (trendsOnly) {
+        const points = shares[seriesIndex].map((share, i) => [x((i + .5) * bins.width), y(share)]);
+        const line = shape('polyline', {points:points.map(point => point.join(',')).join(' '),
+          fill:'none', stroke:colors[seriesIndex], 'stroke-width':2.5,
+          'stroke-dasharray':['none','8 4','3 3','12 4','8 3 2 3','2 5','12 3 3 3','5 2 2 2'][seriesIndex]}, panel);
+        shape('title', {}, line, series[seriesIndex].name);
+        for (const [cx,cy] of points) shape('circle', {cx,cy,r:2,fill:colors[seriesIndex]}, panel);
+        return;
+      }
       shares[seriesIndex].forEach((share, i) => {
         if (!share) return;
         const bar = shape('rect', {x:x(i*bins.width)+binGap/2+position*barWidth, y:y(share),
@@ -235,9 +244,10 @@ function plot(series, bins, fit) {
   else drawPanel(series.map((_, i) => i), 0);
   shape('text', {x:separate ? 52 : 64, y:18}, svg, 'Share of scores');
   shape('text', {x:370, y:height-10, 'text-anchor':'middle'}, svg, 'Assignment score (%)');
-  byId('chart').replaceChildren(svg);
-  byId('legend').hidden = separate;
-  byId('legend').replaceChildren(...series.map((item,i) => {
+  byId(trendsOnly ? 'trend-chart' : 'chart').replaceChildren(svg);
+  const legend = byId(trendsOnly ? 'trend-legend' : 'legend');
+  legend.hidden = separate;
+  legend.replaceChildren(...series.map((item,i) => {
     const li = document.createElement('li');
     const swatch = document.createElement('i');
     swatch.style.background = colors[i];
@@ -328,7 +338,7 @@ function figureCaption(method, accessed, series, lettered = false) {
   });
   return [
     'Note. ' + method,
-    'Distribution asymmetry was summarized using adjusted Fisher–Pearson skewness (G₁). ' + findings.join(' '),
+    ...(findings.length ? ['Distribution asymmetry was summarized using adjusted Fisher–Pearson skewness (G₁). ' + findings.join(' ')] : []),
     ['Zirzow, A. C. (n.d.). ', 'Grade distribution analyzer', '. Zirzow Lab. ' +
       'https://zirzowlab.org/learn/grade-analysis/'],
     'Accessed ' + timestamp + '.'
@@ -427,6 +437,8 @@ function setup() {
   let boxCaption;
   let histogramFigure;
   let boxFigure;
+  let trendFigure;
+  let trendCaption;
   const accessed = new Date();
   const binCount = byId('bin-count');
   const statOptions = statistics.map(stat => {
@@ -480,6 +492,12 @@ function setup() {
       (fitted ? ' Dashed lines show normal distributions fitted to the observed scores for assignments with nonzero variance.' : ''),
       accessed, current, lettered);
     renderCaption('caption', caption);
+    plot(current, bins, false, true);
+    trendCaption = figureCaption('Frequency polygons compare the observed score distributions of ' +
+      (current.length === 1 ? 'one assignment' : current.length + ' assignments') + '. Each point gives the percentage of scores in one of ' +
+      count + ' equal-width bins, plotted at the bin midpoint. Connecting the points traces each distribution across the score range.',
+      accessed, []);
+    renderCaption('trend-caption', trendCaption);
   }
 
   function renderBoxPlot() {
@@ -642,6 +660,7 @@ function setup() {
       const names = current.length <= 2 ? current.map(item => item.name).join(' and ') : current.length + ' Assignments';
       histogramFigure = renderFigureTitle('figure-title', 1, 'Score Distribution for ' + names);
       boxFigure = renderFigureTitle('box-title', 2, 'Box-and-Whisker Plot for ' + names);
+      trendFigure = renderFigureTitle('trend-title', 3, 'Score Distribution Trends for ' + names);
       histogramFigure.lettered = current.length >= 3;
       refreshPlot();
       renderBoxPlot();
@@ -683,6 +702,8 @@ function setup() {
   }
   byId('png').addEventListener('click', event => downloadFigure(event.currentTarget, 'chart', caption, 'grade-distribution.png', histogramFigure));
   byId('box-png').addEventListener('click', event => downloadFigure(event.currentTarget, 'box-chart', boxCaption, 'grade-box-plot.png', boxFigure));
+  byId('trend-png').addEventListener('click', event =>
+    downloadFigure(event.currentTarget, 'trend-chart', trendCaption, 'grade-distribution-trends.png', trendFigure));
   byId('summary-export').addEventListener('click', () => {
     const visible = selectedStats();
     exportCsv('grade-summary.csv', [
