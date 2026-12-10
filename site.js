@@ -68,8 +68,8 @@ headerControlsStyle.textContent = `
 }
 .az-header [data-az-tooltip]:hover::after,.az-header [data-az-tooltip]:focus-visible::after { opacity:1; }
 .az-header .az-nav-disclosure { position: relative; display: inline-flex; align-items: stretch; }
-.az-header .az-nav-disclosure > a { padding-inline-end: 4px; }
-.az-header .az-nav-disclosure > button { min-width: 32px; padding: 0; border: 0; color: var(--az-ink);
+.az-header .az-nav-disclosure > a { padding-inline-end: 2px; }
+.az-header .az-nav-disclosure > button { min-width: 32px; padding: 0; text-align: start; border: 0; color: var(--az-ink);
   background: transparent; font: inherit; cursor: pointer; }
 .az-header .az-nav-disclosure > button:is(:hover, :focus-visible) { color: var(--az-nav-hover, var(--az-accent)); }
 .az-header .az-nav-disclosure > ul { position: absolute; z-index: 30; inset: 100% auto auto 0; min-width: 13rem;
