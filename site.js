@@ -187,6 +187,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   const researchPages = [
     ['Water Quality Lab', '/water-map.html', /^\/(?:water-.+|win-water-map|cwk-water-map|calusa-waterkeeper(?:-water-map)?)\.html$/],
     ['Shell Research Lab', '/shell-research.html', /^\/(?:shells|shell-.+|models)\.html$/],
+    ['Mollusk Observation Explorer', '/research/mollusk-observations/'],
     ['Seagrass', '/seagrass.html', /^\/eyes-on-seagrass\.html$/]
   ];
   const learnPages = [
