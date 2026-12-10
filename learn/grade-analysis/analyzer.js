@@ -1,4 +1,4 @@
-export function parseCsv(text) {
+export function parseCsv(text, separator = ',') {
   const rows = [];
   let row = [], value = '', quoted = false, closed = false;
   const finishField = () => {
@@ -18,7 +18,7 @@ export function parseCsv(text) {
       if (char !== '"') value += char;
       else if (text[i + 1] === '"') { value += '"'; i++; }
       else { quoted = false; closed = true; }
-    } else if (char === ',') finishField();
+    } else if (char === separator) finishField();
     else if (char === '\r' || char === '\n') {
       finishRow();
       if (char === '\r' && text[i + 1] === '\n') i++;
@@ -31,6 +31,28 @@ export function parseCsv(text) {
   finishRow();
   if (rows.length < 2) throw new Error('The CSV needs a header row and at least one row of scores.');
   return {header:rows[0], rows:rows.slice(1)};
+}
+
+export function parsePastedAssignments(text, format, maximum) {
+  let source;
+  try {
+    source = parseCsv(text, '\t');
+  } catch {
+    throw new Error('Paste the spreadsheet headers followed by at least one row of scores.');
+  }
+  const {header, rows} = source;
+  if (header.length > 8) throw new Error('Paste up to eight assignment columns.');
+  if (header.some(name => !name.trim()) || rows.some(row => row.length > header.length)) {
+    throw new Error('Include an assignment name above every score column.');
+  }
+  return header.map((heading, column) => {
+    const name = heading.trim();
+    try {
+      return {name, ...analyze(rows, column, format, maximum)};
+    } catch (error) {
+      throw new Error(name + ' · ' + describeError(error));
+    }
+  });
 }
 
 export function parsePastedColumn(text) {
@@ -543,22 +565,36 @@ function setup() {
     status.textContent = '';
     item.nameInput.focus();
   });
+  const entryMode = byId('entry-mode');
+  const bulk = byId('bulk');
+  const individual = byId('individual');
+  const bulkFormat = byId('bulk-format');
+  const bulkMax = byId('bulk-max');
+  function updateEntryMode() {
+    const useBulk = entryMode.value === 'bulk';
+    bulk.hidden = bulk.disabled = !useBulk;
+    individual.hidden = individual.disabled = useBulk;
+    status.textContent = '';
+    invalidate();
+  }
+
+  function updateBulkFormat() {
+    bulkMax.disabled = bulkFormat.value === 'percent';
+    bulkMax.closest('label').hidden = bulkMax.disabled;
+  }
+
+  entryMode.addEventListener('change', updateEntryMode);
+  bulkFormat.addEventListener('change', updateBulkFormat);
+  updateEntryMode();
+  updateBulkFormat();
   form.addEventListener('input', invalidate);
   form.addEventListener('submit', event => {
     event.preventDefault();
     invalidate();
     try {
-      current = assignments.map(item => {
-        const source = sourceFor(item);
-        const paste = item.mode.value === 'paste';
-        if (!paste && (!source || item.column.value === '')) throw new Error('Choose a CSV and a score column for ' + item.name + '.');
-        try {
-          const pasted = paste ? parsePastedColumn(item.paste.value) : null;
-          const rows = pasted?.rows ?? source.rows;
-          const column = paste ? 0 : Number(item.column.value);
-          return {name:item.nameInput.value.trim() || pasted?.name || item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
-        } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
-      });
+      current = entryMode.value === 'bulk'
+        ? parsePastedAssignments(byId('bulk-text').value, bulkFormat.value, bulkMax.valueAsNumber)
+        : analyzeIndividualAssignments();
       renderStats();
       const names = current.length <= 2 ? current.map(item => item.name).join(' and ') : current.length + ' Assignments';
       histogramFigure = renderFigureTitle('figure-title', 1, 'Score Distribution for ' + names);
@@ -571,6 +607,20 @@ function setup() {
       status.textContent = describeError(error);
     }
   });
+
+  function analyzeIndividualAssignments() {
+    return assignments.map(item => {
+      const source = sourceFor(item);
+      const paste = item.mode.value === 'paste';
+      if (!paste && (!source || item.column.value === '')) throw new Error('Choose a CSV and a score column for ' + item.name + '.');
+      try {
+        const pasted = paste ? parsePastedColumn(item.paste.value) : null;
+        const rows = pasted?.rows ?? source.rows;
+        const column = paste ? 0 : Number(item.column.value);
+        return {name:item.nameInput.value.trim() || pasted?.name || item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
+      } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
+    });
+  }
 
   normal.addEventListener('change', refreshPlot);
   binCount.addEventListener('change', refreshPlot);
