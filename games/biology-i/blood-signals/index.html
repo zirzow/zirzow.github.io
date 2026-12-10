@@ -39,29 +39,31 @@
 #atlas .tutorial-actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin-top:1.15rem}
 #atlas .tutorial-actions button:disabled{opacity:.5;cursor:default}
 
-#atlas:has(.tutorial-active){
-  display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;
-  max-block-size:calc(100svh - 1.5rem);padding:clamp(.65rem,2vw,1.25rem);scroll-margin-block-start:.75rem;
-}
-#atlas:has(.tutorial-active) > :is(.lab-kicker,p){margin:0}
+#atlas:has(.tutorial-active){padding:clamp(.7rem,2vw,1.25rem);scroll-margin-block-start:.75rem}
+#atlas:has(.tutorial-active) > p{margin:0}
 #atlas:has(.tutorial-active) > h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:.2rem 0 .25rem}
-#atlas .tutorial-active{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-block-size:0}
 #atlas .tutorial-active .guide-nav{gap:.25rem .35rem;margin:.45rem 0}
 #atlas .tutorial-active .guide-nav a{padding:.25rem .4rem;font-size:.84rem}
 #atlas .tutorial-progress{margin:.2rem 0 .35rem}
-#atlas .tutorial-active > section{min-block-size:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:.45rem .35rem .35rem 0}
+#atlas .tutorial-active > section{margin:.25rem 0 0;padding:.5rem 0 .25rem;overflow-wrap:anywhere}
 #atlas .tutorial-active > section > h3:first-child{margin:0 0 .35rem}
 #atlas .tutorial-active > section > p{margin:.4rem 0}
-#atlas .tutorial-actions{margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--edge)}
-#atlas .tutorial-active .atlas-figure{max-inline-size:min(100%,29rem,55svh);margin:.35rem 0}
-#atlas .tutorial-active .atlas-toggle{margin:.25rem 0}
+#atlas .tutorial-actions{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--edge)}
+#atlas .tutorial-actions > :first-child{justify-self:start}
+#atlas .tutorial-actions > :is(:nth-child(3),:nth-child(4)){justify-self:end;text-align:center}
+#atlas .tutorial-glossary{font:inherit;font-size:.87rem;color:inherit;background:none;padding:.25rem;border:0;text-decoration:underline;cursor:pointer}
+#atlas :is(.atlas-figure,.reaction-photo,.antibody-anatomy){max-inline-size:min(100%,26rem,49svh);margin-block:.35rem}
+#atlas .atlas-toggle{margin:.25rem 0}
+#atlas .tutorial-image-open{font-size:.85rem;margin:.35rem 0}
+#tutorial-image-dialog{max-inline-size:min(92vw,68rem)}
+#tutorial-image-content :is(img,svg){display:block;max-inline-size:100%;inline-size:auto;max-block-size:72svh;height:auto;margin:auto}
+#tutorial-image-content svg{width:min(75vw,60rem);background:#172940;border-radius:.5rem}
+#atlas .tutorial-reference{margin:.65rem 0}
+#atlas .tutorial-reference summary{cursor:pointer;font-weight:600}
 @media(max-width:640px){
   #atlas .tutorial-chapter-name{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #atlas .tutorial-active .guide-nav a{padding:.2rem .35rem}
-}
-@media(max-height:420px){
-  #atlas:has(.tutorial-active){max-block-size:none}
-  #atlas .tutorial-active > section{max-block-size:55svh}
+  #atlas .tutorial-actions .lab-button{font-size:.85rem;padding:.45rem}
 }
 </style><style>
 .binding-demo{min-inline-size:0;padding:.75rem;border:1px solid var(--edge);border-radius:.75rem}
@@ -158,7 +160,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       <h2 id="atlas-title">Get ready for Blood Signals</h2>
       <p><a href="#reaction-practice">Jump to the optional knowledge check</a></p>
       <div class="blood-guide" id="blood-guide">
-        <nav class="guide-nav" aria-label="Tutorial chapters"><a href="#blood-atlas">Blood atlas</a><a href="#components">Blood components</a><a href="#antigens-antibodies">Antigens and antibodies</a><a href="#eight-types">Eight types</a><a href="#blood-inheritance">Inheritance</a><a href="#typing-results">Typing results</a><a href="#red-cell-matching">Red-cell matching</a><a href="#blood-glossary">Glossary</a></nav>
+        <nav class="guide-nav" aria-label="Tutorial chapters"><a href="#blood-atlas">Blood atlas</a><a href="#components">Blood components</a><a href="#antigens-antibodies">Antigens and antibodies</a><a href="#eight-types">Eight types</a><a href="#blood-inheritance">Inheritance</a><a href="#typing-results">Typing results</a><a href="#red-cell-matching">Red-cell matching</a></nav>
         <p class="tutorial-progress" tabindex="-1" aria-live="polite" hidden></p>
         <section id="blood-atlas">
           <h3>Inside a drop of blood</h3>
@@ -195,7 +197,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
         </section>
                 <section id="antigens-antibodies">
           <h3>Antigens and antibodies, side by side</h3>
-          <p>An <strong>antigen</strong> is a structure an antibody can recognize. In this example, the A marker is on the outside of each red blood cell. An <strong>antibody</strong> is a protein that can bind a matching marker. The diagram shows antibodies drifting in the surrounding fluid. Each Y shows two lavender heavy chains and two shorter light chains. Each arm is a <strong>Fab region</strong> made from part of a heavy chain and a light chain. The antigen-binding site is at the tip. Blue and gold distinguish the light chains in this model, and the tip shapes represent differences in the binding sites. Both tips of each antibody have the same specificity.</p>
+          <p>An <button class="term-link" type="button" data-term="antigen" aria-haspopup="dialog"><strong>antigen</strong></button> is a structure an antibody can recognize. In this example, the A marker is on the outside of each red blood cell. An <button class="term-link" type="button" data-term="antibody" aria-haspopup="dialog"><strong>antibody</strong></button> is a protein that can bind a matching marker. The diagram shows antibodies drifting in the surrounding fluid. Each Y shows two lavender heavy chains and two shorter light chains. Each arm is a <button class="term-link" type="button" data-term="fab" aria-haspopup="dialog"><strong>Fab region</strong></button> made from part of a heavy chain and a light chain. The antigen-binding site is at the tip. Blue and gold distinguish the light chains in this model, and the tip shapes represent differences in the binding sites. Both tips of each antibody have the same specificity.</p>
           <fieldset class="binding-demo">
             <legend>Compare which antibody can attach to these type A cells</legend>
             <label><input type="radio" name="binding-mode" value="control" checked> No added antibodies</label>
@@ -246,12 +248,13 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
                 <g class="binding-mismatch"><g class="binding-floaters" aria-hidden="true"><g transform="translate(46 31)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-0.7s"/></g><g transform="translate(124 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.1s"/></g><g transform="translate(361 26)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-2.3s"/></g><g transform="translate(433 36)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-5.5s"/></g><g transform="translate(71 177)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-1.7s"/></g><g transform="translate(154 156)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-6s"/></g><g transform="translate(326 166)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-3.1s"/></g><g transform="translate(422 178)"><use href="#floating-anti-b" class="binding-drift" style="animation-delay:-4.7s"/></g></g><use href="#antibody-b" transform="translate(240 121) scale(.82)"/><text x="240" y="183" text-anchor="middle">Anti-B stays unbound</text></g>
               </svg>
               <figcaption><span class="binding-control"><strong>Control.</strong> No antibodies were added. The red cells stay separate.</span>
-              <span class="binding-match"><strong>Agglutination.</strong> Anti-A binds every visible A marker in this model. Some antibodies bridge two red cells, causing agglutination. Extra antibodies continue to drift in the fluid.</span>
+              <span class="binding-match"><button class="term-link" type="button" data-term="agglutination" aria-haspopup="dialog"><strong>Agglutination.</strong></button> Anti-A binds every visible A marker in this model. Some antibodies bridge two red cells, causing agglutination. Extra antibodies continue to drift in the fluid.</span>
               <span class="binding-mismatch"><strong>No match.</strong> Anti-B recognizes B markers. These red cells show A markers, so anti-B cannot link them in this example.</span></figcaption>
             </figure>
           </fieldset>
           <details class="lab-reference">
             <summary>More about antibody structure</summary>
+            <details class="tutorial-reference"><summary>Explore antibody anatomy</summary>
             <figure class="antibody-anatomy">
               <svg viewBox="0 0 480 240" role="img" aria-labelledby="antibody-anatomy-title">
                 <title id="antibody-anatomy-title">Antibody anatomy showing variable and constant domains, two short light chains, two heavy chains, the hinge, disulfide bonds, Fab arms, and the Fc stem.</title>
@@ -272,6 +275,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
               </svg>
               <figcaption>The two arms are Fab regions. Each binding site is formed by a heavy-chain variable domain and a light-chain variable domain. The Fc stem contains heavy-chain constant domains. This is a simplified IgG-style anatomy diagram. Antibodies can also occur in other forms.</figcaption>
             </figure>
+            </details>
             <p><a href="https://openstax.org/books/biology/pages/42-3-antibodies">OpenStax Biology · Antibody structure</a></p>
           </details>
           <p>During a typing test, the lab adds a known antibody reagent to find out what antigens are on the sample’s red cells. <a href="#reaction-gallery">Compare clumping and smooth reactions on a real typing card.</a></p>
@@ -281,6 +285,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <p>Read the letter group and the sign separately. In the <button class="term-link" type="button" data-term="abo" aria-haspopup="dialog"><strong>ABO blood group</strong></button> system, A and B markers are carbohydrate structures. An <button class="term-link" type="button" data-term="antigen" aria-haspopup="dialog"><strong>Antigen</strong></button> is a target that an <button class="term-link" type="button" data-term="antibody" aria-haspopup="dialog"><strong>Antibody</strong></button> can recognize. The plus or minus sign tells you whether the <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>RhD antigen</strong></button> is detected. These diagrams show repeated copies of A, B, and D across the red-cell surface. The number and spacing of the symbols are illustrative.</p>
           <p class="guide-callout"><strong>RhD-negative does not mean anti-D positive.</strong> A D-negative person can develop <button class="term-link" type="button" data-term="anti-d" aria-haspopup="dialog"><strong>Anti-D</strong></button> after exposure to D-positive red cells through transfusion or pregnancy. This is an example of <button class="term-link" type="button" data-term="alloimmunization" aria-haspopup="dialog"><strong>Alloimmunization</strong></button>. The cards show the usual <em>ABO</em> antibodies and omit other antibodies. Type O− still has red-cell antigens outside A, B, and D.</p>
           <p class="type-key"><strong>Diagram key</strong> <span class="key-a">A marker</span><span class="key-b">B marker</span><span class="key-d">D marker</span><span>Y shapes represent antibodies in plasma</span></p>
+          <details class="tutorial-reference"><summary>View the eight blood type cards</summary>
           <div class="type-grid">
           <article class="type-card">
             <h4>A+</h4>
@@ -379,6 +384,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
             </dl>
           </article>
           </div>
+          </details>
         </section>
         <section id="blood-inheritance">
           <h3>From genotype to blood type</h3>
@@ -389,14 +395,14 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <h3>How to interpret a typing reaction</h3>
           <div class="reaction-lab" id="reaction-gallery">
             <h4>Inspect a real typing card</h4>
-            <p><strong>What you’re looking at.</strong> This is a photograph of an ABO and RhD <strong>blood-typing card after the reactions</strong>. Each circle is a separate test spot. All three spots received blood from the same sample.</p>
+            <p><strong>What you’re looking at.</strong> This is a photograph of an ABO and RhD <button class="term-link" type="button" data-term="typing-card" aria-haspopup="dialog"><strong>blood-typing card after the reactions</strong></button>. Each circle is a separate test spot. All three spots received blood from the same sample.</p>
             <ol>
-              <li><strong>Already on the card.</strong> This card came with a different dried antibody reagent in each spot: <strong>anti-A</strong>, <strong>anti-B</strong>, and <strong>anti-D</strong>. A <strong>reagent</strong> is a substance used to test a sample.</li>
+              <li><strong>Already on the card.</strong> This card came with a different dried antibody reagent in each spot: <button class="term-link" type="button" data-term="anti-a" aria-haspopup="dialog"><strong>anti-A</strong></button>, <button class="term-link" type="button" data-term="anti-b" aria-haspopup="dialog"><strong>anti-B</strong></button>, and <button class="term-link" type="button" data-term="anti-d" aria-haspopup="dialog"><strong>anti-D</strong></button>. A <button class="term-link" type="button" data-term="reagent" aria-haspopup="dialog"><strong>reagent</strong></button> is a substance used to test a sample.</li>
               <li><strong>What gets added.</strong> A small portion of the blood sample is added to each spot and mixed separately with that spot’s reagent. The red cells come from the sample. The test antibodies come from the card.</li>
-              <li><strong>What “anti-” means.</strong> It names what the antibody binds. Anti-A binds <strong>A antigen</strong>, anti-B binds <strong>B antigen</strong>, and anti-D binds <strong>D antigen</strong> in the Rh blood group system. The labels tell you what each spot is testing for.</li>
-              <li><strong>Why you see clumps.</strong> When the matching antigen is present on the red cells, antibodies can link neighboring cells together. That visible clumping is <strong>agglutination</strong>. A smooth spot shows no visible clumping in that reaction.</li>
+              <li><strong>What “anti-” means.</strong> It names what the antibody binds. Anti-A binds <button class="term-link" type="button" data-term="a-antigen" aria-haspopup="dialog"><strong>A antigen</strong></button>, anti-B binds <button class="term-link" type="button" data-term="b-antigen" aria-haspopup="dialog"><strong>B antigen</strong></button>, and anti-D binds <button class="term-link" type="button" data-term="rhd" aria-haspopup="dialog"><strong>D antigen</strong></button> in the Rh blood group system. The labels tell you what each spot is testing for.</li>
+              <li><strong>Why you see clumps.</strong> When the matching antigen is present on the red cells, antibodies can link neighboring cells together. That visible clumping is <button class="term-link" type="button" data-term="agglutination" aria-haspopup="dialog"><strong>agglutination</strong></button>. A smooth spot shows no visible clumping in that reaction.</li>
             </ol>
-            <p>Here you’re reading <strong>forward typing</strong>. The reactions tell you which antigens were detected on the sample’s red cells. A separate test is needed to find out what antibodies are in the sample’s plasma. <a href="https://profedu.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing">Canadian Blood Services · Pre-transfusion testing</a></p>
+            <p>Here you’re reading <button class="term-link" type="button" data-term="forward" aria-haspopup="dialog"><strong>forward typing</strong></button>. The reactions tell you which antigens were detected on the sample’s red cells. A separate test is needed to find out what antibodies are in the sample’s plasma. <a href="https://profedu.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing">Canadian Blood Services · Pre-transfusion testing</a></p>
             <p>Look at the texture. A positive spot shows dark clumps separated by lighter spaces. A negative spot looks more uniform. Reagent and lighting colors can vary.</p>
             <figure>
               <div class="reaction-photo">
@@ -447,9 +453,16 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <p><a href="https://profedu.blood.ca/en/transfusion/clinical-guide/pre-transfusion-testing" target="_blank" rel="noopener">Canadian Blood Services · How clinical pre-transfusion testing works</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing" target="_blank" rel="noopener">OpenStax · Blood typing</a></p>
         </section>
         <section id="blood-glossary">
-          <h3>Glossary</h3>
-          <p>Bold, underlined terms in the guide open these same definitions.</p>
+          <h3 id="tutorial-glossary-title">Glossary</h3>
+          <p>Select a bold, underlined term in the tutorial to open its definition.</p>
           <dl class="glossary-list">
+          <div><dt id="term-fab">Fab region</dt><dd>An arm of an antibody that contains a site for binding an antigen.</dd></div>
+          <div><dt id="term-typing-card">Blood-typing card</dt><dd>A card with separate areas where red cells are mixed with typing reagents so each reaction can be read independently.</dd></div>
+          <div><dt id="term-anti-a">Anti-A</dt><dd>An antibody that binds the A marker on red blood cells.</dd></div>
+          <div><dt id="term-anti-b">Anti-B</dt><dd>An antibody that binds the B marker on red blood cells.</dd></div>
+          <div><dt id="term-reagent">Reagent</dt><dd>A substance used in a test to produce a detectable reaction.</dd></div>
+          <div><dt id="term-a-antigen">A antigen</dt><dd>The surface marker recognized by anti-A in the ABO blood group system.</dd></div>
+          <div><dt id="term-b-antigen">B antigen</dt><dd>The surface marker recognized by anti-B in the ABO blood group system.</dd></div>
           <div><dt id="term-abo">ABO blood group</dt><dd>The blood group system that classifies red cells as A, B, AB, or O based on their A and B markers.</dd></div>
           <div><dt id="term-agglutination">Agglutination</dt><dd>Visible clumping when antibodies link cells bearing a matching antigen.</dd></div>
           <div><dt id="term-allele">Allele</dt><dd>A version of a gene. The standard introductory ABO model uses Iᴬ, Iᴮ, and i.</dd></div>
@@ -478,9 +491,17 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       </div>
       <div class="tutorial-actions" hidden>
         <button class="lab-button" type="button">Previous chapter</button>
+        <button class="tutorial-glossary" type="button" aria-haspopup="dialog">Glossary</button>
         <button class="lab-button primary" type="button">Next chapter</button>
         <a class="lab-button primary" href="#mission" hidden>Play Game</a>
       </div>
+      <dialog id="tutorial-glossary-dialog" aria-labelledby="tutorial-glossary-title">
+        <form method="dialog"><button class="lab-button">Close glossary</button></form>
+      </dialog>
+      <dialog id="tutorial-image-dialog" aria-label="Enlarged tutorial image">
+        <form method="dialog"><button class="lab-button">Close image</button></form>
+        <div id="tutorial-image-content"></div>
+      </dialog>
     </section>
     <section class="lab-panel" id="mission" aria-labelledby="mission-title">
       <p class="lab-kicker">Simulation · Fictional samples</p>
@@ -526,11 +547,15 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
 (() => {
   const guide = document.getElementById('blood-guide');
   const atlas = document.getElementById('atlas');
-  const chapters = [...guide.querySelectorAll(':scope > section')];
+  const glossary = document.getElementById('blood-glossary');
+  const glossaryDialog = document.getElementById('tutorial-glossary-dialog');
+  const chapters = [...guide.querySelectorAll(':scope > section')].filter(chapter => chapter !== glossary);
+  glossaryDialog.append(glossary);
   const links = [...guide.querySelectorAll('.guide-nav a')];
   const status = guide.querySelector('.tutorial-progress');
   const controls = document.querySelector('#atlas .tutorial-actions');
-  const [previous, next, play] = controls.children;
+  const [previous, glossaryLink, next, play] = controls.children;
+  glossaryLink.addEventListener('click', () => glossaryDialog.showModal());
   let current = 0;
 
   function show(index, focus = false) {
@@ -546,7 +571,6 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
     play.hidden = !next.hidden;
     if (focus) {
       status.focus({preventScroll:true});
-      chapters[index].scrollTop = 0;
       atlas.scrollIntoView({block:'start'});
     }
   }
@@ -554,15 +578,16 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
   function followHash() {
     if (location.hash === '#atlas') { show(0); return; }
     const target = document.getElementById(location.hash.slice(1));
+    if (target && glossary.contains(target)) {
+      if (!glossaryDialog.open) glossaryDialog.showModal();
+      return;
+    }
     const index = chapters.findIndex(chapter => target && chapter.contains(target));
     if (index < 0) return;
     show(index);
     requestAnimationFrame(() => {
       if (location.hash !== '#' + target.id) return;
-      atlas.scrollIntoView({block:'start'});
-      const chapter = chapters[index];
-      chapter.scrollTop = target === chapter ? 0 :
-        target.getBoundingClientRect().top - chapter.getBoundingClientRect().top + chapter.scrollTop;
+      (target === chapters[index] ? atlas : target).scrollIntoView({block:'start'});
     });
   }
 
@@ -600,6 +625,28 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
   guide.classList.add('tutorial-active');
   show(0);
   followHash();
+
+  const imageDialog = document.getElementById('tutorial-image-dialog');
+  const imageContent = document.getElementById('tutorial-image-content');
+  for (const media of guide.querySelectorAll('.atlas-view > img, .reaction-photo > img, .antibody-anatomy > svg')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'lab-button tutorial-image-open';
+    button.textContent = media.localName === 'svg' ? 'Enlarge diagram' : 'Enlarge image';
+    button.setAttribute('aria-haspopup', 'dialog');
+    media.closest('figure').append(button);
+    button.addEventListener('click', () => {
+      const preview = media.cloneNode(true);
+      if (preview.localName === 'svg') {
+        preview.setAttribute('aria-label', media.querySelector('title').textContent);
+        preview.removeAttribute('aria-labelledby');
+      }
+      preview.removeAttribute('id');
+      preview.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+      imageContent.replaceChildren(preview);
+      imageDialog.showModal();
+    });
+  }
 })();
 
 (() => {
