@@ -147,7 +147,7 @@ function exportCsv(name, rows) {
 
 const panelLetter = index => 'ABCDEFGH'[index];
 
-function plot(series, bins, fit, trendsOnly = false) {
+function plot(series, bins, fit) {
   const count = bins.groups[0].length;
   const shares = bins.groups.map((group,i) => group.map(count => count / series[i].n * 100));
   const curves = series.map(item => {
@@ -169,11 +169,11 @@ function plot(series, bins, fit, trendsOnly = false) {
   const peak = Math.max(5, ...shares.flat(), ...curves.flat().map(([,share]) => share));
   const ceiling = Math.min(100, Math.ceil(peak / 5) * 5);
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  const separate = !trendsOnly && series.length >= 3;
+  const separate = series.length >= 3;
   const height = separate ? Math.ceil(series.length / 2) * 214 + 45 : 336;
   svg.setAttribute('viewBox','0 0 740 ' + height);
   svg.setAttribute('role','img');
-  svg.setAttribute('aria-label', trendsOnly ? 'Frequency polygons comparing the observed distributions of all assignments. Use the histogram CSV for exact bin percentages.' : separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map((item, i) => panelLetter(i) + ', ' + item.name).join('; ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
+  svg.setAttribute('aria-label', separate ? 'Assignment histograms with shared axes. Panels in order: ' + series.map((item, i) => panelLetter(i) + ', ' + item.name).join('; ') + '. Use the histogram CSV for exact values.' : 'Histogram of score percentages. Use the histogram CSV for exact bin values.');
   function shape(tag, attrs, parent = svg, label) {
     const node = document.createElementNS(svg.namespaceURI,tag);
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
@@ -215,15 +215,6 @@ function plot(series, bins, fit, trendsOnly = false) {
     const binGap = separate ? 2 : 6;
     const barWidth = (width / count - binGap) / indices.length;
     indices.forEach((seriesIndex, position) => {
-      if (trendsOnly) {
-        const points = shares[seriesIndex].map((share, i) => [x((i + .5) * bins.width), y(share)]);
-        const line = shape('polyline', {points:points.map(point => point.join(',')).join(' '),
-          fill:'none', stroke:colors[seriesIndex], 'stroke-width':2.5,
-          'stroke-dasharray':['none','8 4','3 3','12 4','8 3 2 3','2 5','12 3 3 3','5 2 2 2'][seriesIndex]}, panel);
-        shape('title', {}, line, series[seriesIndex].name);
-        for (const [cx,cy] of points) shape('circle', {cx,cy,r:2,fill:colors[seriesIndex]}, panel);
-        return;
-      }
       shares[seriesIndex].forEach((share, i) => {
         if (!share) return;
         const bar = shape('rect', {x:x(i*bins.width)+binGap/2+position*barWidth, y:y(share),
@@ -244,8 +235,8 @@ function plot(series, bins, fit, trendsOnly = false) {
   else drawPanel(series.map((_, i) => i), 0);
   shape('text', {x:separate ? 52 : 64, y:18}, svg, 'Share of scores');
   shape('text', {x:370, y:height-10, 'text-anchor':'middle'}, svg, 'Assignment score (%)');
-  byId(trendsOnly ? 'trend-chart' : 'chart').replaceChildren(svg);
-  const legend = byId(trendsOnly ? 'trend-legend' : 'legend');
+  byId('chart').replaceChildren(svg);
+  const legend = byId('legend');
   legend.hidden = separate;
   legend.replaceChildren(...series.map((item,i) => {
     const li = document.createElement('li');
@@ -255,6 +246,69 @@ function plot(series, bins, fit, trendsOnly = false) {
     li.append(swatch, item.name);
     return li;
   }));
+}
+
+function heatmap(series, bins) {
+  const shares = bins.groups.map((counts, row) => counts.map(count => count / series[row].n * 100));
+  const maximum = Math.ceil(Math.max(1, ...shares.flat()) / 5) * 5;
+  const columns = bins.groups[0].length;
+  const left = 203, top = 24, width = 512, rowHeight = 37;
+  const cellWidth = width / columns;
+  const bottom = top + rowHeight * series.length;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 740 ' + (bottom + 105));
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Score distribution heatmap. Assignment names by row: ' +
+    series.map(item => item.name).join(', ') + '. Darker cells indicate a greater share of scores in that bin. The histogram CSV contains exact values.');
+
+  function shape(tag, attrs, label, parent = svg) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (label != null) node.textContent = label;
+    parent.append(node);
+    return node;
+  }
+
+  function shade(share) {
+    const t = share / maximum;
+    const rgb = [237-220*t, 244-170*t, 249-141*t].map(Math.round);
+    return 'rgb(' + rgb.join(',') + ')';
+  }
+
+  shares.forEach((row, i) => {
+    const name = series[i].name;
+    const y = top + rowHeight * i;
+    const label = shape('text', {x:left-10, y:y+22, 'text-anchor':'end'},
+      name.length > 25 ? name.slice(0, 24) + '…' : name);
+    shape('title', {}, name + ' (n = ' + series[i].n + ')', label);
+    row.forEach((share, j) => {
+      const x = left + cellWidth * j;
+      const cell = shape('rect', {x, y, width:cellWidth-1, height:rowHeight-2, rx:2, fill:shade(share)});
+      const from = display.format(j * bins.width), to = display.format((j+1) * bins.width);
+      shape('title', {}, name + ' · ' + from + '–' + to + '% · ' + percent(share) +
+        ' (' + bins.groups[i][j] + ' of ' + series[i].n + ' scores)', cell);
+      if (columns <= 10 && share > 0) {
+        const value = shape('text', {x:x+cellWidth/2, y:y+22, 'text-anchor':'middle'}, Math.round(share) + '%');
+        value.style.fill = share / maximum >= .62 ? '#fff' : '#162f41';
+        value.style.pointerEvents = 'none';
+      }
+    });
+  });
+  const interval = Math.ceil(columns / 5);
+  const boundaries = [...Array(columns).keys()].filter(i => i % interval === 0).concat(columns);
+  for (const i of boundaries) {
+    shape('text', {x:left+cellWidth*i, y:bottom+17, 'text-anchor':'middle'}, display.format(i * bins.width));
+  }
+  shape('text', {x:left+width/2, y:bottom+39, 'text-anchor':'middle'}, 'Assignment score (%)');
+
+  const keyX = left + 152, keyY = bottom + 57;
+  for (let i = 0; i < 32; i++) {
+    shape('rect', {x:keyX+i*6, y:keyY, width:6, height:11, fill:shade(maximum*i/31)});
+  }
+  shape('text', {x:keyX, y:keyY+27, 'text-anchor':'start'}, '0%');
+  shape('text', {x:keyX+192, y:keyY+27, 'text-anchor':'end'}, percent(maximum));
+  shape('text', {x:keyX+96, y:keyY+27, 'text-anchor':'middle'}, 'Share of scores');
+  byId('heatmap-chart').replaceChildren(svg);
 }
 
 export function boxSummary(values) {
@@ -361,7 +415,7 @@ async function savePng(svg, series, caption, filename, figure) {
     return lines;
   }
   ctx.font = '14px system-ui, sans-serif';
-  const legend = (figure.lettered ? [] : series).map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
+  const legend = (figure.hasInternalLabels ? [] : series).map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
   const lines = caption.flatMap(line => Array.isArray(line) ? [line] : wrap(line, 680));
   ctx.font = 'italic 16px system-ui, sans-serif';
   const titleLines = wrap(figure.title, 680);
@@ -443,8 +497,8 @@ function setup() {
   let boxCaption;
   let histogramFigure;
   let boxFigure;
-  let trendFigure;
-  let trendCaption;
+  let heatmapFigure;
+  let heatmapCaption;
   const accessed = new Date();
   const binCount = byId('bin-count');
   const statOptions = statistics.map(stat => {
@@ -498,12 +552,11 @@ function setup() {
       (fitted ? ' Dashed lines show normal distributions fitted to the observed scores for assignments with nonzero variance.' : ''),
       accessed, current, lettered);
     renderCaption('caption', histogramFigure, caption);
-    plot(current, bins, false, true);
-    trendCaption = figureCaption('Frequency polygons compare the observed score distributions of ' +
-      (current.length === 1 ? 'one assignment' : current.length + ' assignments') + '. Each point gives the percentage of scores in one of ' +
-      count + ' equal-width bins, plotted at the bin midpoint. Connecting the points traces each distribution across the score range.',
+    heatmap(current, bins);
+    heatmapCaption = figureCaption('Rows represent assignments and columns represent ' + count +
+      ' equal-width score bins. Cell shading represents the percentage of scores in each assignment that fell in that bin. A single color scale applies across rows.',
       accessed, []);
-    renderCaption('trend-caption', trendFigure, trendCaption);
+    renderCaption('heatmap-caption', heatmapFigure, heatmapCaption);
   }
 
   function renderBoxPlot() {
@@ -659,9 +712,9 @@ function setup() {
         : analyzeIndividualAssignments();
       renderStats();
       const names = current.length <= 2 ? current.map(item => item.name).join(' and ') : current.length + ' Assignments';
-      histogramFigure = {number:1, title:'Score Distribution for ' + names, lettered:current.length >= 3};
+      histogramFigure = {number:1, title:'Score Distribution for ' + names, hasInternalLabels:current.length >= 3};
       boxFigure = {number:2, title:'Box-and-Whisker Plot for ' + names};
-      trendFigure = {number:3, title:'Score Distribution Trends for ' + names};
+      heatmapFigure = {number:3, title:'Score Distribution Heatmap for ' + names, hasInternalLabels:true};
       refreshPlot();
       renderBoxPlot();
       results.hidden = false;
@@ -702,8 +755,8 @@ function setup() {
   }
   byId('png').addEventListener('click', event => downloadFigure(event.currentTarget, 'chart', caption, 'grade-distribution.png', histogramFigure));
   byId('box-png').addEventListener('click', event => downloadFigure(event.currentTarget, 'box-chart', boxCaption, 'grade-box-plot.png', boxFigure));
-  byId('trend-png').addEventListener('click', event =>
-    downloadFigure(event.currentTarget, 'trend-chart', trendCaption, 'grade-distribution-trends.png', trendFigure));
+  byId('heatmap-png').addEventListener('click', event =>
+    downloadFigure(event.currentTarget, 'heatmap-chart', heatmapCaption, 'grade-distribution-heatmap.png', heatmapFigure));
   byId('summary-export').addEventListener('click', () => {
     const visible = selectedStats();
     exportCsv('grade-summary.csv', [
