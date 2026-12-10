@@ -25,12 +25,13 @@
   const language = document.createElement('div');
   language.className = 'az-page-language';
   language.setAttribute('translate', 'no');
-  language.innerHTML = `<div role="group" aria-label="Page language / Idioma de la página">
-    <button type="button" lang="en" aria-pressed="true" data-language="en">English</button>
-    <button type="button" lang="es" aria-pressed="false" data-language="es" disabled>Español</button>
-  </div><span role="status" hidden></span>`;
+  language.innerHTML = `<button type="button" disabled>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+    </svg><span data-language-label lang="es">Español</span>
+  </button><span role="status" hidden></span>`;
   header.querySelector('.az-nav nav').before(language);
-  import('/page-language.js').then(module => module.setupPageLanguage(language)).catch(() => {
+  import('/page-language.js?v=globe-switch').then(module => module.setupPageLanguage(language)).catch(() => {
     const status = language.querySelector('[role="status"]');
     status.hidden = false;
     status.textContent = 'Traducción no disponible.';
@@ -44,10 +45,10 @@ headerControlsStyle.textContent = `
   margin:0; padding:0; max-width:none; text-align:start; }
 .az-shared-header .az-nav { justify-content:flex-start; }
 .az-page-language { position:relative; font:600 14px/1.3 system-ui,sans-serif; }
-.az-page-language > div { display:flex; border:1px solid var(--az-edge); border-radius:999px; }
-.az-page-language button { min-height:44px; border:0; border-radius:999px; padding:.3rem .65rem;
+.az-page-language button { display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
+  border:1px solid var(--az-edge); border-radius:999px; padding:.3rem .75rem;
   background:transparent; color:var(--az-ink); font:inherit; cursor:pointer; }
-.az-page-language button[aria-pressed="true"] { background:var(--az-accent); color:var(--az-on); }
+.az-page-language button:hover:not(:disabled) { border-color:var(--az-accent); }
 .az-page-language button:focus-visible { outline:2px solid var(--az-accent); outline-offset:3px; }
 .az-page-language button:disabled { opacity:.6; cursor:default; }
 .az-page-language [role="status"]:not([hidden]) { position:absolute; inset:calc(100% + .35rem) 0 auto auto;
