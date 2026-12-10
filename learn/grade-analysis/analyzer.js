@@ -86,7 +86,7 @@ export function histogram(series, count = 10) {
 }
 
 const byId = id => document.getElementById('grade-' + id);
-const colors = ['#168779','#8762ba'];
+const colors = ['#168779','#8762ba','#ae551d','#2568a8','#ad3556','#647f18','#7b573c','#455164'];
 const display = new Intl.NumberFormat('en', {maximumFractionDigits:2});
 const percent = value => display.format(value) + '%';
 const statistics = [
@@ -102,11 +102,10 @@ const statistics = [
 ];
 const safeCsvName = name => /^[\s\uFEFF]*[=+@-]/.test(name) ? "'" + name : name;
 
-function assignment(letter) {
-  const field = byId(letter);
+function assignment(field, letter) {
   return {file:field.querySelector('input[type=file]'), column:field.querySelector('.grade-column'),
-    field, nameInput:field.querySelector('.grade-name'), mode:field.querySelector('.grade-input-mode'), paste:field.querySelector('.grade-paste'), format:field.querySelector('.grade-format'), max:field.querySelector('.grade-max'),
-    source:null, revision:0, name:'Assignment ' + letter.toUpperCase()};
+    nameInput:field.querySelector('.grade-name'), mode:field.querySelector('.grade-input-mode'), paste:field.querySelector('.grade-paste'), format:field.querySelector('.grade-format'), max:field.querySelector('.grade-max'),
+    source:null, revision:0, letter, name:'Assignment ' + letter.toUpperCase()};
 }
 
 function describeError(error) {
@@ -177,13 +176,13 @@ function plot(series, bins, fit) {
     if (!share) return;
     const width = (648 / count - 6) / series.length;
     const bar = shape('rect',{x:x(i*bins.width)+3+seriesIndex*width,y:y(share),
-      width:width-1,height:278-y(share),fill:colors[seriesIndex],rx:2});
+      width:width - Math.min(1, width / 4),height:278-y(share),fill:colors[seriesIndex],rx:2});
     shape('title',{},bar,series[seriesIndex].name + ' · ' + display.format(i*bins.width) + '–' +
       display.format((i+1)*bins.width) + '% · ' + bins.groups[seriesIndex][i] + ' scores (' + percent(share) + ')');
   }));
   curves.forEach((points,i) => {
     if (points.length) shape('polyline',{points:points.map(([score,share]) => x(score)+','+y(share)).join(' '),
-      fill:'none',stroke:colors[i],'stroke-width':3,'stroke-dasharray':'7 4'});
+      fill:'none',stroke:colors[i],'stroke-width':3,'stroke-dasharray':['7 4','3 3','10 4','2 5','12 3 3 3','6 2 2 2','8 2 2 2 2 2','1 3'][i]});
   });
   byId('chart').replaceChildren(svg);
   byId('legend').replaceChildren(...series.map((item,i) => {
@@ -213,7 +212,8 @@ export function boxSummary(values) {
 function boxPlot(series, maximum) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const description = [];
-  svg.setAttribute('viewBox', '0 0 740 336');
+  const bottom = Math.max(263, 38 + 110 * series.length);
+  svg.setAttribute('viewBox', '0 0 740 ' + (bottom + 73));
   svg.setAttribute('role', 'img');
   const x = value => 64 + 648 * (value / maximum);
   function shape(tag, attrs, label) {
@@ -224,10 +224,10 @@ function boxPlot(series, maximum) {
   }
   for (let i = 0; i <= 5; i++) {
     const value = maximum * (i / 5);
-    shape('line', {x1:x(value), x2:x(value), y1:30, y2:263, class:'axis', opacity:.55});
-    shape('text', {x:x(value), y:285, 'text-anchor':'middle'}, display.format(value));
+    shape('line', {x1:x(value), x2:x(value), y1:30, y2:bottom, class:'axis', opacity:.55});
+    shape('text', {x:x(value), y:bottom + 22, 'text-anchor':'middle'}, display.format(value));
   }
-  shape('text', {x:388, y:320, 'text-anchor':'middle'}, 'Assignment score (%)');
+  shape('text', {x:388, y:bottom + 57, 'text-anchor':'middle'}, 'Assignment score (%)');
   series.forEach((item, i) => {
     const {q1, median, q3, low, high, outliers} = boxSummary(item.values);
     const y = 84 + 110 * i;
@@ -297,7 +297,7 @@ async function savePng(svg, series, caption, filename, figure) {
   ctx.font = 'italic 16px system-ui, sans-serif';
   const titleLines = wrap(figure.title, 680);
   const chartTop = 36 + 22 * titleLines.length;
-  const chartHeight = 336;
+  const chartHeight = Number(svg.getAttribute('viewBox').split(' ')[3]);
   const height = chartTop + chartHeight + 36 + 21 * (lines.length + legend.flat().length);
   canvas.width = 1480;
   canvas.height = height * 2;
@@ -355,10 +355,10 @@ async function savePng(svg, series, caption, filename, figure) {
 }
 
 function setup() {
-  const a = assignment('a'), b = assignment('b');
+  const a = assignment(byId('a'), 'A');
+  const assignments = [a];
   const form = byId('form'), results = byId('results'), status = byId('status');
-  const compare = byId('compare');
-  const sameOption = b.mode.querySelector('[value="same"]');
+  const addButton = byId('add');
   const normal = byId('normal');
   let current = [];
 
@@ -384,7 +384,7 @@ function setup() {
     const visible = selectedStats();
     const difference = byId('difference');
     difference.hidden = current.length !== 2 || !visible.some(stat => stat.key === 'mean_pct');
-    if (!difference.hidden) difference.textContent = 'Difference in mean scores (B minus A) · ' +
+    if (!difference.hidden) difference.textContent = 'Difference in mean scores (second minus first) · ' +
       display.format(current[1].mean-current[0].mean) + ' percentage points. This comparison uses group distributions.';
     byId('stat-head').replaceChildren(...['Assignment', ...visible.map(stat => stat.label)].map(text => {
       const th = document.createElement('th');
@@ -413,7 +413,7 @@ function setup() {
     bins = histogram(current, count);
     plot(current, bins, normal.checked);
     caption = figureCaption('Bars show the percentage of scores in each of ' + count + ' shared bins.' +
-      (normal.checked ? ' Dashed lines show fitted normal curves where scores vary.' : ''), accessed, current);
+      (normal.checked ? ' Patterned lines show fitted normal curves where scores vary.' : ''), accessed, current);
     renderCaption('caption', caption);
   }
 
@@ -446,7 +446,7 @@ function setup() {
     return {number, title};
   }
 
-  const sourceFor = item => item === b && item.mode.value === 'same' ? a.source : item.source;
+  const sourceFor = item => item.mode.value === 'same' ? a.source : item.source;
   const invalidate = () => { current = []; results.hidden = true; };
 
   function fillColumns(item) {
@@ -461,7 +461,7 @@ function setup() {
     const revision = ++item.revision;
     item.source = null;
     fillColumns(item);
-    if (item === a && b.mode.value === 'same') fillColumns(b);
+    if (item === a) assignments.filter(entry => entry.mode.value === 'same').forEach(fillColumns);
     invalidate();
     const file = item.file.files[0];
     if (!file) { status.textContent = ''; return; }
@@ -471,24 +471,13 @@ function setup() {
       if (revision !== item.revision) return;
       item.source = next;
       fillColumns(item);
-      if (item === a && b.mode.value === 'same') fillColumns(b);
+      if (item === a) assignments.filter(entry => entry.mode.value === 'same').forEach(fillColumns);
       status.textContent = item.name + ' loaded. Choose its score column.';
     } catch (error) {
       if (revision === item.revision) status.textContent = describeError(error);
     }
   }
 
-  for (const item of [a,b]) {
-    item.file.addEventListener('change', () => load(item));
-    item.format.addEventListener('change', () => {
-      item.max.disabled = item.format.value === 'percent';
-      item.max.closest('label').hidden = item.max.disabled;
-    });
-  }
-  compare.addEventListener('change', () => {
-    b.field.hidden = b.field.disabled = !compare.checked;
-    invalidate();
-  });
   function updateInput(item) {
     const paste = item.mode.value === 'paste';
     const ownFile = item.mode.value === 'csv';
@@ -498,27 +487,68 @@ function setup() {
     fillColumns(item);
   }
 
-  a.mode.addEventListener('change', () => {
-    updateInput(a);
-    sameOption.disabled = a.mode.value !== 'csv';
-    if (sameOption.disabled && b.mode.value === 'same') {
-      b.mode.value = 'paste';
-      updateInput(b);
-    }
-    status.textContent = '';
+  function bindAssignment(item) {
+    item.file.addEventListener('change', () => load(item));
+    item.format.addEventListener('change', () => {
+      item.max.disabled = item.format.value === 'percent';
+      item.max.closest('label').hidden = item.max.disabled;
+    });
+    item.mode.addEventListener('change', () => {
+      updateInput(item);
+      if (item === a) {
+        const canShare = a.mode.value === 'csv';
+        for (const other of assignments.slice(1)) {
+          other.mode.querySelector('[value="same"]').disabled = !canShare;
+          if (!canShare && other.mode.value === 'same') {
+            other.mode.value = 'paste';
+            updateInput(other);
+          }
+        }
+      }
+      status.textContent = '';
+      invalidate();
+    });
+  }
+
+  function updateCount() {
+    addButton.disabled = assignments.length === 8;
+    byId('count').textContent = assignments.length + ' of 8 assignments';
+  }
+
+  bindAssignment(a);
+  updateCount();
+  addButton.addEventListener('click', () => {
+    if (assignments.length >= 8) return;
+    const letter = [...'BCDEFGH'].find(candidate => assignments.every(item => item.letter !== candidate));
+    const field = byId('assignment-template').content.firstElementChild.cloneNode(true);
+    const item = assignment(field, letter);
+    field.querySelector('legend').textContent = item.name;
+    const remove = field.querySelector('.grade-remove');
+    remove.setAttribute('aria-label', 'Remove ' + item.name);
+    item.mode.querySelector('[value="same"]').disabled = a.mode.value !== 'csv';
+    assignments.push(item);
+    byId('fields').append(field);
+    bindAssignment(item);
+    remove.addEventListener('click', () => {
+      item.revision++;
+      assignments.splice(assignments.indexOf(item), 1);
+      field.remove();
+      updateCount();
+      invalidate();
+      status.textContent = '';
+      addButton.focus();
+    });
+    updateCount();
     invalidate();
-  });
-  b.mode.addEventListener('change', () => {
-    updateInput(b);
     status.textContent = '';
-    invalidate();
+    item.nameInput.focus();
   });
   form.addEventListener('input', invalidate);
   form.addEventListener('submit', event => {
     event.preventDefault();
     invalidate();
     try {
-      current = (compare.checked ? [a,b] : [a]).map(item => {
+      current = assignments.map(item => {
         const source = sourceFor(item);
         const paste = item.mode.value === 'paste';
         if (!paste && (!source || item.column.value === '')) throw new Error('Choose a CSV and a score column for ' + item.name + '.');
@@ -530,7 +560,7 @@ function setup() {
         } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
       });
       renderStats();
-      const names = current.map(item => item.name).join(' and ');
+      const names = current.length <= 2 ? current.map(item => item.name).join(' and ') : current.length + ' Assignments';
       histogramFigure = renderFigureTitle('figure-title', 1, 'Score Distribution for ' + names);
       boxFigure = renderFigureTitle('box-title', 2, 'Box-and-Whisker Plot for ' + names);
       refreshPlot();
