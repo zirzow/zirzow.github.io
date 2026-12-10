@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="/site.js"></script>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="./explorer.js"></script>
+<script type="module" src="./explorer.js?v=local-species"></script>
 <style>
 .mollusk-hero{background:linear-gradient(90deg,#092631f5,#09263173),url('/images/shells/shell-sunrise-768.webp') center 55%/cover;color:#f4fbff}
 .mollusk-hero .az-wrap{padding-block:clamp(2.4rem,6vw,4.8rem)}
@@ -45,13 +45,16 @@
 <h2>Choose a species and date range</h2>
 <div class="mollusk-controls">
 <label>Find a mollusk species<input id="species-search" type="search" placeholder="Common or scientific name" autocomplete="off"></label>
-<label>Selected species<select id="species"><option value="253547">Florida Horse Conch · Triplofusus giganteus</option></select></label>
+<label>Selected species<select id="species"><optgroup label="Marine snails"><option value="253547">Florida Horse Conch · Triplofusus giganteus</option><option value="193896">Fighting Conch · Strombus pugilis</option><option value="503453">Lightning Whelk · Sinistrofulgur sinistrum</option><option value="366322">Eastern Banded Tulip · Cinctura hunteria</option><option value="208733">Lettered Olive · Oliva sayana</option><option value="125343">Common Atlantic Slippersnail · Crepidula fornicata</option><option value="465555">Apple Murex · Phyllonotus pomum</option><option value="199203">American Crown Conch · Melongena corona</option><option value="1105876">Eastern Auger · Neoterebra dislocata</option><option value="1092964">Florida Pear Whelk · Fulguropsis pyruloides</option><option value="59360">Shark Eye · Neverita duplicata</option></optgroup>
+<optgroup label="Bivalves"><option value="214128">Atlantic Calico Scallop · Argopecten gibbus</option><option value="83354">Giant Atlantic Cockle · Dinocardium robustum</option><option value="253635">Florida Cross-barred Venus · Chione elevata</option><option value="208873">Ponderous Ark · Noetia ponderosa</option><option value="214591">Stiff Pen Shell · Atrina rigida</option><option value="208860">Spiny Jewel Box · Arcinella cornuta</option><option value="122241">Coquina · Donax variabilis</option><option value="208732">Southern Quahog · Mercenaria campechiensis</option><option value="47585">Eastern Oyster · Crassostrea virginica</option><option value="208735">Sunray Venus Clam · Macrocallista nimbosa</option></optgroup>
+<optgroup label="Land and freshwater snails"><option value="233921">Cuban Brown Snail · Zachrysia provisoria</option><option value="461265">Island Apple Snail · Pomacea maculata</option></optgroup></select></label>
 <label>Area<select id="area"><option value="lee">Lee County, Florida</option><option value="coast">Lee County and nearby coastal waters</option></select></label>
 <label>From<input id="from" type="date" value="2015-01-01" required></label>
 <label>Through<input id="through" type="date" required></label>
 <label>Group chart by<select id="interval"><option value="year">Year</option><option value="month">Month</option></select></label>
 <label>Identification quality<select id="quality"><option value="research,needs_id">Research grade and needs ID</option><option value="research">Research grade only</option><option value="research,needs_id,casual">All quality grades</option></select></label>
 </div>
+<p>Choose a commonly reported Lee County species from the dropdown, or search for another mollusk by common or scientific name.</p>
 <p id="species-status" role="status"></p>
 <div class="mollusk-actions"><button type="submit" class="az-button">Explore observations</button><span id="observation-status" role="status"></span></div>
 </form>
