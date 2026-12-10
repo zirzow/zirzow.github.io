@@ -6,13 +6,12 @@
 <title>Grade Distribution Analyzer | Zirzow Lab</title>
 <meta name="description" content="Summarize assignment grades and compare up to eight score distributions in your browser.">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="./grade-banner.css">
 <script defer src="/site.js"></script>
 <script type="module" src="./analyzer.js?v=compact-captions"></script>
 <style>
 .grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
-.grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
 .grade-main h2{font-size:clamp(1.35rem,4vw,2rem)}
-.grade-main .az-lead{font-size:1.15rem}
 .grade-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:1rem}
 .grade-fields fieldset{display:grid;align-content:start;gap:.65rem;margin:0;min-width:0}
 .grade-fields legend{padding-inline:.45rem;font-weight:750}
@@ -37,14 +36,31 @@
 .grade-legend{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;padding:0;list-style:none}
 .grade-legend i{display:inline-block;width:.85em;height:.85em;margin-inline-end:.4em;border-radius:.15em}
 .grade-main figcaption{margin:.5rem 0 0;color:var(--az-muted);font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+.grade-hero{position:relative;isolation:isolate;overflow:hidden;background:#092330;color:#f5fbff}
+.grade-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071b29f5,#071b29c2 48%,#071b2933),var(--grade-hero-photo,none) 72% center/cover}
+.grade-hero-content{max-width:1100px;margin-inline:auto;padding:clamp(3rem,8vw,6rem) 1rem}
+.grade-hero .az-kicker{color:#b7e8eb}
+.grade-hero h1{color:inherit;max-width:16ch;margin:.5rem 0 .85rem;font-size:clamp(2.45rem,7vw,5rem);line-height:1.04;letter-spacing:-.045em}
+.grade-hero .az-lead{color:#e1f1f7;max-width:41ch;margin:0;font-size:clamp(1.05rem,2.2vw,1.3rem)}
+.grade-hero h1,.grade-hero .az-lead{animation:grade-copy-in .8s ease-out backwards}
+.grade-hero .az-lead{animation-delay:.16s}
+@keyframes grade-copy-in{from{opacity:0;transform:translateY(.65rem)}to{opacity:1;transform:translateY(0)}}
+html[data-az-motion-paused] .grade-hero :is(h1,.az-lead){animation:none}
+@media(prefers-reduced-motion:reduce){.grade-hero :is(h1,.az-lead){animation:none}}
+@media(max-width:680px){.grade-hero::before{background:linear-gradient(90deg,#071b29eb,#071b29aa),var(--grade-hero-photo,none) 78% center/cover}}
 </style>
 </head>
 <body class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
-<main class="grade-main" id="main-content">
-  <p class="az-kicker">Educator Tools</p>
-  <h1>Grade Distribution Analyzer</h1>
-  <p class="az-lead">See where scores cluster, summarize an assignment, or compare up to eight assignments on the same percentage scale.</p>
+<main id="main-content">
+  <section class="grade-hero" aria-labelledby="grade-title">
+    <div class="grade-hero-content">
+      <p class="az-kicker">Educator Tools</p>
+      <h1 id="grade-title">Grade Distribution Analyzer</h1>
+      <p class="az-lead">See where scores cluster, summarize an assignment, or compare up to eight assignments on the same percentage scale.</p>
+    </div>
+  </section>
+  <div class="grade-main">
   <p>Paste one or more score columns from a spreadsheet, or upload a score-only CSV with a header row. Leave out names, IDs, and emails. Scores stay on your device, and downloads contain aggregate results.</p>
   <form id="grade-form">
     <label>How to enter grades
@@ -150,6 +166,7 @@
   <p>The tool summarizes the scores I enter. It does not change grades. I don’t adjust grades just to make a distribution look like a bell curve. If I find a scoring error, an ambiguous question, or a rubric that was applied inconsistently, I address that specific issue, apply the same correction to everyone affected, and explain the change. Grade adjustments follow the course syllabus and applicable college policies.</p>
   <p><strong>Student privacy.</strong> Paste or upload score-only data. Leave out names, student IDs, and emails. The analyzer processes scores in your browser and exports aggregate results.</p>
 </section>
+  </div>
 </main>
 <div data-shared-footer></div>
 </body>
