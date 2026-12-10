@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade Distribution Analyzer | Zirzow Lab</title>
+<meta name="description" content="Summarize assignment grades and compare two score distributions in your browser.">
+<link rel="stylesheet" href="/site.css">
+<script defer src="/site.js"></script>
+<script type="module" src="./analyzer.js"></script>
+<style>
+.grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
+.grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
+.grade-main h2{font-size:clamp(1.35rem,4vw,2rem)}
+.grade-main .az-lead{font-size:1.15rem}
+.grade-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:1rem}
+.grade-fields fieldset{display:grid;align-content:start;gap:.65rem;margin:0;min-width:0}
+.grade-fields legend{padding-inline:.45rem;font-weight:750}
+.grade-fields label:not(.grade-inline){display:grid;gap:.2rem}
+.grade-main :is(input:not([type=checkbox]),select){width:100%;min-height:42px;padding:.4rem;color:var(--az-ink);background:var(--az-bg);border:1px solid var(--az-edge);border-radius:.5rem;font:inherit}
+.grade-main input[type=file]{font-size:.9rem}
+.grade-main [hidden]{display:none!important}
+.grade-main button{cursor:pointer;border:0;font:inherit}
+.grade-main button:disabled{opacity:.5;cursor:default}
+.grade-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-block:1rem}
+.grade-status{min-height:1.6em}
+.grade-table,.grade-chart{overflow:auto}
+.grade-main table{width:100%;border-collapse:collapse;font-size:.95rem}
+.grade-main th,.grade-main td{text-align:right;padding:.55rem;border-bottom:1px solid var(--az-edge);white-space:nowrap}
+.grade-main th:first-child{text-align:left}
+.grade-main svg{display:block;width:100%;min-width:560px;height:auto;color:var(--az-ink)}
+.grade-main svg text{fill:currentColor;font:13px system-ui,sans-serif}
+.grade-main svg .axis{stroke:var(--az-edge)}
+.grade-legend{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;padding:0;list-style:none}
+.grade-legend i{display:inline-block;width:.85em;height:.85em;margin-inline-end:.4em;border-radius:.15em}
+.grade-main figcaption{color:var(--az-muted);font-size:.92rem}
+</style>
+</head>
+<body class="az-site">
+<a class="az-skip" href="#main-content">Skip to content</a>
+<main class="grade-main" id="main-content">
+  <p class="az-kicker">Educator Tools</p>
+  <h1>Grade Distribution Analyzer</h1>
+  <p class="az-lead">See where scores cluster, summarize an assignment, or compare two assignments on the same percentage scale.</p>
+  <p>Choose a score-only CSV with a header row. Leave out names, IDs, and emails. The analyzer reads the file on your device and exports aggregate results.</p>
+  <form id="grade-form">
+    <div class="grade-fields">
+      <fieldset class="az-card" id="grade-a">
+        <legend>Assignment A</legend>
+        <label>Score CSV <input type="file" accept=".csv,text/csv" required></label>
+        <label>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
+        <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
+        <label class="grade-max-label">Points possible <input class="grade-max" type="number" min="0" step="any" value="100" required></label>
+      </fieldset>
+      <fieldset class="az-card" id="grade-b" hidden disabled>
+        <legend>Assignment B</legend>
+        <label class="grade-inline"><input type="checkbox" class="grade-same"> Use another column from Assignment A’s file</label>
+        <label class="grade-file-label">Score CSV <input type="file" accept=".csv,text/csv" required></label>
+        <label>Score column <select class="grade-column" disabled required><option value="">Choose a file</option></select></label>
+        <label>Score format <select class="grade-format"><option value="points">Points earned</option><option value="percent">Percentages (0–100)</option></select></label>
+        <label class="grade-max-label">Points possible <input class="grade-max" type="number" min="0" step="any" value="100" required></label>
+      </fieldset>
+    </div>
+    <div class="grade-actions">
+      <label><input type="checkbox" id="grade-compare"> Compare two assignments</label>
+      <button class="az-button" type="submit">Analyze grades</button>
+    </div>
+    <p id="grade-status" class="grade-status" role="status"></p>
+  </form>
+  <section id="grade-results" class="az-card" hidden aria-labelledby="grade-results-title">
+    <h2 id="grade-results-title">Assignment results</h2>
+    <div class="grade-table"><table>
+      <thead><tr><th scope="col">Assignment</th><th scope="col">Scores</th><th scope="col">Skipped</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Mode</th><th scope="col">Sample SD</th><th scope="col">Min</th><th scope="col">Max</th></tr></thead>
+      <tbody id="grade-stats"></tbody>
+    </table></div>
+    <p id="grade-difference" hidden></p>
+    <div class="grade-actions">
+      <label><input type="checkbox" id="grade-normal"> Show fitted normal curves</label>
+      <button class="az-button secondary" id="grade-summary-export" type="button">Download summary CSV</button>
+      <button class="az-button secondary" id="grade-bins-export" type="button">Download histogram CSV</button>
+    </div>
+    <figure style="margin:0">
+      <div class="grade-chart" id="grade-chart"></div>
+      <ul class="grade-legend" id="grade-legend"></ul>
+      <figcaption>Bars show the share of each assignment’s scores in the same bins. Dashed curves show the fitted normal distribution where there is enough variation to calculate one. The fit is a visual reference.</figcaption>
+    </figure>
+  </section>
+  <p class="az-note">Blank, nonnumeric, and negative entries are skipped. Zero counts as a score. Extra credit can extend the chart above 100%. Downloaded summaries contain no individual scores.</p>
+</main>
+<div data-shared-footer></div>
+</body>
+</html>
