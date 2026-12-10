@@ -35,12 +35,15 @@ export function parseCsv(text) {
 
 export function parsePastedColumn(text) {
   const lines = text.replace(/^\uFEFF/, '').trim().split(/\r\n|\n|\r/);
-  if (lines.some(line => line.includes('\t') || line.includes(','))) {
+  if (lines.some(line => line.includes('\t'))) {
     throw new Error('Paste one column with one score per line.');
   }
-  if (/^(?:scores?|grades?|points(?: earned)?|percent(?:age)?s?|marks?)(?:\s*\(%\))?$/i.test(lines[0].trim())) lines.shift();
+  const name = /\p{L}/u.test(lines[0]) ? lines.shift().trim() : '';
+  if (lines.some(line => line.includes(','))) {
+    throw new Error('Paste one column with one score per line.');
+  }
   if (!lines.some(line => line.trim())) throw new Error('Paste at least one score.');
-  return lines.map(line => [line]);
+  return {name, rows:lines.map(line => [line])};
 }
 
 export function analyze(rows, column, format, maximum) {
@@ -470,9 +473,10 @@ function setup() {
         const paste = item.mode.value === 'paste';
         if (!paste && (!source || item.column.value === '')) throw new Error('Choose a CSV and a score column for ' + item.name + '.');
         try {
-          const rows = paste ? parsePastedColumn(item.paste.value) : source.rows;
+          const pasted = paste ? parsePastedColumn(item.paste.value) : null;
+          const rows = pasted?.rows ?? source.rows;
           const column = paste ? 0 : Number(item.column.value);
-          return {name:item.nameInput.value.trim() || item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
+          return {name:item.nameInput.value.trim() || pasted?.name || item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
         } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
       });
       renderStats();
