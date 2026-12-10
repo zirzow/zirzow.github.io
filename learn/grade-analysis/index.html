@@ -7,7 +7,7 @@
 <meta name="description" content="Summarize assignment grades and compare two score distributions in your browser.">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/site.js"></script>
-<script type="module" src="./analyzer.js?v=paste-column"></script>
+<script type="module" src="./analyzer.js?v=figure-export"></script>
 <style>
 .grade-main{max-width:1100px;margin:auto;padding:2.5rem 1rem 4rem}
 .grade-main h1{max-width:none;font-size:clamp(2rem,6vw,3.9rem)}
@@ -25,6 +25,8 @@
 .grade-main button:disabled{opacity:.5;cursor:default}
 .grade-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-block:1rem}
 .grade-status{min-height:1.6em}
+.grade-stat-options{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:0 0 1rem;padding:.6rem .8rem;border:1px solid var(--az-edge);border-radius:.6rem}
+.grade-actions select{width:auto!important}
 .grade-table,.grade-chart{overflow:auto}
 .grade-main table{width:100%;border-collapse:collapse;font-size:.95rem}
 .grade-main th,.grade-main td{text-align:right;padding:.55rem;border-bottom:1px solid var(--az-edge);white-space:nowrap}
@@ -48,6 +50,7 @@
     <div class="grade-fields">
       <fieldset class="az-card" id="grade-a">
         <legend>Assignment A</legend>
+        <label>Assignment name (optional) <input class="grade-name" type="text" maxlength="90"></label>
         <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option></select></label>
         <label class="grade-paste-label">Scores, one per line <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
         <label class="grade-file-label" hidden>Score CSV <input type="file" accept=".csv,text/csv" disabled required></label>
@@ -57,6 +60,7 @@
       </fieldset>
       <fieldset class="az-card" id="grade-b" hidden disabled>
         <legend>Assignment B</legend>
+        <label>Assignment name (optional) <input class="grade-name" type="text" maxlength="90"></label>
         <label>Enter scores <select class="grade-input-mode"><option value="paste">Paste a column</option><option value="csv">Upload CSV</option><option value="same" disabled>Use Assignment A’s CSV</option></select></label>
         <label class="grade-paste-label">Scores, one per line <textarea class="grade-paste" rows="4" placeholder="87&#10;92&#10;78" required></textarea></label>
         <label class="grade-file-label" hidden>Score CSV <input type="file" accept=".csv,text/csv" disabled required></label>
@@ -73,20 +77,23 @@
   </form>
   <section id="grade-results" class="az-card" hidden aria-labelledby="grade-results-title">
     <h2 id="grade-results-title">Assignment results</h2>
+    <fieldset id="grade-stat-options" class="grade-stat-options"><legend>Statistics to show</legend></fieldset>
     <div class="grade-table"><table>
-      <thead><tr><th scope="col">Assignment</th><th scope="col">Scores</th><th scope="col">Skipped</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Mode</th><th scope="col">Sample SD</th><th scope="col">Min</th><th scope="col">Max</th></tr></thead>
+      <thead><tr id="grade-stat-head"></tr></thead>
       <tbody id="grade-stats"></tbody>
     </table></div>
     <p id="grade-difference" hidden></p>
     <div class="grade-actions">
+      <label>Number of bins <select id="grade-bin-count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
       <label><input type="checkbox" id="grade-normal"> Show fitted normal curves</label>
+      <button class="az-button secondary" id="grade-png" type="button">Save figure as PNG</button>
       <button class="az-button secondary" id="grade-summary-export" type="button">Download summary CSV</button>
       <button class="az-button secondary" id="grade-bins-export" type="button">Download histogram CSV</button>
     </div>
     <figure style="margin:0">
       <div class="grade-chart" id="grade-chart"></div>
       <ul class="grade-legend" id="grade-legend"></ul>
-      <figcaption>Bars show the share of each assignment’s scores in the same bins. Dashed curves show the fitted normal distribution where there is enough variation to calculate one. The fit is a visual reference.</figcaption>
+      <figcaption id="grade-caption"></figcaption>
     </figure>
   </section>
   <p class="az-note">Blank, nonnumeric, and negative entries are skipped. Zero counts as a score. Extra credit can extend the chart above 100%. Downloaded summaries contain no individual scores.</p>
