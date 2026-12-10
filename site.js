@@ -22,28 +22,19 @@
     else document.body.prepend(header);
   }
 
-  const translatedHost = location.hostname.endsWith('.translate.goog');
-  if (!translatedHost) {
-    const page = new URL('https://zirzowlab.org/');
-    page.pathname = location.pathname;
-    const url = new URL('https://translate.google.com/translate');
-    url.search = new URLSearchParams({ sl: 'en', tl: 'es', u: page.href });
-
-    const link = document.createElement('a');
-    link.className = 'az-translate';
-    link.href = url.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', 'Translate page with Google Translate (opens in a new tab)');
-    link.dataset.azTooltip = 'Google Translate';
-
-    const icon = document.createElement('img');
-    icon.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADe0lEQVR4AWJABqNgFABYLQclOZcAjOYR8gh5hNzYurZt23a8tm3bjm1jjagUO5M9+aa7/qr6KztI1XTVWW+f0xjMCGPJtDD+f2gt6/0xbS1xc8KYElK5xB9ocoJijWXaal4M2cqDlJqvpzmsYTgkAZpoeYAAl3i6ULTh2xo+LzzEYsNxN6UTMGGAJt8QaPXTxHQJZ4bDLH2eLebq688rofCopUgUH7OUCAkNZaL8hKXiBEOVvUwNOuCNHEjfBFGd8FaO5OESR8A8sUA8kxJQSOVJS5WXXqju5ULdEJP9BiyKhd3D3Dc29lrxokhYIpaJ3AMBhdR46YNaUedlgB/8Bpw4hxmNh+DTYkuzvn4vV3IFLI2CR8Rj4s9mRyiZL2E/1IsGLwPQNEi+z4CoLgC09a4LaC7dvHDJI+HRaHgiBp4WH+XfL/yx5BZPr7qGZIZGKzU0i5YhNvgM2DMCYI/B+dn/TZCxGbK3QMFW+L0Cno2F5+Pglfhx4jd6SBCJFiOf/t0VkjZ5SBYpmy2tQ9A2LIIJcP1sGNco3QYvxUsu3kiA+X9cN8JApG3x0KH5O4f9BKw/iRlPp7gfDZ8VQ3w3ZpRvh9clfisR3kuCrwvGie66YySvRF4nVatNE9/m3zQ/+06f07d66BrFwWeAuXBgL6JzDA4bbBy/lMC7En+YDJ8o9MtMaB/WzxLtTlQcumtEz66+xvxfr9DYO+6IAwcIc/sBTl+A4l32QuprMzoOw6vxkivgc8m/ToMf0qGhFzK0SgUY8e/lt5zVO9LgA5yLd+YiOOPyDYjpso+C1xLgM8m/k/jnDPg9EyLbzMSO2PCMLqNbHHyA60lJmK+ni4WR9vJ9lQq/Svx3lmKz4b8SzFZ/X2DO3fBq1HUqD98NGJAvCBLzXPBiHHyjgH8kX5ULYSIiHx7596ojdu3EZ5k3TNyEAXqS+SFY+TQxWwHPxNqAlTkQnQfxBZBSBC+vvcn/dbccibkTijERCpo4YEkckzX5xWAjZobB4zHwZYpdeXKhRMWQWwJxDY7ATcEej88dMGNmJFM1+bAgENPFsij4JBkiFJAleaHkJWUKEEYQmA0+3x0FYnYESxdH8+jPFfycuQWyN2PZBI0ngwwYYfmkUAxNNOxD4p8xloQkoHuUFx5U3jPKB5NCOdafZUr3GPHec/WLtv3e0H0+CkYBABm6UVoMXEHwAAAAAElFTkSuQmCC';
-    icon.alt = '';
-    icon.width = icon.height = 25;
-    link.append(icon);
-    header.querySelector('.az-nav nav').before(link);
-  }
+  const language = document.createElement('div');
+  language.className = 'az-page-language';
+  language.setAttribute('translate', 'no');
+  language.innerHTML = `<div role="group" aria-label="Page language / Idioma de la página">
+    <button type="button" lang="en" aria-pressed="true" data-language="en">English</button>
+    <button type="button" lang="es" aria-pressed="false" data-language="es" disabled>Español</button>
+  </div><span role="status" hidden></span>`;
+  header.querySelector('.az-nav nav').before(language);
+  import('/page-language.js').then(module => module.setupPageLanguage(language)).catch(() => {
+    const status = language.querySelector('[role="status"]');
+    status.hidden = false;
+    status.textContent = 'Traducción no disponible.';
+  });
 })();
 
 /* Shared theme and motion control styling. */
@@ -52,11 +43,16 @@ headerControlsStyle.textContent = `
 .az-header.az-shared-header { display:block; position:relative; z-index:40; width:100%;
   margin:0; padding:0; max-width:none; text-align:start; }
 .az-shared-header .az-nav { justify-content:flex-start; }
-.az-shared-header .az-translate { position:relative; display:grid; place-items:center; flex:0 0 44px;
-  width:44px; height:44px; box-sizing:border-box; padding:0; border:1px solid var(--az-edge);
-  border-radius:50%; background:#fff; }
-.az-shared-header .az-translate:hover { border-color:var(--az-accent); }
-.az-shared-header .az-translate img { display:block; width:25px; height:25px; border-radius:0; }
+.az-page-language { position:relative; font:600 14px/1.3 system-ui,sans-serif; }
+.az-page-language > div { display:flex; border:1px solid var(--az-edge); border-radius:999px; }
+.az-page-language button { min-height:44px; border:0; border-radius:999px; padding:.3rem .65rem;
+  background:transparent; color:var(--az-ink); font:inherit; cursor:pointer; }
+.az-page-language button[aria-pressed="true"] { background:var(--az-accent); color:var(--az-on); }
+.az-page-language button:focus-visible { outline:2px solid var(--az-accent); outline-offset:3px; }
+.az-page-language button:disabled { opacity:.6; cursor:default; }
+.az-page-language [role="status"]:not([hidden]) { position:absolute; inset:calc(100% + .35rem) 0 auto auto;
+  background:var(--az-card); color:var(--az-ink); border:1px solid var(--az-edge); border-radius:.45rem;
+  padding:.4rem .6rem; width:max-content; max-width:min(15rem,66vw); z-index:30; }
 
 .az-header .az-theme,.az-header .az-motion { position:relative; justify-content:center; }
 .az-header .az-theme { min-width:48px; padding-inline:0; border:0; background:transparent; }
