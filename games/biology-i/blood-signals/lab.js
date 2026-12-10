@@ -5,21 +5,20 @@
   const next = byId('continue-lab');
   const finish = byId('finish');
   const dialog = byId('atlas-detail');
-  const parts = {
-    rbc: ['Red blood cells', 'Hemoglobin inside these cells binds oxygen. Red cells also help carry carbon dioxide, much of it after conversion to bicarbonate. ABO and RhD antigens are markers on the red-cell surface.'],
-    wbc: ['White blood cells', 'These cells help defend the body. This SEM shows the textured outer surface of a T lymphocyte. T lymphocytes help coordinate immune responses or destroy infected cells. B lymphocytes can differentiate into antibody-secreting plasma cells.'],
-    platelet: ['Platelets', 'These small cell fragments collect at damaged blood vessels and help form a plug. Clotting proteins in the plasma help reinforce the plug with fibrin.'],
-    plasma: ['Plasma', 'The pale fluid carries cells, salts, nutrients, antibodies, and clotting proteins. An antibody in plasma and an antigen on a red cell are different things.']
-  };
   byId('atlas-labels').addEventListener('change', event => {
     byId('atlas-view').classList.toggle('show-labels', event.target.checked);
   });
-  for (const hotspot of document.querySelectorAll('[data-atlas]')) {
+  const hotspots = [...document.querySelectorAll('[data-atlas]')];
+  for (const hotspot of hotspots) {
     hotspot.addEventListener('click', () => {
-      const [title, description] = parts[hotspot.dataset.atlas];
-      byId('atlas-detail-title').textContent = title;
-      byId('atlas-detail-text').textContent = description;
-      dialog.showModal();
+      for (const button of hotspots) {
+        const active = button === hotspot;
+        button.setAttribute('aria-pressed', String(active));
+        byId(button.getAttribute('aria-controls')).classList.toggle('is-highlighted', active);
+      }
+      if (matchMedia('(max-width:720px)').matches) {
+        byId(hotspot.getAttribute('aria-controls')).scrollIntoView({block:'nearest'});
+      }
     });
   }
 
