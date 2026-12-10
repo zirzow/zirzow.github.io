@@ -365,19 +365,15 @@ async function savePng(svg, series, caption, filename, figure) {
   const lines = caption.flatMap(line => Array.isArray(line) ? [line] : wrap(line, 680));
   ctx.font = 'italic 16px system-ui, sans-serif';
   const titleLines = wrap(figure.title, 680);
-  const chartTop = 36 + 22 * titleLines.length;
+  const titleHeight = 36 + 22 * titleLines.length;
   const chartHeight = Number(svg.getAttribute('viewBox').split(' ')[3]);
-  const height = chartTop + chartHeight + 36 + 21 * (lines.length + legend.flat().length);
+  const height = titleHeight + chartHeight + 36 + 21 * (lines.length + legend.flat().length);
   canvas.width = 1480;
   canvas.height = height * 2;
   ctx.scale(2, 2);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0,0,740,height);
   ctx.fillStyle = '#162f41';
-  ctx.font = 'bold 16px system-ui, sans-serif';
-  ctx.fillText('Figure ' + figure.number, 27, 24);
-  ctx.font = 'italic 16px system-ui, sans-serif';
-  titleLines.forEach((title, i) => ctx.fillText(title, 27, 48 + i * 22, 680));
   const copy = svg.cloneNode(true);
   copy.setAttribute('width','740');
   copy.setAttribute('height',String(chartHeight));
@@ -392,17 +388,27 @@ async function savePng(svg, series, caption, filename, figure) {
     const image = new Image();
     image.src = chartUrl;
     await image.decode();
-    ctx.drawImage(image,0,chartTop);
+    ctx.drawImage(image,0,0);
   } finally { URL.revokeObjectURL(chartUrl); }
   ctx.font = '14px system-ui, sans-serif';
-  let y = chartTop + chartHeight + 15;
+  let y = chartHeight + 15;
   for (const [index, labels] of legend.entries()) {
     ctx.fillStyle = colors[index];
     ctx.fillRect(27,y-11,12,12);
     ctx.fillStyle = '#162f41';
     for (const label of labels) { ctx.fillText(label,47,y,660); y += 21; }
   }
-  y += 8;
+  y += 12;
+  ctx.font = 'bold 16px system-ui, sans-serif';
+  ctx.fillText('Figure ' + figure.number, 27, y);
+  y += 24;
+  ctx.font = 'italic 16px system-ui, sans-serif';
+  for (const title of titleLines) {
+    ctx.fillText(title, 27, y, 680);
+    y += 22;
+  }
+  y += 6;
+  ctx.font = '14px system-ui, sans-serif';
   for (const line of lines) {
     if (Array.isArray(line)) {
       let x = 27;
@@ -491,23 +497,29 @@ function setup() {
       'Bars give the percentage of scores within each of ' + count + ' equal-width score bins.' +
       (fitted ? ' Dashed lines show normal distributions fitted to the observed scores for assignments with nonzero variance.' : ''),
       accessed, current, lettered);
-    renderCaption('caption', caption);
+    renderCaption('caption', histogramFigure, caption);
     plot(current, bins, false, true);
     trendCaption = figureCaption('Frequency polygons compare the observed score distributions of ' +
       (current.length === 1 ? 'one assignment' : current.length + ' assignments') + '. Each point gives the percentage of scores in one of ' +
       count + ' equal-width bins, plotted at the bin midpoint. Connecting the points traces each distribution across the score range.',
       accessed, []);
-    renderCaption('trend-caption', trendCaption);
+    renderCaption('trend-caption', trendFigure, trendCaption);
   }
 
   function renderBoxPlot() {
     boxPlot(current, bins.width * bins.groups[0].length);
     boxCaption = figureCaption('Boxes span the middle 50% of scores. The line marks the median. Whiskers extend to the outermost scores within 1.5 times the interquartile range of the box. Circles mark outlier scores.', accessed, current);
-    renderCaption('box-caption', boxCaption);
+    renderCaption('box-caption', boxFigure, boxCaption);
   }
 
-  function renderCaption(id, lines) {
-    byId(id).replaceChildren(...lines.map(line => {
+  function renderCaption(id, figure, lines) {
+    const heading = document.createElement('p');
+    const label = document.createElement('strong');
+    label.textContent = 'Figure ' + figure.number;
+    const title = document.createElement('em');
+    title.textContent = figure.title;
+    heading.append(label, document.createElement('br'), title);
+    byId(id).replaceChildren(heading, ...lines.map(line => {
       const p = document.createElement('p');
       if (Array.isArray(line)) {
         const title = document.createElement('cite');
@@ -516,17 +528,6 @@ function setup() {
       } else p.textContent = line;
       return p;
     }));
-  }
-
-  function renderFigureTitle(id, number, title) {
-    const label = document.createElement('strong');
-    label.textContent = 'Figure ' + number;
-    const heading = document.createElement('h3');
-    const italic = document.createElement('em');
-    italic.textContent = title;
-    heading.append(italic);
-    byId(id).replaceChildren(label, heading);
-    return {number, title};
   }
 
   const sourceFor = item => item.mode.value === 'same' ? a.source : item.source;
@@ -658,10 +659,9 @@ function setup() {
         : analyzeIndividualAssignments();
       renderStats();
       const names = current.length <= 2 ? current.map(item => item.name).join(' and ') : current.length + ' Assignments';
-      histogramFigure = renderFigureTitle('figure-title', 1, 'Score Distribution for ' + names);
-      boxFigure = renderFigureTitle('box-title', 2, 'Box-and-Whisker Plot for ' + names);
-      trendFigure = renderFigureTitle('trend-title', 3, 'Score Distribution Trends for ' + names);
-      histogramFigure.lettered = current.length >= 3;
+      histogramFigure = {number:1, title:'Score Distribution for ' + names, lettered:current.length >= 3};
+      boxFigure = {number:2, title:'Box-and-Whisker Plot for ' + names};
+      trendFigure = {number:3, title:'Score Distribution Trends for ' + names};
       refreshPlot();
       renderBoxPlot();
       results.hidden = false;
