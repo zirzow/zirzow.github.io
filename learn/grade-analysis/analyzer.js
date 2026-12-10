@@ -72,12 +72,12 @@ export function analyze(rows, column, format, maximum) {
     modes, deviation:n > 1 ? Math.sqrt(Math.max(0,sumSquares)/(n-1)) : null, min:values[0], max:values[n-1]};
 }
 
-export function histogram(series) {
+export function histogram(series, count = 10) {
   const highest = Math.max(100, ...series.map(item => item.max));
-  const width = Math.ceil(highest / 100) * 10;
+  const width = Math.ceil(highest / 100) * 100 / count;
   return {width, groups:series.map(item => {
-    const counts = Array(10).fill(0);
-    for (const value of item.values) counts[Math.min(9, Math.floor(value / width))]++;
+    const counts = Array(count).fill(0);
+    for (const value of item.values) counts[Math.min(count - 1, Math.floor(value / width + 1e-12))]++;
     return counts;
   })};
 }
@@ -86,11 +86,23 @@ const byId = id => document.getElementById('grade-' + id);
 const colors = ['#168779','#8762ba'];
 const display = new Intl.NumberFormat('en', {maximumFractionDigits:2});
 const percent = value => display.format(value) + '%';
+const statistics = [
+  {label:'Scores', key:'scores', raw:s => s.n},
+  {label:'Skipped', key:'skipped', raw:s => s.skipped},
+  {label:'Mean', key:'mean_pct', raw:s => s.mean, show:s => percent(s.mean)},
+  {label:'Median', key:'median_pct', raw:s => s.median, show:s => percent(s.median)},
+  {label:'Mode', key:'mode_pct', raw:s => s.modes.join(' | '), show:s => s.modes.map(percent).join(', ') || 'None'},
+  {label:'Sample SD', key:'sample_sd_percentage_points', raw:s => s.deviation,
+    show:s => s.deviation == null ? '—' : display.format(s.deviation) + ' pp'},
+  {label:'Min', key:'min_pct', raw:s => s.min, show:s => percent(s.min)},
+  {label:'Max', key:'max_pct', raw:s => s.max, show:s => percent(s.max)}
+];
+const safeCsvName = name => /^[\s\uFEFF]*[=+@-]/.test(name) ? "'" + name : name;
 
 function assignment(letter) {
   const field = byId(letter);
   return {file:field.querySelector('input[type=file]'), column:field.querySelector('.grade-column'),
-    field, mode:field.querySelector('.grade-input-mode'), paste:field.querySelector('.grade-paste'), format:field.querySelector('.grade-format'), max:field.querySelector('.grade-max'),
+    field, nameInput:field.querySelector('.grade-name'), mode:field.querySelector('.grade-input-mode'), paste:field.querySelector('.grade-paste'), format:field.querySelector('.grade-format'), max:field.querySelector('.grade-max'),
     source:null, revision:0, name:'Assignment ' + letter.toUpperCase()};
 }
 
@@ -110,13 +122,14 @@ function exportCsv(name, rows) {
 }
 
 function plot(series, bins, fit) {
-  const x = value => 64 + value / (bins.width * 10) * 648;
+  const count = bins.groups[0].length;
+  const x = value => 64 + value / (bins.width * count) * 648;
   const shares = bins.groups.map((group,i) => group.map(count => count / series[i].n * 100));
   const curves = series.map(item => {
     if (!fit || !(item.deviation > 0) || !Number.isFinite(item.deviation)) return [];
     // Approximate the expected percentage in each bin by integrating the fitted density.
     return Array.from({length:121}, (_,i) => {
-      const center = bins.width * 10 * i / 120;
+      const center = bins.width * count * i / 120;
       const from = (center - bins.width / 2 - item.mean) / item.deviation;
       const to = (center + bins.width / 2 - item.mean) / item.deviation;
       const cdf = z => {
@@ -147,15 +160,19 @@ function plot(series, bins, fit) {
     shape('line',{x1:64,x2:712,y1:y(tick),y2:y(tick),class:'axis',opacity:.55});
     shape('text',{x:56,y:y(tick)+4,'text-anchor':'end'},svg,percent(tick));
   }
-  for (let i=0;i<=10;i++) {
+  const tickInterval = Math.ceil(count / 10);
+  for (let i=0;i<=count;i += tickInterval) {
     const tick = bins.width*i;
     shape('text',{x:x(tick),y:299,'text-anchor':'middle'},svg,display.format(tick));
+  }
+  if (count % tickInterval) {
+    shape('text',{x:x(bins.width*count),y:299,'text-anchor':'middle'},svg,display.format(bins.width*count));
   }
   shape('text',{x:64,y:18},svg,'Share of scores');
   shape('text',{x:388,y:326,'text-anchor':'middle'},svg,'Assignment score (%)');
   shares.forEach((group,seriesIndex) => group.forEach((share,i) => {
     if (!share) return;
-    const width = (64.8 - 6) / series.length;
+    const width = (648 / count - 6) / series.length;
     const bar = shape('rect',{x:x(i*bins.width)+3+seriesIndex*width,y:y(share),
       width:width-1,height:278-y(share),fill:colors[seriesIndex],rx:2});
     shape('title',{},bar,series[seriesIndex].name + ' · ' + display.format(i*bins.width) + '–' +
@@ -176,6 +193,78 @@ function plot(series, bins, fit) {
   }));
 }
 
+function figureCaption(binCount, fit, accessed) {
+  const timestamp = new Intl.DateTimeFormat('en-US', {
+    year:'numeric', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short'
+  }).format(accessed);
+  return [
+    'Bars show the percentage of scores in each of ' + binCount + ' shared bins.' +
+      (fit ? ' Dashed lines show fitted normal curves where scores vary.' : ''),
+    'Source: Zirzow, A. C. (n.d.). Grade Distribution Analyzer. Zirzow Lab.',
+    'Accessed ' + timestamp + ' · https://zirzowlab.org/learn/grade-analysis/'
+  ];
+}
+
+async function savePng(svg, series, caption) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !svg) throw new Error('The figure could not be saved.');
+  function wrap(text, width) {
+    const lines = [];
+    let line = '';
+    for (const word of text.split(/\s+/)) {
+      const next = line ? line + ' ' + word : word;
+      if (line && ctx.measureText(next).width > width) { lines.push(line); line = word; }
+      else line = next;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  ctx.font = '14px system-ui, sans-serif';
+  const legend = series.map(item => wrap(item.name + ' (n = ' + item.n + ')', 650));
+  const lines = caption.flatMap(line => wrap(line, 680));
+  const chartHeight = 336;
+  const height = chartHeight + 36 + 21 * (lines.length + legend.flat().length);
+  canvas.width = 1480;
+  canvas.height = height * 2;
+  ctx.scale(2, 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,740,height);
+  const copy = svg.cloneNode(true);
+  copy.setAttribute('width','740');
+  copy.setAttribute('height',String(chartHeight));
+  for (const label of copy.querySelectorAll('text')) {
+    label.setAttribute('fill','#162f41');
+    label.style.font = '13px system-ui, sans-serif';
+  }
+  for (const line of copy.querySelectorAll('.axis')) line.setAttribute('stroke','#8193a0');
+  const chartUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], {type:'image/svg+xml;charset=utf-8'}));
+  try {
+    const image = new Image();
+    image.src = chartUrl;
+    await image.decode();
+    ctx.drawImage(image,0,0);
+  } finally { URL.revokeObjectURL(chartUrl); }
+  ctx.font = '14px system-ui, sans-serif';
+  let y = chartHeight + 15;
+  for (const [index, labels] of legend.entries()) {
+    ctx.fillStyle = colors[index];
+    ctx.fillRect(27,y-11,12,12);
+    ctx.fillStyle = '#162f41';
+    for (const label of labels) { ctx.fillText(label,47,y,660); y += 21; }
+  }
+  y += 8;
+  for (const line of lines) { ctx.fillText(line,27,y,686); y += 21; }
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('The figure could not be saved.');
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'grade-distribution.png';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function setup() {
   const a = assignment('a'), b = assignment('b');
   const form = byId('form'), results = byId('results'), status = byId('status');
@@ -183,7 +272,61 @@ function setup() {
   const sameOption = b.mode.querySelector('[value="same"]');
   const normal = byId('normal');
   let current = [];
+
   let bins;
+  let caption;
+  const accessed = new Date();
+  const binCount = byId('bin-count');
+  const statOptions = statistics.map(stat => {
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = true;
+    label.append(checkbox, ' ' + stat.label);
+    byId('stat-options').append(label);
+    return {stat, checkbox};
+  });
+  const selectedStats = () => statOptions.filter(({checkbox}) => checkbox.checked).map(({stat}) => stat);
+
+  function renderStats() {
+    const visible = selectedStats();
+    const difference = byId('difference');
+    difference.hidden = current.length !== 2 || !visible.some(stat => stat.key === 'mean_pct');
+    if (!difference.hidden) difference.textContent = 'Difference in mean scores (B minus A) · ' +
+      display.format(current[1].mean-current[0].mean) + ' percentage points. This comparison uses group distributions.';
+    byId('stat-head').replaceChildren(...['Assignment', ...visible.map(stat => stat.label)].map(text => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = text;
+      return th;
+    }));
+    byId('stats').replaceChildren(...current.map(item => {
+      const row = document.createElement('tr');
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = item.name;
+      row.append(name);
+      visible.forEach(stat => {
+        const cell = document.createElement('td');
+        cell.textContent = stat.show ? stat.show(item) : stat.raw(item);
+        row.append(cell);
+      });
+      return row;
+    }));
+  }
+
+  function refreshPlot() {
+    if (!current.length) return;
+    const count = Number(binCount.value);
+    bins = histogram(current, count);
+    plot(current, bins, normal.checked);
+    caption = figureCaption(count, normal.checked, accessed);
+    byId('caption').replaceChildren(...caption.map(line => {
+      const p = document.createElement('p');
+      p.textContent = line;
+      return p;
+    }));
+  }
 
   const sourceFor = item => item === b && item.mode.value === 'same' ? a.source : item.source;
   const invalidate = () => { current = []; results.hidden = true; };
@@ -264,43 +407,45 @@ function setup() {
         try {
           const rows = paste ? parsePastedColumn(item.paste.value) : source.rows;
           const column = paste ? 0 : Number(item.column.value);
-          return {name:item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
+          return {name:item.nameInput.value.trim() || item.name,...analyze(rows,column,item.format.value,item.max.valueAsNumber)};
         } catch (error) { throw new Error(item.name + ' · ' + describeError(error)); }
       });
-      bins = histogram(current);
-      byId('stats').replaceChildren(...current.map(item => {
-        const row = document.createElement('tr');
-        const cells = [item.name,item.n,item.skipped,percent(item.mean),percent(item.median),
-          item.modes.length ? item.modes.map(percent).join(', ') : 'None',
-          item.deviation == null ? '—' : display.format(item.deviation) + ' pp',percent(item.min),percent(item.max)];
-        cells.forEach((value,i) => {
-          const cell = document.createElement(i ? 'td' : 'th');
-          if (!i) cell.scope = 'row';
-          cell.textContent = value;
-          row.append(cell);
-        });
-        return row;
-      }));
-      const difference = byId('difference');
-      difference.hidden = current.length !== 2;
-      if (!difference.hidden) difference.textContent = 'Difference in mean scores (B minus A) · ' +
-        display.format(current[1].mean-current[0].mean) + ' percentage points. This comparison uses group distributions.';
-      plot(current,bins,normal.checked);
+      renderStats();
+      refreshPlot();
       results.hidden = false;
       status.textContent = 'Analysis complete.';
     } catch (error) {
       status.textContent = describeError(error);
     }
   });
-  normal.addEventListener('change', () => { if (current.length) plot(current,bins,normal.checked); });
-  byId('summary-export').addEventListener('click', () => exportCsv('grade-summary.csv',[
-    ['assignment','scores','skipped','mean_pct','median_pct','mode_pct','sample_sd_percentage_points','min_pct','max_pct'],
-    ...current.map(s => [s.name,s.n,s.skipped,s.mean,s.median,s.modes.join(' | '),s.deviation,s.min,s.max])
-  ]));
+
+  normal.addEventListener('change', refreshPlot);
+  binCount.addEventListener('change', refreshPlot);
+  byId('stat-options').addEventListener('change', renderStats);
+  const png = byId('png');
+  png.addEventListener('click', async () => {
+    if (!current.length) return;
+    png.disabled = true;
+    try {
+      await savePng(byId('chart').querySelector('svg'), current, caption);
+      status.textContent = 'Figure saved as PNG.';
+    } catch (error) {
+      status.textContent = describeError(error);
+    } finally {
+      png.disabled = false;
+    }
+  });
+  byId('summary-export').addEventListener('click', () => {
+    const visible = selectedStats();
+    exportCsv('grade-summary.csv', [
+      ['assignment', ...visible.map(stat => stat.key)],
+      ...current.map(item => [safeCsvName(item.name), ...visible.map(stat => stat.raw(item))])
+    ]);
+  });
   byId('bins-export').addEventListener('click', () => exportCsv('grade-histogram.csv',[
     ['assignment','bin_start_pct','bin_end_pct','upper_bound_included','count','share_pct'],
     ...bins.groups.flatMap((group,i) => group.map((count,j) =>
-      [current[i].name,j*bins.width,(j+1)*bins.width,j===9,count,count/current[i].n*100]))
+      [safeCsvName(current[i].name),j*bins.width,(j+1)*bins.width,j===group.length-1,count,count/current[i].n*100]))
   ]));
 }
 
