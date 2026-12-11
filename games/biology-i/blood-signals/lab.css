@@ -134,15 +134,6 @@ html[data-az-motion-paused] .blood-lab *,html[data-az-motion-paused] .confetti *
 }
 html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 
-.dispatch-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(.3rem,1.5vw,.75rem); }
-.dispatch-grid .lab-button { min-width:0; display:grid; gap:.15rem; justify-items:center; align-content:center; padding:.65rem .25rem; }
-.dispatch-grid strong { font-size:clamp(1.15rem,4vw,1.75rem); line-height:1.2; }
-.dispatch-grid span { font-size:.8rem; text-align:center; }
-.dispatch-bag { border-top:4px solid #d86b7e; }
-.dispatch-bag[aria-pressed="true"], .dispatch-slot[data-state="assigned"] { outline:2px solid var(--blue); outline-offset:-3px; }
-.dispatch-slot[data-state="filled"] { border-color:#3a9b83; box-shadow:inset 0 0 0 1px #3a9b83; }
-.dispatch-slot[data-state="filled"]:disabled { opacity:1; }
-@media (max-width:540px) { .dispatch-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 .bench-scene { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem 1rem; margin-bottom:.75rem; }
 .bench-scene > :first-child { flex:1 1 19rem; }
@@ -150,36 +141,20 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 .bench-drawing, .patient-portrait { display:block; aspect-ratio:1; background-position:var(--art-x) var(--art-y); background-repeat:no-repeat; }
 .bench-drawing { width:clamp(3.75rem,9vw,6rem); border-radius:.55rem; background-image:url(bench-scenes.webp); background-size:200% 200%; }
 .patient-portrait { width:100%; border-radius:.45rem; background-image:url(patient-gowns.webp); background-size:400% 300%; }
-.patient-cast-card { display:grid; align-content:start; gap:.3rem; padding:.35rem; }
-.dispatch-cast { margin:.75rem 0; }
-.dispatch-grid .patient-name { font-weight:750; }
-.dispatch-grid .patient-quip { font-size:.8rem; line-height:1.35; color:var(--muted); }
-.dispatch-grid .dispatch-slot { align-content:start; padding:.4rem; }
-.dispatch-slot[data-state="assigned"] .patient-portrait { animation:patient-reaction .28s ease-out both; }
-.dispatch-slot[data-state="filled"] .patient-portrait { animation:patient-reaction .5s ease-out both; }
 @keyframes patient-reaction {
   0% { transform:scale(.94); }
   58% { transform:scale(1.035); }
   100% { transform:scale(1); }
 }
-html[data-az-motion-paused] .dispatch-slot .patient-portrait { animation:none; }
 
-.dispatch-slot[data-state="mismatch"] { border-color:#d86b7e; box-shadow:inset 0 0 0 1px #d86b7e; }
-.dispatch-slot .patient-match-status { font-weight:750; }
-.dispatch-slot[data-state="mismatch"] .patient-portrait { animation:patient-do-over .34s ease-out both; }
 @keyframes patient-do-over {
   0% { transform:rotate(0) scale(.96); }
   40% { transform:rotate(-2deg) scale(.985); }
   72% { transform:rotate(1deg); }
   100% { transform:rotate(0); }
 }
-html[data-az-motion-paused] .dispatch-slot[data-state="mismatch"] .patient-portrait { animation:none; }
 
-#dispatch-fridge { grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr)); }
-#dispatch-fridge .dispatch-bag { position:relative; min-height:5.5rem; }
 .dispatch-bag::before { content:""; width:1.4rem; height:1.7rem; border-radius:.3rem .3rem .5rem .5rem; border:2px solid #d86b7e; background:linear-gradient(#ffe9ed 23%,#a62a48 24% 90%,#d86b7e 91%); }
-.dispatch-slot[data-state="verified"] { border-color:#3a9b83; box-shadow:inset 0 0 0 1px #3a9b83; }
-.dispatch-slot[data-state="verified"] .patient-portrait { animation:patient-reaction .28s ease-out both; }
 .patient-portrait-rowan { background-image:url(patient-rowan.webp); background-size:200% 200%; }
 
 .dispatch-art { margin-top:1.25rem; }
@@ -188,6 +163,30 @@ html[data-az-motion-paused] .dispatch-slot[data-state="mismatch"] .patient-portr
 .art-gallery-grid figure { margin:0; }
 .art-gallery-grid figcaption { color:var(--muted); font-size:.83rem; padding:.25rem 0; }
 .art-gallery-grid .bench-drawing { width:100%; }
-@media (min-width:541px) and (max-width:780px) {
-  .dispatch-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+
+.dispatch-bay { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:1rem; align-items:start; }
+.dispatch-patient, .dispatch-refrigerator { border:1px solid var(--edge); border-radius:.8rem; padding:clamp(.7rem,2vw,1.15rem); }
+.dispatch-patient h3, .dispatch-refrigerator h3 { margin:0; }
+.dispatch-patient .patient-portrait { max-width:20rem; margin:.65rem auto; }
+.dispatch-patient-type, .patient-match-status { font-weight:750; }
+.dispatch-patient .patient-quip { color:var(--muted); margin-bottom:0; }
+.dispatch-patient[data-state="mismatch"] .patient-portrait { animation:patient-do-over .34s ease-out both; }
+.dispatch-patient[data-state="filled"] .patient-portrait { animation:patient-reaction .5s ease-out both; }
+html[data-az-motion-paused] .dispatch-patient .patient-portrait { animation:none; }
+.dispatch-refrigerator { background:#0f263a; color:#eff7ff; }
+.dispatch-refrigerator h3 { color:#eff7ff; }
+#dispatch-fridge {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr)); gap:.65rem;
+  border:.3rem solid #52758c; border-radius:.65rem; padding:.6rem; background:#182f45;
+}
+#dispatch-fridge .dispatch-bag {
+  display:grid; justify-items:center; align-content:center; gap:.25rem;
+  min-width:0; min-height:5.25rem; padding:.4rem; color:#eff7ff!important; background:#25445f;
+  border-bottom:3px solid #7092a6; font-size:1.13rem;
+}
+#dispatch-fridge .dispatch-bag[data-result="mismatch"] { opacity:.65; border-color:#ff8e9f; }
+#dispatch-fridge .dispatch-bag[data-result="matched"] { opacity:1; border-color:#8cefe7; }
+@media (max-width:660px) {
+  .dispatch-bay { grid-template-columns:minmax(0,1fr); }
+  .dispatch-patient .patient-portrait { max-width:12rem; }
 }
