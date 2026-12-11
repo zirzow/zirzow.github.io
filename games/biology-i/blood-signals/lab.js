@@ -80,12 +80,23 @@
   function well(reagent, sample, onReveal) {
     const control = button('Anti-' + reagent, () => {
       if (control.getAttribute('aria-disabled') === 'true') return;
-      const positive = hasAntigen(sample, reagent);
-      const outcomeText = positive ? 'Agglutination' : 'No agglutination';
-      control.dataset.result = positive ? 'clump' : 'clear';
-      outcome.textContent = outcomeText;
-      control.setAttribute('aria-disabled','true');
-      onReveal('Anti-' + reagent + ' result. ' + outcomeText + '.');
+      control.setAttribute('aria-disabled', 'true');
+      const reveal = () => {
+        const positive = hasAntigen(sample, reagent);
+        const outcomeText = positive ? 'Agglutination' : 'No agglutination';
+        control.dataset.result = positive ? 'clump' : 'clear';
+        delete control.dataset.dispensing;
+        outcome.textContent = outcomeText;
+        onReveal('Anti-' + reagent + ' result. ' + outcomeText + '.');
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          document.documentElement.hasAttribute('data-az-motion-paused')) {
+        reveal();
+        return;
+      }
+      control.dataset.dispensing = 'true';
+      outcome.textContent = 'Adding reagent…';
+      setTimeout(reveal, 380);
     }, 'assay');
     const disk = element('span', '', 'well');
     disk.setAttribute('aria-hidden','true');
@@ -105,7 +116,8 @@
     control.addEventListener('click', event => {
       if (control.getAttribute('aria-disabled') === 'true') event.stopImmediatePropagation();
     }, {capture:true});
-    control.append(drop, disk, outcome);
+    disk.append(drop);
+    control.append(disk, outcome);
     return control;
   }
 
