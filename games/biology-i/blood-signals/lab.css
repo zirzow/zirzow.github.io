@@ -139,8 +139,8 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 .bench-scene > :first-child { flex:1 1 19rem; }
 .bench-drawings { display:flex; gap:.4rem; }
 .bench-drawing, .patient-portrait { display:block; aspect-ratio:1; background-position:var(--art-x) var(--art-y); background-repeat:no-repeat; }
-.bench-drawing { width:clamp(3.75rem,9vw,6rem); border-radius:.55rem; background-image:url(bench-scenes.webp); background-size:200% 200%; }
-.patient-portrait { width:100%; border-radius:.45rem; background-image:url(patient-gowns.webp); background-size:400% 300%; }
+.bench-drawing { width:clamp(3.75rem,9vw,6rem); border-radius:.55rem; background-image:url(lab-action-scenes.webp); background-size:200% 200%; }
+.patient-portrait { width:100%; border-radius:.45rem; background-image:url(patient-bay-scenes.webp); background-size:400% 400%; }
 @keyframes patient-reaction {
   0% { transform:scale(.94); }
   58% { transform:scale(1.035); }
@@ -155,7 +155,7 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 }
 
 .dispatch-bag::before { content:""; width:1.4rem; height:1.7rem; border-radius:.3rem .3rem .5rem .5rem; border:2px solid #d86b7e; background:linear-gradient(#ffe9ed 23%,#a62a48 24% 90%,#d86b7e 91%); }
-.patient-portrait-rowan { background-image:url(patient-rowan.webp); background-size:200% 200%; }
+.patient-portrait-rowan { background-image:url(rowan-bay-scenes.webp); background-size:200% 200%; }
 
 .dispatch-art { margin-top:1.25rem; }
 .dispatch-art summary { font-weight:750; cursor:pointer; }
@@ -204,7 +204,7 @@ html[data-az-motion-paused] .dispatch-patient .patient-portrait { animation:none
 .dispatch-opening-copy h3 { margin:0; color:#fff; font-size:clamp(1.4rem,4vw,2.65rem); }
 .dispatch-opening-copy p { max-width:38rem; margin:.35rem 0 .8rem; color:#eef8ff; }
 .dispatch-scene-heading { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.6rem; }
-.dispatch-scene-heading .bench-drawing { flex:none; width:clamp(3.2rem,8vw,5rem); }
+.dispatch-scene-heading .bench-drawing { flex:none; width:clamp(4rem,12vw,7rem); }
 .dispatch-tray { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; list-style:none; margin:.65rem 0 0; padding:0; }
 .dispatch-tray li { border:1px dashed var(--edge); border-radius:.4rem; padding:.35rem .15rem; text-align:center; font-size:.8rem; }
 .dispatch-tray li[data-ready="true"] { border-style:solid; border-color:#3a9b83; font-weight:750; }
@@ -217,3 +217,14 @@ html[data-az-motion-paused] .dispatch-patient .patient-portrait { animation:none
   to { opacity:1; transform:translateY(0) scale(1); }
 }
 html[data-az-motion-paused] .dispatch-tray-arrival { animation:none; }
+
+.dispatch-patient:is([data-state="open"],[data-state="verified"]) .patient-portrait {
+  animation:dispatch-scene-enter .38s ease-out both;
+}
+@keyframes dispatch-scene-enter {
+  from { opacity:.65; transform:translateY(.25rem) scale(.98); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+html[data-az-motion-paused] .dispatch-patient:is([data-state="open"],[data-state="verified"]) .patient-portrait {
+  animation:none;
+}

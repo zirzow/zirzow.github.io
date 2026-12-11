@@ -125,14 +125,13 @@
     'The bat would like to unsee that.'
   ];
   const dispatchStatus = byId('dispatch-status');
+  const sceneFrames = { open:0, verified:1, mismatch:2, filled:3 };
   function patientArt(index, state = 'open') {
+    const frame = sceneFrames[state];
     if (index === patientNames.length - 1) {
-      const rowanFrames = { open:0, verified:1, mismatch:2, filled:3 };
-      const frame = rowanFrames[state];
       return illustration('patient-portrait patient-portrait-rowan', frame % 2 * 100, Math.floor(frame / 2) * 100);
     }
-    const row = state === 'filled' ? 2 : state === 'mismatch' ? 1 : 0;
-    return illustration('patient-portrait', index / 3 * 100, row * 50);
+    return illustration('patient-portrait', index / 3 * 100, frame / 3 * 100);
   }
 
   function galleryGroup(name, images) {
@@ -149,8 +148,8 @@
 
   const gallery = byId('dispatch-art-gallery');
   for (const [index, name] of patientNames.entries()) {
-    const states = [['Waiting', 'open'], ['Wrong bag', 'mismatch'], ['Transfusion underway', 'filled']];
-    if (index === patientNames.length - 1) states.splice(1, 0, ['Match confirmed', 'verified']);
+    const states = [['Blood typing', 'open'], ['Selecting a bag', 'verified'],
+      ['Wrong bag', 'mismatch'], ['Transfusion underway', 'filled']];
     gallery.append(galleryGroup(name, states.map(([label, state]) => [label, patientArt(index, state)])));
   }
   gallery.append(galleryGroup('The lab duck',
@@ -162,8 +161,10 @@
   const typingChoices = byId('dispatch-types');
   const fridge = byId('dispatch-stock');
   const opening = byId('dispatch-opening');
-  byId('dispatch-typing-scene').append(illustration('bench-drawing', 100, 0));
-  byId('dispatch-fridge-scene').append(illustration('bench-drawing', 0, 100));
+  const typingScene = illustration('bench-drawing', 0, 0);
+  const fridgeScene = illustration('bench-drawing', 0, 100);
+  byId('dispatch-typing-scene').append(typingScene);
+  byId('dispatch-fridge-scene').append(fridgeScene);
   const bagsNeeded = 3;
   const pointsPerBag = 100;
   const shifts = [
@@ -221,6 +222,7 @@
     typed = false;
     matchedBags = [];
     fridge.hidden = true;
+    typingScene.style.setProperty('--art-x', '0%');
     dispatchNext.hidden = true;
     typingChoices.hidden = true;
     dispatchFridge.replaceChildren();
@@ -232,6 +234,7 @@
     let revealed = 0;
     byId('dispatch-wells').replaceChildren(...reagents.map(reagent => well(reagent, sample, result => {
       revealed++;
+      typingScene.style.setProperty('--art-x', '100%');
       typingChoices.hidden = revealed < reagents.length;
       announce(result + (typingChoices.hidden ? '' : ' Select the blood type that matches the results.'));
     })));
@@ -256,6 +259,7 @@
 
   function openFridge() {
     fridge.hidden = false;
+    fridgeScene.style.setProperty('--art-x', '0%');
     byId('dispatch-bag-count').textContent = '0 of ' + bagsNeeded + ' bags matched';
     dispatchFridge.replaceChildren(...shuffle(types).map(unit => {
       let remaining = bagsNeeded;
@@ -297,6 +301,7 @@
     announce('Compatible ' + typeName(unit) + ' bag. +' + pointsPerBag + ' points. ' +
       (complete ? patientNames[patientIndex] + ' is stabilized in the simulation.' : 'Choose another compatible bag.'), 'correct');
     if (!complete) return;
+    fridgeScene.style.setProperty('--art-x', '100%');
     for (const bag of dispatchFridge.querySelectorAll('button')) bag.disabled = true;
     dispatchNext.textContent = patientIndex === patientTypes.length - 1 ? 'See shift results' : 'Next patient';
     dispatchNext.hidden = false;
