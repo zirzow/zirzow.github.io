@@ -110,3 +110,26 @@ html[data-az-motion-paused] .blood-lab *,html[data-az-motion-paused] .confetti *
 .type-card dl > div + div { margin-top:.45rem; }
 @media(max-width:850px) { .type-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:460px) { .guide-components,.glossary-list { grid-template-columns:minmax(0,1fr); } }
+
+.shift-stats { display:flex; flex-wrap:wrap; gap:.5rem 1rem; padding:.8rem 0; color:var(--muted); }
+.shift-stats span { display:inline-flex; align-items:center; gap:.4rem; }
+.shift-stats strong { min-width:1.7rem; padding:.1rem .35rem; border:1px solid var(--edge); border-radius:.35rem; color:var(--ink); text-align:center; font-variant-numeric:tabular-nums; }
+.case-files { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.5rem; padding:0; margin:.35rem 0 1.15rem; list-style:none; }
+.case-file { display:grid; align-content:start; gap:.15rem; padding:.55rem .65rem; border:1px solid var(--edge); border-radius:.5rem; color:var(--muted); }
+.case-file strong { color:var(--ink); }
+.case-file span { font-size:.82rem; }
+.case-file[data-state="active"] { border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); }
+.case-file[data-state="solved"] { border-color:#3a9b83; }
+.case-stamp, .perfect-case { width:max-content; padding:.12rem .45rem; border:1px solid #3a9b83; border-radius:.3rem; font-weight:750; color:var(--ink); }
+.assay { position:relative; overflow:hidden; }
+.assay .reagent-drop { position:absolute; width:.65rem; height:.85rem; inset:1.7rem auto auto 50%; translate:-50%; border-radius:70% 35% 70% 70%; background:#55d7e5; opacity:0; pointer-events:none; }
+.assay[data-result] .reagent-drop { animation:reagent-fall .45s ease-in both; }
+.assay-count { color:var(--muted); font-variant-numeric:tabular-nums; }
+.choice-grid .choice-retry { outline:1px dashed currentColor; outline-offset:-4px; }
+@keyframes reagent-fall {
+  0% { opacity:0; transform:translateY(-.85rem) scale(.8); }
+  25% { opacity:1; }
+  80% { opacity:1; transform:translateY(1.6rem) scale(.75); }
+  100% { opacity:0; transform:translateY(1.75rem) scale(1.6,.3); }
+}
+html[data-az-motion-paused] .assay .reagent-drop { animation:none; }

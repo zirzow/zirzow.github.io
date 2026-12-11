@@ -40,7 +40,14 @@
     { top:['Iᴬ','Iᴮ'], side:['i','i'], cells:['Iᴬi','Iᴮi','Iᴬi','Iᴮi'], ask:'B' },
     { top:['Iᴬ','i'], side:['Iᴬ','i'], cells:['IᴬIᴬ','Iᴬi','Iᴬi','ii'], ask:'A' }
   ];
+  const files = [
+    {name:'The smudged label', brief:'Only the accession number is readable. Rebuild the label from the three reagent wells.'},
+    {name:'The split sample', brief:'A second bench needs your result. Compare all three reactions before sending the type.'},
+    {name:'The cooler delivery', brief:'A new sample just arrived at the bench. Look closely for the difference between spread-out cells and clumps.'},
+    {name:'The last sample', brief:'One tube remains in the rack. Use the pattern across all three wells to close the shift.'}
+  ];
   let queue, cross, caseIndex, step, checks, firstTry, done, advance;
+  let streak, bestStreak, caseFirstTry;
   const typeName = type => type.abo + (type.d ? '+' : '−');
   const hasAntigen = (type, antigen) => antigen === 'D' ? type.d : type.abo.includes(antigen);
   const conflicts = (unit, sample) => reagents.filter(a => hasAntigen(unit,a) && !hasAntigen(sample,a));
@@ -78,6 +85,7 @@
     stage.append(heading, element('p', prompt));
     heading.focus();
     next.hidden = true;
+    next.textContent = 'Continue';
     advance = null;
     message('');
   }
@@ -90,11 +98,23 @@
         if (solved) return;
         attempts++;
         const result = evaluate(item.value);
-        message((result.correct ? 'Correct. ' : 'Try again. ') + result.explanation, result.correct ? 'correct' : 'retry');
-        if (!result.correct) return;
+        if (!result.correct) {
+          streak = 0;
+          updateScore();
+          option.classList.add('choice-retry');
+          message('Try again. ' + result.explanation, 'retry');
+          return;
+        }
         solved = true;
         checks++;
-        if (attempts === 1) firstTry++;
+        if (attempts === 1) {
+          firstTry++;
+          streak++;
+          bestStreak = Math.max(streak, bestStreak);
+        }
+        updateScore();
+        const prefix = attempts === 1 && streak >= 2 ? streak + ' in a row! ' : 'Correct. ';
+        message(prefix + result.explanation, 'correct');
         option.setAttribute('aria-pressed','true');
         for (const candidate of grid.querySelectorAll('button')) {
           candidate.setAttribute('aria-disabled','true');
@@ -130,6 +150,25 @@
     byId('progress').value = done;
   }
 
+  function updateScore() {
+    byId('shift-solves').textContent = firstTry;
+    byId('shift-streak').textContent = streak;
+    byId('shift-best').textContent = bestStreak;
+  }
+
+  function renderFiles(list, completed = false) {
+    list.replaceChildren(...files.map((file, index) => {
+      const solved = completed || index < caseIndex;
+      const active = !completed && index === caseIndex;
+      const card = element('li', '', 'case-file');
+      card.dataset.state = solved ? 'solved' : active ? 'active' : 'pending';
+      if (active) card.setAttribute('aria-current', 'step');
+      card.append(element('span', 'Case ' + (index + 1)), element('strong', solved ? typeName(queue[index]) : file.name));
+      if (solved) card.append(element('span', 'Closed', 'case-stamp'));
+      return card;
+    }));
+  }
+
   function well(reagent, sample, onReveal) {
     const control = button('Anti-' + reagent, () => {
       const positive = hasAntigen(sample, reagent);
@@ -152,11 +191,13 @@
       particle.style.setProperty('--dy', ((i < 6 ? 34 : 52)-y+(i%4)*4)/.12 + '%');
       disk.append(particle);
     }
-    const outcome = element('span', 'Run reaction', 'assay-outcome');
+    const drop = element('span', '', 'reagent-drop');
+    drop.setAttribute('aria-hidden', 'true');
+    const outcome = element('span', 'Add reagent', 'assay-outcome');
     control.addEventListener('click', event => {
       if (control.getAttribute('aria-disabled') === 'true') event.stopImmediatePropagation();
     }, {capture:true});
-    control.append(disk,outcome);
+    control.append(drop, disk, outcome);
     return control;
   }
 
@@ -164,7 +205,11 @@
     const sample = queue[caseIndex];
     progress('Case ' + (caseIndex + 1) + ' of ' + queue.length);
     if (step === 0) {
-      beginStage('Read the unknown sample', 'Run each reagent well. Clumping indicates that the matching antigen was detected on the red cells in this simulation.');
+      const file = files[caseIndex];
+      renderFiles(byId('case-files'));
+      caseFirstTry = firstTry;
+      beginStage(file.name, file.brief + ' Clumping means the matching antigen was detected.');
+      const assayCount = element('p', '0 of 3 reagent tests run', 'assay-count');
       const wells = element('div', '', 'assays');
       const choices = choiceQuestion(types.map(type => ({ label:typeName(type), value:type })), type => ({
         correct:type === sample,
@@ -175,9 +220,14 @@
       choices.hidden = true;
       let revealed = 0;
       for (const reagent of reagents) wells.append(well(reagent,sample,() => {
-        if (++revealed === reagents.length) choices.hidden = false;
+        revealed++;
+        assayCount.textContent = revealed + ' of 3 reagent tests run';
+        if (revealed === reagents.length) {
+          choices.hidden = false;
+          message(feedback.textContent + ' All results are in. Choose the blood type.');
+        }
       }));
-      stage.append(wells, choices);
+      stage.append(wells, assayCount, choices);
       return;
     }
     if (step === 1) {
@@ -201,13 +251,23 @@
       return {correct:!blockers.length, explanation:blockers.length
         ? 'This unit introduces ' + blockers.join(' and ') + '. The teaching model excludes this mismatch.'
         : typeName(unit) + ' introduces no A, B, or D mismatch in this model. Other antibodies and clinical testing still matter.'};
-    }, () => {
-      done++;
-      caseIndex++;
-      step = 0;
-      if (caseIndex === queue.length) inheritance();
-      else caseBench();
-    }));
+    }, () => closeCase(sample)));
+  }
+
+  function closeCase(sample) {
+    const file = files[caseIndex];
+    done++;
+    caseIndex++;
+    step = 0;
+    renderFiles(byId('case-files'));
+    progress('Case ' + caseIndex + ' closed');
+    beginStage(file.name + ' · case closed', 'Sample identified as ' + typeName(sample) + '. You solved ' + (firstTry - caseFirstTry) + ' of 3 checks on the first try.');
+    if (firstTry - caseFirstTry === 3) {
+      stage.append(element('p', 'Perfect case', 'perfect-case'));
+    }
+    next.textContent = caseIndex === queue.length ? 'Open inheritance challenge' : 'Open next case';
+    advance = caseIndex === queue.length ? inheritance : caseBench;
+    next.hidden = false;
   }
 
   function inheritance() {
@@ -274,7 +334,8 @@
     const dSigns = shuffle([true,true,false,false]);
     queue = shuffle(groups).map((abo,index) => types.find(type => type.abo === abo && type.d === dSigns[index]));
     cross = shuffle(crosses)[0];
-    caseIndex = step = checks = firstTry = done = 0;
+    caseIndex = step = checks = firstTry = done = streak = bestStreak = 0;
+    updateScore();
     byId('start-lab').hidden = true;
     byId('mission-intro').hidden = true;
     byId('run').hidden = false;
@@ -289,7 +350,8 @@
     byId('run').hidden = true;
     finish.hidden = false;
     const score = firstTry + ' of ' + checks + ' correct on the first try';
-    byId('score-summary').textContent = 'Four cases, one inheritance cross, and the final check completed. ' + score + '.';
+    byId('score-summary').textContent = 'Four cases, one inheritance cross, and the final check completed. ' + score + '. Best streak: ' + bestStreak + '.';
+    renderFiles(byId('finished-files'), true);
     byId('printed-score').textContent = score;
     byId('printed-date').textContent = new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeStyle:'short'}).format(new Date());
     updateName();

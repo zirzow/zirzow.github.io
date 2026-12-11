@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=blood-guide">
+<link rel="stylesheet" href="lab.css?v=lab-shift">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=component-highlights"></script>
+<script defer src="lab.js?v=lab-shift"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -546,12 +546,18 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
     </section>
     <section class="lab-panel" id="mission" aria-labelledby="mission-title">
       <p class="lab-kicker">Simulation · Fictional samples</p>
-      <h2 id="mission-title">The case bench</h2>
-      <p id="mission-intro">Solve four cases, then complete an inheritance cross and a final knowledge check. Each run draws four of the eight common ABO/RhD types.</p>
-      <button id="start-lab" type="button" class="lab-button primary">Start a lab run</button>
+      <h2 id="mission-title">Blood Signals Lab Shift</h2>
+      <p id="mission-intro">Four mystery samples just arrived. Run the reagent tests, identify each blood type, and check the red-cell inventory. Close each case to stamp its file, then finish with an inheritance cross and one final check.</p>
+      <button id="start-lab" type="button" class="lab-button primary">Start the shift</button>
       <noscript><p>JavaScript is required to run the simulation. The background reading above is available without it.</p></noscript>
       <div id="run" hidden>
         <div class="run-meta"><span id="case-progress"></span><progress id="progress" max="6" value="0" aria-label="Lab checkpoints complete"></progress></div>
+        <div class="shift-stats" aria-label="Shift score">
+          <span>First-try solves <strong id="shift-solves">0</strong></span>
+          <span>Current streak <strong id="shift-streak">0</strong></span>
+          <span>Best streak <strong id="shift-best">0</strong></span>
+        </div>
+        <ol id="case-files" class="case-files" aria-label="Case files"></ol>
         <div id="stage"></div>
         <p id="feedback" class="feedback" role="status"></p>
         <button id="continue-lab" type="button" class="lab-button primary" hidden>Continue</button>
@@ -560,6 +566,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
     <section class="lab-panel certificate-controls" id="finish" hidden aria-labelledby="finish-title">
       <h2 id="finish-title" tabindex="-1">Lab complete</h2>
       <p id="score-summary"></p>
+      <ol id="finished-files" class="case-files" aria-label="Solved cases"></ol>
       <label for="certificate-name">Name on certificate</label>
       <input id="certificate-name" maxlength="90" autocomplete="off" placeholder="Enter your name">
       <p>Your name stays in this page. Use your browser’s print dialog to save a PDF.</p>
