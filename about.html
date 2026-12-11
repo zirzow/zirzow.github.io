@@ -36,6 +36,8 @@
 @keyframes about-tree-build-outer{0%,80%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
 html[data-az-motion-paused] .about-scene,html[data-az-motion-paused] .about-tree-animation path{animation:none}
 @media(prefers-reduced-motion:reduce){.about-scene,.about-tree-animation path{animation:none}}
+.about-tree-bird{opacity:0;animation:about-tree-bird-reveal 24s linear infinite;animation-delay:calc(var(--bird-order) * .12s)}
+@keyframes about-tree-bird-reveal{0%,87%{opacity:0}90%,100%{opacity:1}}
 </style><link rel="canonical" href="https://zirzowlab.org/about.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta property="og:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:url" content="https://zirzowlab.org/about.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta name="twitter:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://zirzowlab.org/about.html#webpage","url":"https://zirzowlab.org/about.html","name":"Amanda C. Zirzow | Biologist, Professor & Artist","description":"Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
   <section class="cause-hero-banner about-intro" aria-labelledby="about-title">
     <div class="cause-hero-image" aria-hidden="true">
@@ -46,13 +48,17 @@ html[data-az-motion-paused] .about-scene,html[data-az-motion-paused] .about-tree
           <g transform="matrix(1 .014 -.018 1 586 67)">
             <path d="M7 9H134M7 25H134M7 41H134M7 57H134M7 73H134M18 4V84M45 4V84M72 4V84M99 4V84M126 4V84" fill="none" stroke="#52786f" opacity=".17" stroke-width=".35"/>
             <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
-              <path d="M6 45H22" pathLength="1" stroke="#244849"/>
-              <path d="M22 45V24H43M22 45V67H52" pathLength="1" stroke="#244849"/>
-              <path class="tree-middle" d="M43 24V10H73M43 24V36H72" pathLength="1" stroke="#286558"/>
-              <path class="tree-middle" d="M52 67V58H81M52 67V78H132" pathLength="1" stroke="#496589"/>
-              <path class="tree-outer" d="M73 10H132M72 36V26H132M72 36V42H132" pathLength="1" stroke="#286558"/>
-              <path class="tree-outer" d="M81 58V52H132M81 58V66H132" pathLength="1" stroke="#496589"/>
+              <path d="M6 47H24" pathLength="1" stroke="#244849"/>
+              <path d="M24 47V24H55M24 47V70H59" pathLength="1" stroke="#244849"/>
+              <path class="tree-middle" d="M55 24V13H78M55 24V35H78" pathLength="1" stroke="#286558"/>
+              <path class="tree-middle" d="M59 70V59H81M59 70V81H81" pathLength="1" stroke="#496589"/>
+              <path class="tree-outer" d="M78 13H109M78 35H109" pathLength="1" stroke="#286558"/>
+              <path class="tree-outer" d="M81 59H109M81 81H109" pathLength="1" stroke="#496589"/>
             </g>
+            <g class="about-tree-bird" style="--bird-order:0" transform="translate(111 5)"><title>Snowy egret</title><path d="M2 10Q6 4 11 7L13 5Q14 2 17 2L20 4L25 5L19 6L17 5Q16 6 15 10Q10 15 4 12L1 12Z" fill="#faf7e9" stroke="#435c51" stroke-width=".75"/><path d="M9 12L7 16H4M12 12L11 16H8" fill="none" stroke="#435c51" stroke-width=".7"/></g>
+            <g class="about-tree-bird" style="--bird-order:1" transform="translate(111 27)"><title>Great blue heron</title><path d="M1 11Q6 6 13 8L15 6Q14 4 18 2L22 3L25 4L20 5L18 4L17 8Q12 15 4 13L0 14Z" fill="#658391" stroke="#30484c" stroke-width=".75"/><path d="M11 13L11 17H8M14 12L15 17H12" fill="none" stroke="#30484c" stroke-width=".7"/></g>
+            <g class="about-tree-bird" style="--bird-order:2" transform="translate(111 51)"><title>White ibis</title><path d="M2 9Q6 4 13 8L16 6Q15 3 19 3Q22 3 23 7L22 10L21 7L19 5Q17 6 17 10Q12 16 4 13L1 12Z" fill="#fbf6e8" stroke="#a94f3d" stroke-width=".75"/><path d="M10 13L9 17H7M13 13L14 17H11" fill="none" stroke="#a94f3d" stroke-width=".7"/></g>
+            <g class="about-tree-bird" style="--bird-order:3" transform="translate(111 73)"><title>Roseate spoonbill</title><path d="M1 10Q6 4 13 8L16 6Q17 3 20 4L22 6L26 7Q28 7 27 9L24 10L21 8L19 7Q17 11 15 13Q9 16 3 13Z" fill="#df8f9d" stroke="#89494f" stroke-width=".75"/><path d="M9 13L8 17H5M13 13L14 17H11" fill="none" stroke="#89494f" stroke-width=".7"/></g>
           </g>
         </svg>
       </div>
