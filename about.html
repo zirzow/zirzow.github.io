@@ -23,31 +23,30 @@
   .about-intro .cause-hero-overlay{background:linear-gradient(to bottom,#10253500,#102535 54px)}
   .about-intro .cause-hero-copy > :is(h1,p,nav){max-inline-size:none}
 }
-.about-scene{position:absolute;inset:0;background-position:right center;background-size:cover;background-repeat:no-repeat}
-.about-scene--perched{background-image:var(--about-scene-perched)}
-.about-scene--flight{background-image:var(--about-scene-flight);opacity:0;animation:about-flight-scene 24s linear infinite}
-.about-scene--tree{background-image:var(--about-scene-tree);opacity:0;animation:about-tree-scene 24s linear infinite}
-.about-tree-animation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.about-tree-animation [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:about-tree-build 24s linear infinite}
-.about-tree-animation .tree-middle{animation-name:about-tree-build-middle}
-.about-tree-animation .tree-outer{animation-name:about-tree-build-outer}
-@keyframes about-flight-scene{0%,30%,100%{opacity:0}35%,74%{opacity:1}79%,99%{opacity:0}}
-@keyframes about-tree-scene{0%,64%,100%{opacity:0}69%,94%{opacity:1}}
-@keyframes about-tree-build{0%,69%{stroke-dashoffset:1}76%,100%{stroke-dashoffset:0}}
-@keyframes about-tree-build-middle{0%,74%{stroke-dashoffset:1}81%,100%{stroke-dashoffset:0}}
-@keyframes about-tree-build-outer{0%,80%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
-html[data-az-motion-paused] .about-scene,html[data-az-motion-paused] .about-tree-animation path{animation:none}
-@media(prefers-reduced-motion:reduce){.about-scene,.about-tree-animation path{animation:none}}
-.about-tree-bird{opacity:0;animation:about-tree-bird-reveal 24s linear infinite;animation-delay:calc(var(--bird-order) * .12s)}
-@keyframes about-tree-bird-reveal{0%,87%{opacity:0}90%,100%{opacity:1}}
-html[data-az-motion-paused] .about-tree-bird{animation:none}
-@media(prefers-reduced-motion:reduce){.about-tree-bird{animation:none}}
+
+.about-scene { position:absolute; inset:0; background:right center / cover no-repeat; }
+.about-scene--perched { background-image:var(--about-scene-perched); }
+.about-scene--flight { background-image:var(--about-scene-flight); }
+.about-scene--tree { background-image:var(--about-scene-tree); }
+.about-tree-animation { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.about-scene-controls { position:relative; z-index:2; display:flex; justify-content:center; padding-bottom:8px; }
+.about-scene-controls[hidden], .about-scene[hidden] { display:none; }
+.about-scene-controls button {
+  display:grid; place-items:center; width:44px; height:44px;
+  padding:0; background:transparent; border:0; border-radius:50%; cursor:pointer;
+}
+.about-scene-controls button::before {
+  content:""; width:10px; height:10px; border:2px solid white;
+  border-radius:50%; background:#102535; box-shadow:0 0 0 1px #102535;
+}
+.about-scene-controls button[aria-pressed="true"]::before { background:white; }
+.about-scene-controls button:focus-visible { outline:2px solid white; outline-offset:-5px; }
 </style><link rel="canonical" href="https://zirzowlab.org/about.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta property="og:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:url" content="https://zirzowlab.org/about.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta name="twitter:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://zirzowlab.org/about.html#webpage","url":"https://zirzowlab.org/about.html","name":"Amanda C. Zirzow | Biologist, Professor & Artist","description":"Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
   <section class="cause-hero-banner about-intro" aria-labelledby="about-title">
     <div class="cause-hero-image" aria-hidden="true">
       <div class="about-scene about-scene--perched"></div>
-      <div class="about-scene about-scene--flight"></div>
-      <div class="about-scene about-scene--tree">
+      <div class="about-scene about-scene--flight" hidden></div>
+      <div class="about-scene about-scene--tree" hidden>
         <svg class="about-tree-animation" viewBox="0 0 750 250" preserveAspectRatio="xMaxYMid slice" focusable="false">
           <g transform="matrix(.89 -.032 -.305 1.16 608 65)">
             <path d="M7 9H134M7 25H134M7 41H134M7 57H134M7 73H134M18 4V84M45 4V84M72 4V84M99 4V84M126 4V84" fill="none" stroke="#52786f" opacity=".17" stroke-width=".35"/>
@@ -74,8 +73,32 @@ html[data-az-motion-paused] .about-tree-bird{animation:none}
         <p class="cause-hero-description">I teach biology and build ways for people to explore it. Zirzow Lab brings together my classroom resources, Southwest Florida fieldwork, and studio practice.</p>
         <nav class="about-jumps cause-hero-actions" aria-label="On this page"><a href="#work">Explore my work</a><a href="/about/credentials/">Professional credentials</a><a href="#copyright">Copyright and permissions</a></nav>
       </div>
+      <div class="about-scene-controls" role="group" aria-label="Banner views" hidden>
+        <button type="button" aria-label="Perched egret and painting" aria-pressed="true"></button>
+        <button type="button" aria-label="Egret in flight" aria-pressed="false"></button>
+        <button type="button" aria-label="Laptop with bird phylogenetic tree" aria-pressed="false"></button>
+      </div>
     </div>
   </section>
+  <script>
+(() => {
+  const banner = document.querySelector(".about-intro");
+  const scenes = banner.querySelectorAll(".about-scene");
+  const controls = banner.querySelector(".about-scene-controls");
+  const buttons = controls.querySelectorAll("button");
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      scenes.forEach((scene, sceneIndex) => {
+        const selected = sceneIndex === index;
+        scene.hidden = !selected;
+        buttons[sceneIndex].setAttribute("aria-pressed", String(selected));
+      });
+    });
+  });
+  controls.hidden = false;
+})();
+  </script>
   <section class="az-wrap" aria-labelledby="credentials-title"><article class="az-card"><h2 id="credentials-title">Professional Credentials, Certifications &amp; Training</h2><p>Explore my academic appointments, research experience, conservation credentials and specialized training.</p><p><a class="az-button secondary" href="/about/credentials/">View professional credentials</a></p></article></section>
   <section class="az-wrap" id="work" aria-labelledby="about-work-title">
     <h2 id="about-work-title">What I do</h2>
