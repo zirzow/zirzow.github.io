@@ -41,6 +41,31 @@
 }
 .about-scene-controls button[aria-pressed="true"]::before { background:white; }
 .about-scene-controls button:focus-visible { outline:2px solid white; outline-offset:-5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-az-motion-paused]) .about-scene--tree:not([hidden]) [pathLength] {
+    stroke-dasharray: 1;
+    animation: about-tree-draw .65s ease-in-out both;
+  }
+  html:not([data-az-motion-paused]) .about-scene--tree:not([hidden]) .tree-middle {
+    animation-delay: .65s;
+  }
+  html:not([data-az-motion-paused]) .about-scene--tree:not([hidden]) .tree-outer {
+    animation-delay: 1.3s;
+  }
+  html:not([data-az-motion-paused]) .about-scene--tree:not([hidden]) .about-tree-bird {
+    animation: about-tree-bird-appear .4s ease-out both;
+    animation-delay: calc(1.95s + var(--bird-order) * .12s);
+  }
+}
+@keyframes about-tree-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes about-tree-bird-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 </style><link rel="canonical" href="https://zirzowlab.org/about.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta property="og:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:url" content="https://zirzowlab.org/about.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta name="twitter:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://zirzowlab.org/about.html#webpage","url":"https://zirzowlab.org/about.html","name":"Amanda C. Zirzow | Biologist, Professor & Artist","description":"Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
   <section class="cause-hero-banner about-intro" aria-labelledby="about-title">
     <div class="cause-hero-image" aria-hidden="true">
@@ -86,17 +111,40 @@
   const scenes = banner.querySelectorAll(".about-scene");
   const controls = banner.querySelector(".about-scene-controls");
   const buttons = controls.querySelectorAll("button");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const page = document.documentElement;
+  let selectedIndex = 0;
+  let rotationTimer;
+
+  function showScene(index) {
+    selectedIndex = index;
+    scenes.forEach((scene, sceneIndex) => {
+      const selected = sceneIndex === index;
+      scene.hidden = !selected;
+      buttons[sceneIndex].setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function scheduleRotation() {
+    clearInterval(rotationTimer);
+    if (document.hidden || reducedMotion.matches || page.hasAttribute("data-az-motion-paused")) return;
+    rotationTimer = setInterval(() => showScene((selectedIndex + 1) % scenes.length), 8000);
+  }
 
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      scenes.forEach((scene, sceneIndex) => {
-        const selected = sceneIndex === index;
-        scene.hidden = !selected;
-        buttons[sceneIndex].setAttribute("aria-pressed", String(selected));
-      });
+      showScene(index);
+      scheduleRotation();
     });
   });
+  new MutationObserver(scheduleRotation).observe(page, {
+    attributes: true,
+    attributeFilter: ["data-az-motion-paused"]
+  });
+  reducedMotion.addEventListener("change", scheduleRotation);
+  document.addEventListener("visibilitychange", scheduleRotation);
   controls.hidden = false;
+  scheduleRotation();
 })();
   </script>
   <section class="az-wrap" aria-labelledby="credentials-title"><article class="az-card"><h2 id="credentials-title">Professional Credentials, Certifications &amp; Training</h2><p>Explore my academic appointments, research experience, conservation credentials and specialized training.</p><p><a class="az-button secondary" href="/about/credentials/">View professional credentials</a></p></article></section>
