@@ -160,6 +160,8 @@
   const dispatchNext = byId('dispatch-next');
   const typingChoices = byId('dispatch-types');
   const fridge = byId('dispatch-stock');
+  const typingPanel = byId('dispatch-typing');
+  const bay = byId('dispatch-bay');
   const opening = byId('dispatch-opening');
   const typingScene = illustration('bench-drawing', 0, 0);
   const fridgeScene = illustration('bench-drawing', 0, 100);
@@ -195,11 +197,19 @@
     const name = element('h3', patientNames[patientIndex]);
     name.tabIndex = -1;
     const quip = state === 'mismatch' ? mismatchQuips[patientIndex]
-      : patientQuips[patientIndex][state === 'filled' ? 2 : state === 'verified' ? 1 : 0];
+      : patientQuips[patientIndex][state === 'filled' ? 2 : typed ? 1 : 0];
+    const recovery = Math.round(matchedBags.length / bagsNeeded * 100);
+    const health = element('div', '', 'dispatch-health');
+    const meter = element('progress', '');
+    meter.setAttribute('aria-label', 'Simulated patient health');
+    meter.max = 100;
+    meter.value = recovery;
+    health.append(element('span', 'Patient health', 'dispatch-health-label'), meter,
+      element('span', recovery + '%', 'dispatch-health-value'));
     patient.dataset.state = state;
     patient.replaceChildren(name,
       element('p', typed ? 'Patient blood type: ' + typeName(patientTypes[patientIndex]) : 'Blood type unknown', 'dispatch-patient-type'),
-      patientArt(patientIndex, state), element('p', status, 'patient-match-status'),
+      health, patientArt(patientIndex, state === 'accepted' ? 'verified' : state), element('p', status, 'patient-match-status'),
       element('p', quip, 'patient-quip'));
     if (typed) {
       const tray = element('ol', '', 'dispatch-tray');
@@ -222,6 +232,8 @@
     typed = false;
     matchedBags = [];
     fridge.hidden = true;
+    typingPanel.hidden = false;
+    delete bay.dataset.phase;
     typingScene.style.setProperty('--art-x', '0%');
     dispatchNext.hidden = true;
     typingChoices.hidden = true;
@@ -258,7 +270,9 @@
   }
 
   function openFridge() {
+    typingPanel.hidden = true;
     fridge.hidden = false;
+    bay.dataset.phase = 'transfusion';
     fridgeScene.style.setProperty('--art-x', '0%');
     byId('dispatch-bag-count').textContent = '0 of ' + bagsNeeded + ' bags matched';
     dispatchFridge.replaceChildren(...shuffle(types).map(unit => {
@@ -272,7 +286,7 @@
           showPatient('mismatch', 'Try another bag');
           announce('The ' + typeName(unit) + ' bag adds ' + mismatch.join(' and ') +
             (mismatch.length === 1 ? ' antigen' : ' antigens') + '. Choose another bag.', 'retry');
-          dispatchFridge.querySelector('button:not(:disabled)')?.focus();
+          dispatchFridge.querySelector('button:not(:disabled)')?.focus({ preventScroll:true });
           return;
         }
         remaining--;
@@ -287,7 +301,8 @@
       bag.append(element('strong', typeName(unit)), stock);
       return bag;
     }));
-    byId('dispatch-stock-title').focus();
+    byId('dispatch-stock-title').focus({ preventScroll:true });
+    bay.scrollIntoView?.({ block:'nearest' });
   }
 
   function recordBag(unit) {
@@ -296,16 +311,17 @@
     byId('dispatch-score').textContent = points;
     byId('dispatch-bag-count').textContent = matchedBags.length + ' of ' + bagsNeeded + ' bags matched';
     const complete = matchedBags.length === bagsNeeded;
-    showPatient(complete ? 'filled' : 'verified', complete ? 'Transfusion complete · patient stabilized'
+    showPatient(complete ? 'filled' : 'accepted', complete ? 'Transfusion complete · patient stabilized'
       : typeName(unit) + ' bag ready · ' + matchedBags.length + ' of ' + bagsNeeded);
     announce('Compatible ' + typeName(unit) + ' bag. +' + pointsPerBag + ' points. ' +
       (complete ? patientNames[patientIndex] + ' is stabilized in the simulation.' : 'Choose another compatible bag.'), 'correct');
+    celebrate();
     if (!complete) return;
     fridgeScene.style.setProperty('--art-x', '100%');
     for (const bag of dispatchFridge.querySelectorAll('button')) bag.disabled = true;
     dispatchNext.textContent = patientIndex === patientTypes.length - 1 ? 'See shift results' : 'Next patient';
     dispatchNext.hidden = false;
-    dispatchNext.focus();
+    dispatchNext.focus({ preventScroll:true });
   }
 
   function updateName() {

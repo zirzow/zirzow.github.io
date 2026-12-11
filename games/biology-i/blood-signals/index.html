@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=dispatch-scene-art">
+<link rel="stylesheet" href="lab.css?v=bedside-recovery">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=dispatch-scene-art"></script>
+<script defer src="lab.js?v=bedside-recovery"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -561,7 +561,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <span id="dispatch-progress"></span>
           <span>Points <strong id="dispatch-score">0</strong> / 1,500</span>
         </div>
-        <div class="dispatch-bay">
+        <div class="dispatch-bay" id="dispatch-bay">
           <div id="dispatch-patient" class="dispatch-patient"></div>
           <div class="dispatch-workstation">
             <section id="dispatch-typing" class="dispatch-patient" aria-labelledby="dispatch-test-title">

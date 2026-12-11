@@ -60,7 +60,7 @@ dialog::backdrop{background:#020b17ba}dialog form{display:flex;justify-content:f
 .certificate p{max-width:none!important;margin:.6rem auto}
 .certificate h2,.certificate h3{color:inherit}
 #printed-name{display:block;font-size:2rem}
-.confetti{pointer-events:none;position:fixed;inset:0;z-index:100;overflow:hidden}
+.confetti{pointer-events:none;position:fixed;inset:0;z-index:10000;overflow:hidden}
 .confetti i{position:absolute;left:var(--x);top:-1rem;width:.55rem;height:.8rem;background:var(--color);animation:confetti-fall var(--duration) ease-in forwards}
 @keyframes cell-drift{from{translate:0 -5%;rotate:-5deg}to{translate:-12% 15%;rotate:14deg}}
 @keyframes beacon{50%{box-shadow:0 0 0 .42rem #8cefe72b,0 0 16px #8cefe7aa}}
@@ -227,4 +227,21 @@ html[data-az-motion-paused] .dispatch-tray-arrival { animation:none; }
 }
 html[data-az-motion-paused] .dispatch-patient:is([data-state="open"],[data-state="verified"]) .patient-portrait {
   animation:none;
+}
+
+.dispatch-health { display:grid; grid-template-columns:1fr auto; gap:.2rem .5rem; align-items:center; }
+.dispatch-health progress { grid-column:1 / -1; grid-row:2; width:100%; height:.75rem; accent-color:#39ae8d; }
+.dispatch-health-label, .dispatch-health-value { font-size:.82rem; font-weight:750; }
+.dispatch-health-value { font-variant-numeric:tabular-nums; }
+.dispatch-patient[data-state="accepted"] .patient-portrait { animation:patient-reaction .5s ease-out both; }
+html[data-az-motion-paused] .dispatch-patient[data-state="accepted"] .patient-portrait { animation:none; }
+@media (max-width:660px) {
+  .dispatch-bay[data-phase="transfusion"] { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:.4rem; }
+  .dispatch-bay[data-phase="transfusion"] :is(.dispatch-patient,.dispatch-refrigerator) { padding:.45rem; }
+  .dispatch-bay[data-phase="transfusion"] .dispatch-scene-heading { display:block; }
+  .dispatch-bay[data-phase="transfusion"] .dispatch-scene-heading .bench-drawing { width:2.7rem; border-radius:.3rem; }
+  .dispatch-bay[data-phase="transfusion"] #dispatch-fridge { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem; padding:.25rem; border-width:.2rem; }
+  .dispatch-bay[data-phase="transfusion"] .dispatch-bag { min-height:2.85rem; padding:.2rem; gap:.1rem; font-size:.95rem; }
+  .dispatch-bay[data-phase="transfusion"] .dispatch-bag::before { width:.85rem; height:1rem; }
+  .dispatch-bay[data-phase="transfusion"] .dispatch-tray { grid-template-columns:1fr; }
 }
