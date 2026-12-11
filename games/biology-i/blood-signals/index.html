@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=blood-drop">
+<link rel="stylesheet" href="lab.css?v=wrong-choice-penalty">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=game-art-only"></script>
+<script defer src="lab.js?v=wrong-choice-penalty"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -558,7 +558,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           alt="Rowan and her plush bat arrive at the emergency department as a lab worker studies a blood typing card.">
         <div class="dispatch-opening-copy">
           <h3>Emergency call</h3>
-          <p>Five patients have arrived after a bus accident. Read their blood tests, then match three bags per patient in this ABO/RhD simulation.</p>
+          <p>Five patients have arrived after a bus accident. Read their blood tests, then match three bags per patient in this ABO/RhD simulation. Correct bags earn 100 points. Wrong choices cost 25 points.</p>
           <button id="start-dispatch" type="button" class="lab-button primary">Start the shift</button>
         </div>
       </div>

@@ -169,6 +169,7 @@
   const bagsNeeded = 3;
   const pointsPerBag = 100;
   const varietyBonus = 25;
+  const wrongChoicePenalty = 25;
   const shifts = [
     ['A+', 'O−', 'AB+', 'B+', 'AB−'],
     ['B+', 'O+', 'AB+', 'A−', 'A+'],
@@ -177,7 +178,31 @@
   let shiftIndex = -1;
   let patientIndex, patientTypes, points, typed, matchedBags;
 
+  function showPenalty() {
+    document.querySelector('.dispatch-penalty')?.remove();
+    const overlay = element('div', '', 'dispatch-penalty');
+    overlay.setAttribute('aria-hidden', 'true');
+    const cross = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    cross.setAttribute('viewBox', '0 0 100 100');
+    cross.setAttribute('preserveAspectRatio', 'none');
+    for (const line of ['M5 5 L95 95', 'M95 5 L5 95']) {
+      const stroke = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      stroke.setAttribute('d', line);
+      stroke.setAttribute('pathLength', '1');
+      cross.append(stroke);
+    }
+    overlay.append(cross, element('strong', '−' + wrongChoicePenalty + ' points', 'dispatch-penalty-score'));
+    document.body.append(overlay);
+    setTimeout(() => overlay.remove(), 1250);
+  }
+
   function announce(text, kind = '') {
+    if (kind === 'retry') {
+      points -= wrongChoicePenalty;
+      byId('dispatch-score').textContent = points;
+      text += ' −' + wrongChoicePenalty + ' points.';
+      showPenalty();
+    }
     dispatchStatus.textContent = text;
     dispatchStatus.dataset.kind = kind;
   }
