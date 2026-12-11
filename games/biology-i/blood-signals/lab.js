@@ -75,14 +75,28 @@
     feedback.textContent = text;
     feedback.dataset.kind = kind;
   }
-  function beginStage(title, prompt) {
+  function illustration(className, x, y) {
+    const art = element('span', '', className);
+    art.style.setProperty('--art-x', x + '%');
+    art.style.setProperty('--art-y', y + '%');
+    art.setAttribute('aria-hidden', 'true');
+    return art;
+  }
+  function beginStage(title, prompt, panels = [0, 1]) {
     stage.replaceChildren();
     stage.classList.remove('stage-enter');
     void stage.offsetWidth;
     stage.classList.add('stage-enter');
     const heading = element('h3', title);
     heading.tabIndex = -1;
-    stage.append(heading, element('p', prompt));
+    const scene = element('div', '', 'bench-scene');
+    const copy = element('div', '');
+    const drawings = element('div', '', 'bench-drawings');
+    copy.append(heading, element('p', prompt));
+    drawings.append(...panels.map(panel =>
+      illustration('bench-drawing', panel % 2 * 100, Math.floor(panel / 2) * 100)));
+    scene.append(copy, drawings);
+    stage.append(scene);
     heading.focus();
     next.hidden = true;
     next.textContent = 'Continue';
@@ -231,7 +245,7 @@
       return;
     }
     if (step === 1) {
-      beginStage('Connect phenotype and genotype', 'Which listed ABO genotype could produce the type ' + sample.abo + ' phenotype?');
+      beginStage('Connect phenotype and genotype', 'Which listed ABO genotype could produce the type ' + sample.abo + ' phenotype?', [0, 3]);
       const possible = Object.keys(genotypes).filter(g => genotypes[g] === sample.abo);
       const distractors = shuffle(Object.keys(genotypes).filter(g => genotypes[g] !== sample.abo)).slice(0,3);
       stage.append(choiceQuestion(optionsFor(shuffle([possible[0], ...distractors])), genotype => ({
@@ -242,7 +256,7 @@
       }), () => { step++; caseBench(); }));
       return;
     }
-    beginStage('Check the red-cell inventory', 'Choose a donor unit compatible with the ' + typeName(sample) + ' sample under this simplified ABO/RhD model.');
+    beginStage('Check the red-cell inventory', 'Choose a donor unit compatible with the ' + typeName(sample) + ' sample under this simplified ABO/RhD model.', [1, 2]);
     const match = shuffle(types.filter(unit => conflicts(unit,sample).length === 0))[0];
     const distractors = shuffle(types.filter(unit => conflicts(unit,sample).length > 0)).slice(0,3);
     const selection = distractors.length ? shuffle([match, ...distractors]) : shuffle(types).slice(0,4);
@@ -261,7 +275,7 @@
     step = 0;
     renderFiles(byId('case-files'));
     progress('Case ' + caseIndex + ' closed');
-    beginStage(file.name + ' · case closed', 'Sample identified as ' + typeName(sample) + '. You solved ' + (firstTry - caseFirstTry) + ' of 3 checks on the first try.');
+    beginStage(file.name + ' · case closed', 'Sample identified as ' + typeName(sample) + '. You solved ' + (firstTry - caseFirstTry) + ' of 3 checks on the first try.', [2, 3]);
     if (firstTry - caseFirstTry === 3) {
       stage.append(element('p', 'Perfect case', 'perfect-case'));
     }
@@ -272,7 +286,7 @@
 
   function inheritance() {
     progress('Inheritance challenge');
-    beginStage('Build a Punnett square', 'Reveal the four cells. Each combines one allele from each parent in this simplified ABO cross.');
+    beginStage('Build a Punnett square', 'Reveal the four cells. Each combines one allele from each parent in this simplified ABO cross.', [0, 3]);
     const table = element('table','');
     table.append(element('caption', 'ABO alleles from two parents'));
     const header = table.createTHead().insertRow();
@@ -313,7 +327,7 @@
 
   function finalCheck() {
     progress('Final knowledge check');
-    beginStage('One last distinction', 'What does a D-negative typing result tell you about anti-D in the sample’s plasma?');
+    beginStage('One last distinction', 'What does a D-negative typing result tell you about anti-D in the sample’s plasma?', [1, 3]);
     const answers = [
       'Anti-D must already be present.',
       'The D antigen was not detected. Anti-D may develop after exposure.',
@@ -364,7 +378,22 @@
     { requests: ['AB+', 'AB−', 'A−', 'O−'], units: ['A−', 'B−', 'AB+', 'O−'] }
   ];
   const patientNames = ['Maya Chen', 'Leo Brooks', 'Amara Reed', 'Eli Rivera'];
+  const patientQuips = [
+    ['My crane is terrible at sitting still.', 'One wing says we’re close.', 'My crane folded under the excitement.'],
+    ['The duck is my emotional support duck.', 'He’s trying to look professional.', 'He wore a hat for the occasion.'],
+    ['This frog takes waiting very seriously.', 'I think he’s trying to help.', 'He insists on taking the credit.'],
+    ['He wore his best bow tie.', 'Please ignore the tiny roar.', 'That was his indoor roar.']
+  ];
   const dispatchStatus = byId('dispatch-status');
+  const patientArt = (index, expression) =>
+    illustration('patient-portrait', index / (patientNames.length - 1) * 100, expression * 50);
+  const cast = byId('dispatch-cast');
+  cast.append(...patientNames.map((name, index) => {
+    const card = element('div', '', 'patient-cast-card');
+    card.append(patientArt(index, 0), element('strong', name),
+      element('span', patientQuips[index][0], 'patient-quip'));
+    return card;
+  }));
   let dispatchIndex = -1;
   let dispatchUnits, dispatchRequests, assignments, selectedUnit, dispatched;
 
@@ -379,6 +408,7 @@
     assignments = dispatchRequests.map(() => null);
     selectedUnit = null;
     dispatched = false;
+    cast.hidden = true;
     byId('start-dispatch').hidden = true;
     byId('dispatch-board').hidden = false;
     dispatchStatus.textContent = 'Pick a unit from the fridge to start.';
@@ -419,9 +449,11 @@
       const unit = dispatchUnits[assignments[index]];
       slot.disabled = dispatched;
       slot.dataset.state = dispatched ? 'filled' : unit ? 'assigned' : 'open';
-      slot.append(element('span', patientNames[index]),
+      const expression = dispatched ? 2 : unit ? 1 : 0;
+      slot.append(patientArt(index, expression), element('span', patientNames[index], 'patient-name'),
         element('strong', typeName(request)),
-        element('span', dispatched ? 'Transfusion matched ✓' : unit ? typeName(unit) + ' assigned' : 'Waiting for a unit'));
+        element('span', dispatched ? 'Transfusion matched ✓' : unit ? typeName(unit) + ' assigned' : 'Waiting for a unit'),
+        element('span', patientQuips[index][expression], 'patient-quip'));
       return slot;
     }));
     byId('dispatch-check').disabled = dispatched || assignments.includes(null);

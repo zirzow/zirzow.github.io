@@ -143,3 +143,23 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 .dispatch-slot[data-state="filled"] { border-color:#3a9b83; box-shadow:inset 0 0 0 1px #3a9b83; }
 .dispatch-slot[data-state="filled"]:disabled { opacity:1; }
 @media (max-width:540px) { .dispatch-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.bench-scene { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem 1rem; margin-bottom:.75rem; }
+.bench-scene > :first-child { flex:1 1 19rem; }
+.bench-drawings { display:flex; gap:.4rem; }
+.bench-drawing, .patient-portrait { display:block; aspect-ratio:1; background-position:var(--art-x) var(--art-y); background-repeat:no-repeat; }
+.bench-drawing { width:clamp(3.75rem,9vw,6rem); border-radius:.55rem; background-image:url(bench-scenes.webp); background-size:200% 200%; }
+.patient-portrait { width:100%; border-radius:.45rem; background-image:url(patient-expressions.webp); background-size:400% 300%; }
+.patient-cast-card { display:grid; align-content:start; gap:.3rem; padding:.35rem; }
+.dispatch-cast { margin:.75rem 0; }
+.dispatch-grid .patient-name { font-weight:750; }
+.dispatch-grid .patient-quip { font-size:.8rem; line-height:1.35; color:var(--muted); }
+.dispatch-grid .dispatch-slot { align-content:start; padding:.4rem; }
+.dispatch-slot[data-state="assigned"] .patient-portrait { animation:patient-reaction .28s ease-out both; }
+.dispatch-slot[data-state="filled"] .patient-portrait { animation:patient-reaction .5s ease-out both; }
+@keyframes patient-reaction {
+  0% { transform:scale(.94); }
+  58% { transform:scale(1.035); }
+  100% { transform:scale(1); }
+}
+html[data-az-motion-paused] .dispatch-slot .patient-portrait { animation:none; }
