@@ -163,3 +163,15 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
   100% { transform:scale(1); }
 }
 html[data-az-motion-paused] .dispatch-slot .patient-portrait { animation:none; }
+
+.patient-portrait-mismatch { background-image:url(patient-mismatches.webp); background-size:200% 200%; }
+.dispatch-slot[data-state="mismatch"] { border-color:#d86b7e; box-shadow:inset 0 0 0 1px #d86b7e; }
+.dispatch-slot .patient-match-status { font-weight:750; }
+.dispatch-slot[data-state="mismatch"] .patient-portrait { animation:patient-do-over .34s ease-out both; }
+@keyframes patient-do-over {
+  0% { transform:rotate(0) scale(.96); }
+  40% { transform:rotate(-2deg) scale(.985); }
+  72% { transform:rotate(1deg); }
+  100% { transform:rotate(0); }
+}
+html[data-az-motion-paused] .dispatch-slot[data-state="mismatch"] .patient-portrait { animation:none; }

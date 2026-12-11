@@ -384,6 +384,12 @@
     ['This frog takes waiting very seriously.', 'I think he’s trying to help.', 'He insists on taking the credit.'],
     ['He wore his best bow tie.', 'Please ignore the tiny roar.', 'That was his indoor roar.']
   ];
+  const mismatchQuips = [
+    'That’s the wrong fold.',
+    'The duck requests a second opinion.',
+    'The frog can’t watch. I’m still looking.',
+    'Well, that ruffled his bow tie.'
+  ];
   const dispatchStatus = byId('dispatch-status');
   const patientArt = (index, expression) =>
     illustration('patient-portrait', index / (patientNames.length - 1) * 100, expression * 50);
@@ -396,6 +402,7 @@
   }));
   let dispatchIndex = -1;
   let dispatchUnits, dispatchRequests, assignments, selectedUnit, dispatched;
+  const mismatches = new Map();
 
   function startDispatch() {
     dispatchIndex = dispatchIndex < 0
@@ -406,6 +413,7 @@
     dispatchUnits = shuffle(puzzle.units).map(getType);
     dispatchRequests = puzzle.requests.map(getType);
     assignments = dispatchRequests.map(() => null);
+    mismatches.clear();
     selectedUnit = null;
     dispatched = false;
     cast.hidden = true;
@@ -439,6 +447,7 @@
     requests.replaceChildren(...dispatchRequests.map((request, index) => {
       const slot = button('', () => {
         assignments[index] = selectedUnit;
+        mismatches.delete(index);
         selectedUnit = null;
         renderDispatch(index);
         dispatchStatus.textContent = assignments[index] === null
@@ -448,12 +457,20 @@
       }, 'lab-button dispatch-slot');
       const unit = dispatchUnits[assignments[index]];
       slot.disabled = dispatched;
-      slot.dataset.state = dispatched ? 'filled' : unit ? 'assigned' : 'open';
+      const mismatch = mismatches.get(index);
+      slot.dataset.state = dispatched ? 'filled' : mismatch ? 'mismatch' : unit ? 'assigned' : 'open';
       const expression = dispatched ? 2 : unit ? 1 : 0;
-      slot.append(patientArt(index, expression), element('span', patientNames[index], 'patient-name'),
-        element('strong', typeName(request)),
-        element('span', dispatched ? 'Transfusion matched ✓' : unit ? typeName(unit) + ' assigned' : 'Waiting for a unit'),
-        element('span', patientQuips[index][expression], 'patient-quip'));
+      const portrait = mismatch
+        ? illustration('patient-portrait patient-portrait-mismatch', index % 2 * 100, Math.floor(index / 2) * 100)
+        : patientArt(index, expression);
+      slot.append(portrait, element('span', patientNames[index], 'patient-name'),
+        element('strong', typeName(request)));
+      if (mismatch) {
+        slot.append(element('span', 'Swap ' + typeName(unit) + ' · ' + mismatch, 'patient-match-status'));
+      } else {
+        slot.append(element('span', dispatched ? 'Transfusion matched ✓' : unit ? typeName(unit) + ' assigned' : 'Waiting for a unit'));
+      }
+      slot.append(element('span', mismatch ? mismatchQuips[index] : patientQuips[index][expression], 'patient-quip'));
       return slot;
     }));
     byId('dispatch-check').disabled = dispatched || assignments.includes(null);
@@ -462,17 +479,21 @@
   }
 
   function checkDispatch() {
+    mismatches.clear();
     for (const [index, assignment] of assignments.entries()) {
-      const unit = dispatchUnits[assignment];
-      const mismatch = conflicts(unit, dispatchRequests[index]);
+      const mismatch = conflicts(dispatchUnits[assignment], dispatchRequests[index]);
       if (mismatch.length) {
-        const antigen = mismatch.length === 1 ? ' antigen' : ' antigens';
-        dispatchStatus.textContent = patientNames[index] + ': the assigned unit adds ' +
-          mismatch.join(' and ') + antigen + '. Return or swap that unit, then check again.';
-        dispatchStatus.dataset.kind = 'retry';
-        byId('dispatch-requests').children[index].focus();
-        return;
+        mismatches.set(index, 'adds ' + mismatch.join(' and ') +
+          (mismatch.length === 1 ? ' antigen' : ' antigens'));
       }
+    }
+    if (mismatches.size) {
+      const [index, reason] = mismatches.entries().next().value;
+      renderDispatch(index);
+      dispatchStatus.textContent = 'Dispatch paused. The unit for ' + patientNames[index] + ' ' + reason +
+        '. Swap each flagged unit, then check again.';
+      dispatchStatus.dataset.kind = 'retry';
+      return;
     }
     dispatched = true;
     renderDispatch();
