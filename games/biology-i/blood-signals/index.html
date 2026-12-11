@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=microdropper">
+<link rel="stylesheet" href="lab.css?v=control-well">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=microdropper"></script>
+<script defer src="lab.js?v=control-well"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -567,10 +567,11 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
             <section id="dispatch-typing" class="dispatch-patient" aria-labelledby="dispatch-test-title">
               <div class="dispatch-scene-heading">
                 <div><h3 id="dispatch-test-title">Blood typing</h3>
-                  <p>Run all three wells. Clumping means the tested antigen was detected.</p></div>
+                  <p>Run Anti-A, Anti-B, Anti-D, and the negative control. Check that the control stays smooth before reading the typing wells.</p></div>
                 <div id="dispatch-typing-scene" aria-hidden="true"></div>
               </div>
               <div id="dispatch-wells" class="assays"></div>
+              <p id="dispatch-control-note"><strong>Why run a control?</strong> In this simulation, the control has the same red cells without Anti-A, Anti-B, or Anti-D. It should stay smooth. If it clumps, the cells are clumping without the typing antibodies, so the card can’t tell you which blood type you have.</p>
               <div id="dispatch-types" class="choice-grid" role="group" aria-label="Identify the blood type" hidden></div>
             </section>
             <section id="dispatch-stock" class="dispatch-refrigerator" aria-labelledby="dispatch-stock-title" hidden>

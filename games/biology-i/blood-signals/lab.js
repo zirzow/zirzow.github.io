@@ -78,16 +78,18 @@
     setTimeout(() => burst.remove(), 2100);
   }
   function well(reagent, sample, onReveal) {
-    const control = button('Anti-' + reagent, () => {
+    const isControl = reagent === null;
+    const label = isControl ? 'Control' : 'Anti-' + reagent;
+    const control = button(label, () => {
       if (control.getAttribute('aria-disabled') === 'true') return;
       control.setAttribute('aria-disabled', 'true');
       const reveal = () => {
-        const positive = hasAntigen(sample, reagent);
+        const positive = !isControl && hasAntigen(sample, reagent);
         const outcomeText = positive ? 'Agglutination' : 'No agglutination';
         control.dataset.result = positive ? 'clump' : 'clear';
         delete control.dataset.dispensing;
         outcome.textContent = outcomeText;
-        onReveal('Anti-' + reagent + ' result. ' + outcomeText + '.');
+        onReveal(label + ' result. ' + outcomeText + '.');
       };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
           document.documentElement.hasAttribute('data-az-motion-paused')) {
@@ -95,7 +97,7 @@
         return;
       }
       control.dataset.dispensing = 'true';
-      outcome.textContent = 'Adding reagent…';
+      outcome.textContent = isControl ? 'Adding control…' : 'Adding reagent…';
       setTimeout(reveal, 380);
     }, 'assay');
     const disk = element('span', '', 'well');
@@ -112,7 +114,11 @@
     }
     const drop = element('span', '', 'reagent-drop');
     drop.setAttribute('aria-hidden', 'true');
-    const outcome = element('span', 'Add reagent', 'assay-outcome');
+    const outcome = element('span', isControl ? 'Run control' : 'Add reagent', 'assay-outcome');
+    if (isControl) {
+      control.classList.add('assay-control');
+      control.setAttribute('aria-describedby', 'dispatch-control-note');
+    }
     control.addEventListener('click', event => {
       if (control.getAttribute('aria-disabled') === 'true') event.stopImmediatePropagation();
     }, {capture:true});
@@ -261,11 +267,12 @@
     showPatient('open', 'Waiting for blood typing', true);
     const sample = patientTypes[patientIndex];
     let revealed = 0;
-    byId('dispatch-wells').replaceChildren(...reagents.map(reagent => well(reagent, sample, result => {
+    const cardWells = [...reagents, null];
+    byId('dispatch-wells').replaceChildren(...cardWells.map(reagent => well(reagent, sample, result => {
       revealed++;
       typingScene.style.setProperty('--art-x', '100%');
-      typingChoices.hidden = revealed < reagents.length;
-      announce(result + (typingChoices.hidden ? '' : ' Select the blood type that matches the results.'));
+      typingChoices.hidden = revealed < cardWells.length;
+      announce(result + (typingChoices.hidden ? '' : ' The control stayed smooth. Now select the blood type.'));
     })));
     typingChoices.replaceChildren(...types.map(type => {
       const option = button(typeName(type), () => {
