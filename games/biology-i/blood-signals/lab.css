@@ -245,3 +245,6 @@ html[data-az-motion-paused] .dispatch-patient[data-state="accepted"] .patient-po
   .dispatch-bay[data-phase="transfusion"] .dispatch-bag::before { width:.85rem; height:1rem; }
   .dispatch-bay[data-phase="transfusion"] .dispatch-tray { grid-template-columns:1fr; }
 }
+.dispatch-request { display:grid; gap:.4rem; margin-top:.75rem; }
+.dispatch-request p { margin:0; }
+.dispatch-request select { min-height:2.75rem; padding:.25rem .45rem; font:inherit; }

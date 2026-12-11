@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=bedside-recovery">
+<link rel="stylesheet" href="lab.css?v=limited-bag-stock">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=bedside-recovery"></script>
+<script defer src="lab.js?v=limited-bag-stock"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -559,7 +559,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       <div id="dispatch-board" hidden>
         <div class="shift-stats" aria-label="Transfusion dispatch score">
           <span id="dispatch-progress"></span>
-          <span>Points <strong id="dispatch-score">0</strong> / 1,500</span>
+          <span>Points <strong id="dispatch-score">0</strong></span>
         </div>
         <div class="dispatch-bay" id="dispatch-bay">
           <div id="dispatch-patient" class="dispatch-patient"></div>
@@ -576,11 +576,17 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
             <section id="dispatch-stock" class="dispatch-refrigerator" aria-labelledby="dispatch-stock-title" hidden>
               <div class="dispatch-scene-heading">
                 <div><h3 id="dispatch-stock-title" tabindex="-1">Blood refrigerator</h3>
-                  <p>Choose three compatible bags. You can use the same blood type more than once.</p></div>
+                  <p>Choose three compatible bags. After your first match, earn 25 bonus points for each new compatible type you use from the original stock.</p></div>
                 <div id="dispatch-fridge-scene" aria-hidden="true"></div>
               </div>
               <p id="dispatch-bag-count">0 of 3 bags matched</p>
               <div id="dispatch-fridge" role="group" aria-label="Blood bags"></div>
+              <form id="dispatch-request" class="dispatch-request" hidden>
+                <p>The fridge is out of compatible bags.</p>
+                <label for="dispatch-request-type">Blood type to request</label>
+                <select id="dispatch-request-type" required></select>
+                <button type="submit" class="lab-button primary">Request another bag</button>
+              </form>
             </section>
           </div>
         </div>

@@ -162,6 +162,9 @@
   const fridge = byId('dispatch-stock');
   const typingPanel = byId('dispatch-typing');
   const bay = byId('dispatch-bay');
+  const requestForm = byId('dispatch-request');
+  const requestType = byId('dispatch-request-type');
+  const onHand = new Map();
   const opening = byId('dispatch-opening');
   const typingScene = illustration('bench-drawing', 0, 0);
   const fridgeScene = illustration('bench-drawing', 0, 100);
@@ -169,6 +172,7 @@
   byId('dispatch-fridge-scene').append(fridgeScene);
   const bagsNeeded = 3;
   const pointsPerBag = 100;
+  const varietyBonus = 25;
   const shifts = [
     ['A+', 'O−', 'AB+', 'B+', 'AB−'],
     ['B+', 'O+', 'AB+', 'A−', 'A+'],
@@ -232,6 +236,7 @@
     typed = false;
     matchedBags = [];
     fridge.hidden = true;
+    requestForm.hidden = true;
     typingPanel.hidden = false;
     delete bay.dataset.phase;
     typingScene.style.setProperty('--art-x', '0%');
@@ -269,15 +274,44 @@
     }));
   }
 
+  function stockForPatient() {
+    const patient = patientTypes[patientIndex];
+    const compatible = shuffle(types.filter(unit => !conflicts(unit, patient).length));
+    const incompatible = shuffle(types.filter(unit => conflicts(unit, patient).length));
+    const stock = new Map(types.map(unit => [unit, 0]));
+    const stockedMatches = bagsNeeded - (patientIndex % 2 === 0 ? 1 : 0);
+    for (let i = 0; i < stockedMatches; i++) {
+      const unit = compatible[i % compatible.length];
+      stock.set(unit, stock.get(unit) + 1);
+    }
+    for (const unit of incompatible.slice(0, 3)) stock.set(unit, 1);
+    return stock;
+  }
+
+  function updateStock(unit) {
+    const entry = onHand.get(unit);
+    entry.count.textContent = entry.remaining ? entry.remaining + ' left' : 'Out of stock';
+    entry.button.setAttribute('aria-label', typeName(unit) + ' red-cell bag, ' + entry.count.textContent);
+    entry.button.disabled = entry.remaining === 0;
+  }
+
+  function needsRestock() {
+    const patient = patientTypes[patientIndex];
+    return matchedBags.length < bagsNeeded &&
+      !types.some(unit => onHand.get(unit).remaining > 0 && !conflicts(unit, patient).length);
+  }
+
   function openFridge() {
     typingPanel.hidden = true;
     fridge.hidden = false;
     bay.dataset.phase = 'transfusion';
     fridgeScene.style.setProperty('--art-x', '0%');
     byId('dispatch-bag-count').textContent = '0 of ' + bagsNeeded + ' bags matched';
+    const supply = stockForPatient();
+    onHand.clear();
     dispatchFridge.replaceChildren(...shuffle(types).map(unit => {
-      let remaining = bagsNeeded;
       const bag = button('', () => {
+        const entry = onHand.get(unit);
         if (bag.disabled || matchedBags.length >= bagsNeeded) return;
         const mismatch = conflicts(unit, patientTypes[patientIndex]);
         if (mismatch.length) {
@@ -289,34 +323,65 @@
           dispatchFridge.querySelector('button:not(:disabled)')?.focus({ preventScroll:true });
           return;
         }
-        remaining--;
-        stock.textContent = remaining + ' left';
-        bag.setAttribute('aria-label', typeName(unit) + ' red-cell bag, ' + remaining + ' left');
+        entry.remaining--;
+        updateStock(unit);
         bag.dataset.result = 'matched';
-        bag.disabled = remaining === 0;
-        recordBag(unit);
+        recordBag(unit, entry.restocked);
       }, 'lab-button dispatch-bag');
-      const stock = element('span', remaining + ' left', 'dispatch-stock-count');
-      bag.setAttribute('aria-label', typeName(unit) + ' red-cell bag, ' + remaining + ' left');
-      bag.append(element('strong', typeName(unit)), stock);
+      const count = element('span', '', 'dispatch-stock-count');
+      onHand.set(unit, { button:bag, count, remaining:supply.get(unit), restocked:false });
+      updateStock(unit);
+      bag.append(element('strong', typeName(unit)), count);
       return bag;
     }));
+    requestType.replaceChildren(...types.map(unit => {
+      const option = element('option', typeName(unit));
+      option.value = typeName(unit);
+      return option;
+    }));
+    requestType.selectedIndex = -1;
     byId('dispatch-stock-title').focus({ preventScroll:true });
     bay.scrollIntoView?.({ block:'nearest' });
   }
 
-  function recordBag(unit) {
+  requestForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (requestForm.hidden || !needsRestock()) return;
+    const unit = types.find(candidate => typeName(candidate) === requestType.value);
+    if (!unit) return;
+    if (conflicts(unit, patientTypes[patientIndex]).length) {
+      announce(typeName(unit) + ' is incompatible with the patient in this simulation. Request another type.', 'retry');
+      return;
+    }
+    const entry = onHand.get(unit);
+    entry.remaining++;
+    entry.restocked = true;
+    updateStock(unit);
+    requestForm.hidden = true;
+    announce('One ' + typeName(unit) + ' bag arrived. Select it from the fridge.');
+    entry.button.focus({ preventScroll:true });
+  });
+
+  function recordBag(unit, restocked) {
+    const bonus = matchedBags.length && !restocked && !matchedBags.includes(unit) ? varietyBonus : 0;
     matchedBags.push(unit);
-    points += pointsPerBag;
+    points += pointsPerBag + bonus;
     byId('dispatch-score').textContent = points;
     byId('dispatch-bag-count').textContent = matchedBags.length + ' of ' + bagsNeeded + ' bags matched';
     const complete = matchedBags.length === bagsNeeded;
     showPatient(complete ? 'filled' : 'accepted', complete ? 'Transfusion complete · patient stabilized'
       : typeName(unit) + ' bag ready · ' + matchedBags.length + ' of ' + bagsNeeded);
-    announce('Compatible ' + typeName(unit) + ' bag. +' + pointsPerBag + ' points. ' +
-      (complete ? patientNames[patientIndex] + ' is stabilized in the simulation.' : 'Choose another compatible bag.'), 'correct');
+    requestForm.hidden = !needsRestock();
+    const reward = '+' + pointsPerBag + ' points' + (bonus ? ' and +' + bonus + ' variety bonus' : '') + '. ';
+    const nextStep = complete ? patientNames[patientIndex] + ' is stabilized in the simulation.'
+      : requestForm.hidden ? 'Choose another compatible bag.' : 'Request a compatible bag to restock the fridge.';
+    announce('Compatible ' + typeName(unit) + ' bag. ' + reward + nextStep, 'correct');
     celebrate();
-    if (!complete) return;
+    if (!complete) {
+      if (!requestForm.hidden) requestType.focus({ preventScroll:true });
+      else dispatchFridge.querySelector('button:not(:disabled)')?.focus({ preventScroll:true });
+      return;
+    }
     fridgeScene.style.setProperty('--art-x', '100%');
     for (const bag of dispatchFridge.querySelectorAll('button')) bag.disabled = true;
     dispatchNext.textContent = patientIndex === patientTypes.length - 1 ? 'See shift results' : 'Next patient';
