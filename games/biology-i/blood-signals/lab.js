@@ -152,28 +152,6 @@
     return illustration('patient-portrait', index / 3 * 100, frame / 3 * 100);
   }
 
-  function galleryGroup(name, images) {
-    const group = element('div', '', 'art-gallery-group');
-    const grid = element('div', '', 'art-gallery-grid');
-    for (const [caption, art] of images) {
-      const figure = element('figure', '');
-      figure.append(art, element('figcaption', caption));
-      grid.append(figure);
-    }
-    group.append(element('h3', name), grid);
-    return group;
-  }
-
-  const gallery = byId('dispatch-art-gallery');
-  for (const [index, name] of patientNames.entries()) {
-    const states = [['Blood typing', 'open'], ['Selecting a bag', 'verified'],
-      ['Wrong bag', 'mismatch'], ['Transfusion underway', 'filled']];
-    gallery.append(galleryGroup(name, states.map(([label, state]) => [label, patientArt(index, state)])));
-  }
-  gallery.append(galleryGroup('The lab duck',
-    ['Inspecting a mystery sample', 'Watching the reagent wells', 'Checking the fridge', 'Celebrating the shift']
-      .map((label, i) => [label, illustration('bench-drawing', i % 2 * 100, Math.floor(i / 2) * 100)])));
-
   const dispatchFridge = byId('dispatch-fridge');
   const dispatchNext = byId('dispatch-next');
   const typingChoices = byId('dispatch-types');
