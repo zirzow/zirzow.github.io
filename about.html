@@ -19,13 +19,61 @@
 .about-intro .cause-hero-copy > :is(h1,p,nav){max-inline-size:59%}
 .about-intro a{color:#d2fff5}
 @media(max-width:700px){
-  .about-intro .cause-hero-image{background-position:82% center}
+  .about-intro .cause-hero-image{background-position:right center}
   .about-intro .cause-hero-overlay{background:linear-gradient(to bottom,#10253500,#102535 54px)}
   .about-intro .cause-hero-copy > :is(h1,p,nav){max-inline-size:none}
 }
+.about-paper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.about-paper-frame{opacity:0;animation:about-paper-cycle 15s linear infinite}
+.about-paper-art{opacity:1}
+.about-paper-bones{animation-delay:-10s}
+.about-paper-map{animation-delay:-5s}
+@keyframes about-paper-cycle{0%,27%,100%{opacity:1}34%,93%{opacity:0}}
+html[data-az-motion-paused] .about-paper-frame{animation:none}
+@media(prefers-reduced-motion:reduce){.about-paper-frame{animation:none}}
 </style><link rel="canonical" href="https://zirzowlab.org/about.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta property="og:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:url" content="https://zirzowlab.org/about.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta name="twitter:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://zirzowlab.org/about.html#webpage","url":"https://zirzowlab.org/about.html","name":"Amanda C. Zirzow | Biologist, Professor & Artist","description":"Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
   <section class="cause-hero-banner about-intro" aria-labelledby="about-title">
-    <div class="cause-hero-image" aria-hidden="true"></div>
+    <div class="cause-hero-image" aria-hidden="true">
+      <svg class="about-paper" viewBox="0 0 1086 362" preserveAspectRatio="xMaxYMid slice" focusable="false">
+        <defs>
+          <clipPath id="about-paper-edge"><path d="M874 54 1086 60 1030 278 802 252Z"/></clipPath>
+          <linearGradient id="about-paper-tone" x2="0" y2="1"><stop stop-color="#e5d9bd"/><stop offset="1" stop-color="#cec1a5"/></linearGradient>
+        </defs>
+        <g clip-path="url(#about-paper-edge)">
+          <path d="M874 54 1086 60 1030 278 802 252Z" fill="url(#about-paper-tone)"/>
+          <g transform="matrix(1 .046 -.315 1 886 72)" font-family="Georgia,serif" fill="#223c40" text-anchor="middle">
+            <g class="about-paper-frame about-paper-art">
+              <image href="/images/art/dream-chasers.webp" x="0" y="17" width="181" height="128" preserveAspectRatio="xMidYMid meet"/>
+              <text x="90" y="154" font-size="10" font-style="italic">Dream Chasers</text>
+              <text x="90" y="168" font-size="7">AMANDA C. ZIRZOW</text>
+            </g>
+            <g class="about-paper-frame about-paper-bones">
+              <text x="90" y="15" font-size="9">SEA TURTLE · SKELETAL STUDY</text>
+              <g fill="none" stroke="#28464a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M91 48 C70 49 51 62 50 87 C49 114 68 143 91 149 C114 143 132 114 131 87 C130 62 112 49 91 48Z M91 47 L91 145 M91 148 L91 156"/>
+                <path d="M86 49 L86 42 82 35 83 27 91 22 99 27 100 35 96 42 96 49Z M84 32 L88 33 M94 33 L98 32"/>
+                <path d="M91 60 Q69 56 57 69 M91 71 Q68 65 53 80 M91 82 Q68 78 51 92 M91 94 Q66 91 54 105 M91 106 Q70 103 59 118 M91 119 Q75 116 67 132 M91 131 Q82 129 76 140"/>
+                <path d="M91 60 Q113 56 125 69 M91 71 Q114 65 129 80 M91 82 Q114 78 131 92 M91 94 Q116 91 128 105 M91 106 Q112 103 123 118 M91 119 Q107 116 115 132 M91 131 Q100 129 106 140"/>
+                <path d="M57 65 L40 58 29 66 15 88 12 111 M40 58 L29 78 20 96 17 112 M35 72 L25 91 23 104 M125 65 L142 58 153 66 167 88 170 111 M142 58 L153 78 162 96 165 112 M147 72 L157 91 159 104 M66 129 L55 145 43 156 M66 134 L58 151 52 160 M116 129 L127 145 139 156 M116 134 L124 151 130 160"/>
+              </g>
+              <text x="90" y="177" font-size="7">DORSAL VIEW · SCHEMATIC</text>
+            </g>
+            <g class="about-paper-frame about-paper-map">
+              <text x="90" y="23" font-size="10">PLASMID VECTOR MAP</text>
+              <circle cx="90" cy="90" r="44" fill="none" stroke="#314c4f" stroke-width="1.4"/>
+              <circle cx="90" cy="90" r="48" fill="none" stroke="#314c4f" stroke-width=".6"/>
+              <path d="M90 44 A46 46 0 0 1 131 70" fill="none" stroke="#287d71" stroke-width="5"/>
+              <path d="M135 88 A46 46 0 0 1 107 132" fill="none" stroke="#967643" stroke-width="5"/>
+              <path d="M76 134 A46 46 0 0 1 46 105" fill="none" stroke="#625381" stroke-width="5"/>
+              <path d="M116 52 L128 43 H145 M134 111 L146 119 H161 M53 120 L42 132 H25" fill="none" stroke="#314c4f" stroke-width=".75"/>
+              <text x="90" y="88" font-size="9">Circular DNA</text>
+              <text x="90" y="100" font-size="7">schematic</text>
+              <text x="90" y="163" font-size="7">ILLUSTRATIVE MAP</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
     <div class="cause-hero-overlay">
       <div class="az-wrap cause-hero-copy">
         <p class="az-kicker">Biology professor · Researcher · Artist</p>
