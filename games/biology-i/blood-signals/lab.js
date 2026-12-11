@@ -161,6 +161,9 @@
   const dispatchNext = byId('dispatch-next');
   const typingChoices = byId('dispatch-types');
   const fridge = byId('dispatch-stock');
+  const opening = byId('dispatch-opening');
+  byId('dispatch-typing-scene').append(illustration('bench-drawing', 100, 0));
+  byId('dispatch-fridge-scene').append(illustration('bench-drawing', 0, 100));
   const bagsNeeded = 3;
   const pointsPerBag = 100;
   const shifts = [
@@ -169,7 +172,7 @@
     ['AB+', 'AB−', 'A−', 'O−', 'B+']
   ];
   let shiftIndex = -1;
-  let patientIndex, patientTypes, points, typed, bagsMatched;
+  let patientIndex, patientTypes, points, typed, matchedBags;
 
   function announce(text, kind = '') {
     dispatchStatus.textContent = text;
@@ -181,7 +184,7 @@
     patientTypes = shifts[shiftIndex].map(name => types.find(type => typeName(type) === name));
     patientIndex = points = 0;
     finish.hidden = true;
-    byId('start-dispatch').hidden = true;
+    opening.hidden = true;
     byId('dispatch-board').hidden = false;
     openPatient();
   }
@@ -197,12 +200,26 @@
       element('p', typed ? 'Patient blood type: ' + typeName(patientTypes[patientIndex]) : 'Blood type unknown', 'dispatch-patient-type'),
       patientArt(patientIndex, state), element('p', status, 'patient-match-status'),
       element('p', quip, 'patient-quip'));
+    if (typed) {
+      const tray = element('ol', '', 'dispatch-tray');
+      tray.setAttribute('aria-label', 'Compatible bags ready for transfusion');
+      for (let i = 0; i < bagsNeeded; i++) {
+        const unit = matchedBags[i];
+        const slot = element('li', unit ? typeName(unit) + ' ready' : 'Bag ' + (i + 1));
+        if (unit) {
+          slot.dataset.ready = 'true';
+          if (state !== 'mismatch' && i === matchedBags.length - 1) slot.classList.add('dispatch-tray-arrival');
+        }
+        tray.append(slot);
+      }
+      patient.append(tray);
+    }
     if (focus) name.focus();
   }
 
   function openPatient() {
     typed = false;
-    bagsMatched = 0;
+    matchedBags = [];
     fridge.hidden = true;
     dispatchNext.hidden = true;
     typingChoices.hidden = true;
@@ -243,7 +260,7 @@
     dispatchFridge.replaceChildren(...shuffle(types).map(unit => {
       let remaining = bagsNeeded;
       const bag = button('', () => {
-        if (bag.disabled || bagsMatched >= bagsNeeded) return;
+        if (bag.disabled || matchedBags.length >= bagsNeeded) return;
         const mismatch = conflicts(unit, patientTypes[patientIndex]);
         if (mismatch.length) {
           bag.disabled = true;
@@ -270,13 +287,13 @@
   }
 
   function recordBag(unit) {
-    bagsMatched++;
+    matchedBags.push(unit);
     points += pointsPerBag;
     byId('dispatch-score').textContent = points;
-    byId('dispatch-bag-count').textContent = bagsMatched + ' of ' + bagsNeeded + ' bags matched';
-    const complete = bagsMatched === bagsNeeded;
-    showPatient('filled', complete ? 'Patient stabilized in the simulation'
-      : typeName(unit) + ' matched · ' + bagsMatched + ' of ' + bagsNeeded + ' bags');
+    byId('dispatch-bag-count').textContent = matchedBags.length + ' of ' + bagsNeeded + ' bags matched';
+    const complete = matchedBags.length === bagsNeeded;
+    showPatient(complete ? 'filled' : 'verified', complete ? 'Transfusion complete · patient stabilized'
+      : typeName(unit) + ' bag ready · ' + matchedBags.length + ' of ' + bagsNeeded);
     announce('Compatible ' + typeName(unit) + ' bag. +' + pointsPerBag + ' points. ' +
       (complete ? patientNames[patientIndex] + ' is stabilized in the simulation.' : 'Choose another compatible bag.'), 'correct');
     if (!complete) return;
@@ -305,7 +322,8 @@
   byId('start-dispatch').addEventListener('click', startShift);
   for (const link of document.querySelectorAll('[data-play-dispatch]')) {
     link.addEventListener('click', () => {
-      if (!byId('start-dispatch').hidden) startShift();
+      if (!opening.hidden) byId('start-dispatch').focus({ preventScroll:true });
+      else byId('dispatch-patient').querySelector('h3')?.focus({ preventScroll:true });
     });
   }
   byId('replay').addEventListener('click', startShift);

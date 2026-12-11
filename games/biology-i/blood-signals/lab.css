@@ -194,3 +194,26 @@ html[data-az-motion-paused] .dispatch-patient .patient-portrait { animation:none
 .dispatch-workstation { display:grid; gap:.8rem; min-width:0; }
 #dispatch-types button:disabled[aria-pressed="true"] { opacity:1; }
 .dispatch-stock-count { font-size:.78rem; font-weight:500; }
+
+.dispatch-opening { position:relative; overflow:hidden; border:1px solid var(--edge); border-radius:1rem; background:#0a1d2f; }
+.dispatch-opening img { display:block; width:100%; height:auto; }
+.dispatch-opening-copy {
+  position:absolute; inset:auto 0 0; padding:clamp(1rem,4vw,2.5rem); color:#fff;
+  background:linear-gradient(transparent,#071828f5 48%);
+}
+.dispatch-opening-copy h3 { margin:0; color:#fff; font-size:clamp(1.4rem,4vw,2.65rem); }
+.dispatch-opening-copy p { max-width:38rem; margin:.35rem 0 .8rem; color:#eef8ff; }
+.dispatch-scene-heading { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.6rem; }
+.dispatch-scene-heading .bench-drawing { flex:none; width:clamp(3.2rem,8vw,5rem); }
+.dispatch-tray { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; list-style:none; margin:.65rem 0 0; padding:0; }
+.dispatch-tray li { border:1px dashed var(--edge); border-radius:.4rem; padding:.35rem .15rem; text-align:center; font-size:.8rem; }
+.dispatch-tray li[data-ready="true"] { border-style:solid; border-color:#3a9b83; font-weight:750; }
+@media (max-width:600px) {
+  .dispatch-opening-copy { position:static; background:#0a1d2f; }
+}
+.dispatch-tray-arrival { animation:dispatch-bag-arrival .3s ease-out both; }
+@keyframes dispatch-bag-arrival {
+  from { opacity:.55; transform:translateY(-.4rem) scale(.92); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+html[data-az-motion-paused] .dispatch-tray-arrival { animation:none; }
