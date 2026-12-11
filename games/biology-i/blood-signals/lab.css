@@ -190,3 +190,7 @@ html[data-az-motion-paused] .dispatch-patient .patient-portrait { animation:none
   .dispatch-bay { grid-template-columns:minmax(0,1fr); }
   .dispatch-patient .patient-portrait { max-width:12rem; }
 }
+
+.dispatch-workstation { display:grid; gap:.8rem; min-width:0; }
+#dispatch-types button:disabled[aria-pressed="true"] { opacity:1; }
+.dispatch-stock-count { font-size:.78rem; font-weight:500; }
