@@ -134,7 +134,7 @@ html[data-az-motion-paused] .blood-lab *,html[data-az-motion-paused] .confetti *
 }
 html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 
-.dispatch-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.3rem,1.5vw,.75rem); }
+.dispatch-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(.3rem,1.5vw,.75rem); }
 .dispatch-grid .lab-button { min-width:0; display:grid; gap:.15rem; justify-items:center; align-content:center; padding:.65rem .25rem; }
 .dispatch-grid strong { font-size:clamp(1.15rem,4vw,1.75rem); line-height:1.2; }
 .dispatch-grid span { font-size:.8rem; text-align:center; }
@@ -149,7 +149,7 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 .bench-drawings { display:flex; gap:.4rem; }
 .bench-drawing, .patient-portrait { display:block; aspect-ratio:1; background-position:var(--art-x) var(--art-y); background-repeat:no-repeat; }
 .bench-drawing { width:clamp(3.75rem,9vw,6rem); border-radius:.55rem; background-image:url(bench-scenes.webp); background-size:200% 200%; }
-.patient-portrait { width:100%; border-radius:.45rem; background-image:url(patient-expressions.webp); background-size:400% 300%; }
+.patient-portrait { width:100%; border-radius:.45rem; background-image:url(patient-gowns.webp); background-size:400% 300%; }
 .patient-cast-card { display:grid; align-content:start; gap:.3rem; padding:.35rem; }
 .dispatch-cast { margin:.75rem 0; }
 .dispatch-grid .patient-name { font-weight:750; }
@@ -164,7 +164,6 @@ html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
 }
 html[data-az-motion-paused] .dispatch-slot .patient-portrait { animation:none; }
 
-.patient-portrait-mismatch { background-image:url(patient-mismatches.webp); background-size:200% 200%; }
 .dispatch-slot[data-state="mismatch"] { border-color:#d86b7e; box-shadow:inset 0 0 0 1px #d86b7e; }
 .dispatch-slot .patient-match-status { font-weight:750; }
 .dispatch-slot[data-state="mismatch"] .patient-portrait { animation:patient-do-over .34s ease-out both; }
@@ -181,4 +180,14 @@ html[data-az-motion-paused] .dispatch-slot[data-state="mismatch"] .patient-portr
 .dispatch-bag::before { content:""; width:1.4rem; height:1.7rem; border-radius:.3rem .3rem .5rem .5rem; border:2px solid #d86b7e; background:linear-gradient(#ffe9ed 23%,#a62a48 24% 90%,#d86b7e 91%); }
 .dispatch-slot[data-state="verified"] { border-color:#3a9b83; box-shadow:inset 0 0 0 1px #3a9b83; }
 .dispatch-slot[data-state="verified"] .patient-portrait { animation:patient-reaction .28s ease-out both; }
-.patient-portrait-transfusion { background-image:url(patient-transfusions.webp); background-size:200% 200%; }
+.patient-portrait-rowan { background-image:url(patient-rowan.webp); background-size:200% 200%; }
+
+.dispatch-art { margin-top:1.25rem; }
+.dispatch-art summary { font-weight:750; cursor:pointer; }
+.art-gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.55rem; }
+.art-gallery-grid figure { margin:0; }
+.art-gallery-grid figcaption { color:var(--muted); font-size:.83rem; padding:.25rem 0; }
+.art-gallery-grid .bench-drawing { width:100%; }
+@media (min-width:541px) and (max-width:780px) {
+  .dispatch-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

@@ -373,30 +373,62 @@
     celebrate();
   }
   const dispatchPuzzles = [
-    { requests: ['A+', 'O−', 'AB+', 'B+'], units: ['O−', 'A−', 'B−', 'B+', 'AB−', 'A+'] },
-    { requests: ['B+', 'O+', 'AB+', 'A−'], units: ['O+', 'B−', 'A+', 'A−', 'AB−', 'AB+'] },
-    { requests: ['AB+', 'AB−', 'A−', 'O−'], units: ['A−', 'B−', 'AB+', 'O−', 'B+', 'A+'] }
+    { requests: ['A+', 'O−', 'AB+', 'B+', 'AB−'], units: ['O−', 'A−', 'B−', 'B+', 'AB−', 'A+', 'O+'] },
+    { requests: ['B+', 'O+', 'AB+', 'A−', 'A+'], units: ['O+', 'B−', 'A+', 'A−', 'AB−', 'AB+', 'B+'] },
+    { requests: ['AB+', 'AB−', 'A−', 'O−', 'B+'], units: ['A−', 'B−', 'AB+', 'O−', 'B+', 'A+', 'O+'] }
   ];
-  const patientNames = ['Maya Chen', 'Leo Brooks', 'Amara Reed', 'Eli Rivera'];
+  const patientNames = ['Maya Chen', 'Leo Brooks', 'Amara Reed', 'Eli Rivera', 'Rowan Vale'];
   const patientQuips = [
     ['My crane is terrible at sitting still.', 'One wing says we’re close.', 'My crane folded under the excitement.'],
     ['The duck is my emotional support duck.', 'He’s trying to look professional.', 'He wore a hat for the occasion.'],
     ['This frog takes waiting very seriously.', 'I think he’s trying to help.', 'He insists on taking the credit.'],
-    ['He wore his best bow tie.', 'Please ignore the tiny roar.', 'That was his indoor roar.']
+    ['He wore his best bow tie.', 'Please ignore the tiny roar.', 'That was his indoor roar.'],
+    ['My bat normally works nights.', 'Look who’s suddenly wide awake.', 'He dressed up for the occasion.']
   ];
   const mismatchQuips = [
     'That’s the wrong fold.',
     'The duck requests a second opinion.',
     'The frog can’t watch. I’m still looking.',
-    'Well, that ruffled his bow tie.'
+    'Well, that ruffled his bow tie.',
+    'The bat would like to unsee that.'
   ];
   const dispatchStatus = byId('dispatch-status');
-  const patientArt = (index, expression) =>
-    illustration('patient-portrait', index / (patientNames.length - 1) * 100, expression * 50);
+  function patientArt(index, state = 'open') {
+    if (index === patientNames.length - 1) {
+      const rowanFrames = { open:0, verified:1, mismatch:2, filled:3 };
+      const frame = rowanFrames[state];
+      return illustration('patient-portrait patient-portrait-rowan', frame % 2 * 100, Math.floor(frame / 2) * 100);
+    }
+    const row = state === 'filled' ? 2 : state === 'mismatch' ? 1 : 0;
+    return illustration('patient-portrait', index / 3 * 100, row * 50);
+  }
+
+  function galleryGroup(name, images) {
+    const group = element('div', '', 'art-gallery-group');
+    const grid = element('div', '', 'art-gallery-grid');
+    for (const [caption, art] of images) {
+      const figure = element('figure', '');
+      figure.append(art, element('figcaption', caption));
+      grid.append(figure);
+    }
+    group.append(element('h3', name), grid);
+    return group;
+  }
+
+  const gallery = byId('dispatch-art-gallery');
+  for (const [index, name] of patientNames.entries()) {
+    const states = [['Waiting', 'open'], ['Wrong bag', 'mismatch'], ['Transfusion underway', 'filled']];
+    if (index === patientNames.length - 1) states.splice(1, 0, ['Match confirmed', 'verified']);
+    gallery.append(galleryGroup(name, states.map(([label, state]) => [label, patientArt(index, state)])));
+  }
+  gallery.append(galleryGroup('The lab duck',
+    ['Inspecting a mystery sample', 'Watching the reagent wells', 'Checking the fridge', 'Celebrating the shift']
+      .map((label, i) => [label, illustration('bench-drawing', i % 2 * 100, Math.floor(i / 2) * 100)])));
+
   const cast = byId('dispatch-cast');
   cast.append(...patientNames.map((name, index) => {
     const card = element('div', '', 'patient-cast-card');
-    card.append(patientArt(index, 0), element('strong', name),
+    card.append(patientArt(index), element('strong', name),
       element('span', patientQuips[index][0], 'patient-quip'));
     return card;
   }));
@@ -482,12 +514,7 @@
       slot.disabled = dispatched;
       slot.dataset.state = dispatched ? 'filled' : mismatch ? 'mismatch' : unit ? 'verified' : 'open';
       const expression = dispatched ? 2 : unit ? 1 : 0;
-      let portrait = patientArt(index, expression);
-      const x = index % 2 * 100;
-      const y = Math.floor(index / 2) * 100;
-      if (dispatched) portrait = illustration('patient-portrait patient-portrait-transfusion', x, y);
-      else if (mismatch) portrait = illustration('patient-portrait patient-portrait-mismatch', x, y);
-      slot.append(portrait, element('span', patientNames[index], 'patient-name'),
+      slot.append(patientArt(index, slot.dataset.state), element('span', patientNames[index], 'patient-name'),
         element('strong', typeName(request)));
       if (mismatch) {
         slot.append(element('span', 'Swap ' + typeName(unit) + ' · ' + mismatch, 'patient-match-status'));
@@ -510,7 +537,7 @@
     if (byId('dispatch-check').disabled) return;
     dispatched = true;
     renderDispatch();
-    dispatchStatus.textContent = 'All four matches verified. The simulated transfusions are underway. You earned ' +
+    dispatchStatus.textContent = 'All five matches verified. The simulated transfusions are underway. You earned ' +
       dispatchRequests.length * dispatchPointsPerMatch + ' points!';
     dispatchStatus.dataset.kind = 'correct';
     byId('dispatch-replay').focus();
