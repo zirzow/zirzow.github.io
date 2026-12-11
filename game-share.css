@@ -1,4 +1,17 @@
-.game-share-mount { margin:.45rem 0 .8rem; }
+.game-share-mount { display:block; margin:.65rem 0 .45rem; }
+.game-share-mount > .game-share-trigger {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  width:auto; min-width:0; min-height:32px; padding:.15rem 0;
+  border:0!important; background:none!important; box-shadow:none!important;
+  border-radius:.2rem; color:inherit!important; font:600 .9rem/1.35 system-ui,sans-serif;
+  cursor:pointer; text-decoration:none; letter-spacing:normal; text-transform:none;
+}
+.game-share-trigger svg {
+  width:1rem; height:1rem; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.game-share-mount > .game-share-trigger:hover { text-decoration:underline; }
+.game-share-trigger:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
 .game-share-button {
   display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:.45rem .75rem;
   border:1px solid #2d657e; border-radius:.55rem; background:#e7f7fc; color:#102e43;

@@ -7,7 +7,7 @@
   const gameTitle = document.title.split(/\s+\|\s+/)[0].trim();
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = '/game-share.css?v=1';
+  style.href = '/game-share.css?v=2';
   document.head.append(style);
 
   function make(tag, text, className) {
@@ -35,11 +35,30 @@
   }
 
   const trigger = button('Share this game', () => dialog.showModal());
-  trigger.classList.add('game-share-trigger');
+  trigger.className = 'game-share-trigger';
   trigger.setAttribute('aria-haspopup', 'dialog');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+  icon.innerHTML = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>';
+  trigger.prepend(icon);
+
+  const action = document.querySelector('.lab-entry') ||
+    document.querySelector('.hero-link') ||
+    document.querySelector('#studentForm') ||
+    document.querySelector('#startBtn + .actions') ||
+    document.querySelector('#startBtn')?.closest('.actions') ||
+    document.querySelector('#startButton')?.closest('.splash-buttons') ||
+    document.querySelector('#btn-enter-game') ||
+    document.querySelector('#start') ||
+    document.querySelector('[data-vocab-mode="quiz"]')?.parentElement ||
+    document.querySelector('.uag-actions') ||
+    title.parentElement.lastElementChild || title;
+
   const mount = make('div', '', 'game-share-mount');
   mount.append(trigger);
-  title.after(mount);
+  action.after(mount);
 
   const dialog = make('dialog', '', 'game-share-dialog');
   dialog.setAttribute('aria-labelledby', 'game-share-title');
