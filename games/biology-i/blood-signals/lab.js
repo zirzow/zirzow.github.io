@@ -358,6 +358,102 @@
     byId('finish-title').focus();
     celebrate();
   }
+  const dispatchPuzzles = [
+    { requests: ['A+', 'O−', 'AB+', 'B+'], units: ['O−', 'A−', 'B−', 'B+'] },
+    { requests: ['B+', 'O+', 'AB+', 'A−'], units: ['O+', 'B−', 'A+', 'A−'] },
+    { requests: ['AB+', 'AB−', 'A−', 'O−'], units: ['A−', 'B−', 'AB+', 'O−'] }
+  ];
+  const patientNames = ['Maya Chen', 'Leo Brooks', 'Amara Reed', 'Eli Rivera'];
+  const dispatchStatus = byId('dispatch-status');
+  let dispatchIndex = -1;
+  let dispatchUnits, dispatchRequests, assignments, selectedUnit, dispatched;
+
+  function startDispatch() {
+    dispatchIndex = dispatchIndex < 0
+      ? Math.floor(Math.random() * dispatchPuzzles.length)
+      : (dispatchIndex + 1) % dispatchPuzzles.length;
+    const puzzle = dispatchPuzzles[dispatchIndex];
+    const getType = name => types.find(type => typeName(type) === name);
+    dispatchUnits = shuffle(puzzle.units).map(getType);
+    dispatchRequests = puzzle.requests.map(getType);
+    assignments = dispatchRequests.map(() => null);
+    selectedUnit = null;
+    dispatched = false;
+    byId('start-dispatch').hidden = true;
+    byId('dispatch-board').hidden = false;
+    dispatchStatus.textContent = 'Pick a unit from the fridge to start.';
+    dispatchStatus.dataset.kind = '';
+    renderDispatch();
+    byId('dispatch-fridge').querySelector('button').focus();
+  }
+
+  function renderDispatch(focusRequest = null) {
+    const fridge = byId('dispatch-fridge');
+    const requests = byId('dispatch-requests');
+    fridge.replaceChildren(...dispatchUnits.map((unit, index) => {
+      const assigned = assignments.includes(index);
+      const bag = button('', () => {
+        selectedUnit = selectedUnit === index ? null : index;
+        renderDispatch();
+        fridge.children[index].focus();
+        dispatchStatus.textContent = selectedUnit === null
+          ? 'Selection cleared. Choose another unit.'
+          : typeName(unit) + ' selected. Choose a patient.';
+        dispatchStatus.dataset.kind = '';
+      }, 'lab-button dispatch-bag');
+      bag.disabled = assigned || dispatched;
+      bag.setAttribute('aria-pressed', String(selectedUnit === index));
+      bag.append(element('strong', typeName(unit)), element('span', assigned ? 'Assigned' : 'Available'));
+      return bag;
+    }));
+    requests.replaceChildren(...dispatchRequests.map((request, index) => {
+      const slot = button('', () => {
+        assignments[index] = selectedUnit;
+        selectedUnit = null;
+        renderDispatch(index);
+        dispatchStatus.textContent = assignments[index] === null
+          ? patientNames[index] + ' is waiting for a unit.'
+          : 'Unit assigned to ' + patientNames[index] + '.';
+        dispatchStatus.dataset.kind = '';
+      }, 'lab-button dispatch-slot');
+      const unit = dispatchUnits[assignments[index]];
+      slot.disabled = dispatched;
+      slot.dataset.state = dispatched ? 'filled' : unit ? 'assigned' : 'open';
+      slot.append(element('span', patientNames[index]),
+        element('strong', typeName(request)),
+        element('span', dispatched ? 'Transfusion matched ✓' : unit ? typeName(unit) + ' assigned' : 'Waiting for a unit'));
+      return slot;
+    }));
+    byId('dispatch-check').disabled = dispatched || assignments.includes(null);
+    byId('dispatch-replay').hidden = !dispatched;
+    if (focusRequest !== null) requests.children[focusRequest].focus();
+  }
+
+  function checkDispatch() {
+    for (const [index, assignment] of assignments.entries()) {
+      const unit = dispatchUnits[assignment];
+      const mismatch = conflicts(unit, dispatchRequests[index]);
+      if (mismatch.length) {
+        const antigen = mismatch.length === 1 ? ' antigen' : ' antigens';
+        dispatchStatus.textContent = patientNames[index] + ': the assigned unit adds ' +
+          mismatch.join(' and ') + antigen + '. Return or swap that unit, then check again.';
+        dispatchStatus.dataset.kind = 'retry';
+        byId('dispatch-requests').children[index].focus();
+        return;
+      }
+    }
+    dispatched = true;
+    renderDispatch();
+    dispatchStatus.textContent = 'All four patients matched. Transfusion dispatch complete!';
+    dispatchStatus.dataset.kind = 'correct';
+    byId('dispatch-replay').focus();
+    celebrate();
+  }
+
+  byId('start-dispatch').addEventListener('click', startDispatch);
+  byId('dispatch-replay').addEventListener('click', startDispatch);
+  byId('dispatch-check').addEventListener('click', checkDispatch);
+
   byId('start-lab').addEventListener('click',startRun);
   byId('replay').addEventListener('click',startRun);
   next.addEventListener('click', () => advance?.());

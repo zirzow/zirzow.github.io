@@ -133,3 +133,13 @@ html[data-az-motion-paused] .blood-lab *,html[data-az-motion-paused] .confetti *
   100% { opacity:0; transform:translateY(1.75rem) scale(1.6,.3); }
 }
 html[data-az-motion-paused] .assay .reagent-drop { animation:none; }
+
+.dispatch-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.3rem,1.5vw,.75rem); }
+.dispatch-grid .lab-button { min-width:0; display:grid; gap:.15rem; justify-items:center; align-content:center; padding:.65rem .25rem; }
+.dispatch-grid strong { font-size:clamp(1.15rem,4vw,1.75rem); line-height:1.2; }
+.dispatch-grid span { font-size:.8rem; text-align:center; }
+.dispatch-bag { border-top:4px solid #d86b7e; }
+.dispatch-bag[aria-pressed="true"], .dispatch-slot[data-state="assigned"] { outline:2px solid var(--blue); outline-offset:-3px; }
+.dispatch-slot[data-state="filled"] { border-color:#3a9b83; box-shadow:inset 0 0 0 1px #3a9b83; }
+.dispatch-slot[data-state="filled"]:disabled { opacity:1; }
+@media (max-width:540px) { .dispatch-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
