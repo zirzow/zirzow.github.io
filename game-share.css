@@ -1,0 +1,24 @@
+.game-share-mount { margin:.45rem 0 .8rem; }
+.game-share-button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:.45rem .75rem;
+  border:1px solid #2d657e; border-radius:.55rem; background:#e7f7fc; color:#102e43;
+  font:650 .9rem/1.35 system-ui,sans-serif; text-decoration:none; cursor:pointer; box-sizing:border-box;
+}
+.game-share-button:hover { background:#c6edf7; color:#102e43; }
+.game-share-button:focus-visible, .game-share-url:focus-visible { outline:3px solid #2b86a2; outline-offset:2px; }
+.game-share-dialog {
+  width:min(34rem,calc(100% - 2rem)); box-sizing:border-box; max-height:calc(100% - 2rem);
+  padding:1rem; border:1px solid #5d879b; border-radius:1rem; background:#f8fcff; color:#132f44;
+  font:400 1rem/1.45 system-ui,sans-serif; box-shadow:0 1rem 3rem #03162580;
+}
+.game-share-dialog::backdrop { background:#051522b5; }
+.game-share-header { display:flex; justify-content:space-between; align-items:center; gap:.75rem; margin-bottom:.65rem; }
+.game-share-header h2 { margin:0; color:inherit; font:750 1.3rem/1.2 system-ui,sans-serif; }
+.game-share-url { box-sizing:border-box; width:100%; margin:0 0 .7rem; padding:.6rem; border:1px solid #668ca1; border-radius:.45rem; color:#132f44; background:#fff; font:inherit; }
+.game-share-options { display:flex; flex-wrap:wrap; gap:.5rem; }
+.game-share-dialog .game-share-button { color:#102e43; }
+.game-share-status { margin:.6rem 0 0; color:#284d65; }
+.game-share-status:empty { display:none; }
+.game-share-qr { margin-top:.8rem; }
+.game-share-qr[hidden] { display:none; }
+.game-share-qr img { display:block; width:min(100%,14rem); height:auto; margin:0 0 .55rem; border:1px solid #91a8b6; image-rendering:pixelated; }
