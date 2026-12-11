@@ -293,6 +293,7 @@
     entry.count.textContent = entry.remaining ? entry.remaining + ' left' : 'Out of stock';
     entry.button.setAttribute('aria-label', typeName(unit) + ' red-cell bag, ' + entry.count.textContent);
     entry.button.disabled = entry.remaining === 0;
+    entry.button.hidden = entry.remaining === 0;
   }
 
   function needsRestock() {
