@@ -78,6 +78,10 @@
 @media(max-width:720px){.blood-components-layout{grid-template-columns:minmax(0,1fr)}}
  #atlas .blood-components-notes [data-blood-component].is-highlighted{outline:2px solid var(--blue);outline-offset:-2px}
 .spot-plasma{left:12%;top:18%;animation-delay:-1.8s}
+#atlas .atlas-label{right:auto;bottom:auto;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(.65rem,2.2vw,.9rem);padding:.15rem .3rem}
+#atlas .label-rbc{left:21%;top:91%}
+#atlas .label-wbc{left:65%;top:7%}
+#atlas .label-platelet{left:75%;top:91%}
 </style><style>
 .binding-demo{min-inline-size:0;padding:.75rem;border:1px solid var(--edge);border-radius:.75rem}
 .binding-demo label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-inline-end:1rem}
@@ -184,14 +188,14 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       <label class="atlas-toggle"><input id="atlas-labels" type="checkbox"> Show leader lines and labels</label>
       <figure class="atlas-figure">
         <div class="atlas-view" id="atlas-view">
-          <img src="blood-atlas-sem.jpg" width="500" height="326" alt="False-colored scanning electron micrograph of a pink, disc-shaped red blood cell on the left, a yellow platelet near the center, and a blue T lymphocyte on the right." loading="lazy">
-          <svg class="atlas-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27 49 L19 23 H8 M79 28 L66 17 H55 M63 65 L78 86 H92"/></svg>
+          <img src="blood-atlas-sem.jpg" width="500" height="326" alt="False-colored scanning electron micrograph of a pink, disc-shaped red blood cell on the left, a yellow activated platelet near the center, and a blue T lymphocyte on the right." loading="lazy">
+          <svg class="atlas-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27 49 L21 78 V91 M79 28 L79 16 L65 7 M63 65 L69 79 L75 91"/></svg>
           <span class="atlas-label label-rbc" aria-hidden="true">Red blood cell</span>
           <span class="atlas-label label-wbc" aria-hidden="true">T lymphocyte</span>
-          <span class="atlas-label label-platelet" aria-hidden="true">Platelet</span>
+          <span class="atlas-label label-platelet" aria-hidden="true">Activated platelet</span>
           <button class="hotspot spot-rbc" type="button" data-atlas="rbc" aria-controls="blood-component-rbc" aria-pressed="false" aria-label="Red blood cell">1</button>
           <button class="hotspot spot-wbc" type="button" data-atlas="wbc" aria-controls="blood-component-wbc" aria-pressed="false" aria-label="T lymphocyte, a white blood cell">2</button>
-          <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-controls="blood-component-platelet" aria-pressed="false" aria-label="Platelet">3</button>
+          <button class="hotspot spot-platelet" type="button" data-atlas="platelet" aria-controls="blood-component-platelet" aria-pressed="false" aria-label="Activated platelet">3</button>
           <button class="hotspot spot-plasma" type="button" data-atlas="plasma" aria-controls="blood-component-plasma" aria-pressed="false" aria-label="Plasma information">4</button>
         </div>
         <figcaption>False-colored scanning electron micrograph. Credit to the Electron Microscopy Facility, National Cancer Institute at Frederick. U.S. public domain. <a href="https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg" target="_blank" rel="noopener">Original image and credit</a>.</figcaption>
@@ -202,7 +206,7 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
           <dl class="guide-components">
             <div id="blood-component-rbc" data-blood-component><dt>Red blood cells</dt><dd>An <button class="term-link" type="button" data-term="erythrocyte" aria-haspopup="dialog"><strong>Erythrocyte</strong></button> gets its oxygen-carrying ability from <button class="term-link" type="button" data-term="hemoglobin" aria-haspopup="dialog"><strong>Hemoglobin</strong></button>. The A, B, and D markers used in this game sit on the red cell’s outer membrane.</dd></div>
             <div id="blood-component-wbc" data-blood-component><dt>White blood cells</dt><dd>A <button class="term-link" type="button" data-term="leukocyte" aria-haspopup="dialog"><strong>Leukocyte</strong></button> is part of the immune system. T cells can coordinate immune responses or kill infected cells. Some B cells become antibody-producing plasma cells.</dd></div>
-            <div id="blood-component-platelet" data-blood-component><dt>Platelets</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
+            <div id="blood-component-platelet" data-blood-component><dt>Activated platelet</dt><dd>A <button class="term-link" type="button" data-term="platelet-guide" aria-haspopup="dialog"><strong>Platelet</strong></button> is a cell fragment. The activated platelet shown here has projecting extensions. Platelets help plug damaged vessels and work with clotting proteins.</dd></div>
             <div id="blood-component-plasma" data-blood-component><dt>Plasma</dt><dd><button class="term-link" type="button" data-term="plasma-guide" aria-haspopup="dialog"><strong>Plasma</strong></button> is the fluid that carries the formed elements. It also contains clotting proteins and antibodies. Plasma cells are immune cells that make antibodies.</dd></div>
           </dl>
             </div>
