@@ -373,9 +373,9 @@
     celebrate();
   }
   const dispatchPuzzles = [
-    { requests: ['A+', 'O−', 'AB+', 'B+'], units: ['O−', 'A−', 'B−', 'B+'] },
-    { requests: ['B+', 'O+', 'AB+', 'A−'], units: ['O+', 'B−', 'A+', 'A−'] },
-    { requests: ['AB+', 'AB−', 'A−', 'O−'], units: ['A−', 'B−', 'AB+', 'O−'] }
+    { requests: ['A+', 'O−', 'AB+', 'B+'], units: ['O−', 'A−', 'B−', 'B+', 'AB−', 'A+'] },
+    { requests: ['B+', 'O+', 'AB+', 'A−'], units: ['O+', 'B−', 'A+', 'A−', 'AB−', 'AB+'] },
+    { requests: ['AB+', 'AB−', 'A−', 'O−'], units: ['A−', 'B−', 'AB+', 'O−', 'B+', 'A+'] }
   ];
   const patientNames = ['Maya Chen', 'Leo Brooks', 'Amara Reed', 'Eli Rivera'];
   const patientQuips = [
@@ -402,7 +402,7 @@
   }));
   let dispatchIndex = -1;
   let dispatchUnits, dispatchRequests, assignments, selectedUnit, dispatched;
-  const mismatches = new Map();
+  const dispatchPointsPerMatch = 100;
 
   function startDispatch() {
     dispatchIndex = dispatchIndex < 0
@@ -413,7 +413,6 @@
     dispatchUnits = shuffle(puzzle.units).map(getType);
     dispatchRequests = puzzle.requests.map(getType);
     assignments = dispatchRequests.map(() => null);
-    mismatches.clear();
     selectedUnit = null;
     dispatched = false;
     cast.hidden = true;
@@ -425,9 +424,20 @@
     byId('dispatch-fridge').querySelector('button').focus();
   }
 
+  function mismatchReason(unit, request) {
+    const mismatch = conflicts(unit, request);
+    return mismatch.length
+      ? 'adds ' + mismatch.join(' and ') + (mismatch.length === 1 ? ' antigen' : ' antigens')
+      : '';
+  }
+
   function renderDispatch(focusRequest = null) {
     const fridge = byId('dispatch-fridge');
     const requests = byId('dispatch-requests');
+    const verified = assignments.filter((index, request) =>
+      index !== null && !mismatchReason(dispatchUnits[index], dispatchRequests[request])).length;
+    byId('dispatch-score').textContent = verified * dispatchPointsPerMatch;
+    byId('dispatch-matched').textContent = verified;
     fridge.replaceChildren(...dispatchUnits.map((unit, index) => {
       const assigned = assignments.includes(index);
       const bag = button('', () => {
@@ -436,7 +446,7 @@
         fridge.children[index].focus();
         dispatchStatus.textContent = selectedUnit === null
           ? 'Selection cleared. Choose another unit.'
-          : typeName(unit) + ' selected. Choose a patient.';
+          : typeName(unit) + ' bag selected. Choose a patient.';
         dispatchStatus.dataset.kind = '';
       }, 'lab-button dispatch-bag');
       bag.disabled = assigned || dispatched;
@@ -446,58 +456,62 @@
     }));
     requests.replaceChildren(...dispatchRequests.map((request, index) => {
       const slot = button('', () => {
+        if (selectedUnit === null && assignments[index] === null) {
+          dispatchStatus.textContent = 'Choose a bag from the fridge first.';
+          dispatchStatus.dataset.kind = '';
+          return;
+        }
         assignments[index] = selectedUnit;
-        mismatches.delete(index);
         selectedUnit = null;
+        const assigned = dispatchUnits[assignments[index]];
+        const reason = assigned ? mismatchReason(assigned, request) : '';
+        if (reason) {
+          dispatchStatus.textContent = patientNames[index] + ': the ' + typeName(assigned) +
+            ' bag ' + reason + '. Swap it and try again.';
+        } else if (assigned) {
+          dispatchStatus.textContent = 'Correct match for ' + patientNames[index] +
+            '. This bag counts for ' + dispatchPointsPerMatch + ' points.';
+        } else {
+          dispatchStatus.textContent = 'Bag returned to the fridge. ' + patientNames[index] + ' is waiting for a unit.';
+        }
+        dispatchStatus.dataset.kind = reason ? 'retry' : assigned ? 'correct' : '';
         renderDispatch(index);
-        dispatchStatus.textContent = assignments[index] === null
-          ? patientNames[index] + ' is waiting for a unit.'
-          : 'Unit assigned to ' + patientNames[index] + '.';
-        dispatchStatus.dataset.kind = '';
       }, 'lab-button dispatch-slot');
       const unit = dispatchUnits[assignments[index]];
+      const mismatch = unit ? mismatchReason(unit, request) : '';
       slot.disabled = dispatched;
-      const mismatch = mismatches.get(index);
-      slot.dataset.state = dispatched ? 'filled' : mismatch ? 'mismatch' : unit ? 'assigned' : 'open';
+      slot.dataset.state = dispatched ? 'filled' : mismatch ? 'mismatch' : unit ? 'verified' : 'open';
       const expression = dispatched ? 2 : unit ? 1 : 0;
-      const portrait = mismatch
-        ? illustration('patient-portrait patient-portrait-mismatch', index % 2 * 100, Math.floor(index / 2) * 100)
-        : patientArt(index, expression);
+      let portrait = patientArt(index, expression);
+      const x = index % 2 * 100;
+      const y = Math.floor(index / 2) * 100;
+      if (dispatched) portrait = illustration('patient-portrait patient-portrait-transfusion', x, y);
+      else if (mismatch) portrait = illustration('patient-portrait patient-portrait-mismatch', x, y);
       slot.append(portrait, element('span', patientNames[index], 'patient-name'),
         element('strong', typeName(request)));
       if (mismatch) {
         slot.append(element('span', 'Swap ' + typeName(unit) + ' · ' + mismatch, 'patient-match-status'));
+      } else if (dispatched) {
+        slot.append(element('span', typeName(unit) + ' transfusion underway', 'patient-match-status'));
+      } else if (unit) {
+        slot.append(element('span', typeName(unit) + ' matched · +' + dispatchPointsPerMatch, 'patient-match-status'));
       } else {
-        slot.append(element('span', dispatched ? 'Transfusion matched ✓' : unit ? typeName(unit) + ' assigned' : 'Waiting for a unit'));
+        slot.append(element('span', 'Waiting for a bag'));
       }
       slot.append(element('span', mismatch ? mismatchQuips[index] : patientQuips[index][expression], 'patient-quip'));
       return slot;
     }));
-    byId('dispatch-check').disabled = dispatched || assignments.includes(null);
+    byId('dispatch-check').disabled = dispatched || verified !== dispatchRequests.length;
     byId('dispatch-replay').hidden = !dispatched;
     if (focusRequest !== null) requests.children[focusRequest].focus();
   }
 
   function checkDispatch() {
-    mismatches.clear();
-    for (const [index, assignment] of assignments.entries()) {
-      const mismatch = conflicts(dispatchUnits[assignment], dispatchRequests[index]);
-      if (mismatch.length) {
-        mismatches.set(index, 'adds ' + mismatch.join(' and ') +
-          (mismatch.length === 1 ? ' antigen' : ' antigens'));
-      }
-    }
-    if (mismatches.size) {
-      const [index, reason] = mismatches.entries().next().value;
-      renderDispatch(index);
-      dispatchStatus.textContent = 'Dispatch paused. The unit for ' + patientNames[index] + ' ' + reason +
-        '. Swap each flagged unit, then check again.';
-      dispatchStatus.dataset.kind = 'retry';
-      return;
-    }
+    if (byId('dispatch-check').disabled) return;
     dispatched = true;
     renderDispatch();
-    dispatchStatus.textContent = 'All four patients matched. Transfusion dispatch complete!';
+    dispatchStatus.textContent = 'All four matches verified. The simulated transfusions are underway. You earned ' +
+      dispatchRequests.length * dispatchPointsPerMatch + ' points!';
     dispatchStatus.dataset.kind = 'correct';
     byId('dispatch-replay').focus();
     celebrate();

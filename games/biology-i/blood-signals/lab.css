@@ -175,3 +175,10 @@ html[data-az-motion-paused] .dispatch-slot .patient-portrait { animation:none; }
   100% { transform:rotate(0); }
 }
 html[data-az-motion-paused] .dispatch-slot[data-state="mismatch"] .patient-portrait { animation:none; }
+
+#dispatch-fridge { grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr)); }
+#dispatch-fridge .dispatch-bag { position:relative; min-height:5.5rem; }
+.dispatch-bag::before { content:""; width:1.4rem; height:1.7rem; border-radius:.3rem .3rem .5rem .5rem; border:2px solid #d86b7e; background:linear-gradient(#ffe9ed 23%,#a62a48 24% 90%,#d86b7e 91%); }
+.dispatch-slot[data-state="verified"] { border-color:#3a9b83; box-shadow:inset 0 0 0 1px #3a9b83; }
+.dispatch-slot[data-state="verified"] .patient-portrait { animation:patient-reaction .28s ease-out both; }
+.patient-portrait-transfusion { background-image:url(patient-transfusions.webp); background-size:200% 200%; }

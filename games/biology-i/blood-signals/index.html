@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=patient-reactions">
+<link rel="stylesheet" href="lab.css?v=accident-response">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=patient-reactions"></script>
+<script defer src="lab.js?v=accident-response"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -582,18 +582,22 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
     <section class="lab-panel" id="dispatch" aria-labelledby="dispatch-title">
       <p class="lab-kicker">Simulation · Fictional requests</p>
       <h2 id="dispatch-title" tabindex="-1">Transfusion Dispatch</h2>
-      <p>Four fictional patients are waiting for simulated transfusions. Match one red-cell unit to each patient using the same fridge. A unit that fits one patient might be the only match left for another. The puzzle uses a simplified ABO/RhD model.</p>
+      <p>Four fictional patients have arrived after a bus accident. Each needs one red-cell bag. Choose from the blood fridge and earn 100 points for each correct match in this simplified ABO/RhD simulation.</p>
       <div id="dispatch-cast" class="dispatch-grid dispatch-cast" aria-label="Meet the four patients"></div>
-      <button id="start-dispatch" type="button" class="lab-button primary">Open the blood fridge</button>
+      <button id="start-dispatch" type="button" class="lab-button primary">Respond to the call</button>
       <div id="dispatch-board" hidden>
         <p>Choose a unit, then choose a patient. To return an assigned bag to the fridge, select its patient with no unit selected.</p>
+        <div class="shift-stats" aria-label="Transfusion dispatch score">
+          <span>Points <strong id="dispatch-score">0</strong> / 400</span>
+          <span>Verified matches <strong id="dispatch-matched">0</strong> / 4</span>
+        </div>
         <h3>Blood fridge</h3>
         <div id="dispatch-fridge" class="dispatch-grid" role="group" aria-label="Available units"></div>
         <h3>Patients waiting</h3>
         <div id="dispatch-requests" class="dispatch-grid" role="group" aria-label="Patient requests"></div>
         <p id="dispatch-status" class="feedback" role="status"></p>
         <div class="lab-actions">
-          <button id="dispatch-check" type="button" class="lab-button primary" disabled>Check transfusion matches</button>
+          <button id="dispatch-check" type="button" class="lab-button primary" disabled>Start simulated transfusions</button>
           <button id="dispatch-replay" type="button" class="lab-button" hidden>New puzzle</button>
         </div>
       </div>
