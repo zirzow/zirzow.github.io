@@ -276,15 +276,15 @@
 
   function stockForPatient() {
     const patient = patientTypes[patientIndex];
-    const compatible = shuffle(types.filter(unit => !conflicts(unit, patient).length));
-    const incompatible = shuffle(types.filter(unit => conflicts(unit, patient).length));
-    const stock = new Map(types.map(unit => [unit, 0]));
-    const stockedMatches = bagsNeeded - (patientIndex % 2 === 0 ? 1 : 0);
-    for (let i = 0; i < stockedMatches; i++) {
-      const unit = compatible[i % compatible.length];
-      stock.set(unit, stock.get(unit) + 1);
+    const stock = new Map(types.map(unit => [unit, 1 + Math.floor(Math.random() * 2)]));
+    const compatible = types.filter(unit => !conflicts(unit, patient).length);
+    const available = compatible.reduce((total, unit) => total + stock.get(unit), 0);
+    const shortageCase = shiftIndex === 0 && patientIndex === 1;
+    const target = bagsNeeded - Number(shortageCase);
+    if (available < target) {
+      const unit = shuffle(compatible)[0];
+      stock.set(unit, stock.get(unit) + target - available);
     }
-    for (const unit of incompatible.slice(0, 3)) stock.set(unit, 1);
     return stock;
   }
 
