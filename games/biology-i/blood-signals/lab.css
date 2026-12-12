@@ -303,3 +303,40 @@ html[data-az-motion-paused] .dispatch-patient[data-state="accepted"] .patient-po
 html[data-az-motion-paused] .dispatch-penalty path { animation:none; }
 @media (prefers-reduced-motion:reduce) { .dispatch-penalty path { animation:none; } }
 @media print { .dispatch-penalty { display:none!important; } }
+
+/* Compact transfusion shift: keep actions and feedback in their own panels. */
+#dispatch-board .shift-stats { padding:.35rem 0 .65rem; }
+#dispatch-board .dispatch-bay { gap:.75rem; }
+#dispatch-board :is(.dispatch-patient,.dispatch-refrigerator) { padding:.85rem; min-width:0; }
+#dispatch-board .dispatch-patient .patient-portrait { max-width:15rem; margin:.45rem auto; }
+#dispatch-board :is(.dispatch-patient-type,.patient-match-status,.patient-quip) { margin:.4rem 0; line-height:1.4; }
+#dispatch-board .dispatch-health { margin:.4rem 0; }
+#dispatch-board .dispatch-scene-heading { gap:.5rem; margin:0 0 .5rem; }
+#dispatch-board .dispatch-scene-heading p { margin:.35rem 0; line-height:1.4; }
+#dispatch-board .dispatch-scene-heading .bench-drawing { width:clamp(3rem,8vw,5rem); }
+#dispatch-board #dispatch-bag-count { margin:.5rem 0; }
+#dispatch-board #dispatch-fridge { gap:.4rem; padding:.4rem; }
+#dispatch-board #dispatch-fridge .dispatch-bag { min-height:4.3rem; gap:.15rem; }
+#dispatch-board #dispatch-wells { gap:.4rem; }
+#dispatch-board #dispatch-wells .well { width:min(100%,5rem); }
+#dispatch-board #dispatch-wells .assay { gap:.3rem; padding:.4rem .2rem; }
+#dispatch-board .dispatch-reaction-feedback { min-height:0; margin:.55rem 0; padding:.5rem .6rem; font-size:.92rem; line-height:1.4; border-inline-start:3px solid var(--blue); border-radius:.2rem; }
+#dispatch-board .dispatch-reaction-feedback:empty { display:none; }
+#dispatch-board #dispatch-control-note { margin:.4rem 0; line-height:1.45; }
+#dispatch-board #dispatch-types { margin:.5rem 0 0; gap:.35rem; }
+#dispatch-board #dispatch-types button { padding:.35rem .65rem; }
+#dispatch-board #dispatch-next { display:block; width:100%; margin:.65rem 0 0; }
+html[data-az-theme="light"] .blood-lab #dispatch-stock #dispatch-status { color:#eff7ff!important; }
+html[data-az-theme="light"] .blood-lab #dispatch-stock #dispatch-status[data-kind="correct"] { color:#a1ffcc!important; }
+html[data-az-theme="light"] .blood-lab #dispatch-stock #dispatch-status[data-kind="retry"] { color:#ffd099!important; }
+@media (min-width:661px) {
+  #dispatch-board .dispatch-bay { align-items:stretch; }
+  #dispatch-board .dispatch-workstation { align-items:stretch; }
+  #dispatch-board #dispatch-fridge { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:660px) {
+  #dispatch-board .dispatch-patient .patient-portrait { max-width:12rem; }
+  #dispatch-board .dispatch-bay[data-phase="transfusion"] { gap:.4rem; }
+  #dispatch-board .dispatch-bay[data-phase="transfusion"] :is(.dispatch-patient,.dispatch-refrigerator) { padding:.45rem; }
+  #dispatch-board .dispatch-bay[data-phase="transfusion"] #dispatch-fridge .dispatch-bag { min-height:2.85rem; }
+}
