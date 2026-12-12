@@ -482,3 +482,20 @@ footer {
 @media(max-width:620px){.forage-hud{grid-template-columns:1fr 1fr}.forage-hud>div:first-child{grid-column:1/-1}.forage-hud strong{font-size:1rem}}
 html[data-az-motion-paused] .forage-hit{animation:none}
 @media(prefers-reduced-motion:reduce){.forage-hit{animation:none}}
+
+/* Foraging success and optional skip */
+.forage-board-wrap{position:relative;isolation:isolate}
+.forage-skip{display:inline-flex;align-items:center;gap:.45rem;margin:.4rem 0 0 auto;font-size:.88rem;min-height:38px}
+.forage-skip svg{flex:none}
+.forage-victory{position:absolute;inset:0;display:grid;place-items:center;background:#0e211ac9;border-radius:.65rem;z-index:2;padding:1rem}
+.forage-victory-card{width:min(92%,30rem);text-align:center;padding:clamp(.7rem,3vw,1.7rem);background:#1c3829;border:2px solid #e6d58a;border-radius:.9rem;box-shadow:0 0 34px #dfef9870;color:#f5ffd9;animation:forage-victory-in .6s ease-out both}
+.forage-victory-card h3{margin:.3rem 0;color:#f3e8a2;font-size:clamp(1.35rem,4vw,2.35rem)}
+.forage-victory-card p{margin:.3rem auto;font-size:clamp(.8rem,2.3vw,1rem)}
+.forage-victory-card strong{display:block;color:#d9f6a1;font-size:clamp(1rem,3vw,1.45rem)}
+.forage-victory-stars{color:#ffe597;font-size:clamp(1rem,4vw,2.4rem);letter-spacing:.2em;text-shadow:0 0 15px #e9d36c}
+.forage-victory-card .forage-next{display:block;margin:.65rem auto 0;min-width:9rem}
+.quiz-confetti.forage-grand span{width:clamp(16px,2.8vw,36px);height:clamp(16px,2.8vw,36px)}
+@keyframes forage-victory-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+html[data-az-motion-paused] .forage-victory-card{animation:none}
+@media(prefers-reduced-motion:reduce){.forage-victory-card{animation:none}}
+@media(max-width:450px){.forage-victory{padding:.3rem}.forage-victory-card{padding:.35rem .5rem}.forage-victory-card h3,.forage-victory-card p{margin:.1rem auto}.forage-victory-card .forage-next{margin:.25rem auto 0;padding:.35rem .6rem}}
