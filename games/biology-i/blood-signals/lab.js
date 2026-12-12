@@ -437,7 +437,9 @@
     byId('printed-score').textContent = score;
     byId('printed-date').textContent = new Intl.DateTimeFormat('en-US', { dateStyle:'long', timeStyle:'short' }).format(new Date());
     updateName();
-    byId('finish-title').focus();
+    byId('finish-title').focus({ preventScroll:true });
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-az-motion-paused');
+    finish.scrollIntoView({ behavior:smooth ? 'smooth' : 'instant', block:'start' });
     celebrate();
   }
 
@@ -448,7 +450,10 @@
       else byId('dispatch-patient').querySelector('h3')?.focus({ preventScroll:true });
     });
   }
-  byId('replay').addEventListener('click', startShift);
+  byId('replay').addEventListener('click', () => {
+    startShift();
+    byId('dispatch').scrollIntoView({ block:'start' });
+  });
   dispatchNext.addEventListener('click', () => {
     if (dispatchNext.hidden) return;
     if (patientIndex === patientTypes.length - 1) finishShift();
