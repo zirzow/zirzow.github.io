@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://zirzowlab.org/games/biology-i/blood-signals/cover.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="lab.css?v=compact-dispatch-1">
+<link rel="stylesheet" href="lab.css?v=shift-medal-1">
 <script defer src="/site.js"></script>
-<script defer src="lab.js?v=compact-dispatch-1"></script>
+<script defer src="lab.js?v=shift-medal-1"></script>
 
 <style>
 .reaction-lab { margin:1.25rem 0; padding:clamp(.75rem,3vw,1.25rem); border:1px solid var(--edge); border-radius:.75rem; background:#0c192a; }
@@ -609,11 +609,25 @@ html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:
       <p>Your name stays in this page. Use your browser’s print dialog to save a PDF.</p>
       <div class="lab-actions"><button id="print-certificate" class="lab-button primary" type="button">Print / Save certificate as PDF</button><button id="replay" class="lab-button" type="button">Start a new run</button></div>
       <article class="certificate" id="certificate">
-        <p>Zirzow Lab · Biology I</p><h2>Certificate of Completion</h2><p>This certifies that</p>
-        <strong id="printed-name">Student</strong><p>completed</p><h3>Blood Signals</h3>
-        <p>ABO and RhD typing and red-cell matching</p>
-        <p id="printed-score"></p><p id="printed-date"></p>
-        <p>zirzowlab.org/games/biology-i/blood-signals/</p>
+        <div class="certificate-brand">ZIRZOW LAB · BIOLOGY I</div>
+        <svg class="certificate-medal" viewBox="0 0 120 120" role="img" aria-label="Gold star medal with a red blood drop">
+          <defs>
+            <linearGradient id="medal-gold" x2="0.8" y2="1"><stop stop-color="#fff0ae"/><stop offset=".5" stop-color="#e4b64e"/><stop offset="1" stop-color="#b98325"/></linearGradient>
+            <linearGradient id="medal-ruby" x2=".7" y2="1"><stop stop-color="#f56873"/><stop offset=".5" stop-color="#be263f"/><stop offset="1" stop-color="#811a32"/></linearGradient>
+          </defs>
+          <path d="M39 83 31 116 52 105 60 96 68 105 89 116 81 83Z" fill="#12616d" stroke="#0d4853" stroke-width="2"/>
+          <circle cx="60" cy="53" r="47" fill="#fff8e6" stroke="#bd913c" stroke-width="1.5"/>
+          <path d="M60 5 73 34 105 37 81 59 88 91 60 74 32 91 39 59 15 37 47 34Z" fill="url(#medal-gold)" stroke="#9e6a1b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M60 25C55 36 42 46 42 58a18 18 0 0 0 36 0c0-12-13-22-18-33Z" fill="url(#medal-ruby)" stroke="#8b1930" stroke-width="1.5"/>
+          <path d="M51 50c-4 7-3 13 1 16" fill="none" stroke="#ffd2d6" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="certificate-kicker">TRANSFUSION DISPATCH · SHIFT COMPLETE</div>
+        <h2>Certificate of Completion</h2><p>Presented to</p>
+        <strong id="printed-name">Student</strong><p>for successfully completing</p><h3>Blood Signals</h3>
+        <p class="certificate-subject">ABO and RhD typing • Red-cell matching</p>
+        <div class="certificate-achievements"><span>5 fictional patients stabilized</span><strong id="printed-score"></strong></div>
+        <p id="printed-date"></p>
+        <p class="certificate-url">zirzowlab.org/games/biology-i/blood-signals/</p>
       </article>
     </section>
     <details class="lab-panel lab-reference">
