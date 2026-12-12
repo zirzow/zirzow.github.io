@@ -340,3 +340,20 @@ html[data-az-theme="light"] .blood-lab #dispatch-stock #dispatch-status[data-kin
   #dispatch-board .dispatch-bay[data-phase="transfusion"] :is(.dispatch-patient,.dispatch-refrigerator) { padding:.45rem; }
   #dispatch-board .dispatch-bay[data-phase="transfusion"] #dispatch-fridge .dispatch-bag { min-height:2.85rem; }
 }
+
+/* Blood Signals achievement certificate */
+#finish { scroll-margin-top:7rem; }
+#certificate { position:relative; isolation:isolate; border:5px double #b18a43; border-radius:.25rem; background:#fffdf7; color:#172c3f; padding:clamp(1.2rem,4vw,2.2rem); }
+#certificate::before { content:""; position:absolute; inset:.45rem; border:1px solid #d8c396; pointer-events:none; z-index:-1; }
+#certificate .certificate-brand { font-size:.76rem; font-weight:800; letter-spacing:.19em; color:#215b64; }
+#certificate .certificate-medal { display:block; width:clamp(5rem,12vw,7.25rem); height:auto; margin:.45rem auto; }
+#certificate .certificate-kicker { font-size:.7rem; letter-spacing:.14em; font-weight:800; color:#9a6424; }
+#certificate h2 { margin:.4rem 0; font-family:Georgia,serif; font-size:clamp(1.55rem,4vw,2.55rem); color:#172c3f; line-height:1.15; }
+#certificate p { margin:.4rem auto; line-height:1.4; }
+#certificate #printed-name { font-family:Georgia,serif; font-size:clamp(1.55rem,4vw,2.3rem); color:#12616d; width:fit-content; max-width:100%; padding:.25rem .8rem; margin:.3rem auto; border-bottom:1px solid #b18a43; }
+#certificate h3 { color:#9b243e; font-size:clamp(1.5rem,3vw,2rem); margin:.4rem 0; }
+#certificate .certificate-subject { color:#43586a; }
+#certificate .certificate-achievements { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4rem 1.2rem; width:fit-content; max-width:100%; margin:.8rem auto; padding:.65rem 1rem; border-block:1px solid #d8c396; color:#215b64; font-size:.92rem; }
+#certificate #printed-score { color:#9b243e; font-size:1.15rem; }
+#certificate #printed-date,#certificate .certificate-url { font-size:.8rem; color:#43586a; }
+@media print { #certificate { print-color-adjust:exact; -webkit-print-color-adjust:exact; padding:1.2rem!important; } #certificate .certificate-medal { width:6rem; } }
