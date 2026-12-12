@@ -89,7 +89,7 @@
         control.dataset.result = positive ? 'clump' : 'clear';
         delete control.dataset.dispensing;
         outcome.textContent = outcomeText;
-        onReveal(label + ' result. ' + outcomeText + '.');
+        onReveal(label + ': ' + outcomeText + '.', positive);
       };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
           document.documentElement.hasAttribute('data-az-motion-paused')) {
@@ -203,6 +203,11 @@
       text += ' −' + wrongChoicePenalty + ' points.';
       showPenalty();
     }
+    const target = typed ? fridge : typingPanel;
+    if (dispatchStatus.parentElement !== target) {
+      if (typed) target.insertBefore(dispatchStatus, requestForm);
+      else target.insertBefore(dispatchStatus, byId('dispatch-control-note'));
+    }
     dispatchStatus.textContent = text;
     dispatchStatus.dataset.kind = kind;
   }
@@ -250,7 +255,8 @@
       }
       patient.append(tray);
     }
-    if (focus) name.focus();
+    patient.insertBefore(dispatchNext, patient.querySelector('.patient-quip'));
+    if (focus) name.focus({ preventScroll:true });
   }
 
   function openPatient() {
@@ -263,6 +269,7 @@
     typingScene.style.setProperty('--art-x', '0%');
     dispatchNext.hidden = true;
     typingChoices.hidden = true;
+    byId('dispatch-control-note').hidden = true;
     dispatchFridge.replaceChildren();
     announce('');
     byId('dispatch-progress').textContent = 'Patient ' + (patientIndex + 1) + ' of ' + patientTypes.length;
@@ -271,11 +278,17 @@
     const sample = patientTypes[patientIndex];
     let revealed = 0;
     const cardWells = [...reagents, null];
-    byId('dispatch-wells').replaceChildren(...cardWells.map(reagent => well(reagent, sample, result => {
+    byId('dispatch-wells').replaceChildren(...cardWells.map(reagent => well(reagent, sample, (result, positive) => {
       revealed++;
       typingScene.style.setProperty('--art-x', '100%');
       typingChoices.hidden = revealed < cardWells.length;
-      announce(result + (typingChoices.hidden ? '' : ' The control stayed smooth. Now select the blood type.'));
+      if (reagent === null) byId('dispatch-control-note').hidden = false;
+      const explanation = reagent === null
+        ? ' The red cells stayed separate without typing antibodies.'
+        : positive
+          ? ' Anti-' + reagent + ' antibodies bind the matching ' + reagent + ' antigens and cross-link red cells into visible clumps.'
+          : ' No detectable ' + reagent + ' antigen reacts with Anti-' + reagent + ', so the red cells remain separate.';
+      announce(result + explanation + (typingChoices.hidden ? '' : ' All four wells are complete. Select the blood type.'));
     })));
     typingChoices.replaceChildren(...types.map(type => {
       const option = button(typeName(type), () => {
