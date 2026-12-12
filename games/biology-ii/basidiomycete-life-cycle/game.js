@@ -542,30 +542,51 @@ function render() {
       x.fillStyle = "#0f1c16b8";
       x.fillRect(0, 0, 800, 300);
       const y = 142;
-      const tip = phase === 0 ? 195 + 228 * amount :
+      // The germ tube and original spore share one uninterrupted wall.
+      // At first this contour is a closed oval; polarized tip growth extends it.
+      const emergence = phase === 0 ? amount * amount * (3 - 2 * amount) : 1;
+      const tip = phase === 0 ? 135 + 288 * emergence :
         phase === 1 ? 423 + 137 * amount : phase === 5 ? 560 + 155 * amount : 560;
+      const neck = 135 + 57 * emergence;
+      const shoulder = 135 + 96 * emergence;
+      const neckHalf = 43 - 16 * emergence;
+      const tubeHalf = 43 - 6 * emergence;
+      const capRadius = 58 - 21 * emergence;
 
+      x.save();
+      // Ease the newly magnified spore left to leave room for its growing tip.
+      if (phase === 0) x.translate(93 * (1 - emergence), 0);
       x.beginPath();
-      x.moveTo(160, y - 28);
-      x.quadraticCurveTo(188, y - 36, Math.min(tip, 225), y - 37);
-      x.lineTo(tip, y - 37);
-      x.bezierCurveTo(tip + 40, y - 37, tip + 40, y + 37, tip, y + 37);
-      x.lineTo(Math.min(tip, 225), y + 37);
-      x.quadraticCurveTo(188, y + 36, 160, y + 28);
+      x.moveTo(77, y);
+      x.bezierCurveTo(77, y - 25, 105, y - 43, 135, y - 43);
+      x.bezierCurveTo(135 + 27 * emergence, y - 43, neck - 12 * emergence, y - neckHalf, neck, y - neckHalf);
+      x.bezierCurveTo(neck + 16 * emergence, y - neckHalf, shoulder - 14 * emergence, y - tubeHalf, shoulder, y - tubeHalf);
+      x.lineTo(tip, y - tubeHalf);
+      x.bezierCurveTo(tip + capRadius * .55, y - tubeHalf, tip + capRadius, y - tubeHalf * .55, tip + capRadius, y);
+      x.bezierCurveTo(tip + capRadius, y + tubeHalf * .55, tip + capRadius * .55, y + tubeHalf, tip, y + tubeHalf);
+      x.lineTo(shoulder, y + tubeHalf);
+      x.bezierCurveTo(shoulder - 14 * emergence, y + tubeHalf, neck + 16 * emergence, y + neckHalf, neck, y + neckHalf);
+      x.bezierCurveTo(neck - 12 * emergence, y + neckHalf, 135 + 27 * emergence, y + 43, 135, y + 43);
+      x.bezierCurveTo(105, y + 43, 77, y + 25, 77, y);
       x.closePath();
-      x.fillStyle = "#30463c";
-      x.strokeStyle = "#d5c78e";
-      x.lineWidth = 4;
+      const cytoplasm = x.createLinearGradient(77, y, Math.max(193, tip + capRadius), y);
+      cytoplasm.addColorStop(0, "#a67b55");
+      cytoplasm.addColorStop(Math.min(.68, 55 / (tip + capRadius - 77)), "#bd9569");
+      cytoplasm.addColorStop(Math.min(.90, (105 + 20 * emergence) / (tip + capRadius - 77)), emergence < .05 ? "#a67b55" : "#53634a");
+      cytoplasm.addColorStop(1, emergence < .05 ? "#a67b55" : "#30463c");
+      x.fillStyle = cytoplasm;
       x.fill();
-      x.stroke();
-
-      x.beginPath();
-      x.ellipse(135, y, 58, 43, -.14, 0, Math.PI * 2);
-      x.fillStyle = "#9d754e";
-      x.fill();
-      if (sporeArt.complete && sporeArt.naturalWidth) x.drawImage(sporeArt, 63, y - 52, 144, 104);
-      x.lineWidth = 3;
+      x.save();
+      x.clip();
+      const sheen = x.createLinearGradient(0, y - 43, 0, y + 43);
+      sheen.addColorStop(0, "#fff5c330");
+      sheen.addColorStop(.45, "#ffffff00");
+      sheen.addColorStop(1, "#091c2455");
+      x.fillStyle = sheen;
+      x.fillRect(77, y - 43, tip + capRadius - 77, 86);
+      x.restore();
       x.strokeStyle = "#e7d29d";
+      x.lineWidth = 4;
       x.stroke();
 
       function chromosome(cx, offset, mirrored = false) {
@@ -626,6 +647,7 @@ function render() {
         x.fillText("n", left - 4, y + 63);
         x.fillText("n", right - 4, y + 63);
       }
+      x.restore();
       x.fillStyle = "#fff3d7";
       x.font = "18px system-ui";
       x.fillText(phase < 3 ? "Haploid germling (n)" : phase === 3 ? "Mitosis" : "Septum and haploid daughter nuclei", 30, 275);
