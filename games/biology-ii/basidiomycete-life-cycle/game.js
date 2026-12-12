@@ -278,9 +278,11 @@ function nuclei(n) {
 }
 function growHyphalNetwork(canvas, context, germinate) {
   const label = $("germination-step");
+  canvas.height=440; canvas.tabIndex=0; canvas.classList.add("forage-board");
+  const hud=document.createElement("div");hud.className="forage-hud";hud.innerHTML='<div><strong>Energy <span id="forage-energy-value">70%</span></strong><progress id="forage-energy" max="100" value="70" aria-label="Energy"></progress></div><div>Nutrients <strong id="forage-nutrients">0 / 3</strong></div><div>Foraging points <strong id="forage-points">0</strong></div>';canvas.before(hud);
   const controls = document.createElement("div");
   controls.className = "network-controls";
-  controls.innerHTML = `<p>Click the scene to choose a growth direction, or use the direction buttons. Select an earlier growth point to start a side branch.</p>
+  controls.innerHTML = `<p>Collect three glowing decaying leaves (+100 points each). Click a hyphal growth point to branch; click toward a nutrient or use the arrow keys or direction buttons. Avoid rocks (−25 points). Leaves restore energy.</p>
     <label>Growth point <select aria-label="Growth point"></select></label>
     <div class="choices" aria-label="Grow by mitosis in a direction"></div>
     <p class="network-count"></p>`;
@@ -290,7 +292,12 @@ function growHyphalNetwork(canvas, context, germinate) {
   const count = controls.querySelector(".network-count");
   const nodes = [{ x: 0, y: 0, parent: null }, { x: 96, y: 0, parent: 0 }, { x: 192, y: 0, parent: 1 }];
   let active = 2;
-  let cycles = 0;
+  let cycles = 0, energy=70, foragePoints=0, gathered=0, idleFrame=0, disposed=false, completed=false, glowTime=0;
+  const leaves=[{x:-96,y:-96},{x:384,y:-96},{x:576,y:96}].map((p,i)=>({...p,phase:i*2.1,found:false}));
+  const rocks=[{x:288,y:0},{x:96,y:96},{x:384,y:96},{x:480,y:-192},{x:0,y:-192}];
+  const paused=()=>motionReduced.matches||document.documentElement.hasAttribute("data-az-motion-paused");
+  function updateHud(){$("forage-energy").value=energy;$("forage-energy-value").textContent=energy+"%";$("forage-nutrients").textContent=gathered+" / 3";$("forage-points").textContent=foragePoints;}
+  function starBurst(){if(paused())return;celebrateCorrectAnswer();document.querySelector(".quiz-confetti")?.classList.add("forage-stars");}
   let pending;
   let camera;
   let frame = 0;
@@ -309,14 +316,7 @@ function growHyphalNetwork(canvas, context, germinate) {
   function draw(progress = 0) {
     const width = canvas.width;
     const height = canvas.height;
-    const points = pending ? [...nodes, interpolate(nodes[active], pending, limit(progress / .55))] : nodes;
-    const xs = points.map(point => point.x);
-    const ys = points.map(point => point.y);
-    const xMin = Math.min(...xs), xMax = Math.max(...xs);
-    const yMin = Math.min(...ys), yMax = Math.max(...ys);
-    const scale = Math.min(2.55 / (1 + (cycles + progress) * .19), (width - 105) / Math.max(1, xMax - xMin), (height - 92) / Math.max(1, yMax - yMin));
-    const originX = width / 2 - (xMin + xMax) / 2 * scale;
-    const originY = (height - 20) / 2 - (yMin + yMax) / 2 * scale;
+    const scale=.87, originX=width/2-288*scale, originY=(height-24)/2;
     camera = { scale, originX, originY };
     context.clearRect(0, 0, width, height);
     context.fillStyle = "#101d16a8";
@@ -325,6 +325,10 @@ function growHyphalNetwork(canvas, context, germinate) {
     context.translate(originX, originY);
     context.scale(scale, scale);
     context.lineCap = "round";
+    context.fillStyle="#c9e3a744";
+    for(let gy=-192;gy<=192;gy+=96)for(let gx=-96;gx<=672;gx+=96){context.beginPath();context.arc(gx,gy,2.4,0,Math.PI*2);context.fill();}
+    for(const r of rocks){context.save();context.translate(r.x,r.y);context.beginPath();context.moveTo(-26,10);context.lineTo(-19,-14);context.lineTo(-4,-24);context.lineTo(17,-19);context.lineTo(28,-3);context.lineTo(24,15);context.lineTo(4,24);context.lineTo(-20,20);context.closePath();context.fillStyle="#687176";context.strokeStyle="#a3aaa0";context.lineWidth=2.5;context.fill();context.stroke();context.beginPath();context.moveTo(-19,-14);context.lineTo(-2,-6);context.lineTo(17,-19);context.moveTo(-2,-6);context.lineTo(4,24);context.strokeStyle="#b6b9ab80";context.lineWidth=2;context.stroke();context.restore();}
+    for(const leaf of leaves){if(leaf.found)continue;const pulse=.5+.5*Math.sin(glowTime*2.5+leaf.phase);context.save();context.translate(leaf.x,leaf.y);const halo=context.createRadialGradient(0,0,3,0,0,35+pulse*10);halo.addColorStop(0,"#eaffaa8c");halo.addColorStop(.45,"#dcf67c55");halo.addColorStop(1,"#d5f87100");context.fillStyle=halo;context.beginPath();context.arc(0,0,45,0,Math.PI*2);context.fill();context.rotate(-.55+Math.sin(glowTime*1.2+leaf.phase)*.08);context.shadowColor="#dbf77f";context.shadowBlur=10+pulse*12;context.beginPath();context.moveTo(-26,0);context.bezierCurveTo(-20,-24,13,-24,28,-4);context.bezierCurveTo(17,18,-7,24,-26,0);context.closePath();context.fillStyle="#b0ac48";context.strokeStyle="#efffa8";context.lineWidth=2;context.fill();context.stroke();context.shadowBlur=0;context.beginPath();context.moveTo(-32,7);context.lineTo(20,-3);for(let i=-14;i<=12;i+=10){context.moveTo(i,1);context.lineTo(i-5,-10);context.moveTo(i,1);context.lineTo(i+4,11);}context.strokeStyle="#635c2e";context.lineWidth=1.8;context.stroke();context.fillStyle="#908044";for(const [lx,ly] of [[-8,-8],[10,6],[4,-12]]){context.beginPath();context.arc(lx,ly,3.2,0,Math.PI*2);context.fill();}context.restore();}
 
     function stroke(from, to, color, width) {
       context.strokeStyle = color;
@@ -384,32 +388,36 @@ function growHyphalNetwork(canvas, context, germinate) {
     context.restore();
     context.fillStyle = "#fff3d7";
     context.font = "16px system-ui";
-    context.fillText("Blue: haploid nuclei (n)     Thick outline: selected compartment", 16, height - 13);
+    context.fillText("Blue = haploid nuclei · Glowing leaves = nutrients · Gray rocks = obstacles", 16, height - 13);
   }
 
   function updateControls() {
     select.replaceChildren(...nodes.slice(1).map((node, index) => new Option("Point " + (index + 1), String(index + 1))));
     select.value = String(active);
-    count.textContent = cycles === 0 ? "Keep growing or open the knowledge check."
-      : cycles + (cycles === 1 ? " additional division." : " additional divisions.");
+    count.textContent=cycles+" additional divisions · "+(gathered<3?"Find "+(3-gathered)+" more nutrient sources.":"All nutrient sources collected!");
+    finishButton.disabled=gathered<3||!!pending;restButton.disabled=energy>=100||!!pending;updateHud();
   }
 
   function grow(angle) {
-    if (locked || pending) return;
+    if (locked || pending || completed) return;
     const from = nodes[active];
     const step = Math.round(angle / (Math.PI / 4)) * Math.PI / 4;
-    const next = { x: from.x + 96 * Math.cos(step), y: from.y + 96 * Math.sin(step), parent: active };
+    const next={x:from.x+96*Math.round(Math.cos(step)),y:from.y+96*Math.round(Math.sin(step)),parent:active};
+    if(next.x< -96||next.x>672||next.y< -192||next.y>192){message("Edge of the soil patch. Try another direction.");return;}
+    const dx=next.x-from.x,dy=next.y-from.y,len=dx*dx+dy*dy;
+    if(rocks.some(r=>{const t=limit(((r.x-from.x)*dx+(r.y-from.y)*dy)/len);return Math.hypot(r.x-from.x-t*dx,r.y-from.y-t*dy)<35;})){foragePoints-=25;energy=Math.max(0,energy-5);updateControls();message("Rock! −25 points. Grow around the obstacle.");canvas.classList.remove("forage-hit");void canvas.offsetWidth;canvas.classList.add("forage-hit");return;}
+    if(energy<5){message("Low energy! Use Rest before growing again.");return;}
     if (nodes.some(node => Math.hypot(node.x - next.x, node.y - next.y) < 42)) {
       message("That direction leads into an existing part of the network. Try another direction.");
       return;
     }
-    pending = next;
+    energy-=5;updateHud();pending = next;
     const interactive = [...controls.querySelectorAll("button, select")];
     interactive.forEach(control => { control.disabled = true; });
     let started;
     function animate(now) {
       started ??= now;
-      const progress = motionReduced.matches ? 1 : limit((now - started) / 1350);
+      const progress = paused() ? 1 : limit((now - started) / 950);
       if (progress < 1) {
         message(progress < .25 ? "The hyphal tip extends." : progress < .63
           ? "Mitosis makes two haploid nuclei. A daughter nucleus moves into the new growth."
@@ -423,9 +431,9 @@ function growHyphalNetwork(canvas, context, germinate) {
       active = nodes.length - 1;
       cycles++;
       interactive.forEach(control => { control.disabled = false; });
-      updateControls();
-      draw();
-      message("A new hyphal compartment has formed. Choose another direction or growth point.");
+      const leaf=leaves.find(l=>!l.found&&Math.hypot(l.x-nodes[active].x,l.y-nodes[active].y)<20);
+      if(leaf){leaf.found=true;gathered++;foragePoints+=100;energy=Math.min(100,energy+35);starBurst();message(gathered===3?"All three nutrients collected! Open the knowledge check.":"Nutrients absorbed! +100 points · Energy restored.");}else message("A new hyphal compartment has formed. Choose another direction or growth point.");
+      updateControls();draw();
     }
     frame = requestAnimationFrame(animate);
   }
@@ -433,8 +441,10 @@ function growHyphalNetwork(canvas, context, germinate) {
   for (const [direction, angle] of [["Up ↑", -Math.PI / 2], ["Right →", 0], ["Down ↓", Math.PI / 2], ["Left ←", Math.PI]]) {
     button(direction, () => grow(angle), choices);
   }
-  button("Open knowledge check", () => {
-    if (pending || locked) return;
+  const restButton=button("Rest · regain energy",()=>{if(pending||completed)return;energy=Math.min(100,energy+25);updateControls();message("Energy recovered in this game model. Keep hunting for nutrients.");},controls);restButton.classList.add("secondary");
+  const finishButton=button("Open knowledge check", () => {
+    if(pending||locked||gathered<3)return;
+    completed=true;cancelAnimationFrame(idleFrame);document.removeEventListener("keydown",keyboard);
     controls.querySelectorAll("button, select").forEach(control => { control.disabled = true; });
     canvas.onclick = null;
     finishTask();
@@ -448,16 +458,23 @@ function growHyphalNetwork(canvas, context, germinate) {
     const rect = canvas.getBoundingClientRect();
     const x = (event.clientX - rect.left) * canvas.width / rect.width;
     const y = (event.clientY - rect.top) * canvas.height / rect.height;
-    const point = nodes[active];
-    const dx = x - (camera.originX + point.x * camera.scale);
+    if(pending||completed)return;
+    const picked=nodes.findIndex((node,i)=>i>0&&Math.hypot(x-(camera.originX+node.x*camera.scale),y-(camera.originY+node.y*camera.scale))<19);
+    if(picked>0){active=picked;updateControls();draw();message("Growth point selected. Choose a direction to branch.");canvas.focus({preventScroll:true});return;}
+    const point=nodes[active];
+    const dx=x-(camera.originX+point.x*camera.scale);
     const dy = y - (camera.originY + point.y * camera.scale);
-    if (Math.hypot(dx, dy) >= 10) grow(Math.atan2(dy, dx));
+    if(Math.hypot(dx,dy)>=10){grow(Math.atan2(dy,dx));canvas.focus({preventScroll:true});}
   };
-  cleanup = () => { cancelAnimationFrame(frame); canvas.onclick = null; };
+  function keyboard(event){if(completed||locked||!G.contains(event.target)||event.altKey||event.ctrlKey||event.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName))return;const angles={ArrowUp:-Math.PI/2,ArrowRight:0,ArrowDown:Math.PI/2,ArrowLeft:Math.PI};if(!(event.key in angles))return;event.preventDefault();if(!event.repeat)grow(angles[event.key]);}
+  document.addEventListener("keydown",keyboard);
+  function idle(now){if(disposed||completed)return;if(!paused())glowTime=now/1000;if(!pending)draw();idleFrame=requestAnimationFrame(idle);}
+  idleFrame=requestAnimationFrame(idle);
+  cleanup=()=>{disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(idleFrame);document.removeEventListener("keydown",keyboard);canvas.onclick=null;};
   updateControls();
   draw();
-  message("Choose a direction to extend the hypha and repeat mitosis.");
-  select.focus({ preventScroll: true });
+  message("Collect three glowing leaves. Grow toward them!");
+  canvas.focus({preventScroll:true});
 }
 
 function render() {
