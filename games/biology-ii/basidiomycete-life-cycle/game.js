@@ -280,6 +280,7 @@ function growHyphalNetwork(canvas, context, germinate) {
   const label = $("germination-step");
   canvas.height=440; canvas.tabIndex=0; canvas.classList.add("forage-board");
   const hud=document.createElement("div");hud.className="forage-hud";hud.innerHTML='<div><strong>Energy <span id="forage-energy-value">70%</span></strong><progress id="forage-energy" max="100" value="70" aria-label="Energy"></progress></div><div>Nutrients <strong id="forage-nutrients">0 / 3</strong></div><div>Foraging points <strong id="forage-points">0</strong></div>';canvas.before(hud);
+  const board=document.createElement("div");board.className="forage-board-wrap";canvas.before(board);board.append(canvas);
   const controls = document.createElement("div");
   controls.className = "network-controls";
   controls.innerHTML = `<p>Collect three glowing decaying leaves (+100 points each). Click a hyphal growth point to branch; click toward a nutrient or use the arrow keys or direction buttons. Avoid rocks (−25 points). Leaves restore energy.</p>
@@ -297,7 +298,7 @@ function growHyphalNetwork(canvas, context, germinate) {
   const rocks=[{x:288,y:0},{x:96,y:96},{x:384,y:96},{x:480,y:-192},{x:0,y:-192}];
   const paused=()=>motionReduced.matches||document.documentElement.hasAttribute("data-az-motion-paused");
   function updateHud(){$("forage-energy").value=energy;$("forage-energy-value").textContent=energy+"%";$("forage-nutrients").textContent=gathered+" / 3";$("forage-points").textContent=foragePoints;}
-  function starBurst(){if(paused())return;celebrateCorrectAnswer();document.querySelector(".quiz-confetti")?.classList.add("forage-stars");}
+  function starBurst(grand=false){if(paused())return;celebrateCorrectAnswer();const layer=document.querySelector(".quiz-confetti");if(!layer)return;layer.classList.add("forage-stars");if(grand){layer.classList.add("forage-grand");for(const original of [...layer.children]){const star=original.cloneNode();star.style.left=Math.random()*100+"%";star.style.top=Math.random()*45+"vh";star.style.setProperty("--delay",Math.random()*500+"ms");star.style.setProperty("--duration",1500+Math.random()*700+"ms");layer.append(star);}}}
   let pending;
   let camera;
   let frame = 0;
@@ -395,7 +396,7 @@ function growHyphalNetwork(canvas, context, germinate) {
     select.replaceChildren(...nodes.slice(1).map((node, index) => new Option("Point " + (index + 1), String(index + 1))));
     select.value = String(active);
     count.textContent=cycles+" additional divisions · "+(gathered<3?"Find "+(3-gathered)+" more nutrient sources.":"All nutrient sources collected!");
-    finishButton.disabled=gathered<3||!!pending;restButton.disabled=energy>=100||!!pending;updateHud();
+    finishButton.disabled=gathered<3||!!pending||completed;restButton.disabled=energy>=100||!!pending||completed;updateHud();
   }
 
   function grow(angle) {
@@ -432,8 +433,9 @@ function growHyphalNetwork(canvas, context, germinate) {
       cycles++;
       interactive.forEach(control => { control.disabled = false; });
       const leaf=leaves.find(l=>!l.found&&Math.hypot(l.x-nodes[active].x,l.y-nodes[active].y)<20);
-      if(leaf){leaf.found=true;gathered++;foragePoints+=100;energy=Math.min(100,energy+35);starBurst();message(gathered===3?"All three nutrients collected! Open the knowledge check.":"Nutrients absorbed! +100 points · Energy restored.");}else message("A new hyphal compartment has formed. Choose another direction or growth point.");
+      if(leaf){leaf.found=true;gathered++;foragePoints+=100;energy=Math.min(100,energy+35);if(gathered<3)starBurst();message(gathered===3?"All three nutrients collected!":"Nutrients absorbed! +100 points · Energy restored.");}else message("A new hyphal compartment has formed. Choose another direction or growth point.");
       updateControls();draw();
+      if(gathered===3) showVictory();
     }
     frame = requestAnimationFrame(animate);
   }
@@ -442,13 +444,15 @@ function growHyphalNetwork(canvas, context, germinate) {
     button(direction, () => grow(angle), choices);
   }
   const restButton=button("Rest · regain energy",()=>{if(pending||completed)return;energy=Math.min(100,energy+25);updateControls();message("Energy recovered in this game model. Keep hunting for nutrients.");},controls);restButton.classList.add("secondary");
-  const finishButton=button("Open knowledge check", () => {
-    if(pending||locked||gathered<3)return;
-    completed=true;cancelAnimationFrame(idleFrame);document.removeEventListener("keydown",keyboard);
-    controls.querySelectorAll("button, select").forEach(control => { control.disabled = true; });
-    canvas.onclick = null;
-    finishTask();
-  }, controls);
+  function stopForaging(){
+    completed=true;cancelAnimationFrame(frame);cancelAnimationFrame(idleFrame);pending=undefined;document.removeEventListener("keydown",keyboard);canvas.onclick=null;controls.querySelectorAll("button, select").forEach(control=>control.disabled=true);skipButton.disabled=true;
+  }
+  let advanced=false;
+  function advance(earned){if(advanced||locked)return;advanced=true;stopForaging();board.querySelector(".forage-victory")?.remove();if(earned)finishTask();else{foragePoints=0;updateHud();message("Foraging skipped. No foraging or task points earned. Continue with the knowledge check.");quiz(stage);}}
+  const finishButton=button("Next →",()=>{if(gathered===3)advance(true);},controls);
+  const skipButton=document.createElement("button");skipButton.type="button";skipButton.className="secondary forage-skip";skipButton.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="m4 5 12 7L4 19z" fill="currentColor"/><path d="M19 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Skip game</span>';skipButton.title="Skip foraging without earning points";skipButton.addEventListener("click",()=>advance(false));hud.before(skipButton);
+  function showVictory(){if(completed)return;stopForaging();const panel=document.createElement("div");panel.className="forage-victory";panel.innerHTML='<div class="forage-victory-card"><div class="forage-victory-stars" aria-hidden="true">✦ ★ ✦</div><h3>Congratulations!</h3><p>All three nutrient sources collected.</p><strong>'+foragePoints+' foraging points</strong></div>';board.append(panel);const next=button("Next →",()=>advance(true),panel.firstElementChild);next.className="forage-next";starBurst(true);next.focus({preventScroll:true});board.scrollIntoView({block:"nearest",behavior:scrollBehavior()});}
+
   select.addEventListener("change", () => {
     active = Number(select.value);
     draw();
