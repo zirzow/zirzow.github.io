@@ -34,3 +34,12 @@
 .tool-panel{align-self:start}.tool-panel h3{margin:.25rem 0 .7rem}
 @media(max-width:750px){.tool-panel{order:0}.tool-panel ol{display:block}.bench-tray .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bench-tray .tool{min-height:76px}.stage-heading h2{font-size:1.55rem}}
 @media(prefers-reduced-motion:reduce){.bench-tray .tool svg{transition:none}}
+
+#bench-water{position:absolute;left:10.5%;top:35%;width:13.5%;height:36%;z-index:3;padding:0;border:1px solid transparent;border-radius:.55rem;background:transparent;cursor:pointer}
+#bench-water:is(:hover,:focus-visible),#bench-water[aria-pressed="true"]{border-color:#9fe9ee;box-shadow:0 0 10px #91eef580;outline:none}
+.bench-water-glow{filter:drop-shadow(0 0 5px #b8f8f6);animation:bench-water-glow 2s ease-in-out infinite}
+@keyframes bench-water-glow{50%{filter:drop-shadow(0 0 10px #c4ffff)}}
+@media(prefers-reduced-motion:reduce){.bench-water-glow{animation:none}}
+html[data-az-motion-paused] .bench-water-glow{animation:none}
+
+.scene-frame:not(.action) .drop{opacity:0}
