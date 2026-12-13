@@ -61,9 +61,10 @@ function note(){
  $('data').innerHTML='<table><thead><tr><th>M</th><th>Initial g</th><th>Final g</th><th>%</th></tr></thead><tbody>'+Array.from({length:N},(_,i)=>'<tr class="'+(ready&&i===row?'notebook-current':'')+'"><td>'+M(i)+'</td><td>'+(initialReady&&i===row?form(i):fmt(initial[i]))+'</td><td>'+(finalReady&&i===row?form(i):fmt(final[i]))+'</td><td>'+fmt(pct[i])+'</td></tr>').join('')+'</tbody></table>'+(ready?'<p class="notebook-mass-tip" id="notebook-mass-tip" aria-live="polite">Enter the balance reading in the glowing '+kind+' g cell, then press Enter or ✓.</p>':'');
  if(ready){$('weigh-form').onsubmit=e=>{e.preventDefault();let v=$('mass-entry').valueAsNumber;if(!Number.isFinite(v)||Math.abs(v-pendingMass)>.0001){$('notebook-mass-tip').textContent='Check the balance reading and try again.';$('notebook-mass-tip').classList.add('notebook-mass-error');feedback('Check the digital balance again and enter the exact mass in grams.',true);return}if(finalReady){final[row]=v;finalAdvance('Final mass recorded in the notebook! +10 points.')}else{initial[row]=v;weighAdvance('Mass recorded in the notebook! +10 points.')}};}
 }
-function feedback(t,bad=false){$('feedback').textContent=t;$('feedback').className=bad?'bad':'good'}
-function score(n){points=Math.max(0,points+n);$('score').textContent=points}
-function burst(big=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-az-motion-paused'))return;let d=document.createElement('div');d.className='burst';for(let i=0;i<(big?100:24);i++){let e=document.createElement('i');e.textContent='✦';e.style.cssText='--dx:'+((Math.random()-.5)*innerWidth*1.25)+'px;--dy:'+((Math.random()-.5)*innerHeight*1.25)+'px;--size:'+(12+Math.random()*29)+'px;--color:'+['#8affda','#d4fff9','#fff1a1','#7ce0ff'][i%4];d.append(e)}document.body.append(d);setTimeout(()=>d.remove(),1400)}
+function feedback(t,bad=false){$('feedback').textContent=fastStep?'Step complete.':t;$('feedback').className=bad?'bad':'good'}
+let fastStep=false;
+function score(n){if(fastStep)return;points=Math.max(0,points+n);$('score').textContent=points}
+function burst(big=false){if(fastStep)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-az-motion-paused'))return;let d=document.createElement('div');d.className='burst';for(let i=0;i<(big?100:24);i++){let e=document.createElement('i');e.textContent='✦';e.style.cssText='--dx:'+((Math.random()-.5)*innerWidth*1.25)+'px;--dy:'+((Math.random()-.5)*innerHeight*1.25)+'px;--size:'+(12+Math.random()*29)+'px;--color:'+['#8affda','#d4fff9','#fff1a1','#7ce0ff'][i%4];d.append(e)}document.body.append(d);setTimeout(()=>d.remove(),1400)}
 function render(){if(stage===1){weighRender();return}if(stage===3){finalRender();return}$('scene').classList.remove('weigh-scene');let s=steps[step];$('instruction').textContent=s?s.desc:'Complete the calculations below';$('stepbar').max=steps.length||7;$('stepbar').value=step;$('selected').textContent=sel?tools[sel]+' selected':'Select a tool';let list=stage===0?['borer','plunger','ruler','cover']:stage===1?['towel','tare','scale','place']:stage===2?(step<7?Array.from({length:N},(_,i)=>'pour'+i):['timer','swirl']):stage===3?['remove','towel','tare','scale']:stage===5?['slide','leaf','coverslip','scope','label','lift','wick','salt']:[];$('tray').hidden=!list.length;$('tools').innerHTML=list.map(t=>'<button class="tool" data-tool="'+t+'" aria-pressed="'+(sel===t)+'">'+icon(t)+tools[t]+'</button>').join('');document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{if(coringBusy)return;sel=b.dataset.tool;render();feedback('Tool selected. Click the matching equipment.');});if(sel){const cur='<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">'+(icons[sel.startsWith('pour')?'pour':sel]||'<circle cx="15" cy="15" r="8" fill="#b6eee0" stroke="#fff"/>')+'</svg>';$('scene').style.cursor='url("data:image/svg+xml,'+encodeURIComponent(cur)+'") '+(sel==='swirl'?'24 8':'12 36')+', pointer'}else $('scene').style.cursor='';renderScene();note();}
 function act(target){
  if(coringBusy)return;
@@ -76,7 +77,7 @@ function act(target){
  finishAction(target);
 }
 function animateSwirl(i){const cup=$('scene').querySelector('[data-target="cup'+i+'"] .cup-motion');if(cup){cup.classList.add('cup-swirl');cup.addEventListener('animationend',()=>cup.classList.remove('cup-swirl'),{once:true});}}
-function finishAction(target){if(locked||stage===4)return;const s=steps[step];if(!s)return;if(!sel){feedback('Choose a tool first.',true);return}if(sel!==s.t||target!==s.target){score(-5);feedback('Not quite. Check the instruction and matching equipment. −5 points.',true);return}if(sel==='plunger')cores++;if(sel==='ruler')trimmed=true;if(stage===1&&sel==='scale')initial[s.i]=+(2.3+Math.random()*.45).toFixed(2);if(stage===3&&sel==='scale')final[s.i]=+(initial[s.i]*(1+(iso-s.i/10)*.48+(Math.random()-.5)*.012)).toFixed(2);if(sel.startsWith('pour'))filled++;if(sel==='timer'){minutes+=15;swirled.clear()}if(sel==='swirl')swirled.add(s.i);if(stage===5)mic=step+1;score(10);step++;sel=stage===2&&steps[step]?.t==='swirl'?'swirl':'';if(step===steps.length){render();if(s.t==='swirl'){locked=true;animateSwirl(s.i);setTimeout(complete,380);}else complete();return}render();feedback('Correct! '+(stage===1&&s.t==='scale'?fmt(initial[s.i])+' g recorded.':stage===3&&s.t==='scale'?fmt(final[s.i])+' g recorded.':'+10 points.'));if(s.t==='swirl')animateSwirl(s.i);if(step%7===0)burst();}
+function finishAction(target){if(locked||stage===4)return;const s=steps[step];if(!s)return;if(!sel){feedback('Choose a tool first.',true);return}if(sel!==s.t||target!==s.target){score(-5);feedback('Not quite. Check the instruction and matching equipment. −5 points.',true);return}if(sel==='plunger')cores++;if(sel==='ruler')trimmed=true;if(stage===1&&sel==='scale')initial[s.i]=+(2.3+Math.random()*.45).toFixed(2);if(stage===3&&sel==='scale')final[s.i]=+(initial[s.i]*(1+(iso-s.i/10)*.48+(Math.random()-.5)*.012)).toFixed(2);if(sel.startsWith('pour'))filled++;if(sel==='timer'){minutes+=15;swirled.clear()}if(sel==='swirl')swirled.add(s.i);if(stage===5)mic=step+1;score(10);step++;sel=stage===2&&steps[step]?.t==='swirl'?'swirl':'';if(step===steps.length){render();if(s.t==='swirl'&&!fastStep){locked=true;animateSwirl(s.i);setTimeout(complete,380);}else complete();return}render();feedback('Correct! '+(stage===1&&s.t==='scale'?fmt(initial[s.i])+' g recorded.':stage===3&&s.t==='scale'?fmt(final[s.i])+' g recorded.':'+10 points.'));if(s.t==='swirl'&&!fastStep)animateSwirl(s.i);if(step%7===0)burst();}
 
 // Direct-manipulation initial-mass station. Each measurement is accepted only after transcription.
 let weighPick='',pendingMass=null;
@@ -158,6 +159,47 @@ function calc(){let i=pct.filter(x=>x!=null).length;if(i===N){graph();return}$('
 function graph(){let min=-20,max=20;let x=i=>70+i*75,y=v=>155-v*6;let lines='';for(let n=-20;n<=20;n+=10)lines+='<path d="M70 '+y(n)+'H520" stroke="'+(n===0?'#007f83':'#ccdce1')+'" stroke-width="'+(n===0?3:1)+'"/>'+tx(43,y(n)+5,n+'%','#294955',12);for(let i=0;i<N;i++)lines+=tx(x(i),294,M(i),'#294955',12);let pointsPath=pct.map((p,i)=>x(i)+','+y(p)).join(' ');const crossing=pct.findIndex((v,i)=>i<N-1&&v>=0&&pct[i+1]<=0);let est=crossing>=0?(crossing+pct[crossing]/(pct[crossing]-pct[crossing+1]))/10:iso;$('activity').innerHTML='<div class="graph-card"><h3>Effect of sucrose molarity on potato core mass</h3><svg viewBox="0 0 560 330" role="img" aria-label="Graph of percent mass change against sucrose molarity">'+lines+'<path d="M70 30V275H520" fill="none" stroke="#284d5a" stroke-width="2"/><polyline points="'+pointsPath+'" fill="none" stroke="#198e93" stroke-width="3"/>'+pct.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p)+'" r="5" fill="#e99752"/>').join('')+tx(295,320,'Sucrose molarity (M)','#294955',14)+tx(295,18,'Percent change in mass (%)','#294955',14)+'</svg><p>Estimate where the curve crosses zero (interpolate between surrounding data points).</p><div class="calc-row"><label>Isotonic concentration (M) <input id="estimate" type="number" step=".01"></label><button class="btn primary" id="submitEstimate">Check estimate</button></div></div>';$('submitEstimate').onclick=()=>{let v=$('estimate').valueAsNumber;if(!Number.isFinite(v)||Math.abs(v-est)>.035){feedback('Look at the x-coordinate where the line crosses the zero-change line.',true);return}score(80);feedback('Excellent estimate: approximately '+est.toFixed(2)+' M. Sucrose does not dissociate, so its molarity approximates solution osmolarity in Osm/L.');complete();};}
 function enter(){coringBusy=false;coringMotion='';locked=false;step=0;sel='';weighPick='';pendingMass=null;$('mission').textContent='Mission '+(stage+1)+' / 6';$('overall').value=stage;$('title').textContent=String(stage+1).padStart(2,'0')+' · '+labels[stage];$('description').textContent=info[stage][1];$('hintText').hidden=true;$('quiz').hidden=true;$('celebrate').hidden=true;$('activity').innerHTML='';feedback('');plan();render();if(stage===4){$('stepbar').max=7;calc();}}
 function begin(){stage=0;points=0;initial=[];final=[];pct=[];cores=0;trimmed=false;filled=minutes=mic=0;iso=.25+Math.random()*.10;start=Date.now();$('score').textContent='0';$('opening').hidden=true;$('result').hidden=true;$('board').hidden=false;enter();}
+
+function progressOne(){
+ if(fastStep||coringBusy||$('board').hidden)return;
+ fastStep=true;
+ try{
+  if(locked){
+   if(!$('celebrate').hidden){checkpoint();return}
+   if(!$('quiz').hidden){$('advance').onclick();return}
+   return;
+  }
+  if(stage===1){
+   const i=Math.floor(step/6),p=step%6;
+   if(p===0)weighDrop('core','paper');
+   else if(p===1)weighDrop('cup'+i,'platform');
+   else if(p===2)weighClick('tare');
+   else if(p===3)weighDrop('blotcore','loaded');
+   else if(p===4){initial[i]=pendingMass;weighAdvance('Mass recorded.');}
+   else if(p===5)weighDrop('loaded','rack'+i);
+   return;
+  }
+  if(stage===3){
+   const i=Math.floor(step/5),p=step%5;
+   if(p===0)finalDrop('fcup'+i,'fpaper');
+   else if(p===1)finalClick('ftare');
+   else if(p===2)finalDrop('fblotted','fdish');
+   else if(p===3){final[i]=pendingMass;finalAdvance('Mass recorded.');}
+   else if(p===4)finalDrop('fcore','fcomplete');
+   return;
+  }
+  if(stage===4){
+   const i=pct.filter(x=>x!=null).length;
+   if(i<N){pct[i]=+(100*(final[i]-initial[i])/initial[i]).toFixed(2);step++;note();$('stepbar').value=step;feedback('Calculation recorded.');calc();}
+   else complete();
+   return;
+  }
+  const s=steps[step];if(s){sel=s.t;finishAction(s.target);}
+ }finally{fastStep=false;}
+}
+$('stepbar').addEventListener('click',progressOne);
+$('instruction').addEventListener('click',progressOne);
+
 $('start').onclick=begin;$('restart').onclick=begin;$('hint').onclick=()=>{$('hintText').hidden=!$('hintText').hidden;$('hintText').textContent=info[stage][2]+(stage===1?' '+(step<42?weighStep()[1]:'') : stage===3?' '+(step<35?finalInstructions[step%5]:'') : steps[step]?' Next tool: '+tools[steps[step].t]+'.':'')};$('toQuiz').onclick=checkpoint;$('advance').onclick=()=>{stage++;if(stage<6){enter();$('board').scrollIntoView({block:'start',behavior:'smooth'})}else{$('board').hidden=true;$('result').hidden=false;$('certScore').textContent=points.toLocaleString()+' points';$('certDate').textContent=new Date().toLocaleDateString();$('result').scrollIntoView({behavior:'smooth'});burst(true)}};$('print').onclick=()=>window.print();$('name').oninput=e=>$('certName').textContent=e.target.value.trim()||'Student';setInterval(()=>{if(!start)return;let s=Math.floor((Date.now()-start)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 for(let i=0;i<22;i++){let el=document.createElement('i');el.textContent='H₂O';el.style.cssText='left:'+((i*37)%97)+'%;top:'+((i*19)%93)+'%;font-size:'+(12+i%5*4)+'px;animation-delay:-'+i*.37+'s';$('water').append(el)}
 })();
