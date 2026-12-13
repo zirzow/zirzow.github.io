@@ -448,10 +448,10 @@ function growHyphalNetwork(canvas, context, germinate) {
     completed=true;cancelAnimationFrame(frame);cancelAnimationFrame(idleFrame);pending=undefined;document.removeEventListener("keydown",keyboard);canvas.onclick=null;controls.querySelectorAll("button, select").forEach(control=>control.disabled=true);skipButton.disabled=true;
   }
   let advanced=false;
-  function advance(earned){if(advanced||locked)return;advanced=true;stopForaging();board.querySelector(".forage-victory")?.remove();if(earned)finishTask();else{foragePoints=0;updateHud();message("Foraging skipped. No foraging or task points earned. Continue with the knowledge check.");quiz(stage);}}
-  const finishButton=button("Next →",()=>{if(gathered===3)advance(true);},controls);
+  function advance(earned){if(advanced||locked)return;advanced=true;stopForaging();board.querySelector(".forage-victory")?.remove();board.classList.remove("is-won");if(earned)finishTask();else{foragePoints=0;updateHud();message("Foraging skipped. No foraging or task points earned. Continue with the knowledge checkpoint.");quiz(stage);}}
+  const finishButton=button("Continue to the Knowledge Checkpoint →",()=>{if(gathered===3)advance(true);},controls);
   const skipButton=document.createElement("button");skipButton.type="button";skipButton.className="secondary forage-skip";skipButton.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="m4 5 12 7L4 19z" fill="currentColor"/><path d="M19 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Skip game</span>';skipButton.title="Skip foraging without earning points";skipButton.addEventListener("click",()=>advance(false));hud.before(skipButton);
-  function showVictory(){if(completed)return;stopForaging();const panel=document.createElement("div");panel.className="forage-victory";panel.innerHTML='<div class="forage-victory-card"><div class="forage-victory-stars" aria-hidden="true">✦ ★ ✦</div><h3>Congratulations!</h3><p>All three nutrient sources collected.</p><strong>'+foragePoints+' foraging points</strong></div>';board.append(panel);const next=button("Next →",()=>advance(true),panel.firstElementChild);next.className="forage-next";starBurst(true);next.focus({preventScroll:true});board.scrollIntoView({block:"nearest",behavior:scrollBehavior()});}
+  function showVictory(){if(completed)return;stopForaging();const panel=document.createElement("div");panel.className="forage-victory";panel.setAttribute("role","region");panel.setAttribute("aria-label","Foraging victory");board.classList.add("is-won");panel.innerHTML='<div class="forage-victory-card"><div class="forage-victory-stars" aria-hidden="true">✦ ★ ✦</div><h3>CONGRATULATIONS!</h3><p>You did it! All three nutrient sources collected.</p><strong>'+foragePoints+' foraging points</strong></div>';board.append(panel);const next=button("Continue to the Knowledge Checkpoint →",()=>advance(true),panel.firstElementChild);next.className="forage-next";starBurst(true);next.focus({preventScroll:true});board.scrollIntoView({block:"nearest",behavior:scrollBehavior()});}
 
   select.addEventListener("change", () => {
     active = Number(select.value);
@@ -1210,7 +1210,7 @@ function certificate() {
   button("Play again", () => location.reload());
 }
 G.innerHTML =
-  '<h2>Begin as a single spore</h2><p>Explore the forest floor as a living network, find a compatible partner, and grow a mushroom that releases the next generation.</p><p class="muted">Eight chapters. Use your keyboard, mouse, or touchscreen. You can retry any knowledge check.</p>';
+  '<h2>Begin as a single spore</h2><p>Explore the forest floor as a living network, find a compatible partner, and grow a mushroom that releases the next generation.</p><p class="muted">Eight chapters. Use your keyboard, mouse, or touchscreen. You can retry any knowledge checkpoint.</p>';
 button("Begin the life cycle →", () => {
   start = Date.now();
   next();
