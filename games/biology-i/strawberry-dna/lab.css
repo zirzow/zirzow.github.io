@@ -46,3 +46,18 @@ html[data-az-motion-paused] .bench-water-glow{animation:none}
 
 /* Photographic teaching laboratory behind the interactive SVG equipment. */
 .bench-station .scene-frame{background:#18364a url("lab-background.webp") center/100% 100% no-repeat}
+
+/* Each completed technique has an unmistakable full-viewport victory moment. */
+.mission-victory{position:fixed;inset:0;margin:auto;width:min(92vw,550px);max-width:92vw;max-height:90vh;overflow:visible;border:0;padding:0;background:none;color:#fff;z-index:15000}
+.mission-victory::backdrop{background:#081c2cdb;backdrop-filter:blur(4px)}
+.mission-victory .victory-card{position:relative;text-align:center;border:2px solid #ffc1df;border-radius:1rem;padding:clamp(1.1rem,4vw,2rem);background:linear-gradient(145deg,#23374e,#57243f);box-shadow:0 0 45px #f79fc28c,0 12px 55px #0b162b;animation:berry-victory-pop .5s cubic-bezier(.2,.85,.35,1.1) both}
+.victory-stars{font-size:clamp(1.6rem,5vw,2.7rem);letter-spacing:.15em;color:#ffbbd9;text-shadow:0 0 22px #fda8d4}
+.victory-round{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffc8e1;margin:.35rem 0!important}
+.mission-victory #victory-heading{font-size:clamp(1.65rem,5vw,2.8rem);color:#fff1f8;line-height:1.04;margin:.5rem 0;text-shadow:0 0 13px #ff9fce88}
+.mission-victory #victory-detail{color:#f9dfe9;margin:.65rem 0}
+.victory-reward{display:block;font-size:1.45rem;color:#ffbbd9;letter-spacing:.04em;margin:.65rem 0 .95rem}
+.mission-victory #next{display:inline-flex;min-height:52px;max-width:100%;white-space:normal;text-align:center;background:#d74283;border-color:#ffb5d7;padding:.8rem 1rem}
+.mission-victory .pink-stars{z-index:20000}
+@keyframes berry-victory-pop{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mission-victory .victory-card,.mission-victory #next{animation:none!important}}
+html[data-az-motion-paused] .mission-victory .victory-card,html[data-az-motion-paused] .mission-victory #next{animation:none!important}
