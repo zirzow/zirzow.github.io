@@ -34,7 +34,8 @@ export function setupPageLanguage(control) {
   let pending = null;
   let timer;
 
-  function announce(message = '') {
+  function announce(message = '', loading = false) {
+    status.dataset.loading = String(loading);
     status.textContent = message;
     status.hidden = !message;
   }
@@ -180,7 +181,7 @@ export function setupPageLanguage(control) {
       });
       worker.addEventListener('error', failed);
     }
-    announce('Traduciendo la página…');
+    announce('Traduciendo la página…', true);
     worker.postMessage([...waiting.keys()]);
   }
 
