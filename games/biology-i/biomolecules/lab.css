@@ -59,3 +59,5 @@ html[data-az-motion-paused] .ss-catch-burst{display:none}
 html[data-az-motion-paused] .ss-star-finale{animation:none}
 @media(prefers-reduced-motion:reduce){.ss-star-finale{animation:none!important}}
 
+
+.ss-finale-continue{display:inline-block;margin:1.15rem auto 0;padding:.85rem 1.8rem;border:1px solid #fff2bb;border-radius:.65rem;background:#ffe49b;color:#132b3b;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 4px 0 #ad8139,0 0 20px #ffe49b88;transition:transform .15s,box-shadow .15s;animation:ss-finale-button-glow 2s ease-in-out infinite}.ss-finale-continue:hover{background:#fff3c5;transform:translateY(-2px)}.ss-finale-continue:active{transform:translateY(4px);box-shadow:0 0 12px #ffe49b88}.ss-finale-continue:focus-visible{outline:3px solid white;outline-offset:4px}@keyframes ss-finale-button-glow{50%{box-shadow:0 4px 0 #ad8139,0 0 32px #ffe49bcc}}html[data-az-motion-paused] .ss-finale-continue{animation:none}@media(prefers-reduced-motion:reduce){.ss-finale-continue{animation:none;transition:none}}
