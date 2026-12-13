@@ -43,3 +43,6 @@
 html[data-az-motion-paused] .bench-water-glow{animation:none}
 
 .scene-frame:not(.action) .drop{opacity:0}
+
+/* Photographic teaching laboratory behind the interactive SVG equipment. */
+.bench-station .scene-frame{background:#18364a url("lab-background.webp") center/100% 100% no-repeat}
