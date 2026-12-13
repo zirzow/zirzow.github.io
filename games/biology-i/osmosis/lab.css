@@ -50,3 +50,13 @@
 .weigh-entry small{display:block;margin-top:6px}
 @media(max-width:490px){.weigh-workbench{grid-template-columns:1fr;gap:.7rem}.weigh-rack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.weigh-dish{height:90px}.weigh-paper{height:90px}.weigh-paper span{margin-top:52px}.weigh-blot-core{top:32px}}
 html[data-az-motion-paused] .weigh-source{animation-play-state:paused}
+
+/* Potato coring: bench-level contact shadows and visible instrument motion. */
+.coring-insert{animation:coring-insert 1.05s cubic-bezier(.18,.7,.28,1) both}
+@keyframes coring-insert{0%{transform:translateX(-260px)}20%{transform:translateX(-110px)}48%{transform:translateX(-30px)}65%{transform:translateX(-40px)}100%{transform:translateX(38px)}}
+.coring-plunge{animation:coring-plunge 1.3s ease-in-out both}
+@keyframes coring-plunge{0%,15%{transform:translateX(-45px)}65%,100%{transform:translateX(175px)}}
+.coring-eject{animation:coring-eject 1.3s ease-in-out both;transform-box:fill-box;transform-origin:center}
+@keyframes coring-eject{0%,38%{transform:translate(-34px,0);opacity:0}45%{opacity:1}68%{transform:translate(16px,0);opacity:1}88%{transform:translate(-22px,91px) rotate(67deg);opacity:1}100%{transform:translate(-22px,91px) rotate(67deg);opacity:1}}
+html[data-az-motion-paused] .coring-insert,html[data-az-motion-paused] .coring-plunge,html[data-az-motion-paused] .coring-eject{animation:none}
+@media(prefers-reduced-motion:reduce){.coring-insert,.coring-plunge,.coring-eject{animation:none}}
