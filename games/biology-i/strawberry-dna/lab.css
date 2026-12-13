@@ -5,3 +5,32 @@
 /* Preserve the drawing position while animating its local motion. */
 @keyframes useTool{0%,100%{translate:0 0}40%{translate:-8px 30px}70%{translate:4px 8px}}
 @keyframes floatDNA{0%,100%{translate:0 0}50%{translate:0 -4px}}
+
+/* Tools live on the bench, not in a detached sidebar. */
+.stage-heading{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.stage-heading h2{margin:.45rem 0;min-width:0}
+.hint-button{flex:none;font-size:.82rem;min-height:36px;padding:.36rem .65rem;gap:.35rem;box-shadow:0 3px 0 #a45d7a}
+.step-guide{border:1px solid color-mix(in srgb,var(--az-edge),#e797bc 40%);background:var(--az-bg);border-radius:.65rem;padding:.55rem .75rem;margin:.6rem 0}
+.step-guide .step-info{margin:0 0 .2rem}
+.step-guide progress{margin:.2rem 0 .35rem}
+.step-guide #tool-tip{font-size:.88rem;font-weight:750;margin:0;color:var(--az-ink)}
+#hint-text{font-size:.86rem;margin:.55rem 0 0;padding:.5rem .65rem;background:color-mix(in srgb,var(--az-card),#e8c177 22%);border-inline-start:3px solid #c18d36;color:var(--az-ink);border-radius:.25rem}
+.bench-station{overflow:hidden;border-radius:.85rem;border:1px solid #698396;background:#253f50}
+.bench-station .scene-frame{border:0;border-radius:0}
+.bench-tray{position:relative;padding:.65rem .8rem .85rem;background:linear-gradient(180deg,#496574,#2d4656 28%,#233a4a);border-top:2px solid #91b2bd;color:#e8f5f8}
+.bench-tray-heading{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:0 0 .5rem}
+.bench-tray h3{font-size:.95rem;margin:0;color:#e5f5f7}
+#tray-selection{font-size:.75rem;color:#ffd1e5;font-weight:750}
+.bench-tray .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.5rem;padding:.6rem .4rem;border:1px solid #7896a0;border-radius:.6rem;background:linear-gradient(#203744,#2c4656);box-shadow:inset 0 2px 8px #122331,inset 0 -1px #94b1bb}
+.bench-tray .tool{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;min-height:80px;gap:.25rem;padding:.3rem .2rem;position:relative;border:1px solid transparent;border-radius:.45rem;background:none;color:#e9f6f8;font-size:.74rem;box-shadow:none;transition:transform .18s ease,background .18s ease}
+.bench-tray .tool svg{display:block;width:49px;height:49px;max-width:100%;filter:drop-shadow(1px 4px 2px #091f2c);transition:transform .18s ease,filter .18s ease;overflow:visible}
+.bench-tray .tool:is(:hover,:focus-visible) svg{transform:translateY(-6px) scale(1.06);filter:drop-shadow(2px 8px 4px #081d29)}
+.bench-tray .tool:active svg{transform:translateY(2px) scale(.98)}
+.bench-tray .tool[aria-pressed=true]{outline:0;border:1px solid #f4a5ce;background:#c9569f36;box-shadow:inset 0 0 12px #eda4ce35}
+.bench-tray .tool.hint-tool{border-color:#f4d47e;box-shadow:0 0 13px #ffe5a288}
+.bench-tray #skip-optional{grid-column:1/-1;width:fit-content}
+.scene-frame #target.tool-ready{border-color:#ffd2ea;box-shadow:inset 0 0 14px #ee8fc93d;animation:berry-target-pulse 1.8s infinite}
+@keyframes berry-target-pulse{50%{border-color:#fff;box-shadow:inset 0 0 20px #ee8fc978}}
+.tool-panel{align-self:start}.tool-panel h3{margin:.25rem 0 .7rem}
+@media(max-width:750px){.tool-panel{order:0}.tool-panel ol{display:block}.bench-tray .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bench-tray .tool{min-height:76px}.stage-heading h2{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){.bench-tray .tool svg{transition:none}}
