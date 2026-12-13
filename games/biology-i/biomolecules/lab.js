@@ -111,7 +111,7 @@ $("start").onclick=startCase;$("replay").onclick=startCase;$("beginTests").oncli
     for(const s of stars){if(!closing&&s.collected&&now-s.collected>5200){s.collected=0;s.x=.05+((s.x+.19)% .90);s.y=.08+((s.y+.23)% .84)}
       if(closing&&!s.collected&&!paused()&&(drag||now-lastMove<800)){const vx=x-s.x*w,vy=y-s.y*h,d=Math.hypot(vx,vy);if(d>1){const step=Math.min(d,dt*.17);s.x+=vx/d*step/w;s.y+=vy/d*step/h;}}
       s.px=s.x*w+Math.sin(t*.39+s.phase)*11;s.py=s.y*h+Math.cos(t*.31+s.phase)*9;
-      s.node.setAttribute('transform','translate('+s.px+' '+s.py+') scale('+(1+Math.sin(t*.58+s.phase)*.19)+')');
+      s.node.setAttribute('transform','translate('+s.px+' '+s.py+') rotate('+Math.sin(t*.27+s.phase)*25+') scale('+(1+Math.sin(t*.58+s.phase)*.19)+')');
       s.node.style.opacity=s.collected?'0':String(.55+.40*(.5+.5*Math.sin(t*.7+s.phase)));
     }if((drag||now-lastMove<800)&&moved)collect(now);if(closing)conclude();requestAnimationFrame(frame)}
   new ResizeObserver(resize).observe(hero);resize();requestAnimationFrame(frame);
