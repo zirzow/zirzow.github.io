@@ -6,3 +6,26 @@
 
 /* Whole porcelain plate is the target for simultaneous incubation. */
 .heat-plate-target{position:absolute;inset:-7px;z-index:6;border:3px dashed #a5fff0;border-radius:14px;background:#54e6d308;box-shadow:0 0 14px #61f5e1,0 0 26px #6de6db88;cursor:inherit;padding:0;animation:plate-heat-glow 1.8s ease-in-out infinite}.heat-plate-target span{position:absolute;bottom:.2rem;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0b3d49;color:#e6fff8;border:1px solid #a5f9e2;border-radius:999px;padding:.3rem .65rem;font:750 .7rem system-ui;pointer-events:none}.heat-plate-target:hover{background:#6bf0e218;border-color:#fff}.heat-plate-target:focus-visible{outline:3px solid #e4fff9;outline-offset:3px}@keyframes plate-heat-glow{50%{box-shadow:0 0 22px #d2fff7,0 0 38px #6de6dbbb;border-color:#e0fff5}}html[data-az-motion-paused] .heat-plate-target{animation:none}@media(prefers-reduced-motion:reduce){.heat-plate-target{animation:none}}
+
+/* Cinematic hero and discoverable evidence hunt. */
+.bio-hero{background:#102b3d;overflow:hidden}
+.bio-hero::after{content:"";position:absolute;inset:-2%;z-index:-2;background:url(cover.webp) center/cover no-repeat;animation:bio-hero-drift 19s ease-in-out infinite alternate}
+.bio-hero-copy{position:relative;z-index:2;pointer-events:none}.bio-hero-copy a,.bio-hero-copy button{pointer-events:auto}
+.bio-hero .kicker{max-width:none!important;white-space:nowrap;font-size:clamp(.61rem,1.09vw,.8rem);letter-spacing:.13em}
+.bio-hero-copy h1{animation:bio-title-in 1.05s ease-out both}.bio-hero-copy h2{animation:bio-title-in 1.05s .2s ease-out both}.bio-hero-copy>p:not(.kicker){animation:bio-title-in .95s .35s ease-out both}
+@keyframes bio-title-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bio-hero-drift{from{transform:scale(1.01)}to{transform:scale(1.075) translateX(-.9%)}}
+.hero-clues{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-clue{position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;border:0;background:transparent;color:#ffe2a0;padding:8px;transform:translate(-50%,-50%);pointer-events:auto;cursor:crosshair;filter:drop-shadow(0 0 6px #ffe2a0);animation:bio-clue-float var(--duration) ease-in-out var(--delay) infinite}
+.hero-clue:nth-child(2n){color:#aff9ed;filter:drop-shadow(0 0 6px #aff9ed)}
+.hero-clue svg{width:100%;height:100%;display:block}.hero-clue:hover svg,.hero-clue:focus-visible svg{transform:scale(1.45);filter:drop-shadow(0 0 6px #fff)}
+.hero-clue:focus-visible{outline:2px solid #fff;outline-offset:1px;border-radius:50%}
+@keyframes bio-clue-float{0%,100%{transform:translate(-50%,-50%) translateY(-7px);opacity:.62}50%{transform:translate(-50%,-50%) translateY(7px) scale(1.12);opacity:1}}
+#hero-clue-score{position:absolute;right:clamp(1rem,4vw,3rem);top:1rem;z-index:4;display:flex;align-items:center;gap:.45rem;background:#102f42e8;border:1px solid #a9f5e0;border-radius:999px;color:#d6fff1;padding:.2rem .35rem .2rem .75rem;font-size:.9rem;font-weight:800}
+#hero-clue-reset{border:1px solid #a9f5e0;border-radius:50%;width:30px;height:30px;background:#254d58;color:#dbffef;font-size:1.15rem;cursor:pointer}
+#hero-clue-finale{position:absolute;z-index:5;right:clamp(1rem,5vw,5rem);top:50%;transform:translateY(-50%);width:min(40%,340px);text-align:center;color:#f0fff9;background:#0b3044f7;border:2px solid #d1f5dc;border-radius:.8rem;padding:1rem;box-shadow:0 0 32px #7ef2d48a;pointer-events:none}
+#hero-clue-finale span{display:block;color:#ffe7aa;font-size:1.7rem;letter-spacing:.15em}#hero-clue-finale strong{display:block;font-size:1.6rem;color:#d9ffdf}#hero-clue-finale p{color:#e8fff5;margin:.3rem 0;font-size:.9rem}
+html[data-az-motion-paused] :is(.hero-clue,.bio-hero-copy h1,.bio-hero-copy h2,.bio-hero-copy>p){animation:none!important}
+html[data-az-motion-paused] .bio-hero::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.bio-hero::after,.hero-clue,.bio-hero-copy>*{animation:none!important}}
+@media(max-width:720px){.hero-clue{width:28px;height:28px;padding:6px}.hero-clue:nth-child(-n+3){top:calc(var(--y)*.7)}#hero-clue-finale{width:min(85%,320px);right:1rem;top:auto;bottom:1rem;transform:none}.bio-hero .kicker{letter-spacing:.07em}}
