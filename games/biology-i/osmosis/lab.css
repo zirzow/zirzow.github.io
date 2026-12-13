@@ -91,3 +91,6 @@ html[data-az-motion-paused] .trim-align-core,html[data-az-motion-paused] .trim-s
 html[data-az-motion-paused] .osmo-water-fx i,html[data-az-motion-paused] .osmo-finale-card{animation:none}@media(prefers-reduced-motion:reduce){.osmo-water-fx i,.osmo-finale-card{animation:none!important}}
 
 .osmo-mini>.osmosis-bilayer{z-index:1;pointer-events:none;opacity:.85}.osmo-game-compartments{z-index:2}.bio-hero.osmo-playing .osmosis-flow{z-index:1}
+
+/* High-contrast play control, visible over the bright microscope image. */
+#osmo-play{top:16px;right:clamp(16px,3vw,48px);width:54px;height:54px;border:2px solid #fff4ca;background:#09283f;color:#ffe5a1;box-shadow:0 0 0 4px #0b243f80,0 0 22px #ffdfa6;z-index:10;animation:osmo-play-pulse 2s ease-in-out infinite}#osmo-play svg{width:30px;height:30px;display:block}#osmo-play:hover{background:#ffe5a1;color:#09283f;box-shadow:0 0 0 4px #0b243f80,0 0 24px #ffe5a1}#osmo-play:focus-visible{outline:3px solid #fff;outline-offset:4px}@keyframes osmo-play-pulse{50%{box-shadow:0 0 0 4px #0b243f80,0 0 29px #ffe5a1}}html[data-az-motion-paused] #osmo-play{animation:none}@media(prefers-reduced-motion:reduce){#osmo-play{animation:none}}
