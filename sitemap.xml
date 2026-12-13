@@ -53,4 +53,5 @@ layout: null
   <url><loc>https://zirzowlab.org{{ post.url | relative_url | xml_escape }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
   {% endunless %}{% endfor %}
   <url><loc>https://zirzowlab.org/learn/screenshots/</loc></url>
+  <url><loc>https://zirzowlab.org/games/biology-i/biomolecules/</loc></url>
 </urlset>
