@@ -31,7 +31,7 @@
     </svg><span data-language-label lang="es">Español</span>
   </button><span role="status" hidden></span>`;
   header.querySelector('.az-nav nav').before(language);
-  import('/page-language.js?v=globe-switch').then(module => module.setupPageLanguage(language)).catch(() => {
+  import('/page-language.js?v=inline-spinner').then(module => module.setupPageLanguage(language)).catch(() => {
     const status = language.querySelector('[role="status"]');
     status.hidden = false;
     status.textContent = 'Traducción no disponible.';
@@ -45,15 +45,23 @@ headerControlsStyle.textContent = `
   margin:0; padding:0; max-width:none; text-align:start; }
 .az-shared-header .az-nav { justify-content:flex-start; }
 .az-page-language { position:relative; font:600 14px/1.3 system-ui,sans-serif; }
-.az-page-language button { display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
-  border:1px solid var(--az-edge); border-radius:999px; padding:.3rem .75rem;
-  background:transparent; color:var(--az-ink); font:inherit; cursor:pointer; }
-.az-page-language button:hover:not(:disabled) { border-color:var(--az-accent); }
-.az-page-language button:focus-visible { outline:2px solid var(--az-accent); outline-offset:3px; }
-.az-page-language button:disabled { opacity:.6; cursor:default; }
+.az-header .az-page-language > button { display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
+  border:0; border-radius:0; padding:.3rem .2rem;
+  background:transparent; color:var(--az-ink); font:inherit; cursor:pointer; box-shadow:none; }
+.az-header .az-page-language > button:is(:hover,:focus-visible):not(:disabled) { color:var(--az-nav-hover,#7952ad); background:transparent; }
+.az-header .az-page-language > button:focus-visible { outline:2px solid var(--az-nav-hover,#7952ad); outline-offset:3px; }
+.az-header .az-page-language > button:disabled { opacity:.6; cursor:default; }
 .az-page-language [role="status"]:not([hidden]) { position:absolute; inset:calc(100% + .35rem) 0 auto auto;
   background:var(--az-card); color:var(--az-ink); border:1px solid var(--az-edge); border-radius:.45rem;
   padding:.4rem .6rem; width:max-content; max-width:min(15rem,66vw); z-index:30; }
+.az-page-language [role="status"][data-loading="true"]:not([hidden]) { inset:50% auto auto calc(100% + .2rem);
+  transform:translateY(-50%); width:14px; height:14px; padding:0; border:0; border-radius:0; background:transparent;
+  font-size:0; line-height:0; color:var(--az-nav-hover,#7952ad); pointer-events:none; }
+.az-page-language [role="status"][data-loading="true"]::before { content:""; display:block; width:11px; height:11px;
+  border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:az-language-spin .8s linear infinite; }
+@keyframes az-language-spin { to { transform:rotate(360deg); } }
+html[data-az-motion-paused] .az-page-language [role="status"][data-loading="true"]::before { animation:none; }
+@media(prefers-reduced-motion:reduce){.az-page-language [role="status"][data-loading="true"]::before { animation:none; }}
 
 .az-header .az-theme,.az-header .az-motion { position:relative; justify-content:center; }
 .az-header .az-theme { min-width:48px; padding-inline:0; border:0; background:transparent; }
