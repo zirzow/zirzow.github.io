@@ -88,8 +88,9 @@ $("start").onclick=startCase;$("replay").onclick=startCase;$("beginTests").oncli
   function resize(){const oldW=w,oldH=h,b=field.getBoundingClientRect();if(!b.width||!b.height)return;w=b.width;h=b.height;field.setAttribute('viewBox','0 0 '+w+' '+h);
     if(!moved){x=w*.83;y=h*.22}else{x=x/oldW*w;y=y/oldH*h}constrain()}
   function activate(){if(discovered)return;discovered=true;score.hidden=false;playTime=0}
-  document.addEventListener('click',event=>{if(!finale.hidden&&!finale.contains(event.target))finale.hidden=true;});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!finale.hidden)finale.hidden=true;});
+  const continueButton=document.getElementById('ss-finale-continue');
+  const resetButton=document.getElementById('ss-star-reset');
+  continueButton.addEventListener('click',()=>{finale.hidden=true;resetButton.disabled=false;document.querySelector('.bio-hero-copy a[href="#game"]')?.focus({preventScroll:true});});
   function burst(grand=false){if(paused())return;const existing=document.querySelectorAll('.ss-catch-burst');if(existing.length>=3)existing[0].remove();
     const overlay=document.createElement('div');overlay.className='ss-catch-burst';overlay.setAttribute('aria-hidden','true');const box=field.getBoundingClientRect(),sx=box.left+x,sy=box.top+y;
     const width=window.innerWidth,height=window.innerHeight,count=grand?180:65,rows=Math.ceil(count/10),colors=['#ffe59b','#fff5cf','#f4bd64','#a7f8e5','#ffffff'];
@@ -98,9 +99,9 @@ $("start").onclick=startCase;$("replay").onclick=startCase;$("beginTests").oncli
       overlay.append(p);
     }document.body.append(overlay);setTimeout(()=>overlay.remove(),grand?2450:1250);
   }
-  function conclude(){if(finished||playTime<25000||stars.some(s=>!s.collected))return false;finished=true;finale.hidden=false;burst(true);const current=round;setTimeout(()=>{if(finished&&round===current)burst(true)},450);return true}
+  function conclude(){if(finished||playTime<25000||stars.some(s=>!s.collected))return false;finished=true;finale.hidden=false;resetButton.disabled=true;continueButton.focus({preventScroll:true});burst(true);const current=round;setTimeout(()=>{if(finished&&round===current)burst(true)},450);return true}
   function collect(now){if(finished)return;let caught=false;for(const s of stars){if(s.collected||Math.hypot(s.px-x,s.py-y)>31+s.r)continue;s.collected=now;s.node.style.opacity='0';points+=10;caught=true;}if(caught){score.querySelector('span').textContent=points;if(!conclude())burst();}}
-  document.getElementById('ss-star-reset').addEventListener('click',()=>{if(drag){const id=drag.id;drag=null;if(lens.hasPointerCapture(id))lens.releasePointerCapture(id);lens.classList.remove('is-dragging');lens.setAttribute('aria-pressed','false')}round++;finished=false;playTime=0;lastMove=0;finale.hidden=true;points=0;score.querySelector('span').textContent='0';for(const s of stars){s.x=+s.node.dataset.x;s.y=+s.node.dataset.y;s.collected=0;}document.querySelectorAll('.ss-catch-burst').forEach(el=>el.remove());moved=false;resize();});
+  resetButton.addEventListener('click',()=>{if(!finale.hidden)return;if(drag){const id=drag.id;drag=null;if(lens.hasPointerCapture(id))lens.releasePointerCapture(id);lens.classList.remove('is-dragging');lens.setAttribute('aria-pressed','false')}round++;finished=false;playTime=0;lastMove=0;finale.hidden=true;points=0;score.querySelector('span').textContent='0';for(const s of stars){s.x=+s.node.dataset.x;s.y=+s.node.dataset.y;s.collected=0;}document.querySelectorAll('.ss-catch-burst').forEach(el=>el.remove());moved=false;resize();});
   function moveTo(nx,ny){if(finished)return;x=nx;y=ny;moved=true;activate();lastMove=performance.now();constrain();collect(lastMove)}
   lens.addEventListener('pointerdown',e=>{if(e.button!==0||drag||finished)return;e.preventDefault();const p=local(e.clientX,e.clientY);drag={id:e.pointerId,dx:x-p.x,dy:y-p.y};lens.setPointerCapture(e.pointerId);lens.classList.add('is-dragging');lens.setAttribute('aria-pressed','true');activate();});
   lens.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const p=local(e.clientX,e.clientY);moveTo(p.x+drag.dx,p.y+drag.dy)});
