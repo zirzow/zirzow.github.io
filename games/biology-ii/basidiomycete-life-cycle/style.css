@@ -499,3 +499,16 @@ html[data-az-motion-paused] .forage-hit{animation:none}
 html[data-az-motion-paused] .forage-victory-card{animation:none}
 @media(prefers-reduced-motion:reduce){.forage-victory-card{animation:none}}
 @media(max-width:450px){.forage-victory{padding:.3rem}.forage-victory-card{padding:.35rem .5rem}.forage-victory-card h3,.forage-victory-card p{margin:.1rem auto}.forage-victory-card .forage-next{margin:.25rem auto 0;padding:.35rem .6rem}}
+
+/* Victory takes over the play area until the player continues. */
+.forage-board-wrap.is-won{background:#142b20;border-radius:.65rem;min-height:265px}
+.forage-board-wrap.is-won canvas{visibility:hidden;pointer-events:none}
+.forage-victory{background:#132c20;z-index:5;overflow:hidden;border:2px solid #d9ef9a;box-shadow:inset 0 0 42px #8cbe7330,0 0 22px #bce57b44}
+.forage-victory-card{width:min(100%,35rem);background:transparent;border:0;box-shadow:none;padding:clamp(.5rem,2.5vw,1.5rem)}
+.forage-victory-card h3{color:#ffe99e;text-shadow:0 0 14px #f5d97c88;font-size:clamp(1.35rem,4vw,2.7rem);letter-spacing:.04em}
+.forage-victory-card .forage-next{width:fit-content;max-width:100%;min-height:45px;margin:.95rem auto 0;padding:.6rem 1.1rem;background:#d9f89c;color:#17271a;border:1px solid #eeffbd;box-shadow:0 0 17px #d8ff91;animation:forage-next-glow 1.65s ease-in-out infinite}
+.forage-victory-card .forage-next:hover{background:#f1ffc7;box-shadow:0 0 25px #e6ffa6}
+@keyframes forage-next-glow{0%,100%{box-shadow:0 0 10px #d6f78e,0 0 20px #d6f78e55}50%{box-shadow:0 0 22px #eafeb2,0 0 40px #d6f78e88}}
+html[data-az-motion-paused] .forage-next{animation:none!important}
+@media(prefers-reduced-motion:reduce){.forage-next{animation:none!important}}
+@media(max-width:450px){.forage-board-wrap.is-won{min-height:250px}.forage-victory-card .forage-next{font-size:.85rem;margin:.5rem auto 0}}
