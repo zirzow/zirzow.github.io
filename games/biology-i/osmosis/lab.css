@@ -97,3 +97,28 @@ html[data-az-motion-paused] .osmo-water-fx i,html[data-az-motion-paused] .osmo-f
 
 /* Keep the challenge contained in the original photographic banner, without reflowing the page. */
 .bio-hero.osmo-playing{min-height:440px}.bio-hero .osmo-mini,.bio-hero .osmo-finale{position:absolute;inset:0;box-sizing:border-box;max-width:none;width:100%;height:100%;overflow:hidden}.bio-hero .osmo-mini{background:linear-gradient(90deg,#06283c8c 0 50%,#17574187 50% 100%)}.osmo-game-question p{max-width:none;text-align:center}.osmo-game-compartments{min-height:0}.osmo-game-hud{flex-shrink:0}.osmo-game-question{flex-shrink:0}.osmo-game-meter{flex-shrink:0}.osmo-solutes{min-height:24px}@media(max-width:760px){.bio-hero.osmo-playing{min-height:390px}.osmo-mini{padding:.45rem .55rem}.osmo-game-hud{padding:.35rem .55rem}.osmo-compartment{padding:.3rem .2rem}.osmo-game-question{padding:.35rem .4rem}.osmo-game-question p{font-size:.75rem;line-height:1.2}.osmo-game-choices button{padding:.65rem .15rem}}
+
+/* Two independent investigations and certificates. */
+.osmo-part-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0 .25rem}
+.osmo-part-card{position:relative;border:1px solid var(--az-edge);border-radius:1rem;overflow:hidden;background:var(--az-bg);padding:1.2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;box-shadow:0 7px 20px #122f3c0a}
+.osmo-part-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#d2a65d,#b5ead8)}
+.osmo-part-elodea::before{background:linear-gradient(90deg,#55a45d,#b1f5d7)}
+.osmo-part-card .kicker{color:var(--az-accent)!important;margin:0}
+.osmo-part-card h3{font-size:clamp(1.3rem,2.5vw,1.85rem);margin:.15rem 0}
+.osmo-part-card p:not(.kicker){flex:1;margin:.1rem 0 .65rem}
+.osmo-part-card .btn{margin:.15rem 0}
+.elodea-notes{border-top:1px solid var(--az-edge);padding-top:.7rem;font-size:.85rem}.elodea-notes p{margin:.45rem 0}
+.cellular-model{width:100%;max-height:340px}
+.cell-protoplast{transform-box:fill-box;transform-origin:center;transform:scale(var(--cell-scale))}
+.cell-change{animation:cell-osmosis-change .8s ease-in-out both}
+@keyframes cell-osmosis-change{from{transform:scale(.88)}to{transform:scale(var(--cell-scale))}}
+.cell-water-arrows{stroke-dasharray:7 5;animation:cell-water-move 1.2s linear infinite}
+@keyframes cell-water-move{to{stroke-dashoffset:-24}}
+.cell-answer-panel{background:var(--az-bg);border:1px solid var(--az-edge);border-radius:.8rem;padding:.9rem;margin:.75rem 0}
+.cell-answer-panel h3{margin:0 0 .6rem;font-size:1.1rem}
+.cell-answer-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.cell-answer-options button{min-width:0;padding:.55rem .25rem;text-align:center;font-size:.8rem}
+.cell-explain{margin:.8rem 0;color:var(--az-ink);font-weight:650}
+@media(max-width:630px){.osmo-part-grid{grid-template-columns:1fr}.cell-answer-options{grid-template-columns:1fr}}
+html[data-az-motion-paused] .cell-change,html[data-az-motion-paused] .cell-water-arrows{animation:none}
+@media(prefers-reduced-motion:reduce){.cell-change,.cell-water-arrows{animation:none!important}}
