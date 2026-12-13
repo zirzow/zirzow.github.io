@@ -1,9 +1,9 @@
 /* Scrolling DNA molecule columns: seamless vertical loops with staggered speeds. */
 .berry-dna-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;isolation:isolate;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent)}
-.berry-dna-rain i{position:absolute;inset-block:0;inset-inline-start:var(--x);width:var(--w);background:url("dna-column.svg") center 0/100% 220px repeat-y;opacity:var(--alpha);animation:berry-dna-scroll var(--speed) linear var(--delay) infinite;filter:drop-shadow(0 0 4px #e3a3e7);will-change:background-position}
+.berry-dna-rain i{position:absolute;inset-block:0;inset-inline-start:var(--x);width:calc(var(--w) * 1.25);background:url("dna-column.svg?v=long-helix") center 0/100% 820px repeat-y;opacity:calc(var(--alpha) * 1.22);animation:berry-dna-scroll calc(var(--speed) * 3) linear var(--delay) infinite;filter:drop-shadow(0 0 4px #e3a3e7);will-change:background-position}
 .berry-dna-rain i:nth-child(2n){filter:hue-rotate(28deg) drop-shadow(0 0 3px #62dfed)}
 .berry-hero .berry-hero-content{z-index:2}
 .gg-berry-scene .berry-dna-rain{z-index:2}
-@keyframes berry-dna-scroll{from{background-position:center 0}to{background-position:center 220px}}
+@keyframes berry-dna-scroll{from{background-position:center 0}to{background-position:center 820px}}
 html[data-az-motion-paused] .berry-dna-rain i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.berry-dna-rain i{animation:none!important}}
