@@ -8,3 +8,27 @@
 @media print{body.print-certificate .micro-hero,body.print-certificate .az-header,body.print-certificate .intro,body.print-certificate .guide,body.print-certificate #result>:not(#certificate),body.print-certificate footer,body.print-notebook footer{display:none!important}body.print-certificate .az-wrap,body.print-notebook .az-wrap,body.print-certificate .micro-panel,body.print-notebook .micro-panel{padding:0!important;margin:0!important;border:0!important;background:white!important;width:100%!important;max-width:none!important}body.print-certificate #certificate{position:static;width:100%;padding:1rem 12%;break-inside:avoid}}
 
 .part-card{overflow:hidden}.part-photo{display:block;flex:0 0 auto;width:calc(100% + 2rem);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:center;margin:-1rem -1rem .65rem;border-radius:.6rem .6rem 0 0;border-bottom:1px solid var(--az-edge)}@media(max-width:520px){.part-photo{aspect-ratio:16/9}}
+
+/* Interactive 3D microscope, with original diagram retained as a fallback. */
+.scope-instrument{min-width:0;position:relative}
+#scope-model,#scope-view-toggle{display:none}
+.scope-3d-ready #scope-model{display:block}
+.scope-3d-ready:not(.diagram-view) #scope-art{display:none}
+.scope-3d-ready #scope-view-toggle{display:block}
+.scope-3d-ready.diagram-view #scope-model{display:none}
+#scope-model{position:relative;border:1px solid #78b3bf55;border-radius:12px;background:radial-gradient(ellipse at 48% 70%,#6d9ba340,#132e41a0 70%);overflow:hidden}
+#scope-model-canvas{height:clamp(245px,32vw,370px);width:100%;touch-action:none;cursor:grab}
+#scope-model-canvas:active{cursor:grabbing}
+#scope-model-canvas canvas{display:block;width:100%;height:100%}
+#scope-model small{display:block;text-align:center;font-size:.68rem;color:#d5f3f2;padding:0 .3rem .45rem}
+.model-tools{position:absolute;right:.4rem;top:.4rem;display:flex;gap:.25rem;flex-direction:column}
+.model-tools button,#scope-view-toggle{font:700 .78rem system-ui;color:#ddfffb;background:#143c50;border:1px solid #7fc6c9;border-radius:7px;padding:.35rem .55rem;cursor:pointer}
+.model-tools button{font-size:1.1rem;width:2rem;height:2rem;padding:0}
+.model-tools button:hover,#scope-view-toggle:hover{background:#237b83;box-shadow:0 0 8px #9fffe877}
+.model-tools button:active,#scope-view-toggle:active{transform:translateY(2px)}
+#scope-view-toggle{margin:.4rem auto}
+#scope-model-status{font-size:.78rem;color:#c7f1ed;text-align:center}
+.label-mode .scope-3d-ready{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center}
+.label-mode .scope-3d-ready #scope-art,.label-mode .scope-3d-ready #scope-model{display:block}
+.label-mode #scope-view-toggle{display:none!important}
+@media(max-width:600px){.label-mode .scope-3d-ready{grid-template-columns:1fr}#scope-model-canvas{height:290px}}
