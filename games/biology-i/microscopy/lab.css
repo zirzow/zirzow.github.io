@@ -52,3 +52,11 @@
 .scope-marker.right{background:#0b9c6f;border-color:#adffcb;box-shadow:0 0 18px #82ffc4}
 .scope-marker.wrong{background:#bc3655;border-color:#ffb6c4}
 @media(max-width:600px){.label-mode #scope-model-canvas{height:420px}.scope-marker{width:30px;height:30px;font-size:13px}}
+
+/* Distinguish the task prompt from directions and answer choices. */
+#instruction{font-weight:400}
+.choices .mc-choice{display:flex;align-items:center;gap:.8rem;font-size:clamp(.9rem,1.3vw,1.02rem);font-weight:550;line-height:1.45;padding:.65rem .85rem}
+.mc-letter{display:grid;place-items:center;flex:0 0 2rem;width:2rem;height:2rem;border:1px solid currentColor;border-radius:.4rem;font-weight:800;background:#168b9118}
+.mc-wording{flex:1;min-width:0;overflow-wrap:break-word}
+.mc-choice.right .mc-letter{background:#16864d;color:white;border-color:#16864d}
+.mc-choice.wrong .mc-letter{background:#a92c45;color:white;border-color:#a92c45}
