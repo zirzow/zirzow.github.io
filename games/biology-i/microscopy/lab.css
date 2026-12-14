@@ -37,3 +37,18 @@
 #task-desc{font-size:clamp(1.15rem,2.15vw,1.4rem);font-weight:780;line-height:1.5;letter-spacing:-.012em;color:var(--az-text,inherit);background:var(--az-bg);border:1px solid var(--az-edge);border-left:5px solid #168b91;border-radius:.65rem;padding:.85rem 1rem;margin:1rem 0 .85rem;box-shadow:0 3px 12px #168b9110;overflow-wrap:break-word}
 #task-desc:empty{display:none}
 @media(max-width:600px){#task-desc{font-size:1.15rem;padding:.7rem .8rem}}
+
+/* One 3D instrument on the bench; numbered leaders follow its 3D parts. */
+.label-mode .scope-3d-ready{display:block;position:relative}
+.label-mode .scope-3d-ready #scope-art{display:none}
+.label-mode .scope-3d-ready #scope-model{display:block;border:0;background:transparent;overflow:visible}
+.label-mode #scope-model-canvas{height:clamp(410px,43vw,570px);position:relative;overflow:hidden}
+.label-mode #scope-model small{padding:.15rem 0 1.9rem}
+.label-mode .model-tools{top:auto;bottom:.15rem;right:.4rem;flex-direction:row}
+.scope-markers{position:absolute;inset:0;pointer-events:none;z-index:2}
+.scope-markers svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scope-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #ccfff6;background:#103a49;color:#fff;box-shadow:0 2px 6px #001b29c0;border-radius:50%;width:33px;height:33px;font:800 15px system-ui;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.scope-marker:hover,.scope-marker:focus-visible{background:#168d91;box-shadow:0 0 14px #8effe8;outline:2px solid #fff;outline-offset:2px}
+.scope-marker.right{background:#0b9c6f;border-color:#adffcb;box-shadow:0 0 18px #82ffc4}
+.scope-marker.wrong{background:#bc3655;border-color:#ffb6c4}
+@media(max-width:600px){.label-mode #scope-model-canvas{height:420px}.scope-marker{width:30px;height:30px;font-size:13px}}
