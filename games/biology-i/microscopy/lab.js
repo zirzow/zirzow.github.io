@@ -150,6 +150,31 @@ $('clean').onclick=()=>{if(answered||current()?.kind!=='scope')return;if(!S.oil)
 $('capture').onclick=()=>{if(answered||current()?.kind!=='scope')return;let x=current().expect;if(!x.startsWith('capture'))return;let m=+x.slice(7);if(!readyView(m)||!S.raised){setStatus('Use the correct objective, light, oculars and focus; center the specimen before recording.',false);return}let label=({e:'Letter e',plant:'Elodea plant cells',cheek:'Human cheek epithelium',blood:'Human blood smear',muscle:'Human skeletal muscle',bacteria:'Bacteria'}[S.specimen])+' · '+m*10+'× total';captures.push({label,src:canvas.toDataURL('image/png')});completeTask(label,'Focused view captured in your notebook.');};
 $('hint').onclick=()=>{let t=current(),msg=t.kind==='label'?('Look for the '+labels[t.index][0]+'.'):t.kind==='scope'?('At 4× raise the stage first, then lower slowly until the specimen appears; fine focus at all powers. '+(!S.lightOn?'Turn the illumination on.':!S.raised&&S.lens===4?'At 4×, raise the stage near the objective, then lower it slowly.':S.ocular<44||S.ocular>64?'Adjust oculars until the field is single.':S.light<40?'Increase light intensity.':Math.abs(S.coarse-62)>7?'At 4×, move coarse focus toward the sharp image.':!centerOK()?'Drag using the stage until the target is centered.':'Try moving fine focus slowly until the image is sharp.')):t.kind==='q'?t.why:t.kind==='wet'?'Look at the current preparation step and select its material.':'Choose one specimen and identify it from its visible structure.';$('hint-text').textContent=msg;$('hint-text').hidden=!$('hint-text').hidden};
 $('next').onclick=()=>{if(!answered)return;index++;if(index>=tasks[part].length){finishPart();return}showTask();$('task-heading')?.scrollIntoView?.({block:'nearest'})};
+/* Quiet zero-credit preview shortcut; never creates specimen evidence or awards points. */
+$('overall').addEventListener('click',()=>{
+ if($('board').hidden||$('part-celebration').open)return;const t=current();if(!t)return;
+ if(!answered){
+  if(t.kind==='wet')wetStep=Math.min(4,wetStep+1);
+  if(t.kind==='scope'&&S.specimen){
+   const e=t.expect;
+   const focusAt=n=>Object.assign(S,{lens:n,lightOn:true,ocular:54,light:65,coarse:62,fine:fineTarget[n],raised:true,lensSelected:true,x:0,y:0,...(n===100?{oil:true}:{})});
+   if(e==='power')S.lightOn=true;
+   else if(e==='ocular')S.ocular=54;
+   else if(e==='light')S.light=65;
+   else if(e==='lens4')Object.assign(S,{lens:4,lensSelected:true});
+   else if(e==='raise')Object.assign(S,{raised:true,coarse:100});
+   else if(e==='coarse')Object.assign(S,{raised:true,coarse:62});
+   else if(e==='fine')S.fine=fineTarget[S.lens];
+   else if(e==='center')Object.assign(S,{x:0,y:0});
+   else if(e==='lens10'||e==='lens40')Object.assign(S,{lens:Number(e.slice(4)),lensSelected:true,fine:0});
+   else if(e==='oil')Object.assign(S,{oil:true,cleaned:false});
+   else if(e==='clean')Object.assign(S,{oil:false,cleaned:true});
+   else if(e.startsWith('focus')||e.startsWith('capture'))focusAt(Number(e.replace(/^(focus|capture)/,'')));
+  }
+  answered=true;notes.push({title:t.title,answer:'Skipped — no credit',points:0,max:t.weight});renderNotebook();
+ }
+ $('next').click();
+});
 function finishPart(){clearInterval(timer);complete[part]={points:earned,notes:[...notes],captures:[...captures],date:new Date().toLocaleString(),name:'',nonce:Math.random().toString(36).slice(2,9).toUpperCase()};showResult(part);spark(true)}
 function showResult(p){part=p;let r=complete[p];if(!r)return;$('board').hidden=true;$('opening').hidden=true;$('result').hidden=false;$('result-title').textContent='Part '+(p+1)+' complete!';$('result-copy').textContent=PARTS[p].title+' · '+fmt(r.points)+' / '+PARTS[p].max+' points. Save your certificate and completed notebook.';$('cert-part').textContent='MicroQuest · Part '+(p+1)+' — '+PARTS[p].title;$('cert-score').textContent=fmt(r.points)+' / '+PARTS[p].max+' points';$('cert-date').textContent=r.date;$('student').value=r.name||'';updateCert();renderReport();$('result').scrollIntoView({block:'start',behavior:'smooth'})}
 function updateCert(){let r=complete[part];if(!r)return;r.name=$('student').value.trim();let name=r.name||'Student';$('cert-name').textContent=name;let h=2166136261;for(let c of name+'|'+r.date+'|'+r.points+'|'+r.nonce){h^=c.codePointAt(0);h=Math.imul(h,16777619)}let ref='MIC-'+(h>>>0).toString(36).toUpperCase()+'-'+r.nonce;$('cert-ref').textContent='Case reference '+ref;$('cert-watermark').textContent=(name+' · '+fmt(r.points)+' / '+PARTS[part].max+' · '+ref+' · ').repeat(40);$('report-student').textContent=name+' · '+PARTS[part].title+' · '+fmt(r.points)+' / '+PARTS[part].max+' · '+r.date;}
