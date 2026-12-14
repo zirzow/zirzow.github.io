@@ -31,6 +31,8 @@
     TFR: 'Temporary Flight Restriction. A time-limited restriction on flight in a defined area.',
     UA: 'Unmanned Aircraft. In a source citation, UA also identifies the FAA Remote Pilot ACS knowledge codes.',
     UAG: 'Unmanned Aircraft General – Small. The FAA test code for the initial Part 107 knowledge exam.',
+    HALE: 'High-Altitude Long-Endurance.',
+    MALE: 'Medium-Altitude Long-Endurance.',
     UAS: 'Unmanned Aircraft System. An unmanned aircraft and the equipment needed to operate it.',
     UTC: 'Coordinated Universal Time. The time reference used in aviation weather reports and forecasts.',
     VRB: 'Variable. In a METAR wind group, the wind direction is variable.',
@@ -229,7 +231,7 @@
     renderQuestion(true);
   });
 
-  fetch('/assets/drone-practice/questions.json?v=3').then(response => {
+  fetch('/assets/drone-practice/questions.json?v=4').then(response => {
     if (!response.ok) throw new Error('Questions unavailable');
     return response.json();
   }).then(bank => {

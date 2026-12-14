@@ -1270,5 +1270,161 @@
         "url": "/assets/drone-practice/references/uas_acs.pdf#page=9"
       }
     ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Why does the abbreviation UAS refer to a system rather than simply an aircraft?",
+    "options": [
+      "The name describes the aircraft’s software alone",
+      "The aircraft, control equipment, and communications work together",
+      "The term is limited to the remote pilot"
+    ],
+    "answer": 1,
+    "explanation": "A UAS comprises the aircraft and the associated elements needed to operate it; the aircraft is only one component.",
+    "sources": [
+      {
+        "label": "FAA · Definition of UAS",
+        "url": "https://www.faa.gov/faq/what-unmanned-aircraft-system-uas"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "What is the instructional purpose of grouping UAS missions using the D-based categories?",
+    "options": [
+      "To explain why an unmanned platform may suit a particular mission",
+      "To establish the aircraft’s weight class",
+      "To prove that no other technology can perform the work"
+    ],
+    "answer": 0,
+    "explanation": "The D-based framework summarizes situations in which unmanned systems may offer advantages, such as repetitive, hazardous, contaminated, or inaccessible tasks. The exact number of Ds varies by framework.",
+    "sources": [
+      {
+        "label": "Federal interagency UAS summary report · Environmental monitoring missions",
+        "url": "https://www.icams-portal.gov/resources/ofcm/UAS/UAS_Summary_Report.pdf#page=18"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "A research team wants to examine a collapsed underground passage inaccessible to a human crew. Which mission category best describes this application?",
+    "options": [
+      "Dull",
+      "Dirty",
+      "Denied"
+    ],
+    "answer": 2,
+    "explanation": "Denied missions involve locations that a crew cannot practically access. An appropriate remotely operated platform may provide access without sending a person into the passage.",
+    "sources": [
+      {
+        "label": "Federal interagency UAS summary report · Environmental monitoring missions",
+        "url": "https://www.icams-portal.gov/resources/ofcm/UAS/UAS_Summary_Report.pdf#page=18"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Before practical powered aircraft became available, were cameras sometimes lifted by kites or balloons to obtain aerial views?",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "answer": 0,
+    "explanation": "Kites and balloons were among the early platforms used to capture aerial imagery before modern aircraft photography.",
+    "sources": [
+      {
+        "label": "Smithsonian National Air and Space Museum · Beginnings of aerial photography",
+        "url": "https://airandspace.si.edu/stories/editorial/beginnings-and-basics-aerial-photography"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Which statement best describes the historical development of unmanned aviation?",
+    "options": [
+      "Military interest began only after 1945",
+      "Military experimentation with unmanned aircraft was already underway during World War I",
+      "Unmanned aircraft were first developed after civilian GPS became available"
+    ],
+    "answer": 1,
+    "explanation": "Unmanned aviation has a long history; military research predates World War II. Later advances helped broaden scientific and civilian applications.",
+    "sources": [
+      {
+        "label": "U.S. Army · Historical overview of unmanned aviation",
+        "url": "https://www.army.mil/article/280609/send_in_the_drones"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Two aircraft are described as HALE and MALE. What does the difference between those labels primarily indicate?",
+    "options": [
+      "Their number of onboard cameras",
+      "Their degree of autonomous operation",
+      "Their intended operating altitude"
+    ],
+    "answer": 2,
+    "explanation": "HALE means high-altitude long-endurance, while MALE means medium-altitude long-endurance. Both indicate long endurance, but their altitude categories differ.",
+    "sources": [
+      {
+        "label": "UAS for environmental monitoring · Aircraft classification",
+        "url": "https://www.intechopen.com/chapters/55936"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Which combination of characteristics can help classify both crewed and uncrewed aircraft?",
+    "options": [
+      "Airframe configuration, weight, payload, and capability",
+      "Only whether a pilot is physically onboard",
+      "Only the type of remote-control software"
+    ],
+    "answer": 0,
+    "explanation": "Aircraft can be described by airframe design, mass, useful payload, and operational capabilities. UAS also have additional classification characteristics, such as control architecture.",
+    "sources": [
+      {
+        "label": "UAS for environmental monitoring · Aircraft classification",
+        "url": "https://www.intechopen.com/chapters/55936"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Which project represents an established civilian application of UAS in biological research?",
+    "options": [
+      "Performing a chemical analysis without any sensor",
+      "Counting waterbirds in a wetland from aerial imagery",
+      "Measuring ocean-floor organisms through opaque water without a specialized sensor"
+    ],
+    "answer": 1,
+    "explanation": "UAS imagery can support wildlife surveys and population estimates, subject to sound sampling methods and minimizing disturbance.",
+    "sources": [
+      {
+        "label": "USGS · sUAS and machine learning integration in waterfowl population surveys",
+        "url": "https://pubs.usgs.gov/publication/70257014"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "prompt": "Why might researchers choose an unmanned aircraft instead of a crewed aircraft to inspect a hazardous or difficult-to-reach area?",
+    "options": [
+      "Unmanned aircraft always have greater payload capacity",
+      "Unmanned aircraft always fly farther and higher",
+      "The mission can reduce exposure of an onboard crew to hazards"
+    ],
+    "answer": 2,
+    "explanation": "Removing the onboard crew can reduce human exposure to hazards and make some remote observations more practical. This does not remove the need for operational safety or authorization.",
+    "sources": [
+      {
+        "label": "USGS · How does USGS use uncrewed aircraft systems?",
+        "url": "https://www.usgs.gov/faqs/how-does-usgs-use-uncrewed-aircraft-systems"
+      },
+      {
+        "label": "Federal interagency UAS summary report · Environmental monitoring missions",
+        "url": "https://www.icams-portal.gov/resources/ofcm/UAS/UAS_Summary_Report.pdf#page=18"
+      }
+    ]
   }
 ]
