@@ -32,3 +32,8 @@
 .label-mode .scope-3d-ready #scope-art,.label-mode .scope-3d-ready #scope-model{display:block}
 .label-mode #scope-view-toggle{display:none!important}
 @media(max-width:600px){.label-mode .scope-3d-ready{grid-template-columns:1fr}#scope-model-canvas{height:290px}}
+
+/* Make the active question/task the focal point across all investigations. */
+#task-desc{font-size:clamp(1.15rem,2.15vw,1.4rem);font-weight:780;line-height:1.5;letter-spacing:-.012em;color:var(--az-text,inherit);background:var(--az-bg);border:1px solid var(--az-edge);border-left:5px solid #168b91;border-radius:.65rem;padding:.85rem 1rem;margin:1rem 0 .85rem;box-shadow:0 3px 12px #168b9110;overflow-wrap:break-word}
+#task-desc:empty{display:none}
+@media(max-width:600px){#task-desc{font-size:1.15rem;padding:.7rem .8rem}}
