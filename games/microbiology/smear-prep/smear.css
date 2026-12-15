@@ -5,3 +5,6 @@
 .sp-flame-hold div,.sp-demo-slide div{margin-left:-14px;position:relative;z-index:0}.sp-flame-hold img,.sp-demo-slide img{position:relative;z-index:1;flex-shrink:0}
 
 .sp-flame-hold,.sp-demo-slide{position:relative}.sp-flame-hold .sp-clip-face,.sp-demo-slide .sp-clip-face{display:none}.gq-inc-active .sp-flame-hold>img:first-child,.sp-flame-demo.play .sp-demo-slide>img:first-child{animation:sp-edge-turn .6s both}.gq-inc-active .sp-flame-hold .sp-clip-face,.sp-flame-demo.play .sp-demo-slide .sp-clip-face{display:block;position:absolute;left:calc(50% - 83px);animation:sp-face-turn .6s both;z-index:2}@keyframes sp-edge-turn{0%,30%{opacity:1}100%{opacity:0}}@keyframes sp-face-turn{0%,30%{opacity:0}100%{opacity:1}}
+
+/* Keep the clip and slide in a shared coordinate system during the virtual pass. */
+.sp-demo-slide .sp-held-slide,.sp-flame-hold .sp-held-slide{display:block;width:100%;max-width:288px;height:100%;overflow:visible}
