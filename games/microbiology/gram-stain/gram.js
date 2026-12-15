@@ -67,8 +67,8 @@ const cursorArt={
  safranin:'<rect x="10" y="12" width="20" height="25" rx="5" fill="#d94a85" stroke="#ffc7dc"/><rect x="15" y="4" width="10" height="9" rx="2" fill="#cbd2df"/>',
  blot:'<path d="M5 8L34 5 36 32 7 36Z" fill="#f7efd9" stroke="#c8bd9d"/><path d="M9 15L31 12M10 22L32 19M11 29L33 26" stroke="#d9ceb5"/>'
 };
-function toolSVG(id){let a=cursorArt[id==='rinse'?'water':id]||cursorArt.loop;return '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">'+a+'</svg>';}
-function cursorFor(id,bench){let url='url("data:image/svg+xml,'+encodeURIComponent(toolSVG(id))+'") 11 29, crosshair';bench.style.setProperty('--gq-tool-cursor',url);bench.classList.add('gq-cursor-active');}
+function toolSVG(id){if(id==='water'||id==='rinse')return '<img class="gq-real-tool" src="/games/microbiology/gram-stain/water-dropper.webp" alt="" draggable="false">';let a=cursorArt[id==='rinse'?'water':id]||cursorArt.loop;return '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">'+a+'</svg>';}
+function cursorFor(id,bench){let url=(id==='water'||id==='rinse')?'url("/games/microbiology/gram-stain/water-dropper-cursor.png") 7 29, crosshair':'url("data:image/svg+xml,'+encodeURIComponent(toolSVG(id))+'") 11 29, crosshair';bench.style.setProperty('--gq-tool-cursor',url);bench.classList.add('gq-cursor-active');}
 const prepTasks=[
  {tool:'water',target:'slide',title:'Add a water drop',desc:'Select the water dropper and click the highlighted region of the glass slide.',why:'The small virtual drop provides a medium for distributing colony material.'},
  {tool:'loop',target:'plate',title:'Collect a virtual colony sample',desc:'Select a fresh sterile virtual inoculating loop, then click the prepared colony plate.',why:'A clean loop prevents contamination from a previous specimen.'},
