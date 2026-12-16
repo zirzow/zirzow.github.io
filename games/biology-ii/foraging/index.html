@@ -8,6 +8,8 @@
   border-color: color-mix(in srgb, var(--az-accent) 65%, var(--az-edge));
   box-shadow: 0 0 6px #60caff47, 0 0 17px #60caff38;
 }
+.reset-row {margin:0 0 8px;justify-content:flex-start}
+.reset-row #resetOptions {margin-left:0}
 #resetOptions {margin-left:auto;padding:5px 12px;color:var(--az-accent);font-size:15px}
 #resetDialog {width:min(92vw,480px);background:var(--az-card);color:var(--az-ink);padding:24px;border:1px solid var(--az-edge);border-radius:18px}
 #resetDialog::backdrop {background:#031426bb}
@@ -161,10 +163,13 @@ function jumpToStage(target, first = null) {
   save();
   go(target<2 ? 1 : target<8 ? 2 : target-5);
 }
+function resetControls() {
+  return '<button id="resetOptions" onclick="openReset()">↺ Reset options</button><small>Jump ahead to skip unfinished activities for this student. Skips earn 0 credit until completed.</small>';
+}
 function progressBar() {
   const current=page===1?trial:page===2?rowIndex()+2:page+5;
   const total=stages.filter((_,i)=>finished(i,d.who)).length;
-  return '<div class="row"><b>'+foragerName(d.who)+' · '+total+' of 8 activities complete</b><button id="resetOptions" onclick="openReset()">↺ Reset options</button><small>Jump ahead to skip unfinished activities for this student. Skips earn 0 credit until completed.</small></div>'+
+  return '<div class="row"><b>'+foragerName(d.who)+' · '+total+' of 8 activities complete</b>'+(page===0?'':resetControls())+'</div>'+
     '<div class="track">'+[...stages,'Notebook','Report'].map((title,i)=>{
       const status=i<8?stageStatus(i,d.who):'';
       const mark=status==='Completed'?'✓ ':status.startsWith('Skipped')?'↷ ':'';
@@ -238,6 +243,7 @@ function guide(){return `<section class="hero"><div><div class="tag">Field study
 <div class="card" id="team"><div class="row"><h3>Set up your field team</h3><span class="pill">2 trials &nbsp; · &nbsp; 6 hunts &nbsp; · &nbsp; 1 field report</span></div>
 <p>Work alone with three simulated partners or share the screen with up to three classmates. The computer hides food and keeps time. For shared play, switch foragers using the name buttons between turns. Select each trial or hunt for every player. Choose your group size before starting.</p>
 <div class="fields"><label>Team<select onchange="d.n=+this.value;d.who=0;save();render()" ${d.times.flat().some(a=>a?.length)||d.runs.flat().some(Boolean)?'disabled':''}>${[1,2,3,4].map(n=>'<option value="'+n+'" '+(d.n===n?'selected':'')+'>'+(n===1?'Solo + 3 simulated':n+' students')+'</option>').join('')}</select></label>${range(d.n).map(i=>'<label>Forager '+(i+1)+'<input maxlength="45" placeholder="Your name" value="'+esc(d.names[i])+'" oninput="d.names['+i+']=this.value;save()"></label>').join('')}</div></div>
+<div class="row screen reset-row">${resetControls()}</div>
 <div class="cols"><section class="card"><div class="tag">01 · Specialists</div><h3>When only one food counts</h3><p>A snail kite relies heavily on apple snails. What happens when its preferred food becomes scarce? Search for kidney beans in two habitats and measure the time it takes to find three at a time.</p>${btn('Start specialist trials','go(1)','specialist-start')}</section>
 <section class="card"><div class="tag">02 · Generalists</div><h3>Which beak pays off?</h3><p>A gull can switch among foods. Try three different beaks against a 15-second clock. Then repeat with toxic prey and compare survival and offspring.</p>${btn('Explore beak types','go(2)')}</section></div>
 <section class="card"><h2>What makes a good forager?</h2><p>Individuals compete for limited resources within and across species. When heritable traits influence reproductive success, their frequency can change across generations. This lab measures food collection and simulated reproduction in separate trays. It does not directly test head-to-head competition or evolutionary change.</p><p>Optimal foraging theory asks how the energy gained from food compares with the time and energy spent searching for and handling it. Which foods would be worth pursuing if you had only seconds to feed?</p><div class="birds" role="img" aria-label="Finches with narrow and stout beaks foraging on different foods"></div><small>Compare the fine bill probing bark with the stout seed-cracking bill. Which tool might work best for each?</small></section>
