@@ -214,7 +214,7 @@ const slantArt=(sloped,id,benchView=false)=>{
     return `<stop offset="${offset}%" stop-color="#${color}" stop-opacity="${alpha}"/>`;
   }).join('')}</linearGradient>`;
   const cap=sloped?'0:1c1429 6:503958 21:a997bd 30:9174a9 48:614573 78:382348 93:684977 100:271933':'0:101f37 6:204b74 21:86b7e2 30:4685bd 48:24639e 78:102d55 93:275687 100:132336';
-  return `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" ${benchView?'x="78" y="0" style="width:54px;height:157px"':''} viewBox="0 0 100 300" role="img" aria-label="${sloped?'Solid amber agar with a long inclined face':'Pale gold broth with a level meniscus'} in a capped glass tube">
+  return `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" ${benchView?'x="78" y="0" style="width:54px;height:157px"':''} viewBox="0 0 100 300" role="img" aria-label="${sloped?'Solid amber agar with a long inclined face':'Pale gold broth with a level meniscus'} in a glass tube with a smooth lift-off cap">
 <defs>
 ${gradient('cap',cap)}
 ${gradient('wall','0:061722 2:96b8bb 4:f4ffff 6:6b919c 9:163040 12:95bbcc 17:e4ffff 23:779cac 37:364e5c 64:223643 80:162632 90:54707b 94:dff9ff 96:7d94a2 98:efffff 100:0a1a28')}
@@ -237,13 +237,12 @@ ${sloped?`<path d="M23 95C23 71 43 108 59 148S84 230 70 211C52 189 23 121 23 95Z
 <path d="M26 58H35L32 260Q32 273 40 281Q25 277 26 250Z" fill="${paint('glare')}"/>
 <path d="M72 53L74 255Q73 277 59 283" fill="none" stroke="#fffee7" opacity=".48" stroke-width="2"/>
 <path d="M20 252Q21 289 49 290Q65 290 74 279" stroke="#e9fbff" stroke-width="2" fill="none"/>
-<path d="M18 48L82 48V63Q50 68 18 63Z" fill="#020e1c" opacity=".5"/>
-<path d="M18 55Q50 60 82 55M18 61Q50 66 82 61" fill="none" stroke="#c8ddeb" stroke-width="1.4" opacity=".65"/>
-<rect x="11" y="6" width="78" height="46" rx="6" fill="${paint('cap')}" stroke="#0e1725"/>
-<ellipse cx="50" cy="7" rx="37" ry="3.2" fill="${paint('cap')}" stroke="#ebf6ff" stroke-opacity=".52"/>
-${Array.from({length:23},(_,j)=>`<path d="M${14+j*3.2} 11v33" stroke="#050818" stroke-opacity=".65" stroke-width="1.8"/><path d="M${15+j*3.2} 11v33" stroke="white" stroke-opacity=".32" stroke-width=".85"/>`).join('')}
-<path d="M12 45Q50 49 88 45" fill="none" stroke="#131225" stroke-width="2"/>
-<path d="M13 47Q50 51 87 47" fill="none" stroke="#dbe7ff" stroke-opacity=".5"/>
+<path d="M18 60H82V70Q50 76 18 70Z" fill="#061323" opacity=".55"/>
+<path d="M14 10Q14 4 50 4T86 10V63Q50 70 14 63Z" fill="${paint('cap')}" stroke="#101827" stroke-width="1.2"/>
+<ellipse cx="50" cy="9" rx="35" ry="4.6" fill="#c2d0e0" fill-opacity=".28" stroke="#e2ecff" stroke-opacity=".55"/>
+<path d="M24 13L31 14V59L24 58Z" fill="${paint('glare')}" opacity=".45"/>
+<path d="M13 60Q50 66 87 60V65Q50 72 13 65Z" fill="${paint('cap')}" stroke="#101621" stroke-width=".8"/>
+<path d="M14 61Q50 67 86 61" fill="none" stroke="#e3efff" stroke-opacity=".56"/>
 </svg>`;
 };
 const navStyle=document.createElement('style');
