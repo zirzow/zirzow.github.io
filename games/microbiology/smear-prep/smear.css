@@ -175,3 +175,9 @@
   #sp-certificate, #sp-certificate * { visibility: visible; }
   #sp-certificate { box-sizing: border-box; position: absolute; inset: 0 0 auto; width: 100%; margin: 0; border-color: #44879c; background: white; color: #143044; }
 }
+
+#practice .sp-pickup-art { display: block; width: min(100%, 220px); overflow: hidden; }
+#practice .sp-pickup-art [data-flame-jaw] { animation: sp-jaw-pickup 240ms ease-out both; }
+#practice .sp-workbench .sp-tools button.hint { outline: 2px solid #e8bff1; outline-offset: -2px; background: #d7b3e716; }
+@keyframes sp-jaw-pickup { from { translate: -24px 0; opacity: .25; } to { translate: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #practice .sp-pickup-art [data-flame-jaw] { animation: none; } }
