@@ -105,7 +105,7 @@ lab.previousElementSibling.insertAdjacentHTML('beforeend',`
 <p>Broth is a liquid medium. Compare the two benches and select the capped tube or the equipment to learn more. For hands-on technique, follow your instructor’s demonstration.</p>
 <div class="br-choices"><button class="br-choice" type="button">Electric microincinerator</button><button class="br-choice" type="button">Alcohol burner</button></div>
 <div id="br-example"></div><p role="status" id="br-caption"></p>
-<button type="button" class="az-button" id="br-go">Try both rounds →</button></details>`);
+<button type="button" class="az-button" id="br-go">Start the broth models →</button></details>`);
 $('sp-play').insertAdjacentHTML('beforebegin',`
 <div id="br-game" hidden>
 <div class="sp-instruction"><div><h3 id="br-task" tabindex="-1"></h3><p id="br-status" role="status"></p></div>
@@ -114,13 +114,17 @@ $('sp-play').insertAdjacentHTML('beforebegin',`
 <div id="br-board"></div><div class="br-choices" id="br-options"></div>
 <button type="button" class="az-button" id="br-next" hidden>Next round →</button></div>`);
 const stations=['Electric microincinerator','Alcohol burner'];
-function bench(host,n,pick){
-  const id=host.id;
+function stationArt(n,id){
   const device=document.querySelector(n?'#sp-flame .gq-burner':'#sp-electric svg').cloneNode(true);
   device.querySelectorAll('[id]').forEach(el=>el.id=id+el.id);
   device.querySelectorAll('*').forEach(el=>{
     for(const a of el.attributes) if(a.value.includes('url(#')) el.setAttribute(a.name,a.value.replaceAll('url(#','url(#'+id));
   });
+  return device;
+}
+function bench(host,n,pick){
+  const id=host.id;
+  const device=stationArt(n,id);
   host.innerHTML=`<div class="br-scene">
   <button type="button"><div class="br-art"><svg viewBox="0 0 200 164" aria-hidden="true">
   <defs>
@@ -142,7 +146,7 @@ function demo(n){
 }
 all('#br-demo .br-choice').forEach((b,i)=>b.onclick=()=>demo(i));
 $('br-demo').ontoggle=()=>{if($('br-demo').open)demo(0)};
-$('br-go').onclick=()=>{$('br-demo').open=false;start('broth');lab.scrollIntoView()};
+$('br-go').onclick=()=>{$('br-demo').open=false;start('models',2);lab.scrollIntoView()};
 const checks=[
   ['The record says A12. Which object carries the sample ID?',0,'Look for the white label.',
    'The broth looks cloudy. What can you conclude?',['It contains only one species','Appearance alone cannot establish purity','The label must be wrong'],1,'Cloudiness cannot tell you how many species are present.','Think about what you can actually see.'],
@@ -208,7 +212,7 @@ $('br-next').onclick=()=>{if(mode!=='broth'||step!==2)return;if(++round===2)show
 
 // Three-part learning path. Only completed sections persist within this tab.
 const sources=['Petri dish','Agar slant','Broth'];
-const key='zirzow.smear.parts.v1';
+const key='zirzow.smear.parts.v2';
 let completed=0,part=0,caseIndex=0;
 try { completed=Number(sessionStorage.getItem(key))&7 } catch {}
 const slantArt=(sloped,id,benchView=false)=>{
@@ -271,16 +275,16 @@ navStyle.textContent=`
 document.head.append(navStyle);
 document.querySelector('.sp-hero h2').textContent='Three sources. Can you read the slides?';
 document.querySelector('.sp-hero p:not(.gq-kicker)').textContent='Explore a Petri dish, an agar slant and broth. Complete all three parts to earn your virtual lab certificate.';
-lab.querySelector('.sp-lab-goal').textContent='Start with any part. Practice on the virtual plate bench, compare culture sources and judge slide quality. Check hands-on technique with your instructor.';
+lab.querySelector('.sp-lab-goal').textContent='Build six virtual slide models per source. Start with three at the microincinerator, then three at the alcohol burner. Each station includes one question. These models assess observation and identification. Practice hands-on technique with your instructor.';
 const resumeCert=document.createElement('button');
 resumeCert.type='button';resumeCert.textContent='View certificate';resumeCert.className='az-button';
 resumeCert.onclick=()=>{$('sp-finish').hidden=false;$('sp-finish-title').textContent='All three parts complete!';$('sp-result').textContent='Petri dish · Agar slant · Broth';$('sp-certificate-form').hidden=false;$('sp-finish-link').onclick=null;$('sp-finish-link').href='/games/microbiology/gram-stain/';$('sp-finish-link').textContent='Continue to Gram Quest →';$('sp-finish-title').focus()};
 const modes=lab.querySelector('.sp-mode');
 modes.insertAdjacentHTML('beforebegin',`<div id="sp-path" role="status"></div><div id="sp-parts">
 ${sources.map((name,i)=>`<button type="button" id="sp-part-${i}"><small>PART 0${i+1}</small>${i?slantArt(i===1,'src'+i):'<img alt="" src="/games/microbiology/gram-stain/cream-streak-plate.webp">'}<strong>${name}</strong><small id="sp-state-${i}"></small></button>`).join('')}</div>
-<details id="sp-extra"><summary>More Petri dish challenges and optional quality review</summary></details>`);
+<details id="sp-extra"><summary>Optional Petri dish bench and quality review</summary></details>`);
 $('sp-extra').append(modes);$('sp-path').after(resumeCert);
-lab.querySelector('[data-mode="guided"]').hidden=true;
+lab.querySelector('[data-mode="guided"]').textContent='Guided Petri dish bench · 6 slides';
 lab.querySelector('[data-mode="broth"]').hidden=true;
 $('sp-play').insertAdjacentHTML('beforebegin',`<div id="sp-cases" hidden>
 <div class="sp-instruction"><div class="sp-instruction-copy"><h3 id="sc-title" tabindex="-1"></h3><p id="sc-note" role="status"></p></div><button class="az-button" id="sc-hint" type="button" aria-expanded="false" aria-controls="sc-help">Hint</button></div>
@@ -290,11 +294,132 @@ function pathStatus(){
   const count=sources.filter((_,i)=>completed&(1<<i)).length;
   $('sp-path').textContent=count+' of 3 parts complete · '+(count===3?'Certificate unlocked':'Progress saved in this tab');
   sources.forEach((_,i)=>{
-    $('sp-state-'+i).textContent=completed&(1<<i)?'✓ Replay':i===part&&mode&&mode!=='review'?'In progress':'Start →';
-    $('sp-part-'+i).setAttribute('aria-pressed',String(i===part&&!!mode&&mode!=='review'));
+    $('sp-state-'+i).textContent=completed&(1<<i)?'✓ Replay':records[i].pos?'Resume · '+records[i].pos+'/8':i===part&&mode==='models'?'In progress':'Start →';
+    $('sp-part-'+i).setAttribute('aria-pressed',String(i===part&&mode==='models'));
   });
 }
-sources.forEach((_,i)=>$('sp-part-'+i).onclick=()=>start(['guided','slant','broth'][i]));
+// Source-specific slide models. A block contains three models and a checkpoint.
+const checkpoints=[
+  [
+    ['What identifies the Petri dish in this set?',['A shallow round plate','A tube with a sloping surface','A tube of liquid'],0,'Look at the container shape.','A Petri dish is a shallow, round container.'],
+    ['Two cell outlines overlap. What is hardest to judge?',['The slide ID','Where one cell ends and the other begins','Which station is pictured'],1,'Look for the boundary between cells.','Overlapping outlines make individual boundaries harder to see.']
+  ],[
+    ['Which feature distinguishes the agar slant from broth?',['The cap color','The tube label','An inclined solid surface'],2,'Compare the surfaces inside the tubes.','The slant has an inclined solid surface. Liquid broth has a level surface.'],
+    ['The slant is S24. The slide reads S42. What can you conclude?',['The IDs disagree','Both identify the same sample','The slide shows rods'],0,'Compare the digits in order.','The records disagree. The slide’s identity is uncertain.']
+  ],[
+    ['The broth appears cloudy. Does that establish purity?',['Yes, always','No, appearance alone cannot establish purity','Only for a blue cap'],1,'Think about what the eye can distinguish.','Cloudiness alone cannot tell you how many species are present.'],
+    ['One field is crowded and another is sparse. Which statement fits both?',['All cells have the same shape','The label must be wrong','The distribution varies across the slide'],2,'Compare the number of cells in each field.','A single field may give an incomplete picture of the slide.']
+  ]
+];
+const modelStyle=document.createElement('style');
+modelStyle.textContent=`
+#sp-cases .model-board{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;text-align:center;padding:8px;gap:4px}
+.model-board>div{min-width:0;font-size:.87rem;font-weight:600}
+#sp-cases .model-board .br-art{height:114px}
+#sp-cases .model-board .br-art :is(img,svg){max-width:100%;height:106px;width:100%;object-fit:contain}
+#sp-cases .model-board .br-art .gq-burner{transform:scale(.58);margin:-30px auto}
+#sp-cases .model-board .model-glass svg{width:100px;height:100px;max-width:none} #sp-cases .model-board .model-glass{width:100%;max-width:252px;height:auto;display:block;margin:12px auto}
+#sc-answers{margin-bottom:.55rem}
+#sc-answers .br-choice{display:flex;align-items:center;justify-content:center;gap:.6rem;flex:1 1 95px}
+#sc-answers svg{width:62px;height:48px}
+@media(max-width:550px){#sp-cases .model-board{grid-template-columns:1fr 1fr}.model-board>div:nth-child(2){grid-row:2;grid-column:1/-1}.model-board>div{font-size:.76rem}#sp-cases .model-board .br-art{height:86px}#sp-cases .model-board .br-art :is(img,svg){height:82px}#sp-cases .model-board .br-art .gq-burner{transform:scale(.46);margin:-44px auto}#sc-answers .br-choice{flex-direction:column;flex-basis:68px;padding:.35rem}}
+`;
+document.head.append(modelStyle);
+const records=sources.map((_,i)=>{
+  try{
+    const v=JSON.parse(sessionStorage.getItem(key+'.'+i));
+    if(v&&Number.isInteger(v.pos)&&v.pos>=0&&v.pos<8&&Number.isSafeInteger(v.errors)&&v.errors>=0)return v;
+  }catch{}
+  return {pos:0,errors:0};
+});
+function saveModel(){
+  try{sessionStorage.setItem(key+'.'+part,JSON.stringify(records[part]))}catch{}
+}
+function modelField(shape,layout,seed){
+  let marks='';
+  for(let i=0;i<42;i++){
+    const angle=i*2.4+seed*.8,r=Math.sqrt((i+.5)/42)*(layout===1?17:42);
+    let x=r*Math.cos(angle),y=r*Math.sin(angle);
+    if(layout===2&&i%7)x=x*.32-17;
+    marks+='<ellipse cx="0" cy="0" transform="translate('+(50+x).toFixed(1)+' '+(50+y).toFixed(1)+') rotate('+((i*37+seed*23)%180)+')" rx="'+(shape?5:3.5)+'" ry="'+(shape?1.9:3.5)+'" fill="#68459b" stroke="#412363" opacity=".84"/>';
+  }
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+['Round','Rod-shaped'][shape]+' cells, '+['evenly spaced','crowded in the center','denser on the left'][layout]+'"><circle cx="50" cy="50" r="48" fill="#f1eff9" stroke="#a6dbe5" stroke-width="3"/>'+marks+'</svg>';
+}
+function modelRound(){
+  const record=records[part],pos=record.pos,station=pos>=4?1:0,quiz=pos%4===2;
+  const index=station*3+[0,1,1,2][pos%4],seed=part*6+index;
+  const id=quiz&&part===1&&station?'S24':'PSB'[part]+(12+seed*3),layout=(index+part+station)%3,shape=seed%2;
+  const task=$('sc-title'),note=$('sc-note'),art=$('sc-art'),answers=$('sc-answers'),next=$('sc-next'),hint=$('sc-hint'),help=$('sc-help');
+  const q=checkpoints[part][station];
+  let phase=0;
+  $('sp-play').hidden=$('br-game').hidden=$('sp-review').hidden=true;
+  $('sp-cases').hidden=false;next.hidden=true;
+  $('sp-round').textContent=sources[part]+' · '+stations[station]+' · '+(quiz?'Question '+(station+1)+' / 2':'Slide '+(index+1)+' / 6');
+  $('sp-progress').max=8;$('sp-progress').value=pos;
+  $('sp-score').textContent='Completed: '+pos+' / 8';
+  $('sp-errors').textContent='Mistakes: '+record.errors;
+  art.classList.add('model-board');
+  const specimen=part?slantArt(part===1,'modelSource'):'<img alt="Colony plate" src="/games/microbiology/gram-stain/cream-streak-plate.webp">';
+  art.innerHTML='<div><div class="br-art">'+specimen+'</div>'+sources[part]+' · '+id+'</div><div id="model-center"></div><div><div class="br-art" id="model-station"></div>'+stations[station]+'</div>';
+  $('model-station').append(stationArt(station,'modelStation'));
+  const center=$('model-center');
+  function glass(label,filled){
+    center.innerHTML='<svg class="model-glass" viewBox="0 0 216 76" role="img" aria-label="Slide '+label+'"><rect x="2" y="2" width="212" height="72" rx="3" fill="#b6edff" fill-opacity=".14" stroke="#bce8ef" stroke-width="2"/><rect x="5" y="5" width="42" height="66" fill="#cce0e6"/><text x="26" y="43" font-size="15" text-anchor="middle" fill="#152838">'+label+'</text>'+(filled?'<ellipse cx="130" cy="38" rx="42" ry="26" fill="#f4ebcb" opacity=".15"/><g transform="translate(104 12) scale(.52)">'+modelField(shape,layout,seed).replace('<svg ', '<svg width="100" height="100" ')+'</g>':'')+'</svg>'+(filled?'Slide model complete':'Virtual glass slide');
+  }
+  function ask(title,labels,correct,clue,done){
+    task.textContent=title;note.textContent='Choose one answer.';hint.disabled=false;help.hidden=true;help.textContent=clue;
+    hint.setAttribute('aria-expanded','false');
+    hint.onclick=()=>{help.hidden=!help.hidden;hint.setAttribute('aria-expanded',String(!help.hidden))};
+    const offset=quiz?0:(seed+phase+1)%labels.length;
+    answers.replaceChildren(...labels.map((_,j)=>{
+      const i=(j+offset)%labels.length,b=document.createElement('button');
+      b.type='button';b.className='br-choice';b.innerHTML=labels[i];
+      b.onclick=()=>{
+        if(b.disabled||!next.hidden)return;
+        if(i!==correct){b.disabled=true;record.errors++;saveModel();$('sp-errors').textContent='Mistakes: '+record.errors;note.textContent='Try again. '+clue;return}
+        phase++;done();
+      };return b;
+    }));
+    task.focus({preventScroll:true});
+  }
+  function success(){
+    answers.replaceChildren();hint.disabled=help.hidden=true;hint.setAttribute('aria-expanded','false');
+    if(!quiz)glass(id,true);
+    task.textContent=quiz?'Correct!':'Slide '+(index+1)+' complete!';
+    note.textContent=quiz?q[4]:id+' · '+(shape?'Rod-shaped':'Round')+' cells · '+['evenly spaced','crowded in the center','denser on the left'][layout]+'.';
+    $('sp-progress').value=pos+1;$('sp-score').textContent='Completed: '+(pos+1)+' / 8';
+    next.hidden=false;next.textContent=pos===7?'Finish part →':pos===3?'Continue to alcohol burner →':pos%4===1?'Quick question →':'Next slide →';
+    next.onclick=()=>{
+      if(record.pos!==pos||mode!=='models')return;
+      record.pos++;if(record.pos===8){errors=record.errors;score=8;record.pos=record.errors=0;saveModel();completePart();return}
+      saveModel();pathStatus();modelRound();
+    };
+    next.focus({preventScroll:true});
+  }
+  if(quiz){center.textContent='Knowledge check '+(station+1)+' of 2';ask(q[0],q[1],q[2],q[3],success);return}
+  glass('—',false);
+  ask('Choose the slide label that matches the sample',[id,id[0]+(Number(id.slice(1))+1),'SBP'[part]+id.slice(1)],0,'Match the letter and both digits.',()=>{
+    glass(id,false);
+    task.textContent='Select the '+stations[station]+' to reveal the reference field.';
+    note.textContent='Slide '+id+' selected. Open the station’s image to build your model.';
+    answers.replaceChildren();
+    help.hidden=true;help.textContent='Select the equipment on the right side of the bench.';hint.setAttribute('aria-expanded','false');
+    const open=document.createElement('button');
+    open.type='button';open.className='br-choice';open.setAttribute('aria-label','Open '+stations[station]+' reference field');
+    open.style.padding='0';open.style.width='100%';open.style.height='100%';open.style.display='grid';open.style.placeItems='center';open.style.overflow='hidden';
+    const device=$('model-station');
+    device.replaceChildren(open);open.append(stationArt(station,'modelStation'));open.focus({preventScroll:true});
+    open.onclick=()=>{
+      device.replaceChildren(stationArt(station,'modelStation'));phase++;
+      center.innerHTML='<div class="br-art">'+modelField(shape,layout,seed)+'</div>Reference field · '+id;
+      ask('Build the slide model. Match the cell shape.',['Round cells','Rod-shaped cells'],shape,'Compare the width and length of individual outlines.',()=>{
+        ask('Choose the distribution that matches the reference',[0,1,2].map(i=>modelField(shape,i,seed+1)+'<span>'+['Even','Clustered','One-sided'][i]+'</span>'),layout,'Compare the center and both sides of the field.',success);
+      });
+    };
+  });
+}
+
+sources.forEach((_,i)=>$('sp-part-'+i).onclick=()=>start('models',i));
 pathStatus();
 const slantChecks=[
  ['Which tube shows an agar slant?',['Tube A','Tube B'],1,'Compare the two upper surfaces.','Tube B has a sloped, solid surface. Tube A shows liquid with a level surface.'],
@@ -348,7 +473,7 @@ function completePart(){
   $('sp-cases').hidden=$('br-game').hidden=$('sp-certificate').hidden=true;
   $('sp-finish').hidden=false;
   $('sp-finish-title').textContent=completed===7?'All three parts complete! Your certificate is ready.':sources[part]+' complete!';
-  $('sp-result').textContent='Correct responses and actions this part: '+score+' · Mistakes: '+errors;
+  $('sp-result').textContent='6 slide models and 2 questions complete · Mistakes: '+errors;
   $('sp-certificate-form').hidden=completed!==7;
   const link=$('sp-finish-link'),i=sources.findIndex((_,j)=>!(completed&(1<<j)));
   link.href=i<0?'/games/microbiology/gram-stain/':'#practice';
@@ -357,23 +482,24 @@ function completePart(){
   $('sp-finish-title').focus();
 }
 
-function start(m){run++;mode=m;round=step=score=errors=review=0;answered=false;busy=false;total=m==='challenge'?9:6;all('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('sp-finish').hidden=true;$('sp-review').hidden=m!=='review';$('sp-play').hidden=m==='review';$('br-game').hidden=m!=='broth';
-part=m==='slant'?1:m==='broth'?2:0;caseIndex=0;
+function start(m,source=0){$('sc-art').classList.remove('model-board');run++;mode=m;round=step=score=errors=review=0;answered=false;busy=false;total=m==='challenge'?9:6;all('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('sp-finish').hidden=true;$('sp-review').hidden=m!=='review';$('sp-play').hidden=m==='review';$('br-game').hidden=m!=='broth';
+part=m==='models'?source:m==='slant'?1:m==='broth'?2:0;caseIndex=0;
 $('sp-cases').hidden=true;$('sp-extra').open=false;pathStatus();
+if(m==='models'){modelRound();return}
 if(m==='slant'){showCase();return}
 if(m==='broth'){$('sp-play').hidden=true;total=2;brothRound();return}
 if(m==='review')drawReview();else{resetSlide();feedback(m==='challenge'?'Choose each action independently. Hints are available.':'Select a tool, then select its work area.');}}
 function finish() {
   busy = false;
-  if(mode!=='review')return completePart();
+  $('sp-cases').hidden=$('br-game').hidden=true;
   $('sp-finish-link').onclick=null;
   const earnedCertificate = completed===7;
   $('sp-play').hidden = true;
   $('sp-review').hidden = true;
   $('sp-finish').hidden = false;
   $('sp-progress').value = $('sp-progress').max;
-  $('sp-finish-title').textContent = 'Quality review complete!';
-  $('sp-result').textContent = 'Completed ' + total + ' quality questions.' +
+  $('sp-finish-title').textContent = mode==='review'?'Quality review complete!':'Optional activity complete!';
+  $('sp-result').textContent = (mode==='review'?'Completed '+total+' quality questions.':'Optional bench and slide review complete.') +
     ' Correct actions: ' + score + '. Mistakes: ' + errors + '.';
   $('sp-certificate-form').hidden = !earnedCertificate;
   $('sp-certificate').hidden = true;
@@ -395,7 +521,7 @@ function printCertificate(event) {
   }
   const date = new Intl.DateTimeFormat('en-US', {dateStyle: 'long'}).format(new Date());
   $('sp-certificate-name').textContent = name;
-  $('sp-certificate-details').textContent = 'Virtual activities and slide interpretation · Petri dish · Agar slant · Broth · ' + date;
+  $('sp-certificate-details').textContent = '18 virtual slide models and 6 knowledge checks · Petri dish · Agar slant · Broth · ' + date;
   $('sp-certificate').hidden = false;
   window.print();
 }
@@ -437,3 +563,5 @@ all('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));all('[data-to
   });$('sp-selected').textContent=b.textContent.trim()+' selected';
   if(step===5){draw();if(selected==='fix'&&!slideHeld)feedback('Clothespin ready. Click the glass slide to pick it up.');}});all('[data-target]').forEach(b=>b.onclick=()=>apply(b.dataset.target));$('sp-hint').onclick=showHint;$('sp-next').onclick=()=>{if(++round>=total)showCase();else{resetSlide();feedback('New slide. Practice again.');}};$('sp-review-next').onclick=()=>{if(++round>=total)finish();else drawReview();};$('sp-certificate-form').addEventListener('submit', printCertificate);
 $('sp-name').addEventListener('input', event => event.target.setCustomValidity(''));$('sp-demo-flame').onclick=()=>{let d=$('sp-flame-demo');d.hidden=false;d.classList.remove('play');void d.offsetWidth;d.classList.add('play');};})();
+
+
