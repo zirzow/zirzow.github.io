@@ -368,7 +368,29 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
   <p>Run simulated blood-typing reactions, solve an ABO inheritance cross, and earn a printable certificate.</p><a class="az-button" href="/games/biology-i/blood-signals/">Play Blood Signals</a></div>
 </article>
 <article class="gg-tile gg-feature">
-  <div class="gg-photo" style="min-height:235px;background:url('/games/biology-ii/hardy-weinberg/moths.webp') 69% center/cover"></div>
+  <div class="gg-photo gg-scene hw-moths">
+    <style>
+      .gg-photo.hw-moths{min-height:235px}
+      .hw-moths video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% center;pointer-events:none}
+      @media(max-width:760px){.gg-photo.hw-moths{min-height:0;aspect-ratio:2;width:100%}}
+    </style>
+    <video muted loop playsinline disablepictureinpicture preload="none" aria-label="A black peppered moth gently flexes its wings beside a pale moth in golden forest light" poster="/games/biology-ii/hardy-weinberg/dawn.webp" src="/games/biology-ii/hardy-weinberg/dawn.mp4"></video>
+    <script>
+      (()=>{
+        const video=document.currentScript.previousElementSibling;
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+        let visible=false;
+        function sync(){
+          if (!visible || document.hidden || reduced.matches || document.documentElement.hasAttribute('data-az-motion-paused')) video.pause();
+          else video.play().catch(()=>{});
+        }
+        new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(video);
+        new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});
+        reduced.addEventListener('change',sync);
+        document.addEventListener('visibilitychange',sync);
+      })();
+    </script>
+  </div>
   <div class="gg-body"><p class="az-kicker">Biology II · Population genetics</p>
   <h3>Hardy-Weinberg Principle</h3>
   <p>Build Punnett squares, sample a gene pool and see which allele survives a bottleneck. Compare six evolutionary scenarios and download your lab report.</p>
