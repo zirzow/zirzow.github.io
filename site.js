@@ -328,7 +328,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     const learn = makeDisclosure('Learn', '/learn.html', learnPages, index);
     const research = makeDisclosure('Research', '/research.html', researchPages, index);
     const [endurance, art, gifts, journal, about] = links.map(makeLink);
-    nav.replaceChildren(learn, research, journal, art, gifts, endurance, about);
+    nav.replaceChildren(learn, research, journal, art, endurance, about, gifts);
   }
 })();
 
