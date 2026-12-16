@@ -8,7 +8,8 @@ const stationLabels = {slide: 'Glass slide', plate: 'Prepared colony plate'};
 let slideHeld = false;
 
 function renderHeldSlide(show) {
-  $('sp-picked-up-slide').hidden = !show;
+  // SVG visibility is controlled by the [hidden] selector.
+  $('sp-picked-up-slide').toggleAttribute('hidden', !show);
   document.querySelector('#practice .sp-glass').hidden = show;
 }
 
@@ -71,6 +72,9 @@ function draw(){clearRevealedHint();$('sp-hint').disabled=step>=actions.length;$
 const lab = $('practice');
 const style = document.createElement('style');
 style.textContent = `
+#practice #sp-picked-up-slide { width:min(100%,300px); height:auto; aspect-ratio:199/32; flex-shrink:0; filter:drop-shadow(0 3px 3px #05182699); }
+#practice #sp-picked-up-slide [data-flame-jaw] { transform:translate(2px,0px) scale(.26); }
+#practice #sp-picked-up-slide [data-flame-jaw="behind-glass"] { transform:translate(2px,1px) scale(.26); }
 @media(min-width:900px){#practice .sp-mode{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:899px){#practice .sp-mode{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .br-scene{display:flex;justify-content:space-evenly;align-items:stretch;background:linear-gradient(#0a2435 68%,#365666 68%,#163544);border:1px solid #607e91;border-radius:12px;margin:.6rem 0;padding:6px;gap:6px}
