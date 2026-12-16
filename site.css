@@ -20,3 +20,38 @@ html[data-az-motion-paused] .gg-hero,html[data-az-motion-paused] .gg-hero *,html
 :root{--az-nav-hover:#7952ad}
 :root[data-az-theme=dark]{--az-nav-hover:#d8bdff}
 .az-header .az-nav nav a[href]:hover,.az-header .az-nav nav a[href]:focus-visible{color:var(--az-nav-hover)!important}
+
+/* Shared Games-page text grid. Preserve each scene's vertical composition. */
+@media screen {
+  :root { --az-banner-width:1160px; --az-banner-gutter:24px; }
+  .az-wrap:has(h1), .az-wrap.cause-hero-copy, .vl .intro .az-wrap,
+  .wq-estuary-copy, .grade-hero-content, .grade-main,
+  .blood-hero .blood-wrap, .hero .hero-copy:has(h1),
+  #main-content:has(> #forest) > #lab {
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:var(--az-banner-width)!important;
+    margin-inline:auto!important;
+    padding-inline:var(--az-banner-gutter)!important;
+  }
+  #main-content > #forest {
+    padding-inline:max(var(--az-banner-gutter),calc((100% - var(--az-banner-width))/2 + var(--az-banner-gutter)))!important;
+  }
+  /* Inset banners keep their artwork inside the page, with one gutter for copy. */
+  #hw:has(> .screen), main.foraging-lab#main-content,
+  body.wq-research main#main-content {
+    box-sizing:border-box;
+    width:100%!important;
+    max-width:var(--az-banner-width)!important;
+    padding-inline:var(--az-banner-gutter)!important;
+    margin-inline:auto!important;
+  }
+  #hw header#banner, main.foraging-lab#main-content .hero,
+  body.wq-research main#main-content > .hero {
+    margin-inline:calc(-1 * var(--az-banner-gutter))!important;
+    padding-inline:var(--az-banner-gutter)!important;
+  }
+  #hw header#banner, body.wq-research main#main-content > .hero {
+    padding-inline:calc(var(--az-banner-gutter) - 1px)!important;
+  }
+}
