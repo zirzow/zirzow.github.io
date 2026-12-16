@@ -101,10 +101,11 @@ document.head.append(style);
 lab.querySelector('[data-mode="review"]').insertAdjacentHTML('beforebegin','<button type="button" data-mode="broth">Broth Culture Challenge · 2 rounds</button>');
 $('sp-round').textContent='Choose a lab mode';
 lab.previousElementSibling.insertAdjacentHTML('beforeend',`
-<details id="br-demo"><summary>Explore broth cultures · interactive demo</summary>
-<p>Broth is a liquid medium. Compare the two benches and select the capped tube or the equipment to learn more. For hands-on technique, follow your instructor’s demonstration.</p>
-<div class="br-choices"><button class="br-choice" type="button">Electric microincinerator</button><button class="br-choice" type="button">Alcohol burner</button></div>
+<details id="br-demo"><summary>From broth to a finished smear · animated overview</summary>
+<p>Follow sample B17 from the broth tube to the finished slide. The dots are enlarged for visibility. This model illustrates changes in appearance. Your instructor demonstrates handling technique.</p>
+<div id="br-scenes" aria-label="Animation scenes"></div>
 <div id="br-example"></div><p role="status" id="br-caption"></p>
+<div id="br-controls"><button type="button" class="br-choice" id="br-play">Play</button><button type="button" class="br-choice" id="br-restart">Restart</button><input id="br-seek" type="range" min="0" max="16000" value="0" step="100" aria-label="Broth animation timeline"></div>
 <button type="button" class="az-button" id="br-go">Start the broth models →</button></details>`);
 $('sp-play').insertAdjacentHTML('beforebegin',`
 <div id="br-game" hidden>
@@ -137,15 +138,119 @@ function bench(host,n,pick){
   host.querySelectorAll('.br-art')[1].append(device);
   host.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pick(i));
 }
-function demo(n){
-  all('#br-demo .br-choice').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
-  bench($('br-example'),n,i=>{
-    $('br-caption').textContent=i?stations[n]+(n?' has a glass reservoir and wick.':' has a cylindrical electric housing.'):'The tube ID connects the sample to its record. Appearance alone cannot confirm purity.';
+// A conceptual view of one sample, with an enlarged illustration beside the slide.
+function setupBrothPreview(){
+  const panel=$('br-demo'),play=$('br-play'),seek=$('br-seek');
+  const stages=[
+    ['Broth','The capped tube contains a liquid sample. The enlarged view represents cells suspended in the liquid.'],
+    ['Target circle','The circle marks the area of interest on the glass. The matching B17 labels connect the tube and slide.'],
+    ['Distribution','Watch the dots spread across the circle. The enlarged view shows how much space separates the cells.'],
+    ['Drying','The liquid sheen fades while the cell pattern remains. The animation compresses time.'],
+    ['Finished smear','The dry film is faint on the slide. In the enlarged illustration, individual cells are easier to distinguish.']
+  ];
+  const css=document.createElement('style');
+  css.textContent=`
+  #br-example{border:1px solid #55798f;border-radius:14px;overflow:hidden;background:#0b2030}
+  #br-example>svg{display:block;width:100%;height:auto;max-height:310px}
+  #br-scenes{display:flex;gap:5px;flex-wrap:wrap;margin:.6rem 0}
+  #br-demo #br-scenes button{flex:1 1 110px;font-size:.9rem;padding:6px}
+  #br-caption{margin:.5rem 0;min-height:3em;color:#edfaff}
+  #br-controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+  #br-controls input{flex:1 1 135px;accent-color:#89f4ea;min-width:70px;cursor:pointer}
+  #br-demo button:focus-visible{outline:2px solid #a5ffff;outline-offset:2px}
+  @media(max-width:560px){#br-demo #br-scenes button{font-size:.8rem;flex-basis:76px}#br-caption{min-height:5.8em}}
+  `;
+  document.head.append(css);
+  const dots=(size,n)=>Array.from({length:n},(_,i)=>{
+    const a=i*2.39996,r=size*Math.sqrt((i+.45)/n);
+    return '<circle cx="'+(Math.cos(a)*r).toFixed(2)+'" cy="'+(Math.sin(a)*r).toFixed(2)+'" r="'+(size>40?3.2:.69)+'"/>';
+  }).join('');
+  $('br-example').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" role="img" aria-label="Broth tube B17, matching glass slide with target circle and enlarged illustration of cells">
+  <defs>
+    <linearGradient id="brGlass" x2=".2" y2="1"><stop stop-color="#accddf" stop-opacity=".55"/><stop offset=".32" stop-color="#5991af" stop-opacity=".18"/><stop offset=".92" stop-color="#a7d3db" stop-opacity=".12"/><stop offset="1" stop-color="#b9e3ec" stop-opacity=".6"/></linearGradient>
+    <radialGradient id="brLiquid" cx=".35" cy=".25" r=".78"><stop stop-color="#fcf6c7" stop-opacity=".7"/><stop offset=".32" stop-color="#ecbd61" stop-opacity=".41"/><stop offset=".86" stop-color="#d09437" stop-opacity=".38"/><stop offset="1" stop-color="#ffe9a4" stop-opacity=".8"/></radialGradient>
+    <radialGradient id="brLens"><stop stop-color="#fcfbf1"/><stop offset=".89" stop-color="#e5edf2"/><stop offset="1" stop-color="#abbec7"/></radialGradient>
+  </defs>
+  <rect width="760" height="248" fill="#0d2436"/>
+  <path d="M0 173H760V248H0Z" fill="#163447"/>
+  <ellipse cx="88" cy="191" rx="48" ry="5" fill="#061824"/>
+  ${slantArt(false,'brSample').replace('<svg ','<svg x="57" y="8" width="62" height="188" ')}
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+  <rect x="67" y="69" width="42" height="31" rx="2" fill="#f1efe6"/><text x="88" y="90" fill="#162937" font-size="16" font-weight="bold">B17</text>
+  <g transform="translate(171 57)">
+    <rect y="6" width="336" height="110" rx="4" fill="#081a2b"/>
+    <rect width="336" height="110" rx="4" fill="url(#brGlass)" stroke="#b8e3ed" stroke-width="2"/>
+    <path d="M3 111H333L331 115H5Z" fill="#85afbc"/>
+    <rect x="4" y="4" width="59" height="102" fill="#c3d7da" opacity=".82"/>
+    <text x="33" y="62" fill="#162937" font-size="20" font-weight="bold">B17</text>
+    <path d="M68 5H329M68 106H329" stroke="#dbf7ff" opacity=".5"/>
+    <g transform="translate(192 55)">
+      <circle id="br-ring" r="46" fill="none" stroke="#80fff0" stroke-dasharray="5 4" stroke-width="2"/>
+      <g id="br-wet"><circle r="41" fill="url(#brLiquid)"/><path d="M-30 -14Q-23 -31 -6 -33" stroke="white" stroke-opacity=".74" stroke-linecap="round" stroke-width="4" fill="none"/></g>
+      <g id="br-film" fill="#fff7cb"><circle r="39" opacity=".09"/>${dots(38,165)}</g>
+    </g>
+  </g>
+  <path id="br-leader" d="M406 94L553 73M406 130L553 151" stroke="#9de1e5" stroke-dasharray="5 5" fill="none"/>
+  <circle cx="630" cy="112" r="85" fill="#233f51" stroke="#7fb4c5" stroke-width="2"/>
+  <circle cx="630" cy="112" r="78" fill="url(#brLens)"/>
+  <circle id="br-zoom-ring" cx="630" cy="112" r="64" stroke="#197b7f" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <g transform="translate(630 112)"><g id="br-cells" fill="#66468c" stroke="#442664" stroke-width=".6">${dots(70,67)}</g></g>
+  <g fill="#eefbff" font-size="19" font-weight="bold"><text x="88" y="225">Broth</text><text x="340" y="225">Glass slide</text><text x="630" y="225">Enlarged view</text></g>
+  </g></svg>`;
+  let time=0,frame=null,last=0,current=-1;
+  const end=16000,reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pause(){
+    if(frame!==null)cancelAnimationFrame(frame);
+    frame=null;play.textContent=time>=end?'Replay':'Play';
+  }
+  function show(t){
+    time=Math.min(end,Math.max(0,t));
+    const k=Math.min(4,Math.floor(time/3200));
+    const ease=(start,duration)=>{
+      const x=Math.max(0,Math.min(1,(time-start)/duration));
+      return x*x*(3-2*x);
+    };
+    const enter=ease(3200,800),spread=ease(6400,3100),dry=ease(9600,3100);
+    function set(id,name,value){$(id).setAttribute(name,String(value))}
+    set('br-ring','opacity',enter*(1-.7*dry));
+    set('br-leader','opacity',enter*.72);
+    set('br-zoom-ring','opacity',enter*(1-ease(6400,500)));
+    set('br-wet','opacity',ease(6400,450)*(1-dry));
+    set('br-wet','transform','scale('+(.35+.65*spread)+')');
+    set('br-film','opacity',ease(6400,750)*.65);
+    set('br-film','transform','scale('+(.32+.68*spread)+')');
+    set('br-cells','opacity',1-ease(2700,500)+ease(6400,500));
+    set('br-cells','transform','scale('+(time<3200?1:.36+.64*spread)+') rotate('+(time<3200?time*.004:0)+')');
+    seek.value=time;
+    if(k!==current){
+      current=k;
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+      $('br-caption').textContent=stages[k][1];
+      seek.setAttribute('aria-valuetext',stages[k][0]);
+    }
+  }
+  function tick(now){
+    show(time+Math.min(100,Math.max(0,now-last)));last=now;
+    if(time>=end||!panel.open)pause();else frame=requestAnimationFrame(tick);
+  }
+  function runPreview(){
+    pause();if(time>=end)show(0);
+    play.textContent='Pause';last=performance.now();frame=requestAnimationFrame(tick);
+  }
+  const buttons=stages.map(([name],i)=>{
+    const button=document.createElement('button');button.type='button';button.className='br-choice';
+    button.textContent=(i+1)+' · '+name;
+    button.onclick=()=>{pause();show(i*3200+(reduce.matches?3000:0));if(!reduce.matches)runPreview()};
+    $('br-scenes').append(button);return button;
   });
-  $('br-caption').textContent='Select an object to inspect it.';
+  play.onclick=()=>frame===null?runPreview():pause();
+  $('br-restart').onclick=()=>{pause();show(0);if(!reduce.matches)runPreview()};
+  seek.oninput=()=>{pause();show(Number(seek.value));pause()};
+  panel.ontoggle=()=>{if(!panel.open)pause();else if(!reduce.matches)runPreview()};
+  show(0);
+  if(window.location?.hash==='#br-demo')panel.open=true;
+  if(panel.open&&!reduce.matches)runPreview();
 }
-all('#br-demo .br-choice').forEach((b,i)=>b.onclick=()=>demo(i));
-$('br-demo').ontoggle=()=>{if($('br-demo').open)demo(0)};
 $('br-go').onclick=()=>{$('br-demo').open=false;start('models',2);lab.scrollIntoView()};
 const checks=[
   ['The record says A12. Which object carries the sample ID?',0,'Look for the white label.',
@@ -253,6 +358,7 @@ ${sloped?`<path d="M23 95C23 71 43 108 59 148S84 230 70 211C52 189 23 121 23 95Z
 <path d="M14 61Q50 67 86 61" fill="none" stroke="#e3efff" stroke-opacity=".56"/>
 </svg>`;
 };
+setupBrothPreview();
 const navStyle=document.createElement('style');
 navStyle.textContent=`
 #sp-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:.5rem 0}
@@ -662,6 +768,7 @@ all('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));all('[data-to
   });$('sp-selected').textContent=b.textContent.trim()+' selected';
   if(step===5){draw();if(selected==='fix'&&!slideHeld)feedback('Clothespin ready. Click the glass slide to pick it up.');}});all('[data-target]').forEach(b=>b.onclick=()=>apply(b.dataset.target));$('sp-hint').onclick=showHint;$('sp-next').onclick=()=>{if(++round>=total)showCase();else{resetSlide();feedback('New slide. Practice again.');}};$('sp-review-next').onclick=()=>{if(++round>=total)finish();else drawReview();};$('sp-certificate-form').addEventListener('submit', printCertificate);
 $('sp-name').addEventListener('input', event => event.target.setCustomValidity(''));$('sp-demo-flame').onclick=()=>{let d=$('sp-flame-demo');d.hidden=false;d.classList.remove('play');void d.offsetWidth;d.classList.add('play');};})();
+
 
 
 
