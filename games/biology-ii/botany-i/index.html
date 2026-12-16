@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botany I · Bryophytes and Ferns | ZirzowLab</title>
+<link rel="stylesheet" href="/site.css"><script defer src="/site.js?v=lab-courses-1"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui;color:#123932;background:#eef6f3}
+#forest{position:relative;overflow:hidden;background:linear-gradient(90deg,#031d19fa,#09281eba 42%,transparent),url(fern.webp) center/cover;padding:clamp(45px,6vw,100px) 6%;color:white}
+#forest h1{font:700 clamp(56px,7vw,115px)/1 Georgia;color:white;margin:14px 0}#forest h2{font-size:clamp(23px,3vw,46px);color:white;margin:0 0 25px}#forest small,.tag{font:bold 14px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#baffac}
+#forest i{position:absolute;border-radius:50%;background:#edffa5;box-shadow:0 0 13px #beff6b;animation:rise 10s infinite linear;pointer-events:none}
+@keyframes rise{from{transform:translateY(100px);opacity:0}50%{opacity:.9}to{transform:translate(55px,-200px);opacity:0}}
+[data-az-motion-paused] #forest i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){#forest i{display:none}}
+#lab{max-width:1220px;margin:auto;padding:25px 4% 90px;color:inherit;scroll-margin-top:90px}
+#lab button,#forest a{display:inline-block;font:bold 16px system-ui;border:1px solid #91b9a9;color:#123e33;background:#eff9f4;padding:12px 16px;border-radius:10px;cursor:pointer;text-decoration:none}
+#lab button:hover,#lab button.on,#forest a{background:#c6fa8d;color:#112f23;box-shadow:0 0 16px #98ec7444}
+#lab button.go{background:#105643;color:white}#lab button:disabled{opacity:.55;cursor:default}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}#tabs button{flex:auto;border-bottom:4px solid #86b099}
+#lab input,#lab textarea,#lab select{display:block;width:100%;padding:11px;color:#153e34;background:#f3faf7;border:1px solid #aacabe;border-radius:8px;font:16px system-ui;margin:6px 0 14px}
+#lab label{display:block;font-weight:600}#lab h2{font-size:clamp(25px,3vw,38px);line-height:1.15;margin:12px 0;color:inherit}
+#lab .panel{padding:clamp(15px,2vw,28px);background:white;color:#143f32;border-radius:18px;border:1px solid #bed7ca;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.tag{color:#13734e}#lab img,#lab svg,#pad{display:block;width:100%;border-radius:12px}#lab img{cursor:zoom-in}
+#pad{touch-action:none;background:#f7faf4;border:1px solid #adcbbc;cursor:crosshair}
+#lab progress{width:100%;accent-color:#219660}#lab .note{background:#e4f7dc;padding:12px;border-radius:9px;margin:10px 0}
+#lab table{width:100%;border-collapse:collapse}#lab td,#lab th{padding:5px;text-align:left;border-bottom:1px solid #ccc}#lab td input{min-width:125px;margin:0}
+dialog{max-width:96vw;padding:8px;border:none;border-radius:12px}dialog img{width:min(1050px,90vw)}dialog button{position:sticky;top:0;padding:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#forest{background-image:linear-gradient(#052419aa,#052419aa),url(fern.webp)}}
+</style>
+<body class="az-site"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"></header>
+<main id="main-content"><section id="forest"><small>General Biology II · Kingdom Plantae</small><h1>Botany I</h1><h2>Bryophytes &amp; Ferns</h2><a href="#lab">Open your field notebook ↓</a></section>
+<div id="lab"><a href="/virtual-labs/biology-ii/">← General Biology II</a>
+<div class="row"><label>Student name<input id="student" maxlength="70" autocomplete="off" placeholder="Name for both downloads"></label><span id="status"></span><button id="reset" style="margin-left:auto">Reset options</button></div>
+<div id="tabs" class="row"></div><progress max="5" value="0"></progress>
+<p>Everything you enter goes into your lab report. Select any station to jump ahead. Skipped stations earn no points until completed.</p>
+<div id="work"></div></div></main><dialog><button onclick="this.parentNode.close()">Close ×</button><img alt="Enlarged specimen"></dialog>
+<div data-shared-footer></div><script src="lab.js"></script></body></html>
