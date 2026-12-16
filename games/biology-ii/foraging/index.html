@@ -54,7 +54,7 @@ nav{display:flex;gap:4px;overflow:auto;border-bottom:1px solid var(--line);margi
 <main id="main-content" class="foraging-lab">
   <div class="row lab-context">
     <a href="/games.html">← Learning Arcade</a>
-    <span class="az-kicker">General Biology II · Lab 02</span>
+    <span class="az-kicker">General Biology II · Ecology</span>
     <span id="status"></span>
   </div>
   <nav id="nav" aria-label="Lab sections"></nav>
@@ -313,7 +313,7 @@ function notebook(){
 }
 function report(){
  let complete=range(d.n).every(done),filled=[...range(10),...terms.map((_,i)=>'v'+i)].filter(k=>d.notes[k]?.trim()).length;
- return `<div class="tag">Laboratory 02 · Worksheet</div><h2>Foraging field report</h2><p>${range(d.n).map(foragerName).join(' · ')} ${d.n===1?'with three simulated partners':''}</p>
+ return `<div class="tag">Worksheet</div><h2>Foraging field report</h2><p>${range(d.n).map(foragerName).join(' · ')} ${d.n===1?'with three simulated partners':''}</p>
  <div class="card screen"><div class="row"><strong>${complete?'All hunts recorded':'Hunts still in progress'}</strong><span class="pill">${filled} / 18 written responses</span></div>
  ${range(d.n).map(i=>'<p>'+foragerName(i)+' · '+[0,1].reduce((n,t)=>n+(d.times[t][i]?.length||0),0)+'/20 specialist turns · '+range(6).filter(r=>d.runs[r]?.[i]).length+'/6 generalist hunts</p>').join('')}
  <p>Submit the downloaded report or choose Save as PDF in the print dialog. The certificate is included when earned and can also be downloaded separately. Use the notebook for the other five questions. Responses are saved for the whole group. Enter your names in the field guide. The completion certificate appears after all students finish the hunts and the group fills in all responses. Written answers require instructor review.</p>
@@ -325,7 +325,7 @@ function report(){
  <div class="card"><h3>Predictions and conclusions</h3>${[0,4,7,8,9].map(i=>note(i,qs[i])).join('')}</div>
  <div id="award"></div>`
 }
-function award(){if(page!==4)return;let ready=range(d.n).every(i=>done(i)&&d.names[i].trim())&&[...range(10),...terms.map((_,i)=>'v'+i)].every(k=>d.notes[k]?.trim());$('award').innerHTML=ready?'<section class="cert"><div class="birds"></div><b>ZIRZOWLAB · GENERAL BIOLOGY II</b><h2>Certificate of completion</h2><h3>'+range(d.n).map(foragerName).join(' · ')+'</h3><p>Foraging · Laboratory 2</p><p>20 specialist turns and 6 generalist hunts per student<br>Field notebook completed · '+new Date().toLocaleDateString()+'</p></section>'+btn('Download certificate (HTML)','downloadReport(true)','primary'):'<p>Certificate pending · Complete all eight activities for each named student and all 18 responses.</p>'}
+function award(){if(page!==4)return;let ready=range(d.n).every(i=>done(i)&&d.names[i].trim())&&[...range(10),...terms.map((_,i)=>'v'+i)].every(k=>d.notes[k]?.trim());$('award').innerHTML=ready?'<section class="cert"><div class="birds"></div><b>ZIRZOWLAB · GENERAL BIOLOGY II</b><h2>Certificate of completion</h2><h3>'+range(d.n).map(foragerName).join(' · ')+'</h3><p>Foraging</p><p>20 specialist turns and 6 generalist hunts per student<br>Field notebook completed · '+new Date().toLocaleDateString()+'</p></section>'+btn('Download certificate (HTML)','downloadReport(true)','primary'):'<p>Certificate pending · Complete all eight activities for each named student and all 18 responses.</p>'}
 function printAll(){prepareReport();window.print()}
 function csv(){
  const raw=i=>i>=d.n?'Sim '+i:(d.names[i].trim()||'Forager '+(i+1));let rows=[['Trial','Turn',...team().map(raw),'Mean (seconds)']];
