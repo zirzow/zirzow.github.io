@@ -1,0 +1,21 @@
+.vl {padding-top:24px}
+.vl nav {display:flex;gap:10px 20px;flex-wrap:wrap;margin-bottom:24px;font-size:15px}
+.vl nav a[aria-current]{color:var(--az-ink);font-weight:800;text-decoration:none}
+.vl .intro {background:linear-gradient(105deg,#061929 4%,#081d30e0 41%,#081d3014 96%),var(--photo) center / cover;border-radius:22px;color:white;padding:clamp(24px,5vw,60px);margin:0 0 32px}
+.vl .intro h1 {font-size:clamp(40px,6vw,72px);max-width:none;line-height:1.06;letter-spacing:-.05em}
+.vl .intro .az-kicker {color:#a7e2ff}
+.vl .intro p {max-width:490px;margin:0;font-size:clamp(17px,1.7vw,20px);text-shadow:0 1px 5px #021221}
+.vl .intro .az-kicker,.vl article .az-kicker {font-size:13px;margin-bottom:10px}
+.vl .cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
+.vl article {display:flex;flex-direction:column;background:var(--az-card);border:1px solid var(--az-edge);border-radius:18px;overflow:hidden;position:relative}
+.vl article:hover,.vl article:focus-within {border-color:var(--az-accent)}
+.vl article img {display:block;width:100%;aspect-ratio:1.85;object-fit:cover}
+.vl article img.plate {object-fit:contain;background:radial-gradient(ellipse,#315169,#081827);padding:14px}
+.vl article div {display:flex;flex-direction:column;align-items:flex-start;padding:23px;flex:1}
+.vl article h2 {font-size:27px;margin-bottom:10px}
+.vl article p {margin:0 0 22px;color:var(--az-muted)}
+.vl article .az-kicker {color:var(--az-accent)}
+.vl article .az-button {margin:auto 0 0}
+.vl article a:after {content:'';position:absolute;inset:0}
+.vl aside {margin-top:32px;border-top:1px solid var(--az-edge);padding-top:16px}
+@media(max-width:660px){.vl{padding-inline:16px}.vl .intro{background:linear-gradient(0deg,#071a2c 10%,#071a2ced 46%,transparent 98%),var(--photo) 68% center/cover;padding-top:150px}.vl nav{gap:8px 14px}}

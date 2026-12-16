@@ -199,7 +199,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Seagrass', '/seagrass.html', /^\/eyes-on-seagrass\.html$/]
   ];
   const learnPages = [
-    ['Biology Games & Virtual Labs', '/games.html', /^\/games\//],
+    ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
+    ['Biology Games', '/games.html', /^\/games\//],
     ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
     ['Educator Tools', '/learn.html#educator-tools', /^\/learn\/grade-analysis\//],
     ['Open-Access Article Search', '/learn/article-search/'],

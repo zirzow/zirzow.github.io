@@ -54,4 +54,8 @@ layout: null
   {% endunless %}{% endfor %}
   <url><loc>https://zirzowlab.org/learn/screenshots/</loc></url>
   <url><loc>https://zirzowlab.org/games/biology-i/biomolecules/</loc></url>
+  <url><loc>https://zirzowlab.org/virtual-labs/</loc></url>
+  <url><loc>https://zirzowlab.org/virtual-labs/biology-i/</loc></url>
+  <url><loc>https://zirzowlab.org/virtual-labs/biology-ii/</loc></url>
+  <url><loc>https://zirzowlab.org/virtual-labs/microbiology/</loc></url>
 </urlset>
