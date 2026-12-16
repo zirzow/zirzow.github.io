@@ -4,6 +4,17 @@
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=learn-nav"></script>
 <style id="labStyles">
+#pinchHand {position:fixed;z-index:10000;width:96px;height:86px;pointer-events:none;filter:drop-shadow(1px 3px 2px #27160466)}
+#pinchHand .finger {transform-origin:65px 36px;transition:transform 100ms ease-out}
+#pinchHand .thumb {transform-origin:65px 36px;transition:transform 100ms ease-out}
+#pinchHand.closed .finger {transform:rotate(-13deg)}
+#pinchHand.closed .thumb {transform:rotate(13deg)}
+#beanReminder {width:min(420px,90vw);padding:26px;border:2px solid var(--az-accent);border-radius:20px;background:var(--az-card);color:var(--az-ink);text-align:center;cursor:pointer;font:inherit}
+#beanReminder::backdrop {background:#031426aa}
+#beanReminder .food {width:68px;height:48px}
+#beanReminder strong {display:block;color:var(--az-accent)}
+@media(prefers-reduced-motion:reduce){#pinchHand .finger,#pinchHand .thumb{transition:none}}
+
 .seed-shower { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2147483646 }
 .tray-stage { position:relative; isolation:isolate }
 .tray-stage .tray[inert] { filter:grayscale(1); min-height:194px }
@@ -350,12 +361,74 @@ function cursorIcon(n){
  const icons=['<path d="M4 30L26 6" stroke="#e4f7f9" stroke-width="5"/><ellipse cx="8" cy="25" rx="6" ry="9" transform="rotate(42 8 25)" fill="#cee6ee"/>','<path d="M2 26L19 3L30 14L6 31Z" fill="#e9b644"/><circle cx="17" cy="15" r="4" fill="#68828a"/>','<path d="M2 29L22 2M4 31L31 11" stroke="#f4c983" stroke-width="4"/>'];
  return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><g stroke="#273e47">'+icons[n]+'</g></svg>')+'") 4 29, pointer'
 }
+function specialistHand(tray) {
+  const hand = document.createElement('div');
+  hand.id = 'pinchHand';
+  hand.hidden = true;
+  hand.setAttribute('aria-hidden','true');
+  hand.innerHTML = `<svg viewBox="0 0 96 86" fill="url(#skinTone)" stroke="#66331f" stroke-linejoin="round" stroke-width="1.6">
+    <defs><linearGradient id="skinTone" x2="0" y2="1"><stop stop-color="#ffe1af"/><stop offset=".6" stop-color="#ecac74"/><stop offset="1" stop-color="#bc683e"/></linearGradient></defs>
+    <path d="M56 19 Q78 15 93 34 L94 64 Q76 80 50 66 L44 47Z"/>
+    <path d="M71 34 Q48 21 40 33 Q34 41 47 46 L68 50 Q46 36 43 49 Q42 56 65 60 Q43 49 48 62 Q55 72 75 69"/>
+    <g class="finger"><path d="M79 24 Q60 4 40 7 L12 16 C1 19 3 32 15 30 L43 24 Q53 24 63 37"/>
+    <path d="M7 23 Q7 17 18 16 L20 22 Q10 26 7 23" fill="#ffe2cb" stroke="#b77653" stroke-width="1"/>
+    <path d="M32 12 L34 18 M39 11 L41 15" stroke="#ae6846" stroke-width="1"/></g>
+    <g class="thumb"><path d="M80 51 Q65 48 55 55 Q41 65 24 49 C9 35 -2 51 11 61 Q42 92 80 69"/>
+    <path d="M9 51 Q11 43 23 51 L28 56 Q22 63 17 59Z" fill="#ffdbc2" stroke="#b77653" stroke-width="1"/>
+    <path d="M34 59 Q31 64 32 67" fill="none" stroke="#ac6948"/></g>
+  </svg>`;
+  tray.after(hand);
+  let release;
+  function position(event) {
+    hand.style.left = (event.clientX-10)+'px';
+    hand.style.top = (event.clientY-37)+'px';
+    hand.hidden = false;
+    tray.style.setProperty('--tool','none');
+  }
+  tray.onpointermove = position;
+  tray.onpointerleave = () => { hand.hidden = true; };
+  tray.onpointerdown = event => {
+    position(event);
+    hand.classList.add('closed');
+    clearTimeout(release);
+    release = setTimeout(()=>{
+      hand.classList.remove('closed');
+      if(event.pointerType==='touch') hand.hidden=true;
+    },170);
+  };
+}
+function showBeanReminder() {
+  const pausedAt = performance.now();
+  clearInterval(clock);
+  const dialog = document.createElement('dialog');
+  dialog.id = 'beanReminder';
+  dialog.setAttribute('aria-labelledby','beanTitle');
+  dialog.innerHTML = food(1)+'<h3 id="beanTitle">That’s a great northern bean!</h3>'+
+    '<p>In this trial, you’re a specialist that eats only red kidney beans. The white beans look like possible food, but they’re outside your diet. Leave this one and keep searching for red beans.</p>'+
+    '<strong>Timer paused · Click anywhere to continue</strong>';
+  document.body.append(dialog);
+  function resume() {
+    dialog.close();
+    dialog.remove();
+    if (!live) return;
+    startAt += performance.now()-pausedAt;
+    clock=setInterval(tick,45);
+    tick();
+  }
+  dialog.onclick=resume;
+  dialog.oncancel=event=>{event.preventDefault();resume()};
+  dialog.onkeydown=event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();resume()}
+  };
+  dialog.showModal();
+}
 function begin(){
  if(live || !$("trayPrompt"))return;
  $("trayPrompt").remove();
  $("tray").inert=false;
  $("tray").scrollIntoView({block:"center",behavior:"instant"});
  let sp=page===1;board=layout(sp?[30-3*turns().length,trial*30]:[poison?16:20,10,5,4,poison?4:0]);
+ if (sp) specialistHand($("tray"));
  initialTray=board.slice();live=true;locked=0;caught=[0,0,0,0,0];startAt=performance.now();
  document.querySelectorAll('#nav button,.tabs button,.bench button.primary').forEach(b=>b.disabled=true);
  $('tray').style.setProperty('--tool',sp?'pointer':cursorIcon(tool));$('tray').children[0].focus({preventScroll:true});$('notice').textContent=sp?'Probe the sand for red beans.':'Choose your prey.';clock=setInterval(tick,45);tick()
@@ -377,7 +450,7 @@ function probe(i){
  let b=$('tray').children[i],v=board[i],sp=page===1;
  if(!b.classList.contains('dug')){expose(i);if(!sp&&tool===0)expose(i%10===9?i-1:i+1);return}
  if(v<0)return;
- if(sp&&v!==0){$('notice').textContent='Great northern bean. Leave it in the tray.';return}
+ if(sp&&v!==0){showBeanReminder();return}
  board[i]=-1;b.innerHTML='';b.setAttribute('aria-label','Collected');caught[v]++;
  if(v===4||sp&&caught[0]===3){finish();return}
  $('cup').textContent=sp?caught[0]+' / 3 collected':outcome(caught).p+' points';
