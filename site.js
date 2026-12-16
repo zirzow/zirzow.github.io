@@ -230,6 +230,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   const links = [
     ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
     ['Art', '/art.html'],
+    ['Gifts', 'https://gift.zirzowlab.org/'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
     ['About', '/about.html']
   ];
@@ -326,8 +327,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   for (const [index, nav] of [...document.querySelectorAll('.az-header .az-nav nav')].entries()) {
     const learn = makeDisclosure('Learn', '/learn.html', learnPages, index);
     const research = makeDisclosure('Research', '/research.html', researchPages, index);
-    const [endurance, art, journal, about] = links.map(makeLink);
-    nav.replaceChildren(learn, research, journal, art, endurance, about);
+    const [endurance, art, gifts, journal, about] = links.map(makeLink);
+    nav.replaceChildren(learn, research, journal, art, gifts, endurance, about);
   }
 })();
 
