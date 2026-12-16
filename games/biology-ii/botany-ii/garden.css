@@ -62,3 +62,40 @@ dialog::backdrop{background:#031713bd}#zoom form{position:sticky;top:0}#zoom img
 @media(prefers-reduced-motion:reduce){:is(#canopy,#scene) *{animation:none!important}}
 @media(max-width:820px),(max-height:740px){#bench{position:static}}
 @media(max-width:820px){.cols{grid-template-columns:1fr}#canopy{background:linear-gradient(0deg,#061f1d 15%,#051b16d9 52%,transparent 90%),url(woodland.webp) 90% top/auto 69% no-repeat,#061f1d}#canopy .az-wrap{padding-block:185px 32px}#canopy p{max-width:100%;font-size:17px}#desk{padding-inline:14px}#trail button{flex:1 1 28%}}
+#scene{border:1px solid #38615a;color:#fff;background:#0b302b}
+#scene .plates{display:flex;gap:2px;background:#174039}
+#scene .plate{margin:0;min-width:0;flex:1;display:flex;flex-direction:column}
+#scene .frame{position:relative;overflow:hidden;aspect-ratio:785/488;isolation:isolate}
+#scene .pair .frame{aspect-ratio: .94}
+#scene .frame img{width:100%;height:100%;display:block;object-fit:cover}
+#scene .pair .frame img{object-fit:cover}
+#scene .pair .wing .frame img,#scene .pair .tubes .frame img{object-fit:contain}
+#scene .pair:has(.wing) .frame,#scene .pair:has(.tubes) .frame{aspect-ratio:785/488}
+#scene .pair .male .pin{left:40%!important}
+#scene .pair .female .pin{left:57%!important}
+#scene .frame .prior{position:absolute;inset:0;animation:replaceFrame 1.5s ease-in-out forwards;pointer-events:none}
+@keyframes replaceFrame{0%,12%{opacity:1}100%{opacity:0}}
+#scene .pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:30px;height:30px;padding:0;background:#072e27df;color:white;border:2px solid #f6e1a7;box-shadow:0 1px 6px #0009;animation:pointIn .35s 1.3s both}
+#scene .pin:hover,#scene .pin[aria-pressed=true]{color:#14382e;background:#ffe393;border-color:white}
+#scene .pin:focus-visible{outline:3px solid white}
+#scene .expand{border:none;border-radius:0;background:#143d37;color:#fff4d1;padding:10px 5px;flex:1}
+#scene .expand:hover{background:#25584c}
+#detail{font-size:14px;display:flex;gap:12px;align-items:center;padding:12px 15px;min-height:54px}
+#detail strong{color:#e7ffab}
+.lens{width:78px;height:78px;border:2px solid #f6e1a7;border-radius:50%;flex:none;background-size:480px auto;background-repeat:no-repeat}
+@keyframes pointIn{from{opacity:0}to{opacity:1}}
+#scene .dust{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe292;box-shadow:0 0 4px #ffcc6b;animation:windFlow 3.6s infinite ease-out;pointer-events:none}
+@keyframes windFlow{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}100%{opacity:0;transform:translate(350px,var(--dy))}}
+#scene .sperm{position:absolute;width:9px;height:9px;top:48%;left:0;background:#fffdd2;border-radius:50%;box-shadow:0 0 12px 4px #ffe178;animation:spermPath 4.5s ease-in-out infinite;pointer-events:none}
+#scene .central{--end:56%;animation-delay:.5s}
+#scene .egg{--end:22%}
+@keyframes spermPath{0%{opacity:0}15%{opacity:1;left:6%;top:48%}37%{left:17%;top:37%}80%,95%{left:var(--end);top:49%;opacity:1}100%{opacity:0;left:var(--end)}}
+#scene .embryo .pin{animation-delay:4.5s}
+#scene .primary{animation:pointIn .45s ease-out}
+#scene .iodine .prior{animation:stain 2.4s forwards}
+@keyframes stain{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0 0)}}
+[data-az-motion-paused] #scene :is(.prior,.dust,.sperm){display:none}
+@media(prefers-reduced-motion:reduce){#scene :is(.prior,.dust,.sperm){display:none}}
+#desk #bench{position:static}
+@media(min-width:821px) and (min-height:880px){#desk #bench{position:sticky;top:6px}}
+#zoom img{max-height:82vh;object-fit:contain;background:#122824}
