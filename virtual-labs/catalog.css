@@ -1,8 +1,27 @@
-.vl {padding-top:24px}
+
 .vl nav {display:flex;gap:10px 20px;flex-wrap:wrap;margin-bottom:24px;font-size:15px}
 .vl nav a[aria-current]{color:var(--az-ink);font-weight:800;text-decoration:none}
-.vl .intro {background:linear-gradient(105deg,#061929 4%,#081d30e0 41%,#081d3014 96%),var(--photo) center / cover;border-radius:22px;color:white;padding:clamp(24px,5vw,60px);margin:0 0 32px}
-.vl .intro h1 {font-size:clamp(40px,6vw,72px);max-width:none;line-height:1.06;letter-spacing:-.05em}
+.vl .intro {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:grid; align-items:end; min-height:clamp(25rem,37vw,36rem);
+  background:#081827 var(--photo) center / cover; color:#fff;
+}
+.vl .intro video,.vl .intro canvas,.vl .intro::before {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.vl .intro video,.vl .intro canvas {object-fit:cover;object-position:90% center;z-index:-2}
+.vl .intro::before {
+  content:"";z-index:-1;
+  background:linear-gradient(90deg,#081827fa 3%,#081827d6 35%,#08182729 78%);
+}
+.vl .intro .az-wrap {width:100%}
+.vl .intro h1 {font-size:clamp(2.8rem,7.5vw,6.7rem);max-width:13ch;line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+.vl .intro .az-button {margin-top:22px;background:#9bdcff;color:#09283c!important}
+.vl .catalog {padding-top:24px}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-az-motion-paused]) .vl .intro .az-wrap {animation:labReveal .65s ease-out both}
+}
+@keyframes labReveal {from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 .vl .intro .az-kicker {color:#a7e2ff}
 .vl .intro p {max-width:490px;margin:0;font-size:clamp(17px,1.7vw,20px);text-shadow:0 1px 5px #021221}
 .vl .intro .az-kicker,.vl article .az-kicker {font-size:13px;margin-bottom:10px}
@@ -18,4 +37,11 @@
 .vl article .az-button {margin:auto 0 0}
 .vl article a:after {content:'';position:absolute;inset:0}
 .vl aside {margin-top:32px;border-top:1px solid var(--az-edge);padding-top:16px}
-@media(max-width:660px){.vl{padding-inline:16px}.vl .intro{background:linear-gradient(0deg,#071a2c 10%,#071a2ced 46%,transparent 98%),var(--photo) 68% center/cover;padding-top:150px}.vl nav{gap:8px 14px}}
+@media(max-width:760px){
+  .vl .intro {background-position:68% center;min-height:460px}
+  .vl .intro::before {background:linear-gradient(0deg,#071a2c 1%,#071a2ce6 43%,transparent 92%)}
+  .vl .intro .az-wrap {padding:170px 18px 30px}
+  .vl .intro video {object-position:94% center}
+  .vl nav{gap:8px 14px}
+  .vl .catalog{padding-inline:16px}
+}
