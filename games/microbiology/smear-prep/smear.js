@@ -1,6 +1,6 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],target=key=>document.querySelector('[data-target="'+key+'"]');const actions=[['water','slide','Add the virtual water droplet','The slide needs a virtual water droplet.'],['loop','fix','Sterilize the virtual loop','A sterile virtual loop helps prevent carryover between samples.'],['loop','plate','Select an isolated virtual colony','An isolated colony is the starting point for this virtual sample.'],['loop','slide','Distribute the virtual sample','The film should be thin and evenly dispersed.'],['dry','slide','Allow the smear to dry','The virtual film must be dry before fixation.'],['fix','fix','Simulate fixation of the dry smear','Fixation is represented by the selected virtual heat station.']];const questions=[['thick','The smear appears opaque and clumpy. What is the quality issue?',['Too much material','An ideal thin film','No material present'],0,'Thick smears obscure individual cell morphology.'],['wet','The slide still has a visible water droplet. Is it ready for virtual fixation?',['Yes','No, it is still wet','It has already been stained'],1,'The virtual water must be gone before fixation.'],['patchy','The sample is distributed unevenly. What is the concern?',['Uneven film obscures interpretation','Cells are definitely Gram-negative','It is already fixed'],0,'Uneven films can make observations inconsistent.'],['thin','The dried smear is barely visible. What does this suggest?',['It cannot contain cells','It may be an appropriately thin smear','It must be Gram-positive'],1,'Individual cells are not visible to the unaided eye.'],['thin','Which tool state prevents carryover between virtual samples?',['Used loop','Clean virtual loop','Water dropper'],1,'A clean loop state is required for each sample.'],['thin','What is the purpose of simulated fixation?',['Change the Gram reaction','Determine species','Help retain the film on the slide'],2,'Fixation represents retaining the smear for later staining.']];let mode='',round=0,total=0,step=0,selected='',score=0,errors=0,busy=false,review=0,answered=false,run=0;
 function feedback(s,bad=false){$('sp-feedback').textContent=s;$('sp-feedback').className=bad?'bad':'good'}
-function hud(){let reviewMode=mode==='review';$('sp-round').textContent=(reviewMode?'Question ':'Slide ')+Math.min(round+1,total)+' / '+total+' · '+(mode==='flame'?'Alcohol burner lab':mode==='challenge'?'Independent':reviewMode?'Quality review':'Guided');$('sp-score').textContent='Score: '+score;$('sp-errors').textContent='Mistakes: '+errors;$('sp-progress').max=total*(reviewMode?1:6);$('sp-progress').value=reviewMode?round+(answered?1:0):round*6+step;}
+function hud(){trackOptional();let reviewMode=mode==='review';$('sp-round').textContent=(reviewMode?'Question ':'Slide ')+Math.min(round+1,total)+' / '+total+' · '+(mode==='flame'?'Alcohol burner lab':mode==='challenge'?'Independent':reviewMode?'Quality review':'Guided');$('sp-score').textContent='Score: '+score;$('sp-errors').textContent='Mistakes: '+errors;$('sp-progress').max=total*(reviewMode?1:6);$('sp-progress').value=reviewMode?round+(answered?1:0):round*6+step;}
 function clearHints(){all('.sp-target, [data-tool]').forEach(b=>b.classList.remove('hint'))}
 const toolLabels = {water: 'Water dropper', loop: 'Reusable loop', dry: 'Air-dry', fix: 'Clothespin'};
 const stationLabels = {slide: 'Glass slide', plate: 'Prepared colony plate'};
@@ -275,10 +275,10 @@ navStyle.textContent=`
 document.head.append(navStyle);
 document.querySelector('.sp-hero h2').textContent='Three sources. Can you read the slides?';
 document.querySelector('.sp-hero p:not(.gq-kicker)').textContent='Explore a Petri dish, an agar slant and broth. Complete all three parts to earn your virtual lab certificate.';
-lab.querySelector('.sp-lab-goal').textContent='Build six virtual slide models per source. Start with three at the microincinerator, then three at the alcohol burner. Each station includes one question. These models assess observation and identification. Practice hands-on technique with your instructor.';
+lab.querySelector('.sp-lab-goal').textContent='Build six virtual slide models per source. Start with three at the microincinerator, then three at the alcohol burner. Each model and question is worth one point. Each station includes one question. These models assess observation and identification. Practice hands-on technique with your instructor.';
 const resumeCert=document.createElement('button');
 resumeCert.type='button';resumeCert.textContent='View certificate';resumeCert.className='az-button';
-resumeCert.onclick=()=>{$('sp-finish').hidden=false;$('sp-finish-title').textContent='All three parts complete!';$('sp-result').textContent='Petri dish · Agar slant · Broth';$('sp-certificate-form').hidden=false;$('sp-finish-link').onclick=null;$('sp-finish-link').href='/games/microbiology/gram-stain/';$('sp-finish-link').textContent='Continue to Gram Quest →';$('sp-finish-title').focus()};
+resumeCert.onclick=()=>{$('sp-finish').hidden=false;$('sp-finish-title').textContent='All three parts complete!';$('sp-result').textContent=pointText();$('sp-certificate-form').hidden=false;$('sp-finish-link').onclick=null;$('sp-finish-link').href='/games/microbiology/gram-stain/';$('sp-finish-link').textContent='Continue to Gram Quest →';$('sp-finish-title').focus()};
 const modes=lab.querySelector('.sp-mode');
 modes.insertAdjacentHTML('beforebegin',`<div id="sp-path" role="status"></div><div id="sp-parts">
 ${sources.map((name,i)=>`<button type="button" id="sp-part-${i}"><small>PART 0${i+1}</small>${i?slantArt(i===1,'src'+i):'<img alt="" src="/games/microbiology/gram-stain/cream-streak-plate.webp">'}<strong>${name}</strong><small id="sp-state-${i}"></small></button>`).join('')}</div>
@@ -292,9 +292,9 @@ $('sp-play').insertAdjacentHTML('beforebegin',`<div id="sp-cases" hidden>
 function pathStatus(){
   resumeCert.hidden=completed!==7;
   const count=sources.filter((_,i)=>completed&(1<<i)).length;
-  $('sp-path').textContent=count+' of 3 parts complete · '+(count===3?'Certificate unlocked':'Progress saved in this tab');
+  $('sp-path').textContent=count+' of 3 parts complete · '+pointText()+' · '+(count===3?'Certificate unlocked':'Progress saved in this tab');
   sources.forEach((_,i)=>{
-    $('sp-state-'+i).textContent=completed&(1<<i)?'✓ Replay':records[i].pos?'Resume · '+records[i].pos+'/8':i===part&&mode==='models'?'In progress':'Start →';
+    $('sp-state-'+i).textContent=completed&(1<<i)?'✓ '+countPoints(credits[i])+'/8 · Replay':records[i].pos?'Resume · '+records[i].pos+'/8':i===part&&mode==='models'?'In progress':'Start →';
     $('sp-part-'+i).setAttribute('aria-pressed',String(i===part&&mode==='models'));
   });
 }
@@ -332,6 +332,102 @@ const records=sources.map((_,i)=>{
   }catch{}
   return {pos:0,errors:0};
 });
+// Keep one bit per required item. Replaying an earned item cannot increase the total.
+const credits=records.map((r,i)=>{
+  try{
+    const saved=sessionStorage.getItem(key+'.earned.'+i);
+    if(saved!=null)return Number(saved)&255;
+  }catch{}
+  // Before skipping existed every previously passed item required a correct response.
+  return completed&(1<<i)?255:(1<<r.pos)-1;
+});
+const countPoints=mask=>mask.toString(2).split('1').length-1;
+const labPoints=()=>credits.reduce((sum,v)=>sum+countPoints(v),0);
+const pointText=()=>labPoints()+' / 24 points';
+const optionalModes={guided:['Guided',39],challenge:['Independent',57],flame:['Alcohol burner',39],review:['Quality review',6]};
+const best={};
+for(const [m,[,limit]] of Object.entries(optionalModes)){
+  try{
+    const value=sessionStorage.getItem(key+'.best.'+m);
+    if(value!=null&&Number.isInteger(+value)&&+value>=0&&+value<=limit)best[m]=+value;
+  }catch{}
+}
+function trackOptional(){
+  if(!optionalModes[mode]||score<=(best[mode]??-1))return;
+  best[mode]=score;
+  try{sessionStorage.setItem(key+'.best.'+mode,String(score))}catch{}
+}
+function savePoints(i){
+  try{sessionStorage.setItem(key+'.earned.'+i,String(credits[i]))}catch{}
+}
+credits.forEach((_,i)=>savePoints(i));
+function showPoints(){
+  $('sp-score').textContent=pointText();
+  pathStatus();
+}
+function moveModel(to){
+  const r=records[part];
+  r.pos=to;
+  if(to>=8){
+    errors=r.errors;score=countPoints(credits[part]);r.pos=r.errors=0;
+    saveModel();$('sp-progress').value=8;completePart();return;
+  }
+  saveModel();pathStatus();modelRound();
+}
+const progress=$('sp-progress');
+const jump=document.createElement('button');
+jump.type='button';jump.id='sp-jump';jump.disabled=true;
+jump.setAttribute('aria-label','Advance one item without points, or click farther along the bar to skip ahead');
+progress.before(jump);jump.append(progress);
+jump.insertAdjacentHTML('afterend','<small id="sp-skip-note" role="status"></small>');
+const jumpStyle=document.createElement('style');
+jumpStyle.textContent=`
+#practice #sp-jump{display:flex;align-items:center;width:100%;min-height:28px;padding:0;border:0;background:transparent;cursor:pointer}
+#sp-jump #sp-progress{width:100%;height:10px;pointer-events:none;margin:0}
+#sp-jump:is(:focus-visible,:hover):enabled{outline:2px solid #a4edff;outline-offset:2px;border-radius:6px}
+#practice #sp-jump:disabled{cursor:default}
+#sp-skip-note{display:block;color:#b5deec;font-size:.84rem}
+#sp-certificate-points{font-size:1.45rem;font-weight:bold;margin:.45rem 0}
+#sp-certificate-extra{font-size:.9rem}
+`;
+document.head.append(jumpStyle);
+$('sp-certificate-details').insertAdjacentHTML('beforebegin','<p id="sp-certificate-points"></p><p id="sp-certificate-parts"></p><p id="sp-certificate-extra"></p>');
+function enableJump(active){
+  jump.disabled=!active;
+  $('sp-skip-note').textContent=active?'Click the bar to skip ahead. Skipped items earn 0 points.':'';
+}
+jump.onclick=e=>{
+  if(jump.disabled||busy||!mode)return;
+  const box=jump.getBoundingClientRect();
+  const here=Number(progress.value),limit=Number(progress.max);
+  const requested=e.detail&&box.width?Math.round((e.clientX-box.left)*limit/box.width):0;
+  const cases=!$('sp-cases').hidden;
+  const pending=cases?!$('sc-next').hidden:mode==='review'?answered:step===6;
+  const to=Math.min(limit,Math.max(here+(pending?0:1),requested));
+  if(mode==='models'){
+    moveModel(to);
+  }else if(cases){
+    caseIndex=to;
+    if(to===limit)finish();else showCase();
+  }else if(mode==='review'){
+    round=to;
+    if(to===limit)finish();else drawReview();
+  }else if(optionalModes[mode]){
+    round=Math.floor(to/6);
+    if(round>=total){caseIndex=0;showCase()}
+    else{
+      resetSlide();step=to%6;
+      if(step>0&&step<5)$('sp-drop').classList.add('visible');
+      if(step>=4)$('sp-film').classList.add('visible');
+      if(step>0)$('sp-slide-state').textContent=step===5?'Dry virtual smear':step===4?'Thin wet smear':'Water on slide';
+      if(step===0)feedback('Select a tool, then select its work area.');
+      else feedback('Choose a tool to continue.');
+      draw();
+    }
+  }
+  if(!jump.disabled&&to>here)$('sp-skip-note').textContent='Skipped '+(to-here)+' · 0 points added. Click the bar to skip ahead.';
+};
+
 function saveModel(){
   try{sessionStorage.setItem(key+'.'+part,JSON.stringify(records[part]))}catch{}
 }
@@ -356,7 +452,7 @@ function modelRound(){
   $('sp-cases').hidden=false;next.hidden=true;
   $('sp-round').textContent=sources[part]+' · '+stations[station]+' · '+(quiz?'Question '+(station+1)+' / 2':'Slide '+(index+1)+' / 6');
   $('sp-progress').max=8;$('sp-progress').value=pos;
-  $('sp-score').textContent='Completed: '+pos+' / 8';
+  showPoints();
   $('sp-errors').textContent='Mistakes: '+record.errors;
   art.classList.add('model-board');
   const specimen=part?slantArt(part===1,'modelSource'):'<img alt="Colony plate" src="/games/microbiology/gram-stain/cream-streak-plate.webp">';
@@ -387,12 +483,11 @@ function modelRound(){
     if(!quiz)glass(id,true);
     task.textContent=quiz?'Correct!':'Slide '+(index+1)+' complete!';
     note.textContent=quiz?q[4]:id+' · '+(shape?'Rod-shaped':'Round')+' cells · '+['evenly spaced','crowded in the center','denser on the left'][layout]+'.';
-    $('sp-progress').value=pos+1;$('sp-score').textContent='Completed: '+(pos+1)+' / 8';
+    $('sp-progress').value=pos+1;credits[part]|=1<<pos;savePoints(part);showPoints();
     next.hidden=false;next.textContent=pos===7?'Finish part →':pos===3?'Continue to alcohol burner →':pos%4===1?'Quick question →':'Next slide →';
     next.onclick=()=>{
       if(record.pos!==pos||mode!=='models')return;
-      record.pos++;if(record.pos===8){errors=record.errors;score=8;record.pos=record.errors=0;saveModel();completePart();return}
-      saveModel();pathStatus();modelRound();
+      moveModel(pos+1);
     };
     next.focus({preventScroll:true});
   }
@@ -440,7 +535,7 @@ function field(k){
   }
   return '<svg viewBox="0 0 140 140" role="img" aria-label="'+['Dense overlapping outlines','Many more outlines on the left','Distinct separated outlines'][k]+'"><circle cx="70" cy="70" r="65" fill="#f0eefa" stroke="#9dcad9" stroke-width="4"/>'+dots+'</svg>';
 }
-function showCase(){
+function showCase(){trackOptional();
   $('sp-play').hidden=$('br-game').hidden=true;
   $('sp-cases').hidden=false;
   const intro=part===1&&caseIndex<3, n=part===1?6:3;
@@ -461,19 +556,19 @@ function showCase(){
     b.onclick=()=>{
       if(!next.hidden||b.disabled)return;
       if(j!==q[2]){b.disabled=true;$('sp-errors').textContent='Mistakes: '+(++errors);note.textContent='Look again. '+q[3];return}
-      $('sp-score').textContent='Score: '+(++score);$('sp-progress').value=caseIndex+1;
+      $('sp-score').textContent='Score: '+(++score);trackOptional();$('sp-progress').value=caseIndex+1;
       note.textContent='Correct! '+q[4];$('sc-answers').replaceChildren();hint.disabled=help.hidden=true;next.hidden=false;next.focus();
     };return b;
   }));
 }
-function completePart(){
+function completePart(){enableJump(false);
   completed|=1<<part;
   try{sessionStorage.setItem(key,String(completed))}catch{}
   pathStatus();
   $('sp-cases').hidden=$('br-game').hidden=$('sp-certificate').hidden=true;
   $('sp-finish').hidden=false;
   $('sp-finish-title').textContent=completed===7?'All three parts complete! Your certificate is ready.':sources[part]+' complete!';
-  $('sp-result').textContent='6 slide models and 2 questions complete · Mistakes: '+errors;
+  $('sp-result').textContent=sources[part]+' · '+score+' / 8 points · Total '+pointText();
   $('sp-certificate-form').hidden=completed!==7;
   const link=$('sp-finish-link'),i=sources.findIndex((_,j)=>!(completed&(1<<j)));
   link.href=i<0?'/games/microbiology/gram-stain/':'#practice';
@@ -482,14 +577,14 @@ function completePart(){
   $('sp-finish-title').focus();
 }
 
-function start(m,source=0){$('sc-art').classList.remove('model-board');run++;mode=m;round=step=score=errors=review=0;answered=false;busy=false;total=m==='challenge'?9:6;all('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('sp-finish').hidden=true;$('sp-review').hidden=m!=='review';$('sp-play').hidden=m==='review';$('br-game').hidden=m!=='broth';
+function start(m,source=0){enableJump(true);$('sc-art').classList.remove('model-board');run++;mode=m;round=step=score=errors=review=0;answered=false;busy=false;total=m==='challenge'?9:6;all('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('sp-finish').hidden=true;$('sp-review').hidden=m!=='review';$('sp-play').hidden=m==='review';$('br-game').hidden=m!=='broth';
 part=m==='models'?source:m==='slant'?1:m==='broth'?2:0;caseIndex=0;
 $('sp-cases').hidden=true;$('sp-extra').open=false;pathStatus();
 if(m==='models'){modelRound();return}
 if(m==='slant'){showCase();return}
 if(m==='broth'){$('sp-play').hidden=true;total=2;brothRound();return}
 if(m==='review')drawReview();else{resetSlide();feedback(m==='challenge'?'Choose each action independently. Hints are available.':'Select a tool, then select its work area.');}}
-function finish() {
+function finish() {enableJump(false);trackOptional();
   busy = false;
   $('sp-cases').hidden=$('br-game').hidden=true;
   $('sp-finish-link').onclick=null;
@@ -521,7 +616,11 @@ function printCertificate(event) {
   }
   const date = new Intl.DateTimeFormat('en-US', {dateStyle: 'long'}).format(new Date());
   $('sp-certificate-name').textContent = name;
-  $('sp-certificate-details').textContent = '18 virtual slide models and 6 knowledge checks · Petri dish · Agar slant · Broth · ' + date;
+  $('sp-certificate-points').textContent='Required lab score · '+pointText();
+  $('sp-certificate-parts').textContent=sources.map((name,i)=>name+' '+countPoints(credits[i])+'/8').join(' · ');
+  const extra=Object.entries(optionalModes).filter(([m])=>m in best).map(([m,[label,max]])=>label+' '+best[m]+'/'+max);
+  $('sp-certificate-extra').textContent=extra.length?'Optional best scores · '+extra.join(' · '):'';
+  $('sp-certificate-details').textContent='Virtual slide models and knowledge checks · '+date;
   $('sp-certificate').hidden = false;
   window.print();
 }
@@ -563,5 +662,6 @@ all('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));all('[data-to
   });$('sp-selected').textContent=b.textContent.trim()+' selected';
   if(step===5){draw();if(selected==='fix'&&!slideHeld)feedback('Clothespin ready. Click the glass slide to pick it up.');}});all('[data-target]').forEach(b=>b.onclick=()=>apply(b.dataset.target));$('sp-hint').onclick=showHint;$('sp-next').onclick=()=>{if(++round>=total)showCase();else{resetSlide();feedback('New slide. Practice again.');}};$('sp-review-next').onclick=()=>{if(++round>=total)finish();else drawReview();};$('sp-certificate-form').addEventListener('submit', printCertificate);
 $('sp-name').addEventListener('input', event => event.target.setCustomValidity(''));$('sp-demo-flame').onclick=()=>{let d=$('sp-flame-demo');d.hidden=false;d.classList.remove('play');void d.offsetWidth;d.classList.add('play');};})();
+
 
 
