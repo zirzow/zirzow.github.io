@@ -4,6 +4,27 @@
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=learn-nav"></script>
 <style id="labStyles">
+.seed-shower { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2147483646 }
+.tray-stage { position:relative; isolation:isolate }
+.tray-stage .tray[inert] { filter:grayscale(1); min-height:194px }
+.tray-prompt {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  gap:clamp(8px,1.6vw,18px); padding:8px; background:#081827bd;
+  color:white; border-radius:16px; font-size:clamp(14px,1.6vw,20px);
+}
+.tray-prompt span { font-size:.9em }
+.foraging-lab .tray-prompt button.primary {
+  color:#10263a; background:#ffda57; border:3px solid #fff4bd;
+  padding:clamp(12px,2vw,20px) clamp(16px,3vw,36px);
+  font-size:clamp(21px,3vw,36px); font-weight:850; line-height:1.2;
+  border-radius:18px; box-shadow:0 5px 0 #af7514,0 0 30px #ffdb5680;
+}
+.foraging-lab .tray-prompt button.primary:hover:not(:disabled) {
+  background:#ffe996; filter:none; transform:translateY(-2px);
+}
+.foraging-lab .tray-prompt button.primary:focus-visible {outline:4px solid white; outline-offset:6px}
+
 .track{display:grid;grid-template-columns:repeat(8,1fr) 2fr 2fr;gap:3px;margin:6px 0}
 .foraging-lab .track button{padding:5px 0;font-size:14px;border-radius:5px;border-bottom:4px solid var(--az-edge)}
 .foraging-lab .track .earned{border-bottom-color:#279779}
@@ -194,16 +215,109 @@ function people(){return d.n===1?'':`<div class="tabs">${range(d.n).map(i=>btn(f
 function rowIndex(){return tool+(poison?3:0)}
 function turns(){return d.times[trial][d.who]||[]}
 function special(){return `<div class="tag">Section 01 &nbsp; / &nbsp; Specialist</div><h2>Find three kidney beans</h2>${people()}<div class="tabs">${[0,1].map(t=>btn('Trial '+(t+1)+' · '+(t?'Mixed beans':'Kidney only')+' · '+(d.times[t][d.who]?.length||0)+'/10','trial='+t+';msg=\'\';render()',trial===t?'on':'')).join('')}</div>
-<p>Select Start turn below the tray. Tap a patch to uncover it, then tap a red bean to collect it. Leave white beans in place. Each turn ends at three catches. Remaining items are shuffled and hidden again between turns.</p>
+<p>Select Start Turn on the tray. Tap a patch to uncover it, then tap a red bean to collect it. Leave white beans in place. Each turn ends at three catches. Remaining items are shuffled and hidden again between turns.</p>
 ${arena()}<section class="card"><h3>Before you forage · Specialist prediction</h3>${note(0,qs[0])}</section><section class="card"><h3>Your recorded times · seconds per three beans</h3>${timeTable(trial)}</section>`}
 function general(){return `<div class="tag">Section 02 &nbsp; / &nbsp; Generalist</div><h2>Survive the 15-second hunt</h2>${people()}
 <div class="tabs">${['Standard prey','Toxic prey'].map((t,i)=>btn(t,'poison='+!!i+';msg=\'\';render()',poison===!!i?'on':'')).join('')}</div>
 <div class="tabs">${tools.map((t,i)=>btn(t+(d.runs[i+(poison?3:0)]?.[d.who]?' ✓':''),'tool='+i+';msg=\'\';render()',tool===i?'on':'')).join('')}</div>
-<p>Start the hunt below the tray. Tap sand to reveal food, then tap food to collect it. A dim tray means your beak is busy. <b>6 points</b> to survive, <b>11</b> for the first offspring, then 5 per additional offspring. ${poison?'<strong class="gold">A white spot on a red bean means death if collected. Leave it!</strong>':'Choose carefully. Handling time uses up the clock.'}</p>${arena()}
+<p>Select Start Hunt on the tray. Tap sand to reveal food, then tap food to collect it. A dim tray means your beak is busy. <b>6 points</b> to survive, <b>11</b> for the first offspring, then 5 per additional offspring. ${poison?'<strong class="gold">A white spot on a red bean means death if collected. Leave it!</strong>':'Choose carefully. Handling time uses up the clock.'}</p>${arena()}
 <section class="card"><h3>Before you forage · Generalist prediction</h3>${note(4,qs[4])}</section><section class="card"><h3>Compare beaks and check the simulation rules</h3><div class="birds"></div><p>Each fresh tray holds 20 kidney beans, 10 great northern beans, 5 lima beans and 4 grubs. Four kidney beans have white spots in toxic hunts. Rarer food takes more searching. The spoon exposes two adjacent patches. The clip handles large beans quickly. Chopsticks are quick with grubs. These are model assumptions.</p>${table(['Handling time (s)','Kidney','Northern','Lima','Grub'],delay.map((a,i)=>[tools[i],...a.map(v=>v/1000)]))}</section>`}
 const delay=[[1200,950,1300,1700],[1150,800,420,1050],[850,580,960,300]];
+function celebrateStage() {
+  if (document.documentElement.hasAttribute('data-az-motion-paused') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'seed-shower';
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width = innerWidth, h = canvas.height = innerHeight;
+  const bounds = $('tray').getBoundingClientRect();
+  const originX = bounds.left + bounds.width / 2;
+  const originY = Math.min(h * .75, bounds.top + bounds.height / 2);
+  const colors = ['#ffe55b','#ffac38','#fff7c2','#79fff3','#ff94cb'];
+  const pieces = range(Math.min(190, Math.round(w / 8) + 70)).map(i => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = .36 + Math.random() * .85;
+    const wave = i % 3;
+    return {
+      x: wave ? (wave === 1 ? .16 : .84) * w : originX,
+      y: wave ? h * .7 : originY,
+      vx: Math.cos(angle) * speed * w * .73,
+      vy: (Math.sin(angle) * speed - .74) * h,
+      delay: wave * .14 + Math.random() * .09,
+      rotation: angle, spin: Math.random() * 14 - 7,
+      size: 6 + Math.random() * 11, star: i % 3 !== 0,
+      color: colors[i % colors.length]
+    };
+  });
+  document.body.append(canvas);
+  const start = performance.now();
+  function animate(now) {
+    const elapsed = (now - start) / 1000;
+    if (elapsed > 2.1 || document.documentElement.hasAttribute('data-az-motion-paused')) {
+      canvas.remove();
+      return;
+    }
+    ctx.clearRect(0,0,w,h);
+    for (const p of pieces) {
+      const t = elapsed - p.delay;
+      if (t < 0 || t >= 1.7) continue;
+      ctx.save();
+      ctx.translate(p.x + p.vx * t, p.y + p.vy * t + h * t * t);
+      ctx.rotate(p.rotation + p.spin * t);
+      ctx.globalAlpha = Math.min(1, (1.7 - t) * 2);
+      ctx.scale(p.size, p.size * (.72 + .28 * Math.cos(9*t)));
+      ctx.beginPath();
+      if (p.star) {
+        for (let k=0; k<10; k++) {
+          const radius = k%2 ? .44 : 1;
+          ctx.lineTo(radius*Math.cos(k*Math.PI/5),radius*Math.sin(k*Math.PI/5));
+        }
+        ctx.closePath();
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffffbb';
+        ctx.lineWidth = .07;
+        ctx.stroke();
+      } else {
+        ctx.moveTo(-1,0);
+        ctx.bezierCurveTo(.15,-.86,1,-.68,1,0);
+        ctx.bezierCurveTo(1,.68,.15,.86,-1,0);
+        ctx.fillStyle = '#a44c20';
+        ctx.fill();
+        ctx.strokeStyle = '#ffda86';
+        ctx.lineWidth = .13;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-.8,0);
+        ctx.quadraticCurveTo(.2,-.28,.85,0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+function trayPrompt(sp, end, next) {
+  const turn = turns().length;
+  let label = sp ? 'Start Turn' : 'Start Hunt';
+  let detail = sp ? 'Turn '+(turn+1)+' of 10 · Collect 3 red beans' :
+    tools[tool]+' · 15 seconds · '+(poison?'Avoid spotted beans':'Find food');
+  let action = 'begin()';
+  if (end) {
+    detail = sp ? '★ Trial '+(trial+1)+' complete!' : '★ Hunt complete! · '+outcome(end).p+' pts';
+    label = next===3 ? 'Open Notebook →' : sp ? (trial?'Start Generalists →':'Go to Trial 2 →') : 'Next Hunt →';
+    action = sp ? (trial?'tool=0;poison=false;go(2)':'trial=1;go(1)') :
+      next===3 ? 'go(3)' : 'tool=(tool+1)%3;if(!tool)poison=true;go(2)';
+  }
+  return '<div id="trayPrompt" class="tray-prompt"><strong>'+detail+'</strong>'+
+    btn((end?'':'▶ ')+label,action,'primary')+
+    '<span>'+(end?'Results saved in your notebook':sp && turn?'Last turn · '+turns().at(-1)+' seconds':'Select the button to start the timer')+'</span></div>';
+}
 function arena(){let sp=page===1,end=sp?turns().length===10:d.runs[rowIndex()]?.[d.who],next=sp?(trial?2:1):rowIndex()===5?3:2;
-return `<div class="bench"><section class="card"><div class="row"><b>${foragerName(d.who)} · ${sp?'Turn '+Math.min(10,turns().length+1)+' of 10':tools[tool]+' bird'}</b><strong class="timer" id="timer">${sp?'0.0':'15.0'} s</strong></div><div class="line"><i id="bar" style="width:${sp?turns().length*10:100}%"></i></div><div id="tray" class="tray" aria-label="Sand tray"></div><div class="row" style="margin-top:10px">${end?btn(next===3?'Open notebook →':sp?'Continue →':'Next hunt →',sp?'trial=1;go('+next+')':next===3?'go(3)':'tool=(tool+1)%3;if(!tool)poison=true;go(2)','primary'):btn(sp?'Start turn':'Start hunt','begin()','primary')}<small>Tap or use arrows + Space</small></div></section>
+return `<div class="bench"><section class="card"><div class="row"><b>${foragerName(d.who)} · ${sp?'Turn '+Math.min(10,turns().length+1)+' of 10':tools[tool]+' bird'}</b><strong class="timer" id="timer">${sp?'0.0':'15.0'} s</strong></div><div class="line"><i id="bar" style="width:${sp?turns().length*10:100}%"></i></div><div class="tray-stage"><div id="tray" class="tray" inert aria-label="Sand tray"></div>${trayPrompt(sp,end,next)}</div><small>Tap or use arrows + Space</small></section>
 <aside class="card"><div class="tag">${sp?'Specialist · Pinch grip':'Collection cup'}</div><h3 id="cup">${sp?30-turns().length*3+' targets left':end?summary(end):'0 points'}</h3><div id="notice" role="status">${msg||(end?'Recorded in your notebook.':'Start when you’re ready. The timer begins on Start.')}</div><div class="legend">${foods.map((f,i)=>sp&&i>trial||!sp&&i===4&&!poison?'':'<div>'+food(i)+f+'<b>'+(sp?i?'Leave':'Collect':i===4?'Avoid':pts[i]+' pt')+'</b></div>').join('')}</div><div id="tally"></div><small>${sp?'Each trial begins with 30 kidney beans.'+(trial?' Trial 2 adds 30 great northern beans.':''):['Spoon uncovers neighboring patches.','Chip clip handles lima beans quickly.','Chopsticks handle grubs quickly.'][tool]}</small></aside></div>`}
 function sand(){
  let c=document.createElement('canvas');c.width=c.height=200;let x=c.getContext('2d');
@@ -222,7 +336,10 @@ function cursorIcon(n){
  return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><g stroke="#273e47">'+icons[n]+'</g></svg>')+'") 4 29, pointer'
 }
 function begin(){
- if(live)return;
+ if(live || !$("trayPrompt"))return;
+ $("trayPrompt").remove();
+ $("tray").inert=false;
+ $("tray").scrollIntoView({block:"center",behavior:"instant"});
  let sp=page===1;board=layout(sp?[30-3*turns().length,trial*30]:[poison?16:20,10,5,4,poison?4:0]);
  initialTray=board.slice();live=true;locked=0;caught=[0,0,0,0,0];startAt=performance.now();
  document.querySelectorAll('#nav button,.tabs button,.bench button.primary').forEach(b=>b.disabled=true);
@@ -241,7 +358,7 @@ function expose(i){
  b.classList.add('dug');b.innerHTML=board[i]<0?'':food(board[i]);b.setAttribute('aria-label',board[i]<0?'Empty':foods[board[i]])
 }
 function probe(i){
- if(!live){$('notice').textContent='Use the button below the tray to begin or continue.';return}tick();if(!live||locked)return;
+ if(!live){$('notice').textContent='Use the button on the tray to begin or continue.';return}tick();if(!live||locked)return;
  let b=$('tray').children[i],v=board[i],sp=page===1;
  if(!b.classList.contains('dug')){expose(i);if(!sp&&tool===0)expose(i%10===9?i-1:i+1);return}
  if(v<0)return;
@@ -279,7 +396,9 @@ function finish(){
  }
  const stage=page===1?trial:rowIndex()+2;
  d.photos[d.who+'-'+stage]={start:initialTray,end:board.slice(),turn:turns().length};
- save();render()
+ save();render();
+ if (finished(stage,d.who)) celebrateStage();
+ $("trayPrompt").querySelector("button").focus({preventScroll:true});
 }
 const team=()=>range(d.n===1?4:d.n),mean=a=>{let b=a.filter(Number.isFinite);return b.length?+(b.reduce((x,y)=>x+y,0)/b.length).toFixed(2):null};
 function table(h,rows){return '<div class="wide"><table><thead><tr>'+h.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+(x??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
