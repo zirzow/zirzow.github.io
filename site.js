@@ -84,6 +84,22 @@ html[data-az-motion-paused] .az-page-language [role="status"][data-loading="true
   margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--az-edge); border-radius: .5rem;
   background: var(--az-card); box-shadow: 0 .5rem 1.25rem #0003; }
 .az-header .az-nav-disclosure li a { width: 100%; }
+.az-header .az-nav-disclosure .az-lab-menu {
+  display:grid; grid-template-columns:1fr 44px; align-items:center;
+}
+.az-header .az-lab-menu > button {
+  border:0; background:transparent; color:var(--az-ink); cursor:pointer;
+  padding:0; height:44px; font:inherit; font-size:20px;
+}
+.az-header .az-lab-menu > button:is(:hover,:focus-visible) {color:var(--az-nav-hover)}
+.az-header .az-lab-menu > button[aria-expanded=true] {transform:rotate(180deg)}
+.az-header .az-lab-menu > ul {
+  grid-column:1/-1; list-style:none; padding:0 0 0 5px; margin:0 0 5px 10px;
+  border-inline-start:2px solid var(--az-accent); background:var(--az-soft);
+}
+.az-header .az-lab-menu > ul[hidden] {display:none}
+.az-header .az-lab-menu > ul li a {font-size:14px}
+.az-header .az-nav-disclosure > ul {max-height:65vh; overflow-y:auto}
 .az-theme-track { position:relative; display:block; width:48px; height:24px; border:1px solid var(--az-edge); border-radius:20px; background:var(--az-soft); }
 .az-theme-thumb { position:absolute; inset:2px auto auto 2px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--az-accent); color:var(--az-card); font:700 14px/1 system-ui,sans-serif; }
 .az-theme[aria-checked="true"] .az-theme-thumb { transform:translateX(24px); }
@@ -198,6 +214,11 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Mollusk Observation Explorer', '/research/mollusk-observations/'],
     ['Seagrass', '/seagrass.html', /^\/eyes-on-seagrass\.html$/]
   ];
+  const labCourses = [
+    ['General Biology I', '/virtual-labs/biology-i/'],
+    ['General Biology II', '/virtual-labs/biology-ii/'],
+    ['Microbiology', '/virtual-labs/microbiology/']
+  ];
   const learnPages = [
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
     ['Biology Games', '/games.html', /^\/games\//],
@@ -238,17 +259,50 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     const submenu = document.createElement('ul');
     submenu.id = 'az-' + label.toLowerCase() + '-submenu-' + index;
     toggle.setAttribute('aria-controls', submenu.id);
+    let closeCourses;
     for (const page of pages) {
       const item = document.createElement('li');
       const link = makeLink(page);
       link.addEventListener('click', () => setOpen(false));
       item.append(link);
+      if (page[1] === '/virtual-labs/') {
+        item.className = 'az-lab-menu';
+        const arrow = document.createElement('button');
+        arrow.type = 'button';
+        arrow.textContent = '▾';
+        arrow.setAttribute('aria-label', 'Virtual Labs courses');
+        const courses = document.createElement('ul');
+        courses.id = 'az-lab-courses-' + index;
+        arrow.setAttribute('aria-controls', courses.id);
+        for (const course of labCourses) {
+          const row = document.createElement('li');
+          const courseLink = makeLink(course);
+          courseLink.addEventListener('click', () => setOpen(false));
+          row.append(courseLink);
+          courses.append(row);
+        }
+        function showCourses(open) {
+          courses.hidden = !open;
+          arrow.setAttribute('aria-expanded', String(open));
+        }
+        closeCourses = () => showCourses(false);
+        arrow.addEventListener('click', () => showCourses(courses.hidden));
+        item.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !courses.hidden) {
+            event.stopPropagation();
+            closeCourses();
+            arrow.focus();
+          }
+        });
+        item.append(arrow, courses);
+      }
       submenu.append(item);
     }
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
       submenu.hidden = !open;
+      if (!open) closeCourses?.();
     }
 
     setOpen(false);
