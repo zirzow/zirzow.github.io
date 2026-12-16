@@ -1426,5 +1426,166 @@
         "url": "https://www.icams-portal.gov/resources/ofcm/UAS/UAS_Summary_Report.pdf#page=18"
       }
     ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "What are the four forces of flight?",
+    "options": [
+      "Power, propulsion, aerodynamics and landing gear",
+      "Weight, propulsion, thrust and lift",
+      "Lift, gravity, thrust and drag",
+      "Torque, power, resistance and air velocity"
+    ],
+    "answer": 2,
+    "explanation": "Weight is the force of gravity. Lift acts perpendicular to the relative airflow, drag opposes motion through the air, and thrust comes from propulsion. Power measures the rate of doing work.",
+    "sources": [
+      {
+        "label": "FAA-H-8083-25C",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf#page=98"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "What is the main effect of a tail-heavy airplane?",
+    "options": [
+      "More stable flight",
+      "Less stable flight",
+      "Improved endurance",
+      "Shorter landing rollout"
+    ],
+    "answer": 1,
+    "explanation": "Moving the center of gravity aft reduces the tendency to return to the original pitch after a disturbance. This reduces longitudinal stability.",
+    "sources": [
+      {
+        "label": "FAA · Aft center of gravity and stability",
+        "url": "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/training/Appendix_3-E_HighAltOperations.pdf#page=27"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "Which informal term describes a high-drag airframe?",
+    "options": [
+      "Shaggy",
+      "Slick",
+      "Dirty",
+      "Clean"
+    ],
+    "answer": 2,
+    "explanation": "An aerodynamically dirty configuration creates extra drag. Exposed landing gear is one example. Clean and slick describe low drag.",
+    "sources": [
+      {
+        "label": "Dirty — Aviation Definition | Keynomen Aviation",
+        "url": "https://keynomen.com/aviation/term/dirty"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "Which descriptions apply to the optionally piloted Kaman K-MAX? Select all that apply.",
+    "options": [
+      "Quadcopter",
+      "Meshed rotor",
+      "GCS",
+      "OPV"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Two intermeshing main rotors turn in opposite directions. The optionally piloted vehicle (OPV) version can fly with or without an onboard pilot. A GCS is the ground control station. A quadcopter has four rotors.",
+    "sources": [
+      {
+        "label": "Kaman · K-MAX rotor system",
+        "url": "https://kaman.com/wp-content/uploads/2021/02/kmax-commercial-2020-line-card-global.pdf"
+      },
+      {
+        "label": "Lockheed Martin · Optionally piloted K-MAX",
+        "url": "https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/k-max/K-MAX-brochure.pdf"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "What is one potential benefit of a V-tail empennage?",
+    "options": [
+      "More drag",
+      "Automatically easier control",
+      "Reduced interference drag",
+      "Elimination of the need for pitch control"
+    ],
+    "answer": 2,
+    "explanation": "Two angled tail surfaces can create fewer junctions with the fuselage, reducing interference drag. Total drag depends on the design. The surfaces still need coordinated pitch and yaw control.",
+    "sources": [
+      {
+        "label": "The Coyote - an Advanced Pilot Training Aircraft",
+        "url": "https://www.aiaa.org/wp-content/uploads/2024/12/gradteam2ndplace-1.pdf#page=18"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "Large UAS typically rely on battery-electric propulsion.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "Many large, long-endurance aircraft use fuel-burning engines because fuel stores more energy per unit mass than typical batteries. Electric and hybrid designs also exist.",
+    "sources": [
+      {
+        "label": "Frontiers · UAV electric propulsion review",
+        "url": "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2022.752012/full"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "Why is an aircraft-centric mindset ill suited to UAS?",
+    "options": [
+      "It can lead to neglecting other elements of the system",
+      "An aircraft-centric mindset is never a problem",
+      "The aircraft is the most visible and exciting element",
+      "It always causes poor structural integrity"
+    ],
+    "answer": 0,
+    "explanation": "A UAS also depends on the control station, communication links and the people operating it. The visibility of the aircraft may explain the focus but does not explain the risk of overlooking those elements.",
+    "sources": [
+      {
+        "label": "U.S. DEPARTMENT OF TRANSPORTATION",
+        "url": "https://www.faa.gov/documentLibrary/media/Order/FAA_Order_8130.34D.pdf#page=14"
+      }
+    ]
+  },
+  {
+    "topic": "UAS fundamentals",
+    "set": "aircraft",
+    "prompt": "Why are maintenance logbooks important? Select all that apply.",
+    "options": [
+      "They inform flight-readiness decisions",
+      "They track completed and upcoming maintenance",
+      "They record component time in service",
+      "They track each pilot’s personal flight time"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Maintenance history and component hours help identify due work and assess readiness. A pilot’s individual experience belongs in a pilot logbook. Maintenance records support the preflight assessment.",
+    "sources": [
+      {
+        "label": "AC 107-2A",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/Editorial_Update_AC_107-2A.pdf#page=44"
+      }
+    ]
   }
 ]

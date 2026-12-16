@@ -5,7 +5,7 @@
   const check = $('check');
   const next = $('next');
   const feedback = $('feedback');
-  const letters = ['A', 'B', 'C'];
+  const letters = ['A', 'B', 'C', 'D'];
   const definitions = {
     ACS: 'Airman Certification Standards. The FAA’s outline of the knowledge and skills assessed for a certificate or rating.',
     AGL: 'Above Ground Level. Height above the terrain directly below the aircraft.',
@@ -137,7 +137,7 @@
       const label = document.createElement('div');
       label.className = 'uag-option';
       const radio = document.createElement('input');
-      radio.type = 'radio';
+      radio.type = Array.isArray(question.answer) ? 'checkbox' : 'radio';
       radio.name = 'answer';
       radio.value = String(choice);
       const caption = document.createElement('span');
@@ -152,25 +152,25 @@
     if (focus) $('prompt').focus();
   }
 
-  form.addEventListener('change', () => { if (!checked) check.disabled = false; });
+  form.addEventListener('change', () => { if (!checked) check.disabled = !options.querySelector('input:checked'); });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const selected = form.querySelector('input:checked');
-    if (!selected || checked) return;
+    const chosen = Array.from(options.querySelectorAll('input:checked'), input => Number(input.value));
+    if (!chosen.length || checked) return;
     const question = questions[index];
-    const chosen = Number(selected.value);
-    const correct = chosen === question.answer;
+    const answers = [].concat(question.answer);
+    const correct = chosen.length === answers.length && answers.every(a => chosen.includes(a));
     checked = true;
     responses.push(correct);
     $('progress').value = responses.length;
     $('score').textContent = responses.filter(Boolean).length + ' correct of ' + responses.length + ' answered';
     for (const radio of options.querySelectorAll('input')) radio.disabled = true;
-    options.children[question.answer].classList.add('is-correct');
-    if (!correct) options.children[chosen].classList.add('is-incorrect');
+    for (const a of answers) options.children[a].classList.add('is-correct');
+    for (const a of chosen) if (!answers.includes(a)) options.children[a].classList.add('is-incorrect');
     feedback.classList.toggle('incorrect', !correct);
     const result = document.createElement('strong');
     result.append(glossaryText((correct ? 'Correct. ' : 'Incorrect. Correct answer: ') +
-      letters[question.answer] + '. ' + question.options[question.answer]));
+      answers.map(a => letters[a] + '. ' + question.options[a]).join(' • ')));
     const explanation = document.createElement('p');
     explanation.append(glossaryText(question.explanation));
     feedback.hidden = false;
@@ -231,11 +231,11 @@
     renderQuestion(true);
   });
 
-  fetch('/assets/drone-practice/questions.json?v=4').then(response => {
+  fetch('/assets/drone-practice/questions.json?v=5').then(response => {
     if (!response.ok) throw new Error('Questions unavailable');
     return response.json();
   }).then(bank => {
-    questions = bank;
+    questions = new URLSearchParams(location.search).get('set') === 'aircraft' ? bank.filter(q => q.set === 'aircraft') : bank;
     $('progress').max = questions.length;
     $('load-status').hidden = true;
     $('practice').hidden = false;
