@@ -3,7 +3,20 @@
 <link rel="canonical" href="https://zirzowlab.org/games/biology-ii/foraging/">
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=learn-nav"></script>
-<style>
+<style id="labStyles">
+.track{display:grid;grid-template-columns:repeat(8,1fr) 2fr 2fr;gap:3px;margin:6px 0}
+.foraging-lab .track button{padding:5px 0;font-size:14px;border-radius:5px;border-bottom:4px solid var(--az-edge)}
+.foraging-lab .track .earned{border-bottom-color:#279779}
+.foraging-lab .track .on{background:var(--az-accent);color:var(--az-on)}
+.report-tip{font-size:15px}
+.capture{display:grid;grid-template-columns:repeat(10,1fr);background:#e0bd88;padding:6px;border-radius:10px;print-color-adjust:exact}
+.capture span{aspect-ratio:1.2;display:grid;place-items:center}
+.capture .picked{outline:3px solid #075b9a;border-radius:20%}
+.capture span svg.food{width:90%;height:auto}
+figure{margin:10px 0;break-inside:avoid}
+@media(max-width:650px){.track{grid-template-columns:repeat(8,1fr)}.track button:nth-last-child(-n+2){grid-column:span 4}}
+@media print{#progressArea,.az-header,.az-footer,body>*:not(main){display:none!important}.foraging-lab .cols:has(figure){display:grid;grid-template-columns:1fr 1fr}.foraging-lab .chart{max-height:245px}.foraging-lab h2,.foraging-lab h3{break-after:avoid}.birds{print-color-adjust:exact}.answer{margin-bottom:12px}}
+
 .foraging-lab {
   --mint: var(--az-accent);
   --gold: var(--az-accent);
@@ -45,7 +58,7 @@ nav{display:flex;gap:4px;overflow:auto;border-bottom:1px solid var(--line);margi
     <span id="status"></span>
   </div>
   <nav id="nav" aria-label="Lab sections"></nav>
-  <div id="app"></div>
+  <div id="progressArea"></div><div id="app"></div>
 </main>
 <div data-shared-footer>
   <footer class="az-footer"><div class="az-wrap">ZirzowLab · <a href="/games.html">Learning Arcade</a></div></footer>
@@ -68,7 +81,101 @@ function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(
 function count(a){return a.filter(Boolean).length}
 function done(i){return [0,1].every(t=>d.times[t][i]?.length===10)&&range(6).every(r=>d.runs[r]?.[i])}
 function go(i){document.querySelectorAll("#nav button").forEach(b=>b.disabled=false);if(live&&!confirm('Leave this turn? Only this unfinished turn will be lost.'))return;live=false;clearInterval(clock);page=i;msg='';render();window.scrollTo(0,0)}
+const stages = ['Trial 1 · Kidney only','Trial 2 · Mixed beans',
+  ...['Standard','Toxic'].flatMap(condition => tools.map(t => condition+' · '+t))];
+d.skips ??= {};
+d.photos ??= {};
+function finished(i, student) {
+  return i < 2 ? d.times[i][student]?.length === 10 : !!d.runs[i-2]?.[student];
+}
+function stageStatus(i, student) {
+  if (finished(i, student)) return 'Completed';
+  if (d.skips[student+'-'+i]) return 'Skipped · 0 credit';
+  return i<2 && d.times[i][student]?.length ? 'In progress' : 'Not attempted';
+}
+function jumpToStage(target) {
+  if (live && !confirm('Leave this turn without recording it?')) return;
+  live = false;
+  clearInterval(clock);
+  for (let i=0; i<Math.min(target,8); i++) {
+    if (!finished(i,d.who)) d.skips[d.who+'-'+i] = true;
+  }
+  if (target<2) trial=target;
+  else if (target<8) {
+    tool=(target-2)%3;
+    poison=target>=5;
+  }
+  save();
+  go(target<2 ? 1 : target<8 ? 2 : target-5);
+}
+function progressBar() {
+  const current=page===1?trial:page===2?rowIndex()+2:page+5;
+  const total=stages.filter((_,i)=>finished(i,d.who)).length;
+  return '<div class="row"><b>'+foragerName(d.who)+' · '+total+' of 8 activities complete</b><small>Jump ahead to skip unfinished activities for this student. Skips earn 0 credit until completed.</small></div>'+
+    '<div class="track">'+[...stages,'Notebook','Report'].map((title,i)=>{
+      const status=i<8?stageStatus(i,d.who):'';
+      const mark=status==='Completed'?'✓ ':status.startsWith('Skipped')?'↷ ':'';
+      return '<button onclick="jumpToStage('+i+')" aria-label="'+title+' '+status+'" title="'+title+' '+status+'" class="'+(i===current?'on ':'')+(mark==='✓ '?'earned':'')+'">'+mark+(i<8?i+1:title)+'</button>';
+    }).join('')+'</div><p class="report-tip">Your predictions, answers and observations go into the final report with your tables, graphs and tray images. Download it under Report.</p>';
+}
+function recordSummary() {
+  return range(d.n).map(student=>{
+    let points=0;
+    const rows=stages.map((title,i)=>{
+      const run=i>=2 && d.runs[i-2]?.[student];
+      const score=run?outcome(run).p:0;
+      points+=score;
+      return [title,stageStatus(i,student),i<2?(d.times[i][student]?.length||0)+'/10 turns':score+' pts'];
+    });
+    return '<section class="card"><h3>'+foragerName(student)+' · '+points+' food points</h3>'+
+      table(['Activity','Status','Recorded result'],rows)+'</section>';
+  }).join('');
+}
+let initialTray=[];
+function evidence() {
+  const figures=[];
+  for (let student of range(d.n)) stages.forEach((title,i)=>{
+    const photo=d.photos[student+'-'+i];
+    if (!photo) return;
+    const tiles=photo.start.map((v,j)=>'<span class="'+(v>=0 && photo.end[j]<0?'picked':'')+'">'+(v>=0?food(v):'')+'</span>').join('');
+    figures.push('<figure><div class="capture">'+tiles+'</div><figcaption>'+foragerName(student)+' · '+title+(i<2?' · Turn '+photo.turn:'')+'</figcaption></figure>');
+  });
+  return figures.length?'<h2>Tray observations</h2><p>Latest recorded turn for each activity. The revealed layout shows collected food outlined in blue.</p><div class="cols">'+figures.join('')+'</div>':'';
+}
+function prepareReport() {
+  document.querySelectorAll('#app textarea').forEach(field=>{
+    field.parentElement.nextElementSibling.textContent=field.value || '—';
+  });
+  award();
+  $('extra').innerHTML=evidence()+notebook()+range(d.n).filter(i=>i!==d.who).map(i=>{
+    const old=d.who;
+    d.who=i;
+    const chart='<h3>'+foragerName(i)+'</h3>'+graph(false);
+    d.who=old;
+    return chart;
+  }).join('');
+}
+function downloadReport(certificate=false) {
+  prepareReport();
+  const copy=$(certificate?'award':'app').cloneNode(true);
+  copy.querySelectorAll('.screen,button,input,textarea,select,.tabs,script').forEach(el=>el.remove());
+  copy.querySelectorAll('*').forEach(el=>{
+    for (const attribute of [...el.attributes]) if(attribute.name.startsWith('on')) el.removeAttribute(attribute.name);
+  });
+  const styles=document.getElementById('labStyles').textContent;
+  const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foraging · '+(certificate?'Certificate':'Lab report')+'</title><style>'+styles+
+    ':root{--az-ink:#142d45;--az-accent:#075b9a;--az-card:white;--az-muted:#304960;--az-edge:#b7ccdf;--az-soft:#edf5fc}body{font:16px/1.5 system-ui;color:#142d45;margin:auto;max-width:980px}*{box-sizing:border-box}.foraging-lab .printonly{display:block}.answer{font-weight:600;margin-bottom:16px}.foraging-lab .cert:first-child{break-before:auto}</style><main class="foraging-lab">'+copy.innerHTML+'</main></html>';
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=certificate?'Foraging-certificate.html':'Foraging-lab-report.html';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
 function render(){
+ $('progressArea').innerHTML=progressBar();
+
  $('nav').innerHTML=tabs.map((t,i)=>btn((i?i+'  ':'')+t,'go('+i+')',page===i?'on':'')).join('');
  $('app').innerHTML=[guide,special,general,notebook,report][page]();
  if(page===1||page===2)tray();if(page===4)award();
@@ -88,12 +195,12 @@ function rowIndex(){return tool+(poison?3:0)}
 function turns(){return d.times[trial][d.who]||[]}
 function special(){return `<div class="tag">Section 01 &nbsp; / &nbsp; Specialist</div><h2>Find three kidney beans</h2>${people()}<div class="tabs">${[0,1].map(t=>btn('Trial '+(t+1)+' · '+(t?'Mixed beans':'Kidney only')+' · '+(d.times[t][d.who]?.length||0)+'/10','trial='+t+';msg=\'\';render()',trial===t?'on':'')).join('')}</div>
 <p>Select Start turn below the tray. Tap a patch to uncover it, then tap a red bean to collect it. Leave white beans in place. Each turn ends at three catches. Remaining items are shuffled and hidden again between turns.</p>
-${arena()}<details><summary>Before you forage · Specialist prediction</summary>${note(0,qs[0])}</details><details><summary>Your recorded times · seconds per three beans</summary>${timeTable(trial)}</details>`}
+${arena()}<section class="card"><h3>Before you forage · Specialist prediction</h3>${note(0,qs[0])}</section><section class="card"><h3>Your recorded times · seconds per three beans</h3>${timeTable(trial)}</section>`}
 function general(){return `<div class="tag">Section 02 &nbsp; / &nbsp; Generalist</div><h2>Survive the 15-second hunt</h2>${people()}
 <div class="tabs">${['Standard prey','Toxic prey'].map((t,i)=>btn(t,'poison='+!!i+';msg=\'\';render()',poison===!!i?'on':'')).join('')}</div>
 <div class="tabs">${tools.map((t,i)=>btn(t+(d.runs[i+(poison?3:0)]?.[d.who]?' ✓':''),'tool='+i+';msg=\'\';render()',tool===i?'on':'')).join('')}</div>
 <p>Start the hunt below the tray. Tap sand to reveal food, then tap food to collect it. A dim tray means your beak is busy. <b>6 points</b> to survive, <b>11</b> for the first offspring, then 5 per additional offspring. ${poison?'<strong class="gold">A white spot on a red bean means death if collected. Leave it!</strong>':'Choose carefully. Handling time uses up the clock.'}</p>${arena()}
-<details><summary>Before you forage · Generalist prediction</summary>${note(4,qs[4])}</details><details><summary>Compare beaks and check the simulation rules</summary><div class="birds"></div><p>Each fresh tray holds 20 kidney beans, 10 great northern beans, 5 lima beans and 4 grubs. Four kidney beans have white spots in toxic hunts. Rarer food takes more searching. The spoon exposes two adjacent patches. The clip handles large beans quickly. Chopsticks are quick with grubs. These are model assumptions.</p>${table(['Handling time (s)','Kidney','Northern','Lima','Grub'],delay.map((a,i)=>[tools[i],...a.map(v=>v/1000)]))}</details>`}
+<section class="card"><h3>Before you forage · Generalist prediction</h3>${note(4,qs[4])}</section><section class="card"><h3>Compare beaks and check the simulation rules</h3><div class="birds"></div><p>Each fresh tray holds 20 kidney beans, 10 great northern beans, 5 lima beans and 4 grubs. Four kidney beans have white spots in toxic hunts. Rarer food takes more searching. The spoon exposes two adjacent patches. The clip handles large beans quickly. Chopsticks are quick with grubs. These are model assumptions.</p>${table(['Handling time (s)','Kidney','Northern','Lima','Grub'],delay.map((a,i)=>[tools[i],...a.map(v=>v/1000)]))}</section>`}
 const delay=[[1200,950,1300,1700],[1150,800,420,1050],[850,580,960,300]];
 function arena(){let sp=page===1,end=sp?turns().length===10:d.runs[rowIndex()]?.[d.who],next=sp?(trial?2:1):rowIndex()===5?3:2;
 return `<div class="bench"><section class="card"><div class="row"><b>${foragerName(d.who)} · ${sp?'Turn '+Math.min(10,turns().length+1)+' of 10':tools[tool]+' bird'}</b><strong class="timer" id="timer">${sp?'0.0':'15.0'} s</strong></div><div class="line"><i id="bar" style="width:${sp?turns().length*10:100}%"></i></div><div id="tray" class="tray" aria-label="Sand tray"></div><div class="row" style="margin-top:10px">${end?btn(next===3?'Open notebook →':sp?'Continue →':'Next hunt →',sp?'trial=1;go('+next+')':next===3?'go(3)':'tool=(tool+1)%3;if(!tool)poison=true;go(2)','primary'):btn(sp?'Start turn':'Start hunt','begin()','primary')}<small>Tap or use arrows + Space</small></div></section>
@@ -117,7 +224,7 @@ function cursorIcon(n){
 function begin(){
  if(live)return;
  let sp=page===1;board=layout(sp?[30-3*turns().length,trial*30]:[poison?16:20,10,5,4,poison?4:0]);
- live=true;locked=0;caught=[0,0,0,0,0];startAt=performance.now();
+ initialTray=board.slice();live=true;locked=0;caught=[0,0,0,0,0];startAt=performance.now();
  document.querySelectorAll('#nav button,.tabs button,.bench button.primary').forEach(b=>b.disabled=true);
  $('tray').style.setProperty('--tool',sp?'pointer':cursorIcon(tool));$('tray').children[0].focus({preventScroll:true});$('notice').textContent=sp?'Probe the sand for red beans.':'Choose your prey.';clock=setInterval(tick,45);tick()
 }
@@ -170,6 +277,8 @@ function finish(){
   if(d.n===1)for(let j=1;j<4;j++)a[j]=partner(r)
   msg=(caught[4]?'A spotted bean ended the hunt. ':'Time’s up. ')+caught.slice(0,4).map((n,i)=>n+' '+foods[i].toLowerCase()).join(' · ')
  }
+ const stage=page===1?trial:rowIndex()+2;
+ d.photos[d.who+'-'+stage]={start:initialTray,end:board.slice(),turn:turns().length};
  save();render()
 }
 const team=()=>range(d.n===1?4:d.n),mean=a=>{let b=a.filter(Number.isFinite);return b.length?+(b.reduce((x,y)=>x+y,0)/b.length).toFixed(2):null};
@@ -207,15 +316,17 @@ function report(){
  return `<div class="tag">Laboratory 02 · Worksheet</div><h2>Foraging field report</h2><p>${range(d.n).map(foragerName).join(' · ')} ${d.n===1?'with three simulated partners':''}</p>
  <div class="card screen"><div class="row"><strong>${complete?'All hunts recorded':'Hunts still in progress'}</strong><span class="pill">${filled} / 18 written responses</span></div>
  ${range(d.n).map(i=>'<p>'+foragerName(i)+' · '+[0,1].reduce((n,t)=>n+(d.times[t][i]?.length||0),0)+'/20 specialist turns · '+range(6).filter(r=>d.runs[r]?.[i]).length+'/6 generalist hunts</p>').join('')}
- <p>Use the notebook for the other five questions. Responses are saved for the whole group. Enter your names in the field guide. The completion certificate appears after all students finish the hunts and the group fills in all responses. Written answers require instructor review.</p>
- <div class="tabs">${btn('Print / save full report','printAll()','primary')}${btn('Download CSV','csv()')}${btn('View notebook','go(3)')}</div></div>
+ <p>Submit the downloaded report or choose Save as PDF in the print dialog. The certificate is included when earned and can also be downloaded separately. Use the notebook for the other five questions. Responses are saved for the whole group. Enter your names in the field guide. The completion certificate appears after all students finish the hunts and the group fills in all responses. Written answers require instructor review.</p>
+ <div class="tabs">${btn('Download full report (HTML)','downloadReport()','primary')}${btn('Print / Save as PDF','printAll()')}${btn('Download CSV','csv()')}${btn('View notebook','go(3)')}</div></div>
+ <div class="birds" role="img" aria-label="Finches comparing food sources"></div><p>Specialist trials record time. Generalist hunts earn food points. Skipped activities receive zero credit. Written responses are reviewed by your instructor.</p>
+ ${recordSummary()}
  <div id="extra" class="printonly"></div>
  <div class="card"><h3>Define in your own words</h3><div class="cols">${terms.map((t,i)=>note('v'+i,t)).join('')}</div></div>
  <div class="card"><h3>Predictions and conclusions</h3>${[0,4,7,8,9].map(i=>note(i,qs[i])).join('')}</div>
  <div id="award"></div>`
 }
-function award(){if(page!==4)return;let ready=range(d.n).every(i=>done(i)&&d.names[i].trim())&&[...range(10),...terms.map((_,i)=>'v'+i)].every(k=>d.notes[k]?.trim());$('award').innerHTML=ready?'<section class="cert"><div class="birds"></div><b>ZIRZOWLAB · GENERAL BIOLOGY II</b><h2>Certificate of completion</h2><h3>'+range(d.n).map(foragerName).join(' · ')+'</h3><p>Foraging · Laboratory 2</p><p>20 specialist turns and 6 generalist hunts per student<br>Field notebook completed · '+new Date().toLocaleDateString()+'</p></section>':''}
-function printAll(){award();$('extra').innerHTML=notebook()+range(d.n).filter(i=>i!==d.who).map(i=>{let old=d.who;d.who=i;let chart='<h3>'+foragerName(i)+'</h3>'+graph(false);d.who=old;return chart}).join('');window.print()}
+function award(){if(page!==4)return;let ready=range(d.n).every(i=>done(i)&&d.names[i].trim())&&[...range(10),...terms.map((_,i)=>'v'+i)].every(k=>d.notes[k]?.trim());$('award').innerHTML=ready?'<section class="cert"><div class="birds"></div><b>ZIRZOWLAB · GENERAL BIOLOGY II</b><h2>Certificate of completion</h2><h3>'+range(d.n).map(foragerName).join(' · ')+'</h3><p>Foraging · Laboratory 2</p><p>20 specialist turns and 6 generalist hunts per student<br>Field notebook completed · '+new Date().toLocaleDateString()+'</p></section>'+btn('Download certificate (HTML)','downloadReport(true)','primary'):'<p>Certificate pending · Complete all eight activities for each named student and all 18 responses.</p>'}
+function printAll(){prepareReport();window.print()}
 function csv(){
  const raw=i=>i>=d.n?'Sim '+i:(d.names[i].trim()||'Forager '+(i+1));let rows=[['Trial','Turn',...team().map(raw),'Mean (seconds)']];
  for(let t of [0,1])for(let j of range(10))rows.push([t+1,...timeRow(t,j)])
@@ -225,6 +336,7 @@ function csv(){
  for(let r of range(6)){let k=+(r>=3);rows.push([k?'Toxic':'Standard',tools[r%3],...stats(r),...range(3).map(j=>d.avg[k+'-'+r%3+'-'+j])])}
  const url=URL.createObjectURL(new Blob([rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='Foraging-data.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-document.addEventListener('input',()=>{if(page===4){award();let p=document.querySelector('.pill');if(p)p.textContent=Object.values(d.notes).filter(v=>v.trim()).length+' / 18 written responses'}})
+document.addEventListener('input',event=>{if(page===4 && event.target.closest('#app')){award();let p=document.querySelector('#app .pill');if(p)p.textContent=Object.values(d.notes).filter(v=>v.trim()).length+' / 18 written responses'}})
+window.addEventListener('beforeprint',()=>{if(page===4)prepareReport()});
 render();save()
 </script></body></html>
