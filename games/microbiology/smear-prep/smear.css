@@ -181,3 +181,23 @@
 #practice .sp-workbench .sp-tools button.hint { outline: 2px solid #e8bff1; outline-offset: -2px; background: #d7b3e716; }
 @keyframes sp-jaw-pickup { from { translate: -24px 0; opacity: .25; } to { translate: 0 0; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #practice .sp-pickup-art [data-flame-jaw] { animation: none; } }
+
+#practice .sp-workbench .sp-bench {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#practice [data-target="fix"].sp-loop-heating .gq-inc-glow,
+#practice [data-target="fix"].sp-loop-heating .gq-inc-waves {
+  visibility: visible;
+  opacity: 1;
+  animation-play-state: running;
+}
+#practice [data-target="fix"].sp-loop-heating .gq-flame {
+  filter: drop-shadow(0 0 9px #ffd58d);
+}
+@media (max-width: 520px) {
+  #practice .sp-workbench .sp-target { font-size: .77rem; }
+  #practice .sp-workbench .sp-target .gq-burner {
+    width: 100%;
+    max-width: 146px;
+  }
+}
