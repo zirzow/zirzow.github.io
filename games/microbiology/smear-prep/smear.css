@@ -114,3 +114,50 @@
   #practice .sp-bench[data-active-tool],
   #practice .sp-bench[data-active-tool] .sp-target { cursor: var(--sp-cursor), crosshair; }
 }
+
+/* Keep the current instruction and its help at the top of the work area. */
+#practice .sp-instruction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .3rem .7rem;
+  margin: .55rem 0 .45rem;
+  padding: .55rem .65rem;
+  background: #0d2636;
+  border: 1px solid #557b90;
+  border-radius: .55rem;
+  color: #f1faff;
+}
+#practice .sp-instruction-copy { position: relative; padding-inline-start: 1.3rem; }
+#practice .sp-instruction-copy::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .53rem;
+  width: .58rem;
+  height: .58rem;
+  border-radius: 50%;
+  background: #bafcff;
+  box-shadow: 0 0 .35rem #8aeeff, 0 0 .7rem #78d9ffb0;
+}
+#practice #sp-task { margin: 0; font-size: clamp(1.2rem, 2.35vw, 1.55rem); }
+#practice #sp-feedback { margin: .15rem 0 0; color: #d9f3f8; }
+#practice #sp-feedback.bad { color: #ffc9bb; }
+#practice #sp-hint { min-width: 4rem; }
+#practice #sp-hint:disabled { opacity: .55; cursor: default; }
+#practice #sp-hint-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: .4rem .55rem;
+  border-inline-start: 3px solid #ffd58d;
+  background: #3a3024;
+  color: #fff0c9;
+  border-radius: .25rem;
+}
+#practice .sp-workbench .sp-hint-focus,
+#practice .sp-workbench .sp-tools button.sp-hint-focus {
+  background: #ffd58d23;
+  outline: 2px solid #ffd58d;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 12px #ffd58d38;
+}
