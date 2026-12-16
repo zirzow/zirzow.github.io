@@ -401,15 +401,16 @@ html[data-az-motion-paused] .gg-intro-copy > * { animation: none !important; }
 @media(max-width:760px){.gg-photo.gg-scene.fl-photo{min-height:0;aspect-ratio:1.9;width:100%}}
 @media(min-width:761px) and (max-width:970px){.gg-photo.gg-scene.fl-photo{min-height:245px}}
 </style>
-<video id="fl-art" muted loop playsinline disablepictureinpicture preload="none" aria-label="Finches foraging along a volcanic coast" poster="/games/biology-ii/foraging/finches-v2.webp" src="/games/biology-ii/foraging/finches-v2.mp4"></video>
+<video id="fl-art" muted loop playsinline disablepictureinpicture preload="none" aria-label="Finches foraging along a volcanic coast" poster="/games/biology-ii/foraging/finches-v2.webp" src="/games/biology-ii/foraging/finches-breeze.mp4"></video>
 <script>
 (()=>{
  const art=document.getElementById('fl-art'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=!('IntersectionObserver' in window);
  function sync(){
-   if(visible && !document.hidden && !reduced.matches) art.play().catch(()=>{});
+   if(visible && !document.hidden && !reduced.matches && !document.documentElement.hasAttribute('data-az-motion-paused')) art.play().catch(()=>{});
    else art.pause();
  }
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});
  if(!visible) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(art);
  reduced.addEventListener?.('change',sync);
  document.addEventListener('visibilitychange',sync);
