@@ -120,15 +120,9 @@ function bench(host,n,pick){
   host.innerHTML=`<div class="br-scene">
   <button type="button"><div class="br-art"><svg viewBox="0 0 200 164" aria-hidden="true">
   <defs>
-  <linearGradient id="${id}glass"><stop stop-color="#bfffff" stop-opacity=".55"/><stop offset=".19" stop-color="white" stop-opacity=".8"/><stop offset=".28" stop-color="white" stop-opacity=".12"/><stop offset=".76" stop-color="#85b8cc" stop-opacity=".24"/><stop offset="1" stop-color="#dcffff" stop-opacity=".7"/></linearGradient>
-  <linearGradient id="${id}fluid"><stop stop-color="#a86417"/><stop offset=".45" stop-color="#ffd774"/><stop offset="1" stop-color="#bd7926"/></linearGradient>
   <linearGradient id="${id}blue" x2=".3" y2="1"><stop stop-color="#9ae3ff"/><stop offset=".5" stop-color="#4197df"/><stop offset="1" stop-color="#16509c"/></linearGradient></defs>
-  <ellipse cx="110" cy="155" rx="49" ry="5" fill="#04142488"/>
-  <path d="M87 88v42a18 18 0 0 0 36 0V88" fill="url(#${id}fluid)"/><ellipse cx="105" cy="88" rx="18" ry="3" fill="#ffdc86"/>
-  <path d="M84 24v106a21 21 0 0 0 42 0V24Z" fill="url(#${id}glass)" stroke="#c3f1ff"/>
-  <rect x="80" y="6" width="50" height="25" rx="4" fill="url(#${id}blue)" stroke="#70bbef"/>
-  <path d="M85 9v18m5-18v18m5-18v18m5-18v18m5-18v18m5-18v18m5-18v18m5-18v18m5-18v18" stroke="#113b6a" stroke-width="2" opacity=".6"/>
-  <rect x="83" y="47" width="44" height="29" rx="3" fill="#fffbea"/><text x="105" y="67" text-anchor="middle" fill="#102340" font-size="15" font-weight="bold">${n?'B17':'A12'}</text>
+  ${slantArt(false,id+"tube",true)}
+  <rect x="88" y="47" width="34" height="29" rx="3" fill="#fffbea"/><text x="105" y="67" text-anchor="middle" fill="#102340" font-size="13" font-family="Arial,sans-serif" font-weight="bold">${n?'B17':'A12'}</text>
   <g class="br-point" fill="url(#${id}blue)" stroke="#154e8c"><path d="M1 88L17 69Q23 56 37 56L72 55Q83 60 73 66L49 69Q60 73 55 81Q61 86 54 92Q56 101 47 102Q39 114 24 110L12 121Z"/><path d="M54 81L41 79Q34 71 49 69M54 92L39 89Q32 82 41 79M47 102L36 99Q29 93 39 89" fill="none"/><path d="M2 85L20 117L11 126L0 105" /></g>
   </svg></div>Capped tube · ${n?'B17':'A12'}</button>
   <button type="button"><div class="br-art"></div>${host.id==="br-board"?"Bench equipment":stations[n]}</button></div>`;
@@ -213,27 +207,59 @@ const sources=['Petri dish','Agar slant','Broth'];
 const key='zirzow.smear.parts.v1';
 let completed=0,part=0,caseIndex=0;
 try { completed=Number(sessionStorage.getItem(key))&7 } catch {}
-const slantArt=(sloped,id)=>`<svg viewBox="0 0 92 158" role="img" aria-label="${sloped?'Sloping solid agar':'Liquid with a level surface'} in a capped tube">
-<defs><linearGradient id="${id}g"><stop stop-color="#7fbacc"/><stop offset=".19" stop-color="#f0fdff"/><stop offset=".33" stop-color="#4b829a"/><stop offset=".82" stop-color="#193b51"/><stop offset="1" stop-color="#8bbaca"/></linearGradient>
-<linearGradient id="${id}a"><stop stop-color="#996023"/><stop offset=".43" stop-color="#ffd572"/><stop offset="1" stop-color="#b8742c"/></linearGradient></defs>
-<path d="M25 21V132a21 21 0 0 0 42 0V21Z" fill="url(#${id}g)" stroke="#d6f8ff" fill-opacity=".65"/>
-<path d="M28 ${sloped?45:89}V132a18 18 0 0 0 36 0V${sloped?110:89}Z" fill="url(#${id}a)"/>
-<ellipse cx="46" cy="${sloped?77:89}" rx="${sloped?37:18}" ry="${sloped?7:3}" transform="rotate(${sloped?61:0} 46 ${sloped?77:89})" fill="#ffdf93" stroke="#fff3be"/>
-<path d="M32 28V130" stroke="white" stroke-opacity=".42" stroke-width="3"/>
-<rect x="21" y="4" width="50" height="21" rx="4" fill="${sloped?'#9265b8':'#3179b9'}" stroke="#b3d7f6"/>
-<path d="M26 7v15m5-15v15m5-15v15m5-15v15m5-15v15m5-15v15m5-15v15m5-15v15m5-15v15" stroke="#10283d" stroke-opacity=".55" stroke-width="2"/></svg>`;
+const slantArt=(sloped,id,benchView=false)=>{
+  const paint=name=>'url(#'+id+name+')';
+  const gradient=(name,colors,dir='')=>`<linearGradient id="${id+name}" ${dir}>${colors.split(' ').map(pair=>{
+    const [offset,color,alpha=1]=pair.split(':');
+    return `<stop offset="${offset}%" stop-color="#${color}" stop-opacity="${alpha}"/>`;
+  }).join('')}</linearGradient>`;
+  const cap=sloped?'0:1c1429 6:503958 21:a997bd 30:9174a9 48:614573 78:382348 93:684977 100:271933':'0:101f37 6:204b74 21:86b7e2 30:4685bd 48:24639e 78:102d55 93:275687 100:132336';
+  return `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" ${benchView?'x="78" y="0" style="width:54px;height:157px"':''} viewBox="0 0 100 300" role="img" aria-label="${sloped?'Solid amber agar with a long inclined face':'Pale gold broth with a level meniscus'} in a capped glass tube">
+<defs>
+${gradient('cap',cap)}
+${gradient('wall','0:061722 2:96b8bb 4:f4ffff 6:6b919c 9:163040 12:95bbcc 17:e4ffff 23:779cac 37:364e5c 64:223643 80:162632 90:54707b 94:dff9ff 96:7d94a2 98:efffff 100:0a1a28')}
+${gradient('media',sloped?'0:8c5619 6:b87c26 18:ebc361 43:f3d278 65:eabb51 91:b4701e 100:ffda78':'0:92541b 6:dc9823 19:ffe89a 34:f5d173 64:e6ab36 87:b77515 96:efb839 100:fff1a6')}
+${gradient('face','0:a16b26 6:f5d074 18:ffefad 43:fae297 77:eec15c 95:ffec9b 100:fffacd','x1="0" y1="1" x2="1" y2=".6"')}
+${gradient('bottom','0:582509:0 70:7b3800:0 86:a95700:.35 95:793600:.65 100:ffe768','x2="0" y2="1"')}
+${gradient('glare','0:ffffff:0 8:ffffff:.7 40:edffff:.24 76:ffffff:.55 100:ffffff:0','x2="0" y2="1"')}
+<path id="${id}fill" d="M23 ${sloped?91:173} ${sloped?'Q25 83 34 99L74 202Q77 210 77 221':'Q50 179 77 173'} V259a27 28 0 0 1-54 0Z"/>
+</defs>
+<ellipse cx="50" cy="293" rx="33" ry="4" fill="#031423" opacity=".44"/>
+<path d="M18 46V260a32 33 0 0 0 64 0V46Z" fill="${paint('wall')}" stroke="#baced3" stroke-width=".9"/>
+<path d="M23 50V259a27 28 0 0 0 54 0V50Z" fill="#102733" opacity=".42"/>
+<use xlink:href="#${id}fill" fill="${paint('media')}"/>
+<use xlink:href="#${id}fill" fill="${paint('bottom')}"/>
+${sloped?`<path d="M23 95C23 71 43 108 59 148S84 230 70 211C52 189 23 121 23 95Z" fill="${paint('face')}" stroke="#fce298" stroke-width="1.2"/>
+<path d="M25 91Q25 121 63 199" fill="none" stroke="#fff9cf" stroke-width="2" opacity=".8"/>`:
+`<path d="M23 172Q50 167 77 172Q75 181 50 181T23 172" fill="#a86108"/>
+<ellipse cx="50" cy="174" rx="26.8" ry="4.9" fill="#ffdf74" stroke="#ffedb3" stroke-width="1.3"/>
+<path d="M26 174Q39 170 66 173" stroke="#ffffdc" stroke-width="2" fill="none"/>`}
+<path d="M26 58H35L32 260Q32 273 40 281Q25 277 26 250Z" fill="${paint('glare')}"/>
+<path d="M72 53L74 255Q73 277 59 283" fill="none" stroke="#fffee7" opacity=".48" stroke-width="2"/>
+<path d="M20 252Q21 289 49 290Q65 290 74 279" stroke="#e9fbff" stroke-width="2" fill="none"/>
+<path d="M18 48L82 48V63Q50 68 18 63Z" fill="#020e1c" opacity=".5"/>
+<path d="M18 55Q50 60 82 55M18 61Q50 66 82 61" fill="none" stroke="#c8ddeb" stroke-width="1.4" opacity=".65"/>
+<rect x="11" y="6" width="78" height="46" rx="6" fill="${paint('cap')}" stroke="#0e1725"/>
+<ellipse cx="50" cy="7" rx="37" ry="3.2" fill="${paint('cap')}" stroke="#ebf6ff" stroke-opacity=".52"/>
+${Array.from({length:23},(_,j)=>`<path d="M${14+j*3.2} 11v33" stroke="#050818" stroke-opacity=".65" stroke-width="1.8"/><path d="M${15+j*3.2} 11v33" stroke="white" stroke-opacity=".32" stroke-width=".85"/>`).join('')}
+<path d="M12 45Q50 49 88 45" fill="none" stroke="#131225" stroke-width="2"/>
+<path d="M13 47Q50 51 87 47" fill="none" stroke="#dbe7ff" stroke-opacity=".5"/>
+</svg>`;
+};
 const navStyle=document.createElement('style');
 navStyle.textContent=`
 #sp-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:.5rem 0}
 #sp-parts button{font:inherit;color:#f3fbff;background:linear-gradient(140deg,#1d4359,#102638);border:1px solid #668fa5;border-radius:12px;padding:9px;cursor:pointer;display:grid;justify-items:center;align-content:center}
 #sp-parts button:is(:hover,[aria-pressed=true]){border-color:#99f9ff;box-shadow:inset 0 0 0 1px #99f9ff;background:#20465b}
-#sp-parts :is(img,svg){height:clamp(50px,9vh,84px);width:90%;object-fit:contain;margin:4px auto}
+#sp-parts :is(img,svg){height:clamp(92px,14vh,136px);width:90%;object-fit:contain;margin:4px auto}
 #sp-parts small,#sp-path{color:#a3efdf;font-weight:700}
 #practice .sp-mode{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:.5rem 0}
 #practice [hidden]{display:none!important}
-#sp-cases .br-scene svg{height:132px;max-width:48%}
+#sp-cases .br-scene svg{height:clamp(140px,21vh,190px);max-width:38%;width:160px}
+#sp-cases .br-scene strong{padding:4px}
+@media(max-width:540px){#sp-cases .br-scene svg{width:30%}}
 #sp-cases .br-scene{align-items:center;color:white}
-#sp-cases .br-scene strong{padding:10px}
+
 #sp-cases h3,#sp-cases p{margin:.5rem 0}
 #sp-cases button:disabled{opacity:.6}
 #sp-extra summary{cursor:pointer;color:#b9e6f6}
