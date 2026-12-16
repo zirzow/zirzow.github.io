@@ -4,6 +4,11 @@
 <link rel="stylesheet" href="/site.css?v=20261126-navhover">
 <script defer src="/site.js?v=learn-nav"></script>
 <style id="labStyles">
+#resetOptions {margin-left:auto;padding:5px 12px;color:var(--az-accent);font-size:15px}
+#resetDialog {width:min(92vw,480px);background:var(--az-card);color:var(--az-ink);padding:24px;border:1px solid var(--az-edge);border-radius:18px}
+#resetDialog::backdrop {background:#031426bb}
+#resetDialog #confirmReset {background:#a32632;color:white}
+
 #pinchHand {position:fixed;z-index:10000;width:96px;height:86px;pointer-events:none;filter:drop-shadow(1px 3px 2px #27160466)}
 #pinchHand .finger {transform-origin:65px 36px;transition:transform 100ms ease-out}
 #pinchHand .thumb {transform-origin:65px 36px;transition:transform 100ms ease-out}
@@ -155,7 +160,7 @@ function jumpToStage(target, first = null) {
 function progressBar() {
   const current=page===1?trial:page===2?rowIndex()+2:page+5;
   const total=stages.filter((_,i)=>finished(i,d.who)).length;
-  return '<div class="row"><b>'+foragerName(d.who)+' · '+total+' of 8 activities complete</b><small>Jump ahead to skip unfinished activities for this student. Skips earn 0 credit until completed.</small></div>'+
+  return '<div class="row"><b>'+foragerName(d.who)+' · '+total+' of 8 activities complete</b><button id="resetOptions" onclick="openReset()">↺ Reset options</button><small>Jump ahead to skip unfinished activities for this student. Skips earn 0 credit until completed.</small></div>'+
     '<div class="track">'+[...stages,'Notebook','Report'].map((title,i)=>{
       const status=i<8?stageStatus(i,d.who):'';
       const mark=status==='Completed'?'✓ ':status.startsWith('Skipped')?'↷ ':'';
@@ -233,6 +238,64 @@ function guide(){return `<section class="hero"><div><div class="tag">Field study
 <section class="card"><div class="tag">02 · Generalists</div><h3>Which beak pays off?</h3><p>A gull can switch among foods. Try three different beaks against a 15-second clock. Then repeat with toxic prey and compare survival and offspring.</p>${btn('Explore beak types','go(2)')}</section></div>
 <section class="card"><h2>What makes a good forager?</h2><p>Individuals compete for limited resources within and across species. When heritable traits influence reproductive success, their frequency can change across generations. This lab measures food collection and simulated reproduction in separate trays. It does not directly test head-to-head competition or evolutionary change.</p><p>Optimal foraging theory asks how the energy gained from food compares with the time and energy spent searching for and handling it. Which foods would be worth pursuing if you had only seconds to feed?</p><div class="birds" role="img" aria-label="Finches with narrow and stout beaks foraging on different foods"></div><small>Compare the fine bill probing bark with the stout seed-cracking bill. Which tool might work best for each?</small></section>
 <details><summary>Data, sharing and starting over</summary><p>Results and notes stay in this browser when storage is available. Solo partners are generated examples. Class averages must come from your class. Save your report before clearing shared devices.</p>${btn('Clear this lab','resetLab()')}</details>`}
+function openReset() {
+  if (live) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'resetDialog';
+  dialog.setAttribute('aria-labelledby','resetTitle');
+  dialog.innerHTML = `<h3 id="resetTitle">Reset options</h3>
+    <label>Choose what to restart
+      <select id="resetScope">
+        <optgroup label="Individual activity">
+        ${stages.map((title,i)=>'<option value="'+i+'">'+(i+1)+' · '+title+'</option>').join('')}
+        </optgroup>
+        <optgroup label="Section">
+          <option value="specialists">Specialists · both trials</option>
+          <option value="generalists">Generalists · all six hunts</option>
+        </optgroup>
+        <option value="all">Entire lab · everyone</option>
+      </select>
+    </label>
+    <p id="resetNote" role="status"></p>
+    <div class="row"><button id="cancelReset" autofocus>Cancel</button>
+    <button id="confirmReset">Reset selection</button></div>`;
+  $('main-content').append(dialog);
+  const scope = $('resetScope');
+  scope.value = String(page===1 ? trial : page===2 ? rowIndex()+2 : 'specialists');
+  function describe() {
+    $('resetNote').textContent = scope.value==='all'
+      ? 'Clears all names, results, answers and class averages for everyone on this device.'
+      : 'Clears only the selected results, points, tray images and skip marks for '+
+        (d.names[d.who].trim() || 'Forager '+(d.who+1))+
+        (d.n===1?' and the simulated partners.':'.')+
+        ' Written answers and class averages stay saved. Complete the activity again to earn the certificate.';
+  }
+  describe();
+  scope.onchange=describe;
+  dialog.onclose=()=>dialog.remove();
+  $('cancelReset').onclick=()=>dialog.close();
+  $('confirmReset').onclick=()=>{
+    const choice=scope.value;
+    if (choice==='all') return resetLab();
+    if (!confirm('Reset '+scope.selectedOptions[0].textContent+'? This cannot be undone.')) return;
+    dialog.close();
+    restartActivities(choice);
+  };
+  dialog.showModal();
+}
+function restartActivities(choice) {
+  const indices = choice==='specialists' ? [0,1] :
+    choice==='generalists' ? [2,3,4,5,6,7] : [Number(choice)];
+  for (const index of indices) {
+    const records = index<2 ? d.times[index] : d.runs[index-2];
+    for (const student of d.n===1 ? team() : [d.who]) {
+      if (records) records[student]=null;
+      delete d.skips[student+'-'+index];
+      delete d.photos[student+'-'+index];
+    }
+  }
+  jumpToStage(indices[0],indices[0]);
+}
 function resetLab(){if(confirm('Delete all saved foraging data and notes on this device?')){localStorage.removeItem(key);location.reload()}}
 function people(){return d.n===1?'':`<div class="tabs">${range(d.n).map(i=>btn(foragerName(i),'d.who='+i+';save();msg=\'\';render()',d.who===i?'on':'')).join('')}</div>`}
 function rowIndex(){return tool+(poison?3:0)}
@@ -430,7 +493,7 @@ function begin(){
  let sp=page===1;board=layout(sp?[30-3*turns().length,trial*30]:[poison?16:20,10,5,4,poison?4:0]);
  if (sp) specialistHand($("tray"));
  initialTray=board.slice();live=true;locked=0;caught=[0,0,0,0,0];startAt=performance.now();
- document.querySelectorAll('#nav button,.tabs button,.bench button.primary').forEach(b=>b.disabled=true);
+ document.querySelectorAll('#resetOptions,#nav button,.tabs button,.bench button.primary').forEach(b=>b.disabled=true);
  $('tray').style.setProperty('--tool',sp?'pointer':cursorIcon(tool));$('tray').children[0].focus({preventScroll:true});$('notice').textContent=sp?'Probe the sand for red beans.':'Choose your prey.';clock=setInterval(tick,45);tick()
 }
 function tick(){
