@@ -362,6 +362,7 @@ const original=view,mark=inspect
 let highlight=()=>{}
 inspect=function(p){mark(p);highlight(p)}
 view=function(j){
+ if($('viewer').contains($('readout')))$('viewer').after($('readout'))
  original(j)
  const [k,title,...pins]=L[4][j],plate=$('plate'),photo=$('picture'),nav=plate.nextElementSibling,mag=nav.lastElementChild
  plate.insertAdjacentHTML('beforebegin','<div class="row switch3"><button id="model3" aria-pressed="true">3D model</button><button id="photo3" aria-pressed="false">Illustration</button></div><p class="hint3" id="hint3"></p>')
