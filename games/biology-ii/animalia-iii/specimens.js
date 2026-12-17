@@ -529,33 +529,48 @@ function render(canvas,mesh,axes,zoom,size,pan=[0,0]){
   return [100*x/size,100*y/size,hidden]
  })
 }
-// Optional source-hosted comparisons. Keep the graded viewer independent
-// of the third-party frame so the notebook also works without a network.
 const seaStar=['Sand sea star · Astropecten scoparius','0a9e1faf6a024323991cdcd3f04ed1c6','cc0-sand-sea-star-astropecten-scoparius']
 const toad=['Southern toad · Anaxyrus terrestris · UF Herp 8849','b43cdd6bda094cbd9f748cfd6f83992d','southern-toad-uf-herp-8849','Florida Museum of Natural History · Digital Imaging Division']
-const comparisons={0:seaStar,4:seaStar,5:seaStar,3:['Japanese spiky sea cucumber','6f011a5c78cf4a1296d537156bd2769b','cc0-japanese-spiky-sea-cucumber'],11:['Flathead mullet · Mugil cephalus','5d24b4f1b10c432693d7848aa82766cc','cc0-flathead-mullet-mugil-cephalus'],12:toad,13:toad,17:toad}
-function compare(k,nav){
- const item=comparisons[k];if(!item)return
- const [title,id,slug,credit]=item
- nav.insertAdjacentHTML('afterend','<details id="compare3"><summary>Compare with a Sketchfab specimen</summary><strong>'+title+'</strong><p>Rotate this reference for comparison. Use the numbered model above to record your observations.</p><div id="scan3"></div><small>3D model by '+(credit||'ffish.asia / floraZia.com · CC0')+' · <a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/'+slug+'-'+id+'">View on Sketchfab ↗</a></small></details>')
- const box=$('compare3'),mount=$('scan3')
- box.ontoggle=()=>{
-  if(!box.open){mount.replaceChildren();return}
-  const frame=document.createElement('iframe')
-  frame.title=title;frame.allowFullscreen=true;frame.allow='fullscreen; autoplay; xr-spatial-tracking'
-  frame.src='https://sketchfab.com/models/'+id+'/embed?autostart=1&autospin=0'
-  frame.style.cssText='width:100%;aspect-ratio:1.25;min-height:290px;border:0;border-radius:12px;background:#072e39'
-  mount.replaceChildren(frame)
- }
+const comparisons={14:toad,15:toad,0:seaStar,4:seaStar,5:seaStar,3:['Japanese spiky sea cucumber','6f011a5c78cf4a1296d537156bd2769b','cc0-japanese-spiky-sea-cucumber'],11:['Flathead mullet · Mugil cephalus','5d24b4f1b10c432693d7848aa82766cc','cc0-flathead-mullet-mugil-cephalus'],12:toad,13:toad,17:toad}
+// One Sketchfab instance per active specimen. World coordinates are measured
+// on the source scans, in each creator's original scene units.
+let sdkPromise
+function viewerSDK(){
+ if(window.Sketchfab)return Promise.resolve(window.Sketchfab)
+ if(!sdkPromise)sdkPromise=new Promise((resolve,reject)=>{
+  const s=document.createElement('script')
+  s.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js'
+  s.onload=()=>window.Sketchfab?resolve(window.Sketchfab):reject()
+  s.onerror=reject;document.head.append(s)
+ }).catch(err=>{sdkPromise=null;throw err})
+ return sdkPromise
 }
-
+const disc=[.0224353,.1327728,.1903327],starTarget=[.1796762,.1876102,.1935503],
+ dorsal=[-1.16,-23.8,43],oral=[1.53,23.8,-43],
+ frogTarget=[.00151726,.002389053,.01999751],side=[-4.64,1.15,1.47]
+const landmarks={
+ 'Sea star':[dorsal,starTarget,disc,[.1684318,2.205612,.07928334]],
+ 'Aboral surface':[dorsal,starTarget,[-.002773204,-.5765253,.2091956],disc,[.2126943,3.422735,.1330734]],
+ 'Oral surface':[oral,starTarget,[.03980516,.005434375,-.02280239],[.03133098,1.441892,-.1996022]],
+ 'Oral view':[oral,starTarget,[-1.197495,.6977656,-.1369363]],
+ 'Sea cucumber':[[-20,-117,-11],[.182326,.057588,.178757],[.7603699,-1.784079,.07208356]],
+ 'Bony fish':[[-15,-86,3],[.244783,-.007739,-.092259],[-7.418976,-1.152222,.7960584],[1.658737,-.834941,.3218584]],
+ 'Southern toad':[[-2.78,2.82,2.9],frogTarget,[.003297386,.03523258,.03788594]],
+ 'Body profile':[side,frogTarget,[-.01638502,.001498584,.02120684]],
+ 'Head in profile':[[-2.22,.35,.41],[-.005,.021,.033],[-.006230897,.0233897,.03490024],[-.006954624,.01495675,.03595711]],
+ 'Head from above':[[-.15,1.06,2.41],[.001,.022,.035],[.001307597,.02396866,.04084356]],
+ 'Forefoot':[[.45,-.84,-1.48],[-.011,.012,.006],[-.01122965,.01223968,.006291273]],
+ 'Hind foot':[[.6,-1.18,-1.78],[.025,-.024,.005],[.02523964,-.02385524,.005442333]]
+}
 const style=document.createElement('style')
 style.textContent=`
 #desk #orbit{background:transparent;filter:drop-shadow(2px 12px 12px #0019278c)}
-#desk #compare3{padding:12px 14px;margin-top:14px;border-radius:12px;border:1px solid #41878957}
-#compare3 summary{cursor:pointer;font-weight:700}
-#compare3[open] summary{margin-bottom:12px}
-#compare3 p,#compare3 small{display:block;font-size:14px;line-height:1.5;margin:8px 0}
+#desk #scanFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#071e25;z-index:0}
+#desk #plate .target{z-index:4}
+#desk #byline{margin:8px 0 12px;font-size:14px;line-height:1.45}
+#desk #byline a{text-decoration:underline}
+#desk #scanTools{margin:8px 0}
+#desk #viewer [hidden]{display:none!important}
 #desk #plate:before{content:'';position:absolute;inset:0;background:linear-gradient(#00293933,#001e2bcc),var(--sea) left top/420% 2700%;opacity:.47;pointer-events:none}
 #desk #plate{background:radial-gradient(ellipse at 46% 25%,#127d80,#064651 50%,#031f30 95%);isolation:isolate}
 #orbit,#leaders{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -601,7 +616,7 @@ view=function(j){
 
  if(plate.style.setProperty)plate.style.setProperty('--sea','url('+(typeof assets==='undefined'?'0.webp':assets[0])+')')
  plate.after($('readout'))
- let pan=[0,0],axes=home(),zoom=1,selected=-1,photoMode=false,points=[],drag,anim=0,last=0,request=0
+ let live=false,pan=[0,0],axes=home(),zoom=1,selected=-1,photoMode=false,points=[],drag,anim=0,last=0,request=0
  function annotate(){
   const w=plate.clientWidth
   let occupied=[]
@@ -618,7 +633,7 @@ view=function(j){
   path.removeAttribute('d');name.hidden=true
   if(selected<0||buttons[selected].hidden)return
   let b=buttons[selected],x=parseFloat(b.style.left),y=parseFloat(b.style.top)
-  name.textContent=pins[selected][2];name.hidden=false
+  name.textContent=part(selected)[0];name.hidden=false
   let a=name.offsetWidth,h=name.offsetHeight,X=x>w/2?12:w-a-12,Y=y>w/2?12:w-h-12
   if(occupied.some(([u,v])=>Math.abs(Y+h/2-v)<h/2+17&&u>X-16&&u<X+a+16))Y=y>w/2?w-h-12:12
   name.style.left=X+'px';name.style.top=Y+'px'
@@ -626,6 +641,7 @@ view=function(j){
   path.setAttribute('d','M'+points[selected][0]*w/100+' '+points[selected][1]*w/100+' L'+x+' '+y+' L'+end+' '+(Y+h/2+(Y>y?-1:1)*(h/2+13))+' V'+(Y+h/2))
  }
  function draw(moving=false){
+  if(live)return
   points=photoMode?pins.map(([x,y])=>[x,y,false]):render(canvas,mesh,axes,zoom,moving?304:Math.min(900,Math.max(540,plate.clientWidth*1.75|0)),pan)
   annotate()
  }
@@ -677,10 +693,21 @@ view=function(j){
   let v={ArrowLeft:[-.22,0],ArrowRight:[.22,0],ArrowUp:[0,-.22],ArrowDown:[0,.22]}[e.key]
   if(v){e.preventDefault();stop();rotate(...v);draw()}
  }
- highlight=p=>{stop();selected=p;draw()}
- let observer=new ResizeObserver(()=>{if(!canvas.isConnected)observer.disconnect();else if(!photoMode||!photo.style.transform)annotate()})
+ function part(p){
+  if(live&&k===3)return ['Body-wall papilla','This projection rises from the flexible body wall. Feeding tentacles surround the mouth and are modified tube feet. Switch to Illustration to see them extended.']
+  if(live&&k===4&&p===0)return ['Madreporite region','The madreporite lies between two rays on the aboral surface. Its pores admit water to the water vascular system. The plate is difficult to distinguish on this scan. See Illustration for a clearer view.']
+  if(live&&title==='Oral view')return ['Ray','Digestive glands and gonads lie inside the ray. Only the outer surface is visible on this scan.']
+  return pins[p].slice(2)
+ }
+ function explain(){
+  if(selected<0)return
+  const [term,info]=part(selected)
+  $('readout').innerHTML='<strong>'+term+'</strong> · '+info
+ }
+ highlight=p=>{stop();selected=p;explain();if(live)annotate();else draw()}
+ let observer=new ResizeObserver(()=>{if(!canvas.isConnected)observer.disconnect();else if(!live&&(!photoMode||!photo.style.transform))annotate()})
  observer.observe(plate)
- compare(k,nav)
+
  if(typeof Image!=='undefined'){
   let ids=[k]
   if([0,4,5].includes(k))ids=[0,4,5,6];if(k===7)ids=[6,7]
@@ -692,6 +719,106 @@ view=function(j){
   }).catch(()=>{})
  }
  start()
+ function attachScan(){
+  const source=comparisons[k],setup=landmarks[title]
+  if(!source||!setup||typeof window==='undefined')return
+  const [label,uid,slug,credit]=source,[eye,center,...marks]=setup
+  if(marks.length!==buttons.length)return
+  const bar=$('model3').parentElement
+  bar.insertAdjacentHTML('afterbegin','<button id="scanMode" aria-pressed="false">Sketchfab</button>')
+  const mode=$('scanMode'),local=$('model3'),artwork=$('photo3')
+  local.textContent='Lab model'
+  plate.insertAdjacentHTML('beforebegin','<div id="byline"><strong>'+label+'</strong><br>3D model by '+(credit||'ffish.asia / floraZia.com · CC0')+' · <a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/'+slug+'-'+uid+'">Sketchfab ↗</a></div>')
+  tools.insertAdjacentHTML('afterend','<div id="scanTools" class="row"><button id="homeScan">Reset view</button><button id="invertScan">Turn over</button><button id="nearScan">Zoom in</button><button id="farScan">Zoom out</button></div>')
+  let api,frame,timer,tick,version=0,watch
+  function leave(){
+   version++;live=false;clearTimeout(timer);clearTimeout(tick);watch?.disconnect()
+   frame?.remove();frame=null;api=null;mode.setAttribute('aria-pressed','false')
+   $('scanTools').style.display='none';$('byline').hidden=true;mag.hidden=false
+  }
+  const toModel=local.onclick,toArt=artwork.onclick
+  local.onclick=()=>{leave();toModel();explain()}
+  artwork.onclick=()=>{leave();toArt();explain()}
+  function open(){
+   if(live)return
+   let ticket=++version
+   const active=()=>live&&version===ticket&&plate.isConnected
+   function fallback(){
+    if(!active())return
+    local.onclick()
+    hint.textContent='Sketchfab could not load. Continue with the lab model or select Sketchfab to retry.'
+   }
+   live=true;explain();stop();photoMode=false;canvas.hidden=photo.hidden=true;tools.style.display='none';mag.hidden=true
+   mode.setAttribute('aria-pressed','true');local.setAttribute('aria-pressed','false');artwork.setAttribute('aria-pressed','false')
+   $('scanTools').style.display='none';$('byline').hidden=false
+   hint.textContent='Loading the Sketchfab specimen… You can switch to the lab model at any time.'
+   name.hidden=true;path.removeAttribute('d');buttons.forEach(b=>b.hidden=true)
+   frame=document.createElement('iframe');frame.id='scanFrame';frame.title=label;frame.allow='autoplay; fullscreen; xr-spatial-tracking'
+   plate.prepend(frame)
+   timer=setTimeout(fallback,35000)
+   function fly(pos,target){if(active()&&api)api.setCameraLookAt(pos,target,still()?0:.35)}
+   function change(factor){
+    api?.getCameraLookAt((err,c)=>{
+     if(!err&&active())fly(add(c.target,sub(c.position,c.target),factor),c.target)
+    })
+   }
+   $('homeScan').onclick=()=>fly(eye,center)
+   $('nearScan').onclick=()=>change(.75)
+   $('farScan').onclick=()=>change(1.33)
+   $('invertScan').onclick=()=>change(-1)
+   viewerSDK().then(SDK=>{
+    if(!active())return
+    const client=new SDK('1.12.1',frame)
+    client.init(uid,{autostart:1,autospin:0,camera:0,ui_infos:0,ui_controls:0,ui_hint:0,ui_stop:0,ui_annotations:0,ui_watermark:1,
+     error:fallback,success(instance){
+      if(!active())return
+      api=instance
+      api.addEventListener('viewerready',()=>{
+       if(!active())return
+       api.setCameraLookAt(eye,center,0,()=>{
+        if(!active())return
+        let visible=true,first=true,last=''
+        watch=new IntersectionObserver(entries=>{if(!plate.isConnected){watch.disconnect();return}visible=entries[0].isIntersecting})
+        watch.observe(plate)
+        function refresh(){
+         if(!active()){if(!plate.isConnected)watch?.disconnect();return}
+         if(!visible||document.hidden){tick=setTimeout(refresh,250);return}
+         api.getCameraLookAt((err,c)=>{
+          if(!active())return
+          const w=frame.clientWidth,h=frame.clientHeight
+          const key=JSON.stringify([c,w,h])
+          if(err||!w||key===last){tick=setTimeout(refresh,55);return}
+          last=key
+          const next=[];let pending=marks.length
+          marks.forEach((p,i)=>api.getWorldToScreenCoordinates(p,coord=>{
+           if(!active())return
+           const x=coord.canvasCoord[0],y=coord.canvasCoord[1]
+           const away=dot(unit(sub(c.position,p)),unit(sub(eye,p)))<.06
+           next[i]=[100*x/w,100*y/h,away||!Number.isFinite(x+y)]
+           if(--pending)return
+           points=next;annotate()
+           if(first){
+            first=false;clearTimeout(timer)
+            $('scanTools').style.display='flex'
+            hint.textContent='Drag to rotate. Select a numbered point to identify it. Reset view brings the points back.'
+           }
+           tick=setTimeout(refresh,20)
+          }))
+         })
+        }
+        refresh()
+       })
+      })
+      api.start()
+     }})
+   }).catch(fallback)
+  }
+  mode.onclick=open
+  if(navigator.onLine===false){leave();return}
+  open()
+ }
+ attachScan()
+
 }
 })()
 
