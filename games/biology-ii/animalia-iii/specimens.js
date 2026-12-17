@@ -636,6 +636,7 @@ view=function(j){
   name.textContent=part(selected)[0];name.hidden=false
   let a=name.offsetWidth,h=name.offsetHeight,X=x>w/2?12:w-a-12,Y=y>w/2?12:w-h-12
   if(occupied.some(([u,v])=>Math.abs(Y+h/2-v)<h/2+17&&u>X-16&&u<X+a+16))Y=y>w/2?w-h-12:12
+  if(live&&Y>w/2&&X<60)Y=Math.max(12,w-h-59)
   name.style.left=X+'px';name.style.top=Y+'px'
   let end=X+a/2
   path.setAttribute('d','M'+points[selected][0]*w/100+' '+points[selected][1]*w/100+' L'+x+' '+y+' L'+end+' '+(Y+h/2+(Y>y?-1:1)*(h/2+13))+' V'+(Y+h/2))
@@ -728,7 +729,7 @@ view=function(j){
   bar.insertAdjacentHTML('afterbegin','<button id="scanMode" aria-pressed="false">Sketchfab</button>')
   const mode=$('scanMode'),local=$('model3'),artwork=$('photo3')
   local.textContent='Lab model'
-  plate.insertAdjacentHTML('beforebegin','<div id="byline"><strong>'+label+'</strong><br>3D model by '+(credit||'ffish.asia / floraZia.com · CC0')+' · <a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/'+slug+'-'+uid+'">Sketchfab ↗</a></div>')
+  plate.insertAdjacentHTML('beforebegin','<div id="byline" translate="no" class="notranslate"><strong>'+label+'</strong><br>3D model by '+(credit||'ffish.asia / floraZia.com · CC0')+' · <a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/'+slug+'-'+uid+'">Sketchfab ↗</a></div>')
   tools.insertAdjacentHTML('afterend','<div id="scanTools" class="row"><button id="homeScan">Reset view</button><button id="invertScan">Turn over</button><button id="nearScan">Zoom in</button><button id="farScan">Zoom out</button></div>')
   let api,frame,timer,tick,version=0,watch
   function leave(){
