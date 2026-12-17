@@ -5,7 +5,109 @@ const {sin,cos,sqrt,PI,hypot}=Math,T=PI*2,
  add=(a,b,s=1)=>a.map((v,i)=>v+s*b[i]),sub=(a,b)=>add(a,b,-1),
  unit=a=>a.map(v=>v/(hypot(...a)||1)),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],
  dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mix=(a,b,t)=>add(a,sub(b,a),t)
+// Build atlas tiles from the same illustrations used in the field notebook.
+const atlases=new Map(),maps=new Map(),N=627
+function loadTile(id){
+ if(maps.has(id))return Promise.resolve()
+ const [sheet,x,y]=tiles(id)
+ if(!atlases.has(sheet)){
+  const img=new Image()
+  img.src=typeof assets==='undefined'?sheet+'.webp':assets[sheet]
+  atlases.set(sheet,img.decode().then(()=>img))
+ }
+ return atlases.get(sheet).then(img=>{
+  const c=document.createElement('canvas');c.width=c.height=N
+  const g=c.getContext('2d'),w=img.width/2,h=img.height/2
+  g.drawImage(img,x*w,y*h,w,h,0,0,N,N)
+  maps.set(id,g.getImageData(0,0,N,N).data)
+ })
+}
+// Extract a closed, variable-thickness mesh. Distance to the silhouette controls
+// the radius of the sections through fins, individual digits and bones.
+function shell(k){
+ const tex=maps.get(k),W=k===16?335:243,D=new Float32Array(W*W),sum=new Float32Array(W*W)
+ let m=0
+ for(let j=2;j<W-2;j++)for(let i=2;i<W-2;i++){
+  let id=j*W+i,p=4*(Math.floor(j*N/W)*N+Math.floor(i*N/W)),r=tex[p],g=tex[p+1],b=tex[p+2]
+  let on=r>41&&r>.60*g&&r>.57*b
+  if(k===10||k===11||k===9)on=(r>12&&g>39||g>80&&b>84&&b>g&&j>W*.18)&&j>W*.12&&j<W*.8
+  if(k===16)on=r>28&&r>.67*g
+  if(k===14||k===15)on=r>17&&r>.49*g
+  if(k===9)on=(r>8&&b>46||b>70&&b>g+1)&&j>W*.18
+  if(on)D[id]=1e3
+ }
+ for(let t=0;t<(k===16?1:3);t++){
+  let c=D.slice()
+  for(let i=W;i<c.length-W;i++)if(!D[i]&&((c[i-1]&&c[i+1])||(c[i-W]&&c[i+W])||(c[i-W+1]&&c[i+W-1])||(c[i-W-1]&&c[i+W+1])))D[i]=1e3
+ }
+ if(k!==16){
+  let out=new Uint8Array(D.length),q=[0];out[0]=1
+  for(let h=0;h<q.length;h++)for(let a of [1,-1,W,-W]){
+   let n=q[h]+a;if(n>=0&&n<D.length&&!D[n]&&!out[n]){q.push(n);out[n]=1}
+  }
+  for(let i=0;i<D.length;i++)if(!out[i])D[i]=1e3
+ }
+ // Retain only connected tissue, excluding isolated reflections in the water.
+ let marked=new Uint8Array(D.length)
+ for(let i=0;i<D.length;i++)if(D[i]&&!marked[i]){
+  let group=[i];marked[i]=1
+  for(let t=0;t<group.length;t++)for(let b of [-1,1,-W,W,W+1,W-1,1-W,-1-W]){
+   let j=group[t]+b;if(D[j]&&!marked[j]){marked[j]=1;group.push(j)}
+  }
+  if(group.length<(k===16?9:110))for(let j of group)D[j]=0
+ }
+ for(let step of [1,-1])for(let h=0;h<D.length;h++){
+  let i=step===1?h:D.length-1-h
+  if(D[i])D[i]=Math.min(D[i],1+D[i-step],1+D[i-step*W],1.414+D[i-step*(W+1)],1.414+D[i-step*(W-1)])
+ }
+ let off=k===11||k===10?.451:k===9?.465:.5,v=[],f=[],map=new Int32Array(D.length).fill(-1)
+ for(let i=0;i<D.length;i++)if(D[i]){
+  let x=i%W/W,y=Math.floor(i/W)/W,d=D[i],b=k===11?.113:k===10?.062:k===9?.146:k===16?.049:.114
+  if(k===11&&x>.815)b=.012
+  if(k===11&&((y<.332&&x>.37)||(y>.565&&x>.36)))b=.013
+  if(k===16&&y<.24)b=.098
+  let z=b*sqrt(Math.min(1,d/(b*W*.74))*(2-Math.min(1,d/(b*W*.74))))
+  if(k===11&&x<.82)z*=.45+.55*sin(PI*(x+.07))
+  if(k===9&&x>.38)z*=.39
+  sum[i]=z
+ }
+ for(let pass=0;pass<5;pass++){
+  let a=sum.slice()
+  for(let i=0;i<D.length;i++)if(D[i])sum[i]=(4*a[i]+a[i-1]+a[i+1]+a[i-W]+a[i+W])/8
+ }
+ for(let i=0;i<D.length;i++)if(D[i]){
+  let x=i%W/W,y=Math.floor(i/W)/W,z=sum[i],p=4*(Math.floor(y*N)*N+Math.floor(x*N))
+  map[i]=v.length/9
+  for(let s of [1,-1]){
+   let n=unit([(sum[i-1]-sum[i+1])*W/4,(sum[i-W]-sum[i+W])*W/4,s])
+   v.push(2*x-1,2*(y-off),s*z,...n,tex[p],tex[p+1],tex[p+2])
+  }
+ }
+ for(let i=0;i<D.length;i++)if(D[i]){
+  let a=map[i],b=map[i+1],c=map[i+W],d=map[i+W+1]
+  for(let s of [0,1]){
+   if(b>=0&&c>=0)f.push(a+s,b+s,c+s)
+   if(b>=0&&c>=0&&d>=0)f.push(c+s,b+s,d+s)
+  }
+  for(let [l,t] of [[1,W],[W,1]])if(D[i+l]&&(!D[i+t]||!D[i-t]||!D[i+l+t]||!D[i+l-t])){
+   let j=map[i+l];f.push(a,j,a+1,j,j+1,a+1)
+  }
+ }
+ const coords={9:[[.664,.48]],10:[[.247,.442],[.719,.46]],11:[[.178,.439],[.607,.455]],14:[[.498,.386]],15:[[.518,.455]],16:[[.5,.16],[.5,.367],[.5,.579]]}
+ let anchors=coords[k].map(([x,y])=>{
+  let best=1,p
+  for(let i=0;i<v.length;i+=18){
+   let d=(v[i]-2*x+1)**2+(v[i+1]-2*y+2*off)**2
+   if(d<best){best=d;p=v.slice(i,i+3)}
+  }
+  return p
+ })
+ return {k,v:new Float32Array(v),f:new Uint32Array(f),anchors,radius:k===16?1.1:k===14||k===15?1.23:1,off}
+}
+
 function specimen(k,title){
+ if([9,10,11,14,15,16].includes(k)&&maps.has(k))return shell(k)
+
  let vertices=[],faces=[],anchors=[],seed=34,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  function grid(m,n,point,col,rough=0){
   const base=vertices.length
@@ -57,8 +159,8 @@ function specimen(k,title){
     return polar(a,.106+.89*u,w*cos(v),sign*h*sin(v)*(sin(v)<0?1-.54*Math.exp(-30*cos(v)**2):1))}
    grid(50,48,F,(u,v)=>sin(v)<-.87?0x9d4021:sin(v)<0?0xffb95d:u>.89?cream:0xf8661d,.45)
    for(let h=0;h<360;h++){
-    let u=.13+rand()*.85,v=rand()*PI,p=F(u,v),r=(.009+rand()*.015)*(1-u*.55)
-    ball(p,r,r,r,h%5===0?cream:h%3?0xff872a:0xe44813,6)
+    let u=.13+rand()*.85,v=rand()*PI,p=F(u,v),r=(.007+rand()**2*.019)*(1-u*.55)
+    ball(p,r,r,r,h%7===0?ivory:h%3?0xff872a:0xe44813,6)
    }
    for(let s of [-1,1])for(let h=0;h<23;h++){
     let u=.055+h*.039,p=polar(a,.106+.89*u,s*.044*(1-u*.7),-sign*.127*(1-u*.68))
@@ -76,15 +178,32 @@ function specimen(k,title){
  }else if(k===1){
   ball([0,0,0],.51,.51,.46,0x521650,48,.6)
   for(let j=0;j<850;j++){
-   let z=1-2*(j+.5)/850,a=j*2.399963,r=sqrt(1-z*z),p=polar(a,r,0,z),q=p.map((v,i)=>v*(i===2?.44:.49))
-   let end=add(q,p,.14+rand()*.35)
-   tube([q,mix(q,end,.24),end],[.024,.02,.001],u=>u>.9?0xff9cce:u>.4?0xaf4287:0x652466,7)
+   let z=1-2*(j+.5)/850,a=j*2.399963+.054*rand(),r=sqrt(1-z*z),p=polar(a,r,0,z),q=p.map((v,i)=>v*(i===2?.44:.49))
+   let end=add(q,p,.115+rand()*.39)
+   end[0]+=.135*(rand()-.5);end[1]+=.135*(rand()-.5)
+   let pigment=j%4?0x822a6f:j%3?0x4c1859:0xb15c99
+   tube([q,mix(q,end,.24),end],[.022,.016,.0007],u=>u>.9?0xffacd7:u>.4?pigment:0x441540,7)
    if(j===300)anchors=[mix(q,end,.8)]
   }
  }else if(k===2){
-  ball([0,0,0],.93,.93,.145,0xe8cd98,96,.22)
+  if(maps.has(2)){
+   const holes=[[-.703,-.305,.112,.037,0],[.67,-.31,.10,.036,0],[-.505,.525,.144,.036,-.89],[.475,.525,.144,.036,.89],[0,.524,.184,.033,PI/2]]
+   const testH=(x,y)=>.145*sqrt(Math.max(0,1-(x*x+y*y)/.8649))
+   const hole=(x,y)=>holes.some(([a,b,r,w,t])=>(((x-a)*cos(t)+(y-b)*sin(t))/r)**2+(((x-a)*sin(t)-(y-b)*cos(t))/w)**2<1)
+   ball([0,0,0],.93,.93,.145,0xe8cd98,240,.12)
+   let kept=[]
+   for(let j=0;j<faces.length;j+=3){
+    let a=vertices[faces[j]],b=vertices[faces[j+1]],c=vertices[faces[j+2]]
+    if(!hole((a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3))kept.push(faces[j],faces[j+1],faces[j+2])
+   }
+   faces=kept
+   for(let [a,b,r,w,t] of holes)grid(4,48,(u,v)=>{
+    let x=a+r*cos(v)*cos(t)-w*sin(v)*sin(t),y=b+r*cos(v)*sin(t)+w*sin(v)*cos(t)
+    return [x,y,(2*u-1)*testH(x,y)]
+   },0xb79057)
+  }else ball([0,0,0],.93,.93,.145,0xe8cd98,96,.22)
   for(let j=0;j<5;j++)for(let s of [-1,1]){
-   for(let h=0;h<48;h++){
+   for(let h=0;h<(maps.has(2)?0:48);h++){
     let t=h/48,r=.04+t*.57,w=s*.118*sin(t*PI)**.72
     for(let b of [0,.026])ball(polar(j*T/5,r,w+s*b,.145*sqrt(1-(r*r+w*w)/.865)),.009,.009,.009,0x825939,6)
    }
@@ -101,20 +220,26 @@ function specimen(k,title){
   for(let j=0;j<12;j++){
    let a=j*T/12,p=[-.82+.2*cos(a),-.48,.19*sin(a)]
    cord([F(.027,a),p,add(p,[.05*cos(a),-.12,.05*sin(a)])],.019,gold,8)
-   for(let s of [-1,1])tube([p,add(p,[s*.089,-.06,.08*sin(a)])],[.018,.002],cream)
+   for(let s of [-1,1])for(let f=0;f<5;f++){
+    let r=add(p,[.013*f*cos(a),-.024*f,.013*f*sin(a)]),e=add(r,[s*(.05+rand()*.05),-.075,.053*sin(a)])
+    tube([r,e],[.011,.003],cream)
+    tube([mix(r,e,.52),add(e,[-.025*s,-.02,.012])],[.007,.001],cream)
+   }
   }
   anchors=[[-.82,-.48,.19]]
  }else if(k===6||k===7){
   ball([0,.36,0],.89,.265,.47,0xd95722,64,.45)
   for(let j=-3;j<=3;j++)for(let s of [-1,1]){
-   let x=j*.207,z=s*.154,y=.15+x*x*.16,p=[x,y,z],q=[x+.055,-.46+.12*cos(j*3+s),z+.04]
+   let x=j*.207,z=s*.154,y=.15+x*x*.16,p=[x,y,z],q=[x+.055+.08*sin(3*j+s),-.42+.153*cos(j*3+s),z+.07*sin(j+s)]
+   if(s===1&&Math.abs(j)===1)q=[x+.055,-.46+.12*cos(j*3+s),z+.04]
    ball(p,.116,.098,.108,0xff9531)
    if(k===6){
     tube([p,mix(p,q,.25),q],[.098,.069,.003],u=>u>.45?ivory:gold,18)
-    for(let b=0;b<6;b++){let a=b*T/6;ball([x+.09*cos(a),y-.096,z+.09*sin(a)],.027,.084,.026,rose,10)}
+    for(let b=0;b<12;b++){let a=b*T/12;ball([x+.088*cos(a),y-.096,z+.085*sin(a)],.017,.064+rand()*.112,.016,rose,10)}
    }else{
     tube([p,add(p,[.01,-.16,0]),add(q,[-.02,.08,0]),q],[.069,.054,.051,.078],cream,20)
-    ball(q,.082,.029,.082,ivory,20)
+    ball(q,.082,.024,.082,gold,20)
+    grid(12,32,(u,v)=>add(q,[(.071+.012*cos(T*u))*cos(v),.013*sin(T*u)-.015,(.071+.012*cos(T*u))*sin(v)]),ivory)
    }
   }
   anchors=k===6?[[.25,-.205,.21],[-.32,.07,.215]]:[[-.18,-.13,.23],[.262,-.51,.2]]
@@ -280,7 +405,7 @@ function specimen(k,title){
  }
  let radius=0
  for(let p of vertices)radius=Math.max(radius,hypot(p[0],p[1],p[2]))
- return {v:new Float32Array(vertices.flat()),f:new Uint32Array(faces),anchors,radius}
+ return {k,v:new Float32Array(vertices.flat()),f:new Uint32Array(faces),anchors,radius}
 }
 // A depth buffer also tells the overlay when a structure rotates out of sight.
 function render(canvas,mesh,axes,zoom,size,pan=[0,0]){
@@ -314,6 +439,82 @@ function render(canvas,mesh,axes,zoom,size,pan=[0,0]){
    bytes[4*id+3]=255
   }
  }
+ // Reconstruct object-space coordinates for texture sampling. This remains
+ // fixed to the tissue through every rotation, including the reverse side.
+ const k=mesh.k,texture=maps.get(k)
+ if(texture){
+  const fold=t=>Math.abs(t-2*Math.floor((t+1)*.5))
+  const sx=size*(.5+pan[0]),sy=size*(.5+pan[1])
+  for(let id=0;id<zbuf.length;id++){
+   if(zbuf[id]===-Infinity)continue
+   const u=(id%size-sx)/scale,v=((id/size|0)-sy)/scale,d=zbuf[id]/scale,
+    x=u*X[0]+v*Y[0]+d*Z[0],y=u*X[1]+v*Y[1]+d*Z[1],z=u*X[2]+v*Y[2]+d*Z[2],o=id*4
+   let img=texture,a=.5+x*.5,b=.5+y*.5,blend=.76,gain=1,red=bytes[o],green=bytes[o+1],blue=bytes[o+2]
+   let g=fold(2.56*x+1.38*z+.08*sin(17*y)),h=fold(2.45*y-1.58*z+.067*sin(14*x))
+   if(mesh.off!==undefined){
+    b=mesh.off+y*.5;blend=.79
+    if(z<0&&(k===14||k===15)){img=maps.get(17);a=.33+.33*g;b=.58+.29*h;blend=.59;gain=1.25}
+   }else if(k===0||k===4||k===5){
+    let dorsal=k===5?z<0:z>=0
+    img=maps.get(dorsal?(k===0?0:4):5)
+    a=.5+x*.455;b=(dorsal?.486:.474)+y*.45
+    if(!dorsal&&Math.abs(z)>.1&&green>red*.79)blend=.32
+    else blend=dorsal?.68:.75
+    if(dorsal&&((x-.132)**2+(y+.154)**2<.00265)){
+     img=maps.get(4);a=.591+(x-.132)*.48;b=.389+(y+.154)*.48;blend=.65;gain=1.2
+    }
+   }else if(k===1){
+    // Varied violet and wine pigment along the shafts.
+    a=.27+g*.4;b=.27+h*.4;blend=.3;gain=1.15
+   }else if(k===2){
+    a=.51+.446*x;b=.436+.43*y;blend=.86
+    if(z<0){a=.198+g*.1;b=.43+h*.13;blend=.52}
+   }else if(k===3){
+    a=.366+.239*g;b=.45+.115*h;blend=.68;gain=1.18
+    if(y<-.2&&x<-.52){a=.14+.108*g;b=.225+.092*h;blend=.42}
+   }else if(k===6||k===7){
+    img=maps.get(6)||texture
+    a=.11+.34*g;b=.13+.34*h;blend=y<.045?.2:.85
+    if(k===7&&y<.1){a=.37+.08*g;b=.25+.12*h;blend=.34}
+   }else if(k===8){
+    a=.46+.38*x;b=.458+.362*y;blend=.84
+    if(y<-.32||Math.abs(x)>.422){a=.36+.23*g;b=.26+.22*h;blend=red>green*1.08?.28:.58}
+   }else if(k===12||k===13||k===17){
+    let Xf=k===17?y/1.43-.405:k===13?x/1.56-.431:x,Yf=k===17?-z/1.44:k===13?y/1.56:y,Zf=Math.abs(k===17?x/1.44:k===13?z/1.56:z)
+    img=maps.get(17);a=.304+.385*fold(1.15*Xf+.42*Zf+.49);b=.556+.369*fold(1.34*Yf-.76*Zf+.76);gain=1.16;blend=.75
+    if(Xf>-.05&&Yf<.18){img=maps.get(12);a=.454+.256*fold(Xf*1.75+.53*Zf);b=.352+.162*fold(Yf*2.74-.87*Zf);gain=1.17;blend=.72}
+    if(k===17&&z>.16){img=maps.get(17);a=.501+x*.398;b=.423+y*.48;blend=.88;gain=1.24}
+    if(Yf>.061&&Zf<.416&&Xf<.316){img=maps.get(13);a=.406+.162*fold(Xf*1.6+Zf);b=.727+.076*fold(2.8*Yf-Zf);gain=1.21}
+    if(Xf<-.215&&Yf<.066&&Zf>.317){
+     img=maps.get(13);a=.37+(Xf+.56)*.86;b=.346+(Yf+.306)*.87
+     if(a<.16||b<.18||b>.585){a=.12+.15*g;b=.364+.13*h}
+    }
+    if((Xf+.56)**2+(Yf+.306)**2<.0145&&Zf>.365){
+     img=maps.get(13);a=.37+(Xf+.56)*.89;b=.351+(Yf+.306)*.91;blend=.94;gain=1.13
+    }else if((Xf+.276)**2+(Yf+.097)**2<.0085&&Zf>.406){
+     img=maps.get(13);a=.588+(Xf+.276)*.892;b=.504+(Yf+.097)*.887;blend=.79
+    }else if(red<52&&green<43&&blue<42){blend=.25}
+   }else if(k===18||k===19){
+    img=maps.get(19)
+    if(k===18&& (z<.094||Math.abs(x)>.343||y<-.475||y>.426)){
+     img=maps.get(17);a=.31+.376*g;b=.552+.343*h;blend=.68
+    }else if(red>green*1.83){a=.178+.209*fold(x*.98+.58*z);b=.099+.156*fold(y*1.34-.39*z);blend=.78;gain=1.21}
+    else if(green>red){a=.369+.065*g;b=.331+.044*h;blend=.4}
+    else if(x>.09&&y<.095){a=.724+.111*g;b=.26+.158*h;blend=.68}
+    else{a=.336+.213*fold(x*1.19+.5*z);b=.61+.128*fold(y*1.28-.72*z);blend=.55}
+   }
+   if(!img)continue
+   let p=4*((Math.min(626,Math.max(0,b*N))|0)*N+(Math.min(626,Math.max(0,a*N))|0))
+   if(mesh.off===undefined&&img[p]<img[p+1]*.4&&k!==1){
+    if(k===0||k===4||k===5){img=maps.get(6);p=4*((120+198*h|0)*N+(150+210*g|0));blend=.48}
+    else blend=.12
+   }
+   let lum=(red*.32+green*.56+blue*.12)
+   gain*=Math.min(1.19,.59+lum*.00355)
+   for(let ch=0;ch<3;ch++)bytes[o+ch]=bytes[o+ch]*(1-blend)+img[p+ch]*blend*gain
+  }
+ }
+
  // Contact shading in creases
  let d=Math.ceil(size*.009)
  for(let j=d;j<size-d;j++)for(let h=d;h<size-d;h++){
@@ -328,8 +529,34 @@ function render(canvas,mesh,axes,zoom,size,pan=[0,0]){
   return [100*x/size,100*y/size,hidden]
  })
 }
+// Optional source-hosted comparisons. Keep the graded viewer independent
+// of the third-party frame so the notebook also works without a network.
+const seaStar=['Sand sea star · Astropecten scoparius','0a9e1faf6a024323991cdcd3f04ed1c6','cc0-sand-sea-star-astropecten-scoparius']
+const toad=['Southern toad · Anaxyrus terrestris · UF Herp 8849','b43cdd6bda094cbd9f748cfd6f83992d','southern-toad-uf-herp-8849','Florida Museum of Natural History · Digital Imaging Division']
+const comparisons={0:seaStar,4:seaStar,5:seaStar,3:['Japanese spiky sea cucumber','6f011a5c78cf4a1296d537156bd2769b','cc0-japanese-spiky-sea-cucumber'],11:['Flathead mullet · Mugil cephalus','5d24b4f1b10c432693d7848aa82766cc','cc0-flathead-mullet-mugil-cephalus'],12:toad,13:toad,17:toad}
+function compare(k,nav){
+ const item=comparisons[k];if(!item)return
+ const [title,id,slug,credit]=item
+ nav.insertAdjacentHTML('afterend','<details id="compare3"><summary>Compare with a Sketchfab specimen</summary><strong>'+title+'</strong><p>Rotate this reference for comparison. Use the numbered model above to record your observations.</p><div id="scan3"></div><small>3D model by '+(credit||'ffish.asia / floraZia.com · CC0')+' · <a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/'+slug+'-'+id+'">View on Sketchfab ↗</a></small></details>')
+ const box=$('compare3'),mount=$('scan3')
+ box.ontoggle=()=>{
+  if(!box.open){mount.replaceChildren();return}
+  const frame=document.createElement('iframe')
+  frame.title=title;frame.allowFullscreen=true;frame.allow='fullscreen; autoplay; xr-spatial-tracking'
+  frame.src='https://sketchfab.com/models/'+id+'/embed?autostart=1&autospin=0'
+  frame.style.cssText='width:100%;aspect-ratio:1.25;min-height:290px;border:0;border-radius:12px;background:#072e39'
+  mount.replaceChildren(frame)
+ }
+}
+
 const style=document.createElement('style')
 style.textContent=`
+#desk #orbit{background:transparent;filter:drop-shadow(2px 12px 12px #0019278c)}
+#desk #compare3{padding:12px 14px;margin-top:14px;border-radius:12px;border:1px solid #41878957}
+#compare3 summary{cursor:pointer;font-weight:700}
+#compare3[open] summary{margin-bottom:12px}
+#compare3 p,#compare3 small{display:block;font-size:14px;line-height:1.5;margin:8px 0}
+#desk #plate:before{content:'';position:absolute;inset:0;background:linear-gradient(#00293933,#001e2bcc),var(--sea) left top/420% 2700%;opacity:.47;pointer-events:none}
 #desk #plate{background:radial-gradient(ellipse at 46% 25%,#127d80,#064651 50%,#031f30 95%);isolation:isolate}
 #orbit,#leaders{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #orbit:active{cursor:grabbing}
@@ -369,9 +596,10 @@ view=function(j){
  plate.insertAdjacentHTML('beforeend','<canvas id="orbit" tabindex="0" aria-label="Rotate '+title+' with the arrow keys or drag"></canvas><svg id="leaders" aria-hidden="true"><path stroke="#fff4be" fill="none" stroke-width="2.4"/></svg><span id="partName" hidden></span>')
  plate.insertAdjacentHTML('afterend','<div class="row" id="tools3"><button id="turn3">Turn over</button><button id="spin3" aria-pressed="false">Auto-rotate</button><button id="reset3">Reset view</button></div>')
  nav.insertAdjacentHTML('afterbegin','<strong>View</strong>')
- const mesh=specimen(k,title),canvas=$('orbit'),name=$('partName'),path=$('leaders').firstChild,spin=$('spin3'),hint=$('hint3'),tools=$('tools3'),reset=$('reset3'),buttons=pins.map((_,n)=>$('pin'+n))
+ let mesh=specimen(k,title);const canvas=$('orbit'),name=$('partName'),path=$('leaders').firstChild,spin=$('spin3'),hint=$('hint3'),tools=$('tools3'),reset=$('reset3'),buttons=pins.map((_,n)=>$('pin'+n))
  const home=()=>[[1,0,0],[0,1,0],[0,0,1]]
 
+ if(plate.style.setProperty)plate.style.setProperty('--sea','url('+(typeof assets==='undefined'?'0.webp':assets[0])+')')
  plate.after($('readout'))
  let pan=[0,0],axes=home(),zoom=1,selected=-1,photoMode=false,points=[],drag,anim=0,last=0,request=0
  function annotate(){
@@ -395,10 +623,10 @@ view=function(j){
   if(occupied.some(([u,v])=>Math.abs(Y+h/2-v)<h/2+17&&u>X-16&&u<X+a+16))Y=y>w/2?w-h-12:12
   name.style.left=X+'px';name.style.top=Y+'px'
   let end=X+a/2
-  path.setAttribute('d','M'+x+' '+y+' L'+end+' '+(Y+h/2+(Y>y?-1:1)*(h/2+13))+' V'+(Y+h/2))
+  path.setAttribute('d','M'+points[selected][0]*w/100+' '+points[selected][1]*w/100+' L'+x+' '+y+' L'+end+' '+(Y+h/2+(Y>y?-1:1)*(h/2+13))+' V'+(Y+h/2))
  }
  function draw(moving=false){
-  points=photoMode?pins.map(([x,y])=>[x,y,false]):render(canvas,mesh,axes,zoom,moving?344:Math.min(900,Math.max(540,plate.clientWidth*1.75|0)),pan)
+  points=photoMode?pins.map(([x,y])=>[x,y,false]):render(canvas,mesh,axes,zoom,moving?304:Math.min(900,Math.max(540,plate.clientWidth*1.75|0)),pan)
   annotate()
  }
  function rotate(x,y){
@@ -452,6 +680,18 @@ view=function(j){
  highlight=p=>{stop();selected=p;draw()}
  let observer=new ResizeObserver(()=>{if(!canvas.isConnected)observer.disconnect();else if(!photoMode||!photo.style.transform)annotate()})
  observer.observe(plate)
+ compare(k,nav)
+ if(typeof Image!=='undefined'){
+  let ids=[k]
+  if([0,4,5].includes(k))ids=[0,4,5,6];if(k===7)ids=[6,7]
+  if([12,13,14,15,17,18].includes(k))ids=[k,12,13,17,19]
+  Promise.all(ids.map(loadTile)).then(()=>{
+   if(!canvas.isConnected)return
+   if([2,9,10,11,14,15,16].includes(k))mesh=specimen(k,title)
+   if(!photoMode)draw()
+  }).catch(()=>{})
+ }
  start()
 }
 })()
+
