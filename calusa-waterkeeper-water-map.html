@@ -864,7 +864,7 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
           <div class="map-status-bar">
             <strong id="cwk-pin-count">Loading Calusa Waterkeeper sites...</strong>
             <span aria-hidden="true" style="color:#CBD5E1;">·</span>
-            <span class="map-status-meta" id="cwk-scope-label">Last 45 days only</span>
+            <span class="map-status-meta" id="cwk-scope-label">Last 45 days + Historic sites</span>
           </div>
 
           <div class="map-top-tools">
@@ -884,16 +884,16 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
               <div class="legend-grid" id="legend-grid"></div>
               <div class="legend-historic-row">
                 <span class="hist-dot"></span>
-                <span><strong>Historic Site (&gt; 45 days):</strong> Small grey point with site code (off by default)</span>
+                <span><strong>Historic Site (&gt; 45 days):</strong> Small grey point with site code (on by default)</span>
               </div>
               <div id="legend-note" style="font-size:11.5px;color:var(--text-secondary);line-height:1.45;"></div>
             </div>
           </div>
 
           <div class="map-bottom-right">
-            <button type="button" class="hist-toggle-btn" id="btn-toggle-historic" aria-pressed="false" title="Toggle historically sampled collection sites (> 45 days)">
+            <button type="button" class="hist-toggle-btn is-on" id="btn-toggle-historic" aria-pressed="true" title="Toggle historically sampled collection sites (> 45 days)">
               <span class="hist-dot"></span>
-              <span id="lbl-historic">Historic Sites OFF</span>
+              <span id="lbl-historic">Historic Sites ON</span>
             </button>
             <div class="bacteria-segmented" role="group" aria-label="Filter bacteria indicator">
               <button type="button" class="seg-btn active-both" data-filter="both" id="lbl-both">Both</button>
@@ -922,11 +922,11 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
               <div class="guide-step">01. Toggle Historic Sites</div>
               <h3>Compare 45-Day Active vs. Past Locations</h3>
               <p>
-                By default, the map highlights only sites sampled within the <strong>last 45 days</strong>. Click <strong>Historic Sites OFF / ON</strong> at the bottom right of the map (or use the button below) to display historically sampled collection sites as small grey points labeled with their site codes.
+                The map opens with both active and historic sites visible. Small gray dots labeled with site codes mark sites last sampled more than 45 days ago. Use <strong>Historic Sites</strong> at the bottom right of the map or the button below to hide or show them.
               </p>
             </div>
             <div class="guide-action-row">
-              <button type="button" class="btn-secondary" id="guide-toggle-historic-btn">Show Historic Sites on Map</button>
+              <button type="button" class="btn-secondary" id="guide-toggle-historic-btn">Hide Historic Sites on Map</button>
             </div>
           </div>
 
@@ -1127,7 +1127,7 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
       var recordsByStation = {};
       var stationMetaById = {};
       var activeFilter = "both";
-      var showHistoric = false;
+      var showHistoric = true;
       var selectedStationId = "";
       var chartScale = "linear";
       var trendIndicator = "auto";
