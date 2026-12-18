@@ -227,6 +227,16 @@
       border: 1px solid var(--border-strong);
       background: #E6F2F9;
     }
+    .map-frame.map-expanded {
+      position: fixed; inset: 0; width: 100%; height: 100%; min-height: 0;
+      z-index: 2147483647; border: 0; border-radius: 0;
+    }
+    html.cwk-lock, html.cwk-lock body { overflow: hidden; }
+    @media (max-width: 940px) {
+      .map-frame .map-status-bar { right: 54px; width: fit-content; max-width: calc(100% - 68px); font-size: 11px; padding: 6px; gap: 4px; }
+      .map-frame .map-top-tools { top: 86px; right: 10px; }
+      .map-top-tools .map-tool-btn { padding: 9px 7px; }
+    }
     #cwk-map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
     .map-frame img.leaflet-tile { max-width: none !important; max-height: none !important; }
 
@@ -860,6 +870,7 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
           <div class="map-top-tools">
             <button type="button" class="map-tool-btn" id="btn-basemap">Satellite</button>
             <button type="button" class="map-tool-btn" id="btn-reset-view">Reset View</button>
+            <button type="button" class="map-tool-btn" id="cwk-expand" aria-controls="cwk-map" aria-expanded="false">Full screen</button>
           </div>
 
           <div class="map-legend-wrap">
@@ -1903,6 +1914,36 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
         map = L.map("cwk-map", { center: [26.58, -81.92], zoom: 10, zoomControl: false });
         L.control.zoom({ position: "topright" }).addTo(map);
 
+        const expand = document.getElementById('cwk-expand');
+        const frame = expand.closest('.map-frame');
+        function sizeMap(full) {
+          frame.classList.toggle('map-expanded', full);
+          document.documentElement.classList.toggle('cwk-lock', full);
+          expand.textContent = full ? 'Exit full screen' : 'Full screen';
+          expand.setAttribute('aria-expanded', String(full));
+          requestAnimationFrame(() => map.invalidateSize({animate:false}));
+        }
+        expand.addEventListener('click', async () => {
+          if (document.fullscreenElement === frame) {
+            await document.exitFullscreen();
+          } else if (frame.classList.contains('map-expanded')) {
+            sizeMap(false);
+          } else {
+            if (frame.requestFullscreen && document.fullscreenEnabled) {
+              try { await frame.requestFullscreen(); return; }
+              catch { /* Embedded browsers may restrict fullscreen. */ }
+            }
+            sizeMap(true);
+          }
+        });
+        document.addEventListener('fullscreenchange', () => {
+          if (document.fullscreenElement === frame || frame.classList.contains('map-expanded'))
+            sizeMap(document.fullscreenElement === frame);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !document.fullscreenElement && frame.classList.contains('map-expanded'))
+            sizeMap(false);
+        });
         var tileStreet = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 18 });
         var tileSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 18 });
         var tileOcean = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 16 });
