@@ -806,6 +806,12 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
             <span class="metric-value" id="metric-latest" style="font-size:20px;">--</span>
             <span class="metric-sub" id="metric-total-records">Loading records...</span>
           </div>
+          <div class="sample-split" aria-live="polite">
+            <span class="metric-label" style="width:100%">Samples in the last 45 days</span>
+            <span><strong id="metric-fresh">--</strong> Freshwater</span>
+            <span><strong id="metric-marine">--</strong> Marine (saltwater)</span>
+            <span class="metric-sub">Grouped by test indicator · Freshwater (<em>E. coli</em>) · Marine (enterococci)</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1312,15 +1318,23 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
         historicStations = [];
 
         var nowMs = Date.now();
+        function inWindow(r) {
+          var age = nowMs - Date.parse(r.iso + "T12:00:00Z");
+          return age >= -86400000 && age <= WINDOW_MS;
+        }
+        var fresh = 0, marine = 0;
         recs.forEach(function (r) {
+          if (inWindow(r)) {
+            if (r.isEcoli) fresh++;
+            else marine++;
+          }
           if (!recordsByStation[r.stationId]) recordsByStation[r.stationId] = [];
           recordsByStation[r.stationId].push(r);
         });
 
         Object.keys(recordsByStation).forEach(function (sid) {
           var latest = recordsByStation[sid][0];
-          var rMs = new Date(latest.iso + "T12:00:00Z").getTime();
-          var isRecent = !isNaN(rMs) && (nowMs - rMs) <= WINDOW_MS && (nowMs - rMs) >= -86400000;
+          var isRecent = inWindow(latest);
           var entry = Object.assign({}, latest, {
             isHistoric: !isRecent,
             sampleCount: recordsByStation[sid].length
@@ -1333,6 +1347,8 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
         activeStations.sort(function (a, b) { return a.stationId.localeCompare(b.stationId); });
         historicStations.sort(function (a, b) { return a.stationId.localeCompare(b.stationId); });
 
+        document.getElementById("metric-fresh").textContent = String(fresh);
+        document.getElementById("metric-marine").textContent = String(marine);
         document.getElementById("metric-active").textContent = String(activeStations.length);
         document.getElementById("metric-historic").textContent = String(historicStations.length);
         document.getElementById("metric-latest").textContent = recs[0] ? recs[0].iso : "--";
