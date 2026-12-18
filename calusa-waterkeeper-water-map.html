@@ -1386,7 +1386,9 @@ html[data-az-theme=dark] .map-frame .leaflet-control-attribution a{color:#9bdcff
             tempRow +
             '<div style="color:#64748B;font-size:11px;margin-top:2px;">Selected EPA BAV: ' + lim + '</div>' +
           '</div>' +
-          '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+          '<a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(r.lat + ',' + r.lon) + '" target="_blank" rel="noopener noreferrer" title="Open directions in Google Maps" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:9px;background:#006d76;color:#fff;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;">' +
+            '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 11l8 2 2 8z"/></svg>Get Directions</a>' +
+          '<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
             '<button type="button" data-view-trend="' + esc(r.stationId) + '" style="border:1px solid #0B2D5B;background:#0B2D5B;color:#FFF;border-radius:6px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;">View Trend Over Time</button>' +
             '<a href="' + PORTAL_URL + '" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:600;color:#007799;">ArcGIS &#8599;</a>' +
           '</div>' +
