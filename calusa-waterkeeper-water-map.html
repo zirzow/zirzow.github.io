@@ -908,7 +908,7 @@ html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
         </div>
         <div id="cwk-event-status" role="status">Checking the CWK calendar…</div>
         <ul id="cwk-events-list"></ul>
-        <div id="cwk-footer"><button id="cwk-more" type="button" aria-controls="cwk-events-list" aria-expanded="false" hidden>View All Events</button><a id="cwk-calendar" href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">Official CWK calendar ↗</a></div>
+        <div id="cwk-footer"><button id="cwk-more" type="button" aria-controls="cwk-events-list" aria-expanded="false" hidden>Show More</button><a id="cwk-calendar" href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">Official CWK calendar ↗</a></div>
         </aside>
       </div>
     </section>
@@ -2125,16 +2125,17 @@ html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
         return items.sort((a,b)=>a.key.localeCompare(b.key));
       }
       const moreEvents=document.getElementById('cwk-more');
+      const eventPreviewLimit=5;
       let expandedEvents=false;
       moreEvents.onclick=()=>{expandedEvents=!expandedEvents;displayEvents();if(!expandedEvents)document.getElementById('cwk-events').scrollIntoView();};
       function displayEvents(){
         const filter=document.getElementById('cwk-kind').value;
         eventList.replaceChildren();
         const filtered=upcoming.filter(e=>!filter||filter===e.group);
-        moreEvents.hidden=filtered.length<=3;
-        moreEvents.textContent=expandedEvents?'Show Fewer Events':'View All Events';
+        moreEvents.hidden=filtered.length<=eventPreviewLimit;
+        moreEvents.textContent=expandedEvents?'Show Less':'Show More';
         moreEvents.setAttribute('aria-expanded',String(expandedEvents));
-        for(const e of filtered.slice(0,expandedEvents?filtered.length:3)){
+        for(const e of filtered.slice(0,expandedEvents?filtered.length:eventPreviewLimit)){
           const card=document.createElement('li'),link=eventLink(e);
           card.dataset.kind=e.group;
           link.replaceChildren();
