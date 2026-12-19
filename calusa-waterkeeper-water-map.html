@@ -805,31 +805,27 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
 #rz-panel a{font-size:12px;color:inherit;text-decoration:underline;padding:9px 14px;border-top:1px solid var(--border-hairline)}
 @media(max-width:940px){.rz-tools{top:130px;left:9px;max-width:calc(100% - 18px)}#rz-picker{max-width:calc(100% - 150px);min-width:105px}}
 </style><style>
-#cwk-events{scroll-margin-top:120px;background:linear-gradient(135deg,#109a9e0d,transparent 65%),var(--bg-subtle)}
-#cwk-events .section-head{flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:22px}
-#cwk-events .section-title{font-size:clamp(23px,2vw,30px);letter-spacing:-.035em}
-#cwk-kind{background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:24px;padding:10px 18px;font-weight:600;cursor:pointer}
-#cwk-events .section-sub a,#rz-panel #rz-event a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
-#cwk-events-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
-#cwk-events-list li{--ink:#007269;display:flex;min-width:0}
-#cwk-events-list [data-kind="Ranger meetings"]{--ink:#2462a0}
-#cwk-events-list [data-kind="Community"]{--ink:#725099}
-#cwk-events-list [data-kind="Volunteer"]{--ink:#ac4b24}
-html[data-az-theme=dark] #cwk-events-list li{--ink:#69decd}
-html[data-az-theme=dark] #cwk-events-list [data-kind="Ranger meetings"]{--ink:#8fcaff}
-html[data-az-theme=dark] #cwk-events-list [data-kind="Community"]{--ink:#d7b4ff}
-html[data-az-theme=dark] #cwk-events-list [data-kind="Volunteer"]{--ink:#ffb384}
-#cwk-events-list a{display:grid;grid-template-columns:58px 1fr;grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:7px;width:100%;padding:19px;background:var(--bg-surface);border-radius:17px;border:1px solid var(--border-hairline);box-shadow:0 4px 14px #12355808;text-decoration:none;color:var(--navy);transition:box-shadow .18s,border-color .18s}
-#cwk-events-list a:is(:hover,:focus-visible){border-color:var(--ink);box-shadow:0 6px 20px #1235581c}
-#cwk-events-list time{grid-row:1/4;align-self:start;text-align:center;border-radius:13px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);padding:9px 0;font:700 11px/1.3 var(--font-body);letter-spacing:.09em;text-transform:uppercase}
-#cwk-events-list time b{display:block;font:800 27px/1.2 var(--font-display);letter-spacing:-.04em}
-#cwk-events-list small{display:flex;align-items:center;gap:6px;color:var(--ink);font:700 11px/1.5 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
-#cwk-events-list small:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-#cwk-events-list small svg{margin-left:auto;flex:none}
-#cwk-events-list strong{font:700 16px/1.36 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere}
-#cwk-events-list .ev-time{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
-@media(max-width:1090px){#cwk-events-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){#cwk-events-list{grid-template-columns:1fr;gap:12px}#cwk-events-list a{padding:15px;column-gap:13px}}
+#cwk-events{scroll-margin-top:120px;background:var(--bg-surface);--event-blue:#304f68;--event-link:#23567d}
+html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
+#cwk-events .container{max-width:920px}
+#cwk-events .section-head{align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+#cwk-events .section-title{display:inline-block;font-size:clamp(24px,3vw,30px);color:var(--event-blue);border-bottom:4px solid #5786a8;padding-bottom:5px;margin:0;line-height:1.2}
+#cwk-kind,#cwk-more{border:1px solid var(--border-strong);background:var(--bg-surface);border-radius:4px;color:var(--text-primary);padding:8px 12px;font:500 13px var(--font-body);cursor:pointer}
+#cwk-events-list{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+#cwk-events-list li{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:start}
+#cwk-events-list time{display:grid;text-align:center;border:2px solid #304f68;border-radius:5px;overflow:hidden;color:white;background:#304f68;font:500 13px/21px var(--font-body)}
+#cwk-events-list time b{font:800 30px/46px var(--font-body);color:#304f68;background:white}
+#cwk-events-list time span{background:#d1eaff;color:#244760;border-top:1px solid #304f68;line-height:20px}
+#cwk-events-list .ev-details{padding-top:5px;font-size:14px;line-height:1.5;color:var(--text-primary)}
+#cwk-events-list a{display:inline-block;font-weight:700;color:var(--event-link);text-decoration:none;font-size:15px;margin-bottom:7px}
+#cwk-events-list a:hover,#cwk-events-list a:focus-visible,#cwk-calendar:hover{text-decoration:underline}
+#cwk-events-list .ev-time{display:block}
+#cwk-footer{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:20px}
+#cwk-more:after{content:" ›";font-weight:800}
+#cwk-more:hover{background:var(--bg-subtle)}
+#cwk-calendar{font-size:13px;color:var(--event-link)}
+#rz-panel #rz-event a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){#cwk-events-list li{grid-template-columns:78px 1fr;gap:12px}#cwk-events-list time{font-size:12px}#cwk-events-list .ev-details{padding-top:0}}
 #rz-event{padding:10px 14px;background:var(--bg-subtle);border-bottom:1px solid var(--border-hairline);max-height:35%;overflow:auto;flex-shrink:0}
 #rz-panel #rz-event a{display:block;border:0;padding:2px 0}
 </style></head>
@@ -987,12 +983,12 @@ html[data-az-theme=dark] #cwk-events-list [data-kind="Volunteer"]{--ink:#ffb384}
     <section class="section section-bordered" id="cwk-events">
       <div class="container">
         <div class="section-head">
-          <div><h2 class="section-title">Upcoming Calusa Waterkeeper events</h2>
-          <p class="section-sub">View details and confirm dates on the <a href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">official CWK calendar ↗</a>.</p></div>
+          <h2 class="section-title">Upcoming Events</h2>
           <select id="cwk-kind" aria-label="Filter upcoming events"><option value="">All events</option><option>FIB</option><option>Ranger meetings</option><option>Volunteer</option><option>Community</option></select>
         </div>
         <div id="cwk-event-status" role="status">Checking the CWK calendar…</div>
         <ul id="cwk-events-list"></ul>
+        <div id="cwk-footer"><button id="cwk-more" type="button" aria-controls="cwk-events-list" aria-expanded="false" hidden>View All Events</button><a id="cwk-calendar" href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">Official CWK calendar ↗</a></div>
       </div>
     </section>
     <section class="section section-bordered" id="how-to-use">
@@ -2109,32 +2105,40 @@ html[data-az-theme=dark] #cwk-events-list [data-kind="Volunteer"]{--ink:#ffb384}
           if(iso<now.slice(0,10)||(time&&iso+' '+time<now&&!li.classList.contains('eo-event-running')))continue;
           const group=/\bFIB\b|bacteria monitoring/i.test(title)?'FIB':/ranger.*meeting|zone meeting/i.test(title)?'Ranger meetings':/volunteer|tabling|cleanup|clean.up|ranger academy/i.test(title)?'Volunteer':'Community';
           const when=day.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'})+(time?' · '+m[4]+':'+m[5]+' '+m[6].toUpperCase()+' ET':li.classList.contains('eo-all-day')?' · All day':'');
-          items.push({title,group,when,iso,weekday:day.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),month:day.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}),url:url.href,key:iso+' '+time});
+          const slug=Array.from(li.classList).find(c=>c.startsWith('eo-event-venue-'));
+          const venue=slug?slug.slice(15).split('-').map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(' ').replace('Fort Myers Lee County','Fort Myers-Lee County'):'';
+          items.push({title,group,when,iso,venue,weekday:day.toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}),month:day.toLocaleDateString('en-US',{month:'long',timeZone:'UTC'}),url:url.href,key:iso+' '+time});
         }
         return items.sort((a,b)=>a.key.localeCompare(b.key));
       }
+      const moreEvents=document.getElementById('cwk-more');
+      let expandedEvents=false;
+      moreEvents.onclick=()=>{expandedEvents=!expandedEvents;displayEvents();if(!expandedEvents)document.getElementById('cwk-events').scrollIntoView();};
       function displayEvents(){
         const filter=document.getElementById('cwk-kind').value;
         eventList.replaceChildren();
-        for(const e of upcoming.filter(e=>!filter||filter===e.group)){
+        const filtered=upcoming.filter(e=>!filter||filter===e.group);
+        moreEvents.hidden=filtered.length<=3;
+        moreEvents.textContent=expandedEvents?'Show Fewer Events':'View All Events';
+        moreEvents.setAttribute('aria-expanded',String(expandedEvents));
+        for(const e of filtered.slice(0,expandedEvents?filtered.length:3)){
           const card=document.createElement('li'),link=eventLink(e);
           card.dataset.kind=e.group;
           link.replaceChildren();
           const date=document.createElement('time'),day=document.createElement('b');
           date.dateTime=e.iso;day.textContent=String(Number(e.iso.slice(-2)));
-          date.append(e.month,day,e.weekday);
-          const type=document.createElement('small'),title=document.createElement('strong'),meta=document.createElement('span');
-          type.textContent=e.group==='FIB'?'FIB monitoring':e.group;
-          type.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg>');
-          title.textContent=e.title.replace(/^CWK\s+(?!&)/i,'').replace(/^Q([1-4])(\d{4})\b/,'Q$1 $2').replace(/25th ANNUAL BURROWING OWL FESTIVAL/i,'25th Annual Burrowing Owl Festival');
+          const weekday=document.createElement('span');
+          weekday.textContent=e.weekday;date.append(e.month,day,weekday);
+          const details=document.createElement('div'),meta=document.createElement('span');
+          details.className='ev-details';
+          link.textContent=e.title.replace(/^CWK\s+(?!&)/i,'').replace(/^Q([1-4])(\d{4})\b/,'Q$1 $2').replace(/25th ANNUAL BURROWING OWL FESTIVAL/i,'25th Annual Burrowing Owl Festival');
           meta.className='ev-time';
-          meta.innerHTML='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>';
-          meta.append((e.when.split(' · ')[1]||'Time not listed')+' · '+e.iso.slice(0,4));
-          link.append(date,type,title,meta);card.append(link);eventList.append(card);
+          meta.textContent=[e.weekday,e.when.split(' · ')[1],e.venue].filter(Boolean).join(' - ');
+          details.append(link,meta);card.append(date,details);eventList.append(card);
         }
         eventStatus.textContent=calendarState==='error'?'Live listings unavailable. Open the CWK calendar for dates.':eventList.childElementCount?'':'No upcoming events listed for this selection.';
       }
-      document.getElementById('cwk-kind').addEventListener('change',displayEvents);
+      document.getElementById('cwk-kind').addEventListener('change',()=>{expandedEvents=false;displayEvents();});
       async function refreshCalendar(){
         const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
         try{
