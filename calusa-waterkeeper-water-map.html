@@ -807,7 +807,19 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
 </style><style>
 #cwk-events{scroll-margin-top:120px;background:var(--bg-surface);--event-blue:#304f68;--event-link:#23567d}
 html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
-#cwk-events .container{max-width:920px}
+.cwk-community{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,35%);align-items:start;gap:clamp(26px,3vw,48px)}
+.cwk-copy>p:last-child{margin-bottom:0}
+.cwk-community #cwk-events{border:1px solid var(--border-hairline);border-radius:14px;padding:22px;box-shadow:0 4px 16px #10345608;min-width:0}
+.cwk-community #cwk-events .section-title{font-size:21px;border-bottom-width:3px}
+.cwk-community #cwk-events .section-head{gap:12px;margin-bottom:22px}
+.cwk-community #cwk-kind{font-size:12px;padding:7px;width:112px}
+.cwk-community #cwk-events-list li{grid-template-columns:78px minmax(0,1fr);gap:13px}
+.cwk-community #cwk-events-list time{font-size:12px}
+.cwk-community #cwk-events-list time b{font-size:27px;line-height:39px}
+.cwk-community #cwk-events-list .ev-details{padding-top:1px;font-size:13px}
+.cwk-community #cwk-events-list a{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.cwk-community #cwk-footer{gap:12px}
+@media(max-width:940px){.cwk-community{grid-template-columns:minmax(0,1fr)}.cwk-community #cwk-events{padding:16px}}
 #cwk-events .section-head{align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:28px}
 #cwk-events .section-title{display:inline-block;font-size:clamp(24px,3vw,30px);color:var(--event-blue);border-bottom:4px solid #5786a8;padding-bottom:5px;margin:0;line-height:1.2}
 #cwk-kind,#cwk-more{border:1px solid var(--border-strong);background:var(--bg-surface);border-radius:4px;color:var(--text-primary);padding:8px 12px;font:500 13px var(--font-body);cursor:pointer}
@@ -877,7 +889,8 @@ html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
     </section>
 
     <section class="section section-bordered" id="citizen-science" aria-labelledby="citizen-science-title">
-      <div class="container">
+      <div class="container cwk-community">
+        <div class="cwk-copy">
         <div class="section-head"><div><p class="hero-kicker" style="color:var(--az-accent)">Community participation &amp; scientific monitoring</p><h2 class="section-title" id="citizen-science-title">Citizen Science Initiative</h2></div></div>
         <p>Citizen science, also known as community science, involves members of the public participating in scientific research and environmental monitoring. Through Calusa Waterkeeper's volunteer monitoring initiative, community members contribute to the collection of water samples and the documentation of water quality across Southwest Florida. These observations help build a long-term understanding of local waterways, identify potential concerns and support informed public engagement.</p>
         <h3>Laboratory methods and reporting</h3>
@@ -887,6 +900,16 @@ html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
         <p>Monitoring results are compared with recreational water quality screening references to inform public awareness and identify potential areas of concern. These comparisons do not independently constitute regulatory compliance determinations or official swimming advisories.</p>
         <p>The <a href="#source-10">EPA 2012 Recreational Water Quality Criteria</a> express Beach Action Values (BAVs) in CFU/100 mL. The map compares reported MPN values numerically against these screening references; MPN and CFU are method-specific estimates and are not universally interchangeable. Use of an EPA-approved method does not, by itself, establish laboratory certification or regulatory acceptance of individual results.</p>
         <p><a href="/water-glossary.html">Explore the water quality glossary</a> &middot; <a href="/water-research.html">Explore historical monitoring data in the Research Lab</a></p>
+        </div>
+        <aside id="cwk-events" aria-label="Upcoming events">
+        <div class="section-head">
+          <h2 class="section-title">Upcoming Events</h2>
+          <select id="cwk-kind" aria-label="Filter upcoming events"><option value="">All events</option><option>FIB</option><option>Ranger meetings</option><option>Volunteer</option><option>Community</option></select>
+        </div>
+        <div id="cwk-event-status" role="status">Checking the CWK calendar…</div>
+        <ul id="cwk-events-list"></ul>
+        <div id="cwk-footer"><button id="cwk-more" type="button" aria-controls="cwk-events-list" aria-expanded="false" hidden>View All Events</button><a id="cwk-calendar" href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">Official CWK calendar ↗</a></div>
+        </aside>
       </div>
     </section>
 
@@ -980,17 +1003,7 @@ html[data-az-theme=dark] #cwk-events{--event-blue:#bcdcf6;--event-link:#8dceff}
       </div>
     </section>
 
-    <section class="section section-bordered" id="cwk-events">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Upcoming Events</h2>
-          <select id="cwk-kind" aria-label="Filter upcoming events"><option value="">All events</option><option>FIB</option><option>Ranger meetings</option><option>Volunteer</option><option>Community</option></select>
-        </div>
-        <div id="cwk-event-status" role="status">Checking the CWK calendar…</div>
-        <ul id="cwk-events-list"></ul>
-        <div id="cwk-footer"><button id="cwk-more" type="button" aria-controls="cwk-events-list" aria-expanded="false" hidden>View All Events</button><a id="cwk-calendar" href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">Official CWK calendar ↗</a></div>
-      </div>
-    </section>
+    
     <section class="section section-bordered" id="how-to-use">
       <div class="container">
         <div class="section-head">
