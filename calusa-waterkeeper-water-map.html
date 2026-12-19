@@ -804,6 +804,18 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
 .rz-row button:hover{background:#124569}
 #rz-panel a{font-size:12px;color:inherit;text-decoration:underline;padding:9px 14px;border-top:1px solid var(--border-hairline)}
 @media(max-width:940px){.rz-tools{top:130px;left:9px;max-width:calc(100% - 18px)}#rz-picker{max-width:calc(100% - 150px);min-width:105px}}
+</style><style>
+#cwk-events{scroll-margin-top:120px}
+#cwk-events .section-head{flex-wrap:wrap}
+#cwk-kind,#cwk-events-list li{background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:12px;padding:12px 16px}
+#cwk-events-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px;list-style:none;margin:0;padding:0}
+#cwk-events-list li{display:flex;flex-direction:column;gap:5px;border-top:3px solid #139ba6;padding:18px}
+#cwk-events-list small{text-transform:uppercase;font-weight:700;letter-spacing:.1em;color:var(--text-secondary);font-size:11px}
+#cwk-events-list strong{font-size:14px}
+#cwk-events a,#rz-panel #rz-event a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#cwk-events-list a{font-size:16px;line-height:1.4;font-weight:600}
+#rz-event{padding:10px 14px;background:var(--bg-subtle);border-bottom:1px solid var(--border-hairline);max-height:35%;overflow:auto;flex-shrink:0}
+#rz-panel #rz-event a{display:block;border:0;padding:2px 0}
 </style></head>
 <body class="water-observatory wq-cwk"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html" aria-current="page">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><div data-water-nav><nav class="az-water-nav" aria-label="Water quality research navigation"><div class="wq-nav-inner"><div class="wq-nav-heading"><span class="wq-nav-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2C11 7 5 12 5 18a9 9 0 0018 0c0-6-6-11-9-16Z"/><path d="M8 19c2-3 4 3 7 0s4-2 5-1"/></svg></span><div><span class="wq-nav-kicker">SOUTHWEST FLORIDA</span><strong>Water Quality Observatory</strong></div></div><div class="wq-nav-links"><a href="water-map.html"><span class="wq-nav-index">01</span><span><strong>Overview</strong><small>Data &amp; maps</small></span></a><a href="calusa-waterkeeper-water-map.html" aria-current="page"><span class="wq-nav-index">02</span><span><strong>CWK monitoring</strong><small>Community science</small></span></a><a href="water-research.html"><span class="wq-nav-index">03</span><span><strong>Research lab</strong><small>Rainfall &amp; models</small></span></a><a href="water-current-conditions.html"><span class="wq-nav-index">04</span><span><strong>Current conditions</strong><small>Weather &amp; tides</small></span></a></div></div></nav></div>
   <header class="site-header">
@@ -811,6 +823,7 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
       <a href="#top" class="brand-wordmark">Calusa Waterkeeper</a>
       <nav class="site-nav" aria-label="Page sections">
         <a href="#live-map">Live Map</a>
+        <a href="#cwk-events">Events</a>
         <a href="#how-to-use">How to Use</a>
         <a href="#citizen-science">Citizen Science</a>
         <a href="#site-trends">Site Trends</a>
@@ -920,7 +933,7 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
           </div>
           <section id="rz-panel" role="dialog" aria-labelledby="rz-title" hidden>
             <div class="rz-head"><strong id="rz-title"></strong><button type="button" id="rz-close" aria-label="Close zone statistics">×</button></div>
-            <div id="rz-body" tabindex="0"></div>
+            <div id="rz-event" aria-live="polite"></div><div id="rz-body" tabindex="0"></div>
             <a href="https://www.google.com/maps/d/viewer?mid=1AO6ThrUIPnD0InCKxszkpf40p3THRpg8" target="_blank" rel="noopener noreferrer">CWK Ranger Zones · Google My Maps ↗</a>
           </section>
           <div class="map-legend-wrap">
@@ -955,6 +968,17 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
       </div>
     </section>
 
+    <section class="section section-bordered" id="cwk-events">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">Upcoming Calusa Waterkeeper events</h2>
+          <p class="section-sub">Select an event for details. Check the <a href="https://calusawaterkeeper.org/events/" target="_blank" rel="noopener noreferrer">official CWK calendar ↗</a> for schedule changes.</p></div>
+          <select id="cwk-kind" aria-label="Filter upcoming events"><option value="">All events</option><option>FIB</option><option>Ranger meetings</option><option>Volunteer</option><option>Community</option></select>
+        </div>
+        <div id="cwk-event-status" role="status">Checking the CWK calendar…</div>
+        <ul id="cwk-events-list"></ul>
+      </div>
+    </section>
     <section class="section section-bordered" id="how-to-use">
       <div class="container">
         <div class="section-head">
@@ -2019,6 +2043,86 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
         const start=new Date(Date.UTC(field('year'),field('month')-2,1));
         return {key:start.toISOString().slice(0,7),label:start.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})};
       }
+      const calendarURL='https://calusawaterkeeper.org/events/';
+      const eventList=document.getElementById('cwk-events-list');
+      const eventStatus=document.getElementById('cwk-event-status');
+      const zoneEvent=document.getElementById('rz-event');
+      let upcoming=[], calendarState='loading';
+      function eventLink(item){
+        const link=document.createElement('a');
+        link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent=item.title+' ↗';
+        return link;
+      }
+      function zoneMeeting(name){
+        zoneEvent.dataset.zone=name;
+        zoneEvent.hidden=name==='Outside mapped zones';
+        const aliases={'Matlacha Pass':'matlacha','Pine Island Sound':'pine island','Lake Okeechobee':'lake oke'};
+        const match=upcoming.find(e=>e.group==='Ranger meetings'&&e.title.toLowerCase().includes(aliases[name]||name.toLowerCase()));
+        zoneEvent.replaceChildren();
+        if(match){
+          const label=document.createElement('strong');
+          label.textContent='Next Ranger meeting · '+match.when;
+          zoneEvent.append(label,eventLink(match));
+        }else{
+          zoneEvent.textContent=calendarState==='loading'?'Checking meeting dates… ':calendarState==='error'?'Meeting dates unavailable. ':'No upcoming meeting listed for this zone. ';
+          zoneEvent.append(eventLink({url:calendarURL,title:'CWK calendar'}));
+        }
+      }
+      function readEvents(html){
+        const template=document.createElement('template');
+        template.innerHTML=html;
+        const list=template.content.querySelector('.eo-events-shortcode');
+        if(!list)throw Error('No calendar list');
+        const items=[];
+        const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+        for(const li of list.querySelectorAll('li')){
+          const a=li.querySelector('a[href]');
+          if(!a)continue;
+          const url=new URL(a.getAttribute('href'),calendarURL);
+          if(url.origin!=='https://calusawaterkeeper.org'||!url.pathname.startsWith('/events/'))continue;
+          const title=a.textContent.trim();
+          if(/\bcancell?ed\b/i.test(title))continue;
+          const date=li.textContent.slice(li.textContent.lastIndexOf(a.textContent)+a.textContent.length).trim();
+          const m=date.match(/^on\s+([A-Za-z]+)\s+(\d+),\s+(\d{4})(?:\s+(\d+):(\d\d)\s*([ap]m))?/i);
+          if(!m)continue;
+          const day=new Date(m[1]+' '+m[2]+', '+m[3]+' 12:00:00 UTC');
+          if(!Number.isFinite(+day))continue;
+          const iso=day.toISOString().slice(0,10);
+          const time=m[4]?String(+m[4]%12+(m[6].toLowerCase()==='pm'?12:0)).padStart(2,'0')+':'+m[5]:'';
+          if(iso<now.slice(0,10)||(time&&iso+' '+time<now&&!li.classList.contains('eo-event-running')))continue;
+          const group=/\bFIB\b|bacteria monitoring/i.test(title)?'FIB':/ranger.*meeting|zone meeting/i.test(title)?'Ranger meetings':/volunteer|tabling|cleanup|clean.up|ranger academy/i.test(title)?'Volunteer':'Community';
+          const when=day.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'})+(time?' · '+m[4]+':'+m[5]+' '+m[6].toUpperCase()+' ET':li.classList.contains('eo-all-day')?' · All day':'');
+          items.push({title,group,when,url:url.href,key:iso+' '+time});
+        }
+        return items.sort((a,b)=>a.key.localeCompare(b.key));
+      }
+      function displayEvents(){
+        const filter=document.getElementById('cwk-kind').value;
+        eventList.replaceChildren();
+        for(const e of upcoming.filter(e=>!filter||filter===e.group)){
+          const card=document.createElement('li'), date=document.createElement('strong'),type=document.createElement('small');
+          date.textContent=e.when;type.textContent=e.group;
+          card.append(type,date,eventLink(e));eventList.append(card);
+        }
+        eventStatus.textContent=calendarState==='error'?'Live listings unavailable. Open the CWK calendar for dates.':eventList.childElementCount?'':'No upcoming events listed for this selection.';
+      }
+      document.getElementById('cwk-kind').addEventListener('change',displayEvents);
+      async function refreshCalendar(){
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+        try{
+          const response=await fetch('https://calusawaterkeeper.org/wp-json/wp/v2/pages?slug=events&_fields=content',{signal:controller.signal,credentials:'omit',cache:'no-cache'});
+          if(!response.ok)throw Error('Calendar unavailable');
+          upcoming=readEvents((await response.json())[0].content.rendered);
+          calendarState='loaded';
+        }catch{calendarState='error';upcoming=[];}
+        finally{clearTimeout(timer);}
+        displayEvents();
+        if(zoneEvent.dataset.zone)zoneMeeting(zoneEvent.dataset.zone);
+      }
+      refreshCalendar();
+      setInterval(()=>{if(!document.hidden)refreshCalendar();},30*60*1000);
+
       function setupZones(){
         const toggle=document.getElementById('rz-toggle'), picker=document.getElementById('rz-picker'),
           panel=document.getElementById('rz-panel'), close=document.getElementById('rz-close'),
@@ -2044,6 +2148,7 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
           const ecoli=rows.filter(r=>r.isEcoli).length;
           picker.value=String(index);
           title.textContent=names[index];
+          zoneMeeting(names[index]);
           const poly=layer.getLayers()[index];
           if(poly) poly.setStyle({weight:3,fillOpacity:.37});
           body.innerHTML='<strong>'+month.label+' · '+sampled+' of '+entries.length+' sites sampled</strong>'+
