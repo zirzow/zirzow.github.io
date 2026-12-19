@@ -787,7 +787,24 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
 .cwk-summary #metric-total-records{font-size:12px;color:var(--text-muted);text-align:center;margin-top:12px}
 @media(max-width:480px){.cwk-group summary{gap:7px;padding:10px 8px;font-size:13px}.cwk-totals{font-size:11px}.cwk-totals #metric-latest{font-size:12px}}
 </style>
-</head>
+<style>
+.rz-tools{position:absolute;top:64px;left:14px;z-index:505;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 28px)}
+#rz-toggle[aria-pressed=true]{background:#006875;color:white;border-color:#006875}
+#rz-picker,#rz-panel{background:var(--bg-surface,#fff);color:var(--text-primary,#142d44);border:1px solid var(--border-strong);border-radius:9px}
+#rz-picker{max-width:210px;font-size:12px;padding:6px}
+#rz-panel:not([hidden]){display:flex;flex-direction:column}
+#rz-panel{position:absolute;z-index:1050;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 24px));max-height:86%;box-shadow:0 12px 44px #001d3855;font-size:13px;line-height:1.5}
+.rz-head,.rz-row{display:flex;align-items:center;gap:10px}
+.rz-head{justify-content:space-between;background:#103859;color:white;padding:9px 14px;border-radius:8px 8px 0 0;font-size:16px}
+#rz-close{background:transparent;color:white;font-size:24px;border:0;cursor:pointer;line-height:32px;width:34px}
+#rz-body{padding:14px;overflow:auto;overscroll-behavior:contain}
+.rz-note{font-size:12px;margin:6px 0 10px;color:var(--text-secondary)}
+.rz-row{border-top:1px solid var(--border-hairline);padding:7px 0;font-size:12px}
+.rz-row button{min-width:60px;cursor:pointer;background:#006875;color:white;border:0;font-weight:700;padding:9px 6px;border-radius:6px}
+.rz-row button:hover{background:#124569}
+#rz-panel a{font-size:12px;color:inherit;text-decoration:underline;padding:9px 14px;border-top:1px solid var(--border-hairline)}
+@media(max-width:940px){.rz-tools{top:130px;left:9px;max-width:calc(100% - 18px)}#rz-picker{max-width:calc(100% - 150px);min-width:105px}}
+</style></head>
 <body class="water-observatory wq-cwk"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html" aria-current="page">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><div data-water-nav><nav class="az-water-nav" aria-label="Water quality research navigation"><div class="wq-nav-inner"><div class="wq-nav-heading"><span class="wq-nav-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2C11 7 5 12 5 18a9 9 0 0018 0c0-6-6-11-9-16Z"/><path d="M8 19c2-3 4 3 7 0s4-2 5-1"/></svg></span><div><span class="wq-nav-kicker">SOUTHWEST FLORIDA</span><strong>Water Quality Observatory</strong></div></div><div class="wq-nav-links"><a href="water-map.html"><span class="wq-nav-index">01</span><span><strong>Overview</strong><small>Data &amp; maps</small></span></a><a href="calusa-waterkeeper-water-map.html" aria-current="page"><span class="wq-nav-index">02</span><span><strong>CWK monitoring</strong><small>Community science</small></span></a><a href="water-research.html"><span class="wq-nav-index">03</span><span><strong>Research lab</strong><small>Rainfall &amp; models</small></span></a><a href="water-current-conditions.html"><span class="wq-nav-index">04</span><span><strong>Current conditions</strong><small>Weather &amp; tides</small></span></a></div></div></nav></div>
   <header class="site-header">
     <div class="container header-inner">
@@ -897,6 +914,15 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
             <button type="button" class="map-tool-btn" id="cwk-expand" aria-controls="cwk-map" aria-expanded="false">Full screen</button>
           </div>
 
+          <div class="rz-tools">
+            <button type="button" class="map-tool-btn" id="rz-toggle" aria-pressed="false" disabled>Ranger Zones OFF</button>
+            <select id="rz-picker" aria-label="View Ranger Zone statistics" hidden><option value="">Choose zone…</option></select>
+          </div>
+          <section id="rz-panel" role="dialog" aria-labelledby="rz-title" hidden>
+            <div class="rz-head"><strong id="rz-title"></strong><button type="button" id="rz-close" aria-label="Close zone statistics">×</button></div>
+            <div id="rz-body" tabindex="0"></div>
+            <a href="https://www.google.com/maps/d/viewer?mid=1AO6ThrUIPnD0InCKxszkpf40p3THRpg8" target="_blank" rel="noopener noreferrer">CWK Ranger Zones · Google My Maps ↗</a>
+          </section>
           <div class="map-legend-wrap">
             <button type="button" class="legend-trigger" id="btn-legend-open">Map Legend &#9652;</button>
             <div class="legend-panel" id="legend-panel" style="display:none;">
@@ -1975,6 +2001,101 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
         });});
       }
 
+      // Snapshot of the CWK Ranger Zones My Maps KML, 2026-12-19 (latitude, longitude).
+      const rangerZones = [{"name":"Lake Okeechobee","color":"#7CB342","points":[[27.2343522,-80.7977604],[27.2196986,-80.8389591],[27.1696177,-80.8787845],[27.0626488,-81.0106775],[26.9715174,-81.1294102],[26.8760111,-81.1225437],[26.8074057,-81.0431793],[26.742412,-80.9295963],[26.6908914,-80.8265995],[26.6730991,-80.7311558],[26.7160412,-80.6961368],[26.8257767,-80.6137394],[26.9225499,-80.5739139],[27.0021112,-80.5903934],[27.1439578,-80.659058],[27.2123711,-80.7304691],[27.2343522,-80.7977604]]},{"name":"Freshwater Caloosahatchee","color":"#0097A7","points":[[26.8723362,-81.1201671],[26.7672439,-81.6942028],[26.6740195,-81.6921428],[26.7546753,-81.1332134],[26.8074057,-81.0431793],[26.8723362,-81.1201671]]},{"name":"Tidal Caloosahatchee","color":"#0288D1","points":[[26.7672439,-81.6942028],[26.7528234,-81.7514377],[26.7264551,-81.8530613],[26.6743138,-81.9210392],[26.6430176,-81.9876438],[26.6376403,-82.0389797],[26.5954304,-82.034001],[26.5306487,-82.0226627],[26.4919389,-82.0679813],[26.4493539,-82.0506478],[26.4513717,-82.0096164],[26.466125,-81.9670444],[26.5189757,-81.8935734],[26.5202045,-81.8674808],[26.5300344,-81.837955],[26.6018899,-81.7926365],[26.6338112,-81.7534976],[26.6740195,-81.6921428],[26.7672439,-81.6942028]]},{"name":"Estero Bay","color":"#F9A825","points":[[26.466125,-81.9670444],[26.398483,-81.8925078],[26.3308153,-81.8455082],[26.3314307,-81.7689472],[26.4324662,-81.7799335],[26.5300344,-81.837955],[26.5202045,-81.8674808],[26.5189757,-81.8935734],[26.466125,-81.9670444]]},{"name":"Matlacha Pass","color":"#C2185B","points":[[26.7151088,-82.1555286],[26.4986987,-82.0707279],[26.4919389,-82.0679813],[26.5306487,-82.0226627],[26.6376403,-82.0389797],[26.6430176,-81.9876438],[26.6743138,-81.9210392],[26.7264551,-81.8530613],[26.7227754,-82.0590549],[26.7151088,-82.1555286]]},{"name":"Pine Island Sound","color":"#673AB7","points":[[26.7151088,-82.1555286],[26.7080353,-82.2549249],[26.4886927,-82.1776772],[26.4358281,-82.1021462],[26.4493539,-82.0506478],[26.7151088,-82.1555286]]},{"name":"Charlotte Harbor","color":"#817717","points":[[26.7669893,-82.2654968],[26.7080353,-82.2549249],[26.7219199,-82.0763259],[26.7232976,-82.0543547],[26.726133,-81.909471],[26.7677342,-81.9338326],[26.7688285,-82.0625931],[26.8759813,-82.0689153],[26.9096154,-82.15323],[26.7679447,-82.1480807],[26.7669893,-82.2654968]]}];
+      function zoneContains(points,lat,lon) {
+        let inside=false;
+        for(let i=1;i<points.length;i++){
+          const [a,b]=points[i-1], [c,d]=points[i];
+          if(Math.abs((lat-a)*(d-b)-(lon-b)*(c-a))<1e-12 &&
+             (lat-a)*(lat-c)<=0 && (lon-b)*(lon-d)<=0) return true;
+          if((a>lat)!==(c>lat) && lon<b+(lat-a)*(d-b)/(c-a)) inside=!inside;
+        }
+        return inside;
+      }
+      function previousMonth(date){
+        const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric'}).formatToParts(date);
+        const field=t=>Number(parts.find(p=>p.type===t).value);
+        const start=new Date(Date.UTC(field('year'),field('month')-2,1));
+        return {key:start.toISOString().slice(0,7),label:start.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})};
+      }
+      function setupZones(){
+        const toggle=document.getElementById('rz-toggle'), picker=document.getElementById('rz-picker'),
+          panel=document.getElementById('rz-panel'), close=document.getElementById('rz-close'),
+          body=document.getElementById('rz-body'), title=document.getElementById('rz-title');
+        const layer=L.featureGroup(), groups=rangerZones.map(()=>[]), outside=[];
+        [...activeStations,...historicStations].forEach(site=>{
+          const index=rangerZones.findIndex(z=>zoneContains(z.points,site.lat,site.lon));
+          (index<0?outside:groups[index]).push(site);
+        });
+        const names=rangerZones.map(z=>z.name);
+        if(outside.length){names.push('Outside mapped zones');groups.push(outside);}
+        let lastView;
+        function hide(){
+          panel.hidden=true;picker.value='';
+          layer.eachLayer(p=>p.setStyle({weight:2,fillOpacity:.22}));
+        }
+        function show(index){
+          hide();
+          const month=previousMonth(new Date());
+          const entries=groups[index].map(site=>({site,rows:recordsByStation[site.stationId].filter(r=>r.iso.startsWith(month.key+'-'))}));
+          entries.sort((a,b)=>Number(!!b.rows.length)-Number(!!a.rows.length)||a.site.stationId.localeCompare(b.site.stationId,'en',{numeric:true}));
+          const rows=entries.flatMap(e=>e.rows), sampled=entries.filter(e=>e.rows.length).length;
+          const ecoli=rows.filter(r=>r.isEcoli).length;
+          picker.value=String(index);
+          title.textContent=names[index];
+          const poly=layer.getLayers()[index];
+          if(poly) poly.setStyle({weight:3,fillOpacity:.37});
+          body.innerHTML='<strong>'+month.label+' · '+sampled+' of '+entries.length+' sites sampled</strong>'+
+            '<div>'+rows.length+' results · '+ecoli+' E. coli · '+(rows.length-ecoli)+' enterococci</div>'+
+            '<div class="rz-note">All site codes by latest location, regardless of map filters. Select a code to see its latest reading.</div>'+
+            (entries.length?'':'No mapped sites in this zone.');
+          for(const {site,rows} of entries){
+            const item=document.createElement('div'), link=document.createElement('button'), readings=document.createElement('div');
+            item.className='rz-row';link.type='button';link.textContent=site.stationId;
+            link.title=site.waterbody;link.setAttribute('aria-label','Locate '+site.stationId+' · '+site.waterbody);
+            link.onclick=()=>{
+              hide();
+              if(site.isHistoric&&!showHistoric){showHistoric=true;syncHistoricButtons();}
+              if(activeFilter!=='both') document.getElementById('lbl-both').click();
+              if(!markersByStation[site.stationId]) renderPins(false);
+              const pin=markersByStation[site.stationId];
+              map.stop();map.setView(pin.getLatLng(),15,{animate:false});
+              selectStation(site.stationId,false);pin.openPopup();
+              map.getContainer().focus({preventScroll:true});
+            };
+            if(!rows.length) readings.textContent='No sample in '+month.label;
+            rows.forEach(r=>{
+              const result=document.createElement('div');
+              result.textContent=r.iso.slice(5).replace('-','/')+' · '+(r.isEcoli?'E. coli':'Entero')+' · '+(r.rawResult||r.val)+' '+r.unit;
+              readings.append(result);
+            });
+            item.append(link,readings);body.append(item);
+          }
+          body.scrollTop=0;panel.hidden=false;close.focus({preventScroll:true});
+        }
+        names.forEach((name,i)=>picker.add(new Option(name+' ('+groups[i].length+')',i)));
+        rangerZones.forEach((z,i)=>{
+          L.polygon(z.points,{color:z.color,weight:2,fillOpacity:.22,bubblingMouseEvents:false})
+           .bindTooltip(z.name,{sticky:true}).on('click',e=>{e.target.closeTooltip();show(i);}).addTo(layer);
+        });
+        close.onclick=()=>{hide();picker.focus({preventScroll:true});};
+        panel.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();close.click();}};
+        picker.onchange=()=>{if(picker.value==='')hide();else show(Number(picker.value));};
+        map.on('popupopen',hide);
+        toggle.disabled=false;
+        toggle.onclick=()=>{
+          const on=!map.hasLayer(layer);
+          toggle.setAttribute('aria-pressed',String(on));toggle.textContent='Ranger Zones '+(on?'ON':'OFF');
+          picker.hidden=!on;hide();map.closePopup();
+          if(on){
+            lastView=[map.getCenter(),map.getZoom()];layer.addTo(map);
+            map.fitBounds(layer.getBounds(),{paddingTopLeft:[14,145],paddingBottomRight:[14,85],animate:false});
+          }else{
+            layer.remove();map.setView(lastView[0],lastView[1],{animate:false});
+          }
+        };
+      }
       function initMap() {
         map = L.map("cwk-map", { center: [26.58, -81.92], zoom: 10, zoomControl: false });
         L.control.zoom({ position: "topright" }).addTo(map);
@@ -2139,6 +2260,7 @@ html[data-az-theme=dark] .cwk-group+.cwk-group{--accent:#93c5fd}
             if(!recs.length) throw Error("No valid records returned");
             processDataset(recs);
             renderPins(true);
+            setupZones();
           })
           .catch(function () {
             document.getElementById("cwk-pin-count").textContent = "Unable to load ArcGIS data";
