@@ -223,6 +223,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
     ['Biology Games', '/games.html', /^\/games\//],
     ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
+    ['Introduction to Environmental Science', '/learn/environmental-science/', /^\/learn\/environmental-science\//],
     ['Educator Tools', '/learn.html#educator-tools', /^\/learn\/grade-analysis\//],
     ['Open-Access Article Search', '/learn/article-search/'],
     ['Screenshot Survival Guide', '/learn/screenshots/']
