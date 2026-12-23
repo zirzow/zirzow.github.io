@@ -55,7 +55,7 @@ function renderPath(){
  }
  options.replaceChildren();
  if(step>=path.length){
-   pathText.textContent='Pathway completed! Now apply what you learned in the three questions below.';
+   pathText.textContent='Pathway completed! Now apply what you learned in the knowledge check below.';
    questions.hidden=false;by('cycle-questions-title').focus();return;
  }
  const candidates=roundedShuffle([...new Set(path.slice(step))]);
@@ -124,7 +124,7 @@ by('cycle-download').addEventListener('click',async()=>{
   ctx.fillStyle='#14594f';ctx.fillText(issuedName,750,665,1220);
   ctx.fillStyle='#173c42';ctx.font='30px sans-serif';ctx.fillText('for successfully completing the Global Cycles virtual lab',750,730);
   ctx.font='700 45px Georgia';ctx.fillText(data.title,750,800);
-  ctx.font='27px sans-serif';ctx.fillText('6 of 6 stations explored • Pathway completed • 3 of 3 correct',750,870);ctx.fillText(issuedDate,750,927);
+  ctx.font='27px sans-serif';ctx.fillText(data.stations.length+' of '+data.stations.length+' stations explored • Pathway completed • '+fields.length+' of '+fields.length+' correct',750,870);ctx.fillText(issuedDate,750,927);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Image export unavailable');
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=data.id+'-cycle-virtual-lab-certificate.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   message.textContent='Certificate prepared. Check your downloads.';
