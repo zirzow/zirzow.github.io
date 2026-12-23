@@ -7,6 +7,15 @@ const by=id=>document.getElementById(id), dialog=by('cycle-dialog'), visited=new
 const stations=[...document.querySelectorAll('[data-station]')], start=by('cycle-start');
 let lastTrigger=null, activeStation=0, step=1, quizPassed=false, quizScore=0;
 const path=data.path;
+const model=by('cycle-model');
+const layerInputs=[...document.querySelectorAll('[data-cycle-layer]')];
+function syncLayers(){
+ if(!model)return;
+ layerInputs.forEach(input=>{model.dataset[input.dataset.cycleLayer]=input.checked?'on':'off';});
+}
+layerInputs.forEach(input=>input.addEventListener('change',syncLayers));
+by('cycle-layers-reset')?.addEventListener('click',()=>{layerInputs.forEach(input=>input.checked=true);syncLayers();});
+syncLayers();
 function syncVisited(){
  stations.forEach(b=>{if(visited.has(Number(b.dataset.station)))b.dataset.visited='true';else delete b.dataset.visited;});
  by('cycle-visited').value=visited.size;
@@ -20,6 +29,7 @@ function openStation(i,trigger){
  const [title,detail,takeaway]=data.stations[i];
  by('cycle-dialog-number').textContent='Station '+(i+1)+' of '+data.stations.length;
  by('cycle-dialog-title').textContent=title;by('cycle-dialog-description').textContent=detail;by('cycle-dialog-detail').textContent=takeaway;
+ if(by('cycle-dialog-chemistry'))by('cycle-dialog-chemistry').textContent=data.chemistry?.[i] || '';
  by('cycle-next-station').textContent=i===data.stations.length-1?'Close station':'Next station →';
  if(!dialog.open){dialog.showModal();by('cycle-dialog-title').focus();}
 }
