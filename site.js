@@ -217,7 +217,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   const labCourses = [
     ['General Biology I', '/virtual-labs/biology-i/'],
     ['General Biology II', '/virtual-labs/biology-ii/'],
-    ['Microbiology', '/virtual-labs/microbiology/']
+    ['Microbiology', '/virtual-labs/microbiology/'],
+    ['Environmental Science', '/virtual-labs/environmental-science/']
   ];
   const learnPages = [
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
