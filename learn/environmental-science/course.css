@@ -1,1 +1,29 @@
 .vl .env-intro h1{max-width:19ch}.env-lesson{max-width:1050px}.env-lesson section{margin-block:1.5rem 2.5rem}.env-lesson h2{margin-top:2rem}.env-panel{background:var(--az-card);border:1px solid var(--az-edge);border-radius:14px;padding:clamp(1rem,3vw,1.5rem);margin-block:1rem}.env-panel h2:first-child,.env-panel h3:first-child{margin-top:0}.env-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}.env-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;padding:1rem 0}.env-flow span{background:var(--az-soft,var(--az-card));border:1px solid var(--az-edge);border-radius:10px;padding:.7rem .8rem;flex:1 1 120px;text-align:center;font-weight:650}.env-flow b{color:var(--az-accent)}.env-meter{display:flex;min-height:1.5rem;overflow:hidden;border-radius:6px;border:1px solid var(--az-edge);margin-block:1rem .6rem}.env-meter span{display:block}.env-table{overflow-x:auto}.env-table table{width:100%;border-collapse:collapse;text-align:left}.env-table caption{font-weight:650;text-align:left;padding:.5rem}.env-table th,.env-table td{border:1px solid var(--az-edge);padding:.7rem}.env-key,.env-formula{padding:1rem;border-inline-start:4px solid var(--az-accent);background:var(--az-soft,var(--az-card));font-size:1.15rem}.env-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem;margin-bottom:1rem}.env-fields label{display:grid;gap:.35rem;font-weight:650}.env-fields input,.env-fields select{font:inherit;color:var(--az-ink);background:var(--az-card);border:1px solid var(--az-edge);border-radius:6px;padding:.6rem;min-width:0;width:100%;box-sizing:border-box}.env-question{border:1px solid var(--az-edge);border-radius:12px;padding:1rem;margin-block:1rem;min-width:0}.env-question legend{font-weight:700;padding:.25rem;max-width:100%;overflow-wrap:anywhere}.env-question label{display:flex;align-items:flex-start;gap:.5rem;padding:.55rem;cursor:pointer}.env-question input{flex:none;margin-top:.35rem}.env-explanation{border-inline-start:4px solid var(--az-accent);padding:.7rem;background:var(--az-soft,var(--az-card))}.env-question[data-result="correct"]{border-color:#32956d}.env-question[data-result="incorrect"]{border-color:#ca6860}.env-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}.env-quiz .env-actions{justify-content:flex-start}#env-mrt-result{display:block;font-weight:700;margin-top:1rem}.env-score{font-weight:700}.env-lesson :is(section,fieldset){scroll-margin-top:7rem}
+/* The environmental science course's original panoramic coastal watershed. */
+.vl .env-landscape { background-position: center center; }
+.env-landscape-art { position:absolute; inset:0; z-index:-2; overflow:hidden; pointer-events:none; transform:scale(1.025); transform-origin:64% 53%; }
+.env-landscape-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center; }
+.env-landscape-ripple { mask-image:radial-gradient(ellipse 21% 30% at 45% 82%,#000 20%, #000b 51%,transparent 100%); }
+.env-landscape-haze,.env-landscape-sun,.env-landscape-glint { position:absolute; inset:0; pointer-events:none; }
+.env-landscape-haze { background:radial-gradient(ellipse 20% 3.5% at 36% 36%,#e5e9dc50,transparent 100%),radial-gradient(ellipse 14% 2.5% at 59% 35%,#ffdfb142,transparent 100%); opacity:.65; }
+.env-landscape-sun { background:radial-gradient(ellipse 21% 35% at 73% 24%,#ffe4a855, #fdd58f18 42%, transparent 78%); mix-blend-mode:screen; opacity:.7; }
+.env-landscape-glint { background:repeating-linear-gradient(177deg,transparent 0 8px,#ffe4bd22 10px,transparent 14px 22px); mask-image:radial-gradient(ellipse 10% 21% at 55% 66%,#000c,transparent 90%); opacity:.32; mix-blend-mode:screen; }
+@media (prefers-reduced-motion:no-preference) {
+  .env-landscape-art { animation:envCoastalView 28s ease-in-out infinite alternate; }
+  .env-landscape-ripple { animation:envRiverFlow 4.8s ease-in-out infinite alternate; }
+  .env-landscape-haze { animation:envMorningMist 15s ease-in-out infinite alternate; }
+  .env-landscape-sun { animation:envSunlight 12s ease-in-out infinite alternate; }
+  .env-landscape-glint { animation:envWaterLight 6s ease-in-out infinite alternate; }
+  html[data-az-motion-paused] .env-landscape-art,html[data-az-motion-paused] .env-landscape-art > * { animation-play-state:paused; }
+}
+@keyframes envCoastalView { from { transform:scale(1.025) translate(0,0); } to { transform:scale(1.075) translate(-.65%,.35%); } }
+@keyframes envRiverFlow { 0% { transform:translate(0,0); opacity:.7; } 50% { transform:translate(1.6px,.6px); opacity:.95; } 100% { transform:translate(-1.6px,-.4px); opacity:.8; } }
+@keyframes envMorningMist { from { transform:translateX(-2%); opacity:.26; } to { transform:translateX(4%); opacity:.75; } }
+@keyframes envSunlight { from { opacity:.28; } to { opacity:.9; } }
+@keyframes envWaterLight { from { transform:translateY(-.8%); opacity:.12; } to { transform:translateY(.8%); opacity:.48; } }
+@media (max-width:760px) {
+  .vl .env-landscape {background-position:68% center;}
+  .env-landscape-art img {object-position:68% center;}
+  .env-landscape-ripple,.env-landscape-glint {display:none;}
+  .env-landscape-sun {background:radial-gradient(ellipse 45% 31% at 68% 22%,#ffe6af42,transparent 78%);}
+}
