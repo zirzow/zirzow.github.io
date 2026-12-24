@@ -65,3 +65,36 @@
 .review-item .review-status{font-weight:750}
 @media(max-width:700px){.quiz-hero:after{background:linear-gradient(0deg,#061b22 2%,#082729db 43%,#092d3010 94%)}.quiz-hero .az-wrap{padding-top:10rem}.quiz-hero img{object-position:center}.answer-option{padding:.8rem .7rem}.option-result{font-size:.7rem;white-space:normal}.quiz-progress{margin:.9rem 0}.quiz-nav{margin-bottom:1.2rem}}
 @media(prefers-reduced-motion:reduce){.answer-option{transition:none}}
+
+/* Mastery and certificate */
+.first-score{font-weight:650;color:var(--az-muted);margin:.7rem 0}
+.certificate-locked{border:1px solid var(--az-edge);background:var(--az-soft);border-radius:12px;padding:1rem;margin:1.5rem 0;font-weight:650}
+.certificate-region{margin:1.5rem 0;padding:clamp(14px,2vw,24px);border:1px solid var(--az-edge);border-radius:14px;background:var(--az-soft);scroll-margin-top:5rem}
+.certificate-region h3{margin-top:0}
+#certificate-form label{display:block;font-weight:700;margin-bottom:.5rem}
+.certificate-input-row{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin-bottom:.5rem}
+.certificate-input-row input{flex:1 1 13rem;min-width:0;max-width:100%;font:inherit;color:var(--az-ink);background:var(--az-card);border:1px solid var(--az-edge);border-radius:8px;padding:.75rem}
+.certificate-input-row .az-button{font-size:1rem;cursor:pointer;border:0}
+.quiz-certificate{position:relative;isolation:isolate;text-align:center;color:#173c42;background:#fffdf4;border:6px double #3f736c;border-radius:8px;padding:clamp(1.25rem,3vw,2.5rem);margin:1.5rem 0;overflow:hidden}
+.quiz-certificate img{display:block;width:100%;max-height:145px;object-fit:cover;border-radius:5px;margin:0 0 1.15rem}
+.quiz-certificate h2{font-family:Georgia,serif;color:#173c42;margin:.5rem 0 1rem;font-size:clamp(1.65rem,4.7vw,3rem);line-height:1.12}
+.quiz-certificate p{color:#173c42;margin:.55rem 0}
+.quiz-certificate .cert-kicker{font-size:clamp(.65rem,1.5vw,.8rem);font-weight:750;letter-spacing:.08em;color:#345b55}
+.quiz-certificate .cert-name{font:italic 700 clamp(1.6rem,4.8vw,2.9rem)/1.2 Georgia,serif;color:#14594f;overflow-wrap:anywhere;margin:1.1rem 0}
+.quiz-certificate .cert-activity{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:750}
+.quiz-certificate .cert-mastery,.quiz-certificate .cert-date{font-size:.93rem}
+.quiz-certificate .cert-date{font-weight:650;color:#335358}
+.certificate-actions p{width:100%;margin:.15rem 0}
+#practice [hidden]{display:none!important}
+@media print{
+ body:has(#quiz-certificate:not([hidden])) > :not(main),
+ body:has(#quiz-certificate:not([hidden])) main > :not(.quiz-wrap),
+ body:has(#quiz-certificate:not([hidden])) .quiz-wrap > :not(#practice),
+ body:has(#quiz-certificate:not([hidden])) #practice > :not(#question-area),
+ body:has(#quiz-certificate:not([hidden])) .result-card > :not(.certificate-region),
+ body:has(#quiz-certificate:not([hidden])) .certificate-region > :not(#quiz-certificate){display:none!important}
+ body:has(#quiz-certificate:not([hidden])){background:white!important}
+ body:has(#quiz-certificate:not([hidden])) .quiz-wrap,body:has(#quiz-certificate:not([hidden])) .result-card,body:has(#quiz-certificate:not([hidden])) .certificate-region{box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important;padding:0!important;width:100%;max-width:none}
+ #quiz-certificate{break-inside:avoid;background:#fffdf4!important;color:#173c42!important;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #quiz-certificate img{max-height:140px}
+}
