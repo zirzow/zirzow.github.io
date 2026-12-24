@@ -9,12 +9,16 @@ let lastTrigger=null, activeStation=0, step=1, quizPassed=false, quizScore=0;
 const path=data.path;
 const model=by('cycle-model');
 const layerInputs=[...document.querySelectorAll('[data-cycle-layer]')];
+const presetButtons=[...document.querySelectorAll('[data-cycle-preset]')];
+const presets={simple:['arrows','reservoirs','hotspots'],process:['arrows','reservoirs','labels','hotspots'],chemistry:['arrows','labels','formulas','hotspots'],all:['arrows','reservoirs','labels','formulas','hotspots']};
 function syncLayers(){
  if(!model)return;
  layerInputs.forEach(input=>{model.dataset[input.dataset.cycleLayer]=input.checked?'on':'off';});
+ presetButtons.forEach(b=>{const names=presets[b.dataset.cyclePreset];b.setAttribute('aria-pressed',String(layerInputs.every(input=>input.checked===names.includes(input.dataset.cycleLayer))));});
 }
 layerInputs.forEach(input=>input.addEventListener('change',syncLayers));
-by('cycle-layers-reset')?.addEventListener('click',()=>{layerInputs.forEach(input=>input.checked=true);syncLayers();});
+presetButtons.forEach(button=>button.addEventListener('click',()=>{const names=presets[button.dataset.cyclePreset];layerInputs.forEach(input=>input.checked=names.includes(input.dataset.cycleLayer));syncLayers();}));
+if(!presetButtons.length)by('cycle-layers-reset')?.addEventListener('click',()=>{layerInputs.forEach(input=>input.checked=true);syncLayers();});
 syncLayers();
 function syncVisited(){
  stations.forEach(b=>{if(visited.has(Number(b.dataset.station)))b.dataset.visited='true';else delete b.dataset.visited;});
@@ -33,7 +37,7 @@ function openStation(i,trigger){
  by('cycle-next-station').textContent=i===data.stations.length-1?'Close station':'Next station →';
  if(!dialog.open){dialog.showModal();by('cycle-dialog-title').focus();}
 }
-stations.forEach(b=>b.addEventListener('click',()=>openStation(Number(b.dataset.station),b)));
+stations.forEach(b=>{b.addEventListener('click',()=>openStation(Number(b.dataset.station),b));if(b.getAttribute('role')==='button'&&b.tagName.toLowerCase()!=='button'){b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStation(Number(b.dataset.station),b);}});}});
 by('cycle-close').addEventListener('click',()=>dialog.close());
 by('cycle-next-station').addEventListener('click',()=>{
  if(activeStation===data.stations.length-1)dialog.close();else openStation(activeStation+1);
