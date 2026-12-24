@@ -24,7 +24,7 @@ Flamingos get their pink color from pigments in their diet. They also feed with 
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/flamingos-in-the-starry-night.webp' | relative_url }}" width="960" height="638" alt="An American flamingo with pink plumage and a sharply bent bill" loading="lazy" decoding="async">
-  <figcaption>An American flamingo with pink plumage and a sharply bent bill. Photo by <a href="https://commons.wikimedia.org/wiki/File:American_Flamingo_-_Flickr_-_btrentler.jpg">Brandon Trentler</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · resized for the web.</figcaption>
+  <figcaption>An American flamingo with pink plumage and a sharply bent bill. Photo by <a href="https://commons.wikimedia.org/wiki/File:American_Flamingo_-_Flickr_-_btrentler.jpg" target="_blank" rel="noopener">Brandon Trentler</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · resized for the web.</figcaption>
 </figure>
 
 Both paintings put the birds at the water’s edge. The bills and the posture tell you more about how each moves through that shared setting. [Read *Dancing with the Stars*]({{ '/studio-notes/dancing-with-the-stars/' | relative_url }}).

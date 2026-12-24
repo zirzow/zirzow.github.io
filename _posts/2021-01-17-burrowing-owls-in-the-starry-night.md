@@ -25,7 +25,7 @@ Florida burrowing owls use underground burrows and can be seen above ground duri
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/burrowing-owls-in-the-starry-night.webp' | relative_url }}" width="960" height="641" alt="A Florida burrowing owl with yellow eyes" loading="lazy" decoding="async">
-  <figcaption>A Florida burrowing owl with yellow eyes. Photo by <a href="https://commons.wikimedia.org/wiki/File:Burrowing-owl.jpg">William H. Majoros</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · resized for the web.</figcaption>
+  <figcaption>A Florida burrowing owl with yellow eyes. Photo by <a href="https://commons.wikimedia.org/wiki/File:Burrowing-owl.jpg" target="_blank" rel="noopener">William H. Majoros</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · resized for the web.</figcaption>
 </figure>
 
 The rooster painting also sets a bird against familiar local architecture. Compare how the bridge and the theater marquee tell you where to look. [Read *To Get to the Other Side*]({{ '/studio-notes/to-get-to-the-other-side/' | relative_url }}).

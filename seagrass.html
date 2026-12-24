@@ -144,14 +144,14 @@
   <p>Seagrasses are underwater flowering plants. Their meadows shelter juvenile fish and invertebrates, support fisheries, and provide food for manatees and green sea turtles. Their leaves slow water movement and trap fine particles, while their roots and underground stems hold sediment in place. These processes help keep coastal water clear and allow carbon to accumulate in the sediment.</p>
   <h3>Why track individual species?</h3>
   <p>Species grow under different conditions and create different kinds of habitat. Shoal grass (<i>Halodule wrightii</i>) can colonize very shallow areas early, while turtle grass (<i>Thalassia testudinum</i>) has broad blades and deeper roots. A station’s total cover can stay steady even as one species declines and another expands. Tracking both total cover and species composition helps researchers detect those shifts and ask whether they coincide with changes in salinity, water clarity, or disturbance.</p>
-  <p>See the <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses">Florida DEP seagrass guide</a> for more on Florida’s species and their habitats.</p>
+  <p>See the <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses" target="_blank" rel="noopener">Florida DEP seagrass guide</a> for more on Florida’s species and their habitats.</p>
 </section>
 <section class="az-wrap" aria-labelledby="seagrass-history-title">
   <h2 id="seagrass-history-title">Seagrass beds over time</h2>
   <p>Move the year slider to explore field observations from Charlotte Harbor and Estero Bay. Choose a species and select a station to open its time-series graphs below the map, or switch to mapped bed extent to explore historical GIS layers.</p>
   <div class="seagrass-data-credit">
     <p><strong>Who collected the data?</strong> The Charlotte Harbor and Estero Bay seagrass monitoring programs collected the field observations. Florida SEACAR publishes the standardized dataset. ZirzowLab developed the tool that maps and summarizes those records.</p>
-    <p><strong>Dataset citation.</strong> Florida SEACAR. (2026). <cite>Standardized submerged aquatic vegetation (SAV) monitoring data</cite> [Data set]. <a href="https://data.florida-seacar.org/programs/details/570">Charlotte Harbor Seagrass Monitoring, Program 570</a> and <a href="https://data.florida-seacar.org/programs/details/571">Estero Bay Seagrass Monitoring, Program 571</a>.</p>
+    <p><strong>Dataset citation.</strong> Florida SEACAR. (2026). <cite>Standardized submerged aquatic vegetation (SAV) monitoring data</cite> [Data set]. <a href="https://data.florida-seacar.org/programs/details/570" target="_blank" rel="noopener">Charlotte Harbor Seagrass Monitoring, Program 570</a> and <a href="https://data.florida-seacar.org/programs/details/571" target="_blank" rel="noopener">Estero Bay Seagrass Monitoring, Program 571</a>.</p>
     <p><strong>Source export version used here.</strong> <time datetime="2026-09-03">September 3, 2026</time>, from SEACAR’s <code>ExportVersion</code> field. This date identifies the version of the source data used by the tool. The field observations displayed here span survey years 1998–2025.</p>
   </div>
   <p><a href="#seagrass-monitoring-data">Explore the source programs</a></p>
@@ -268,16 +268,16 @@
   <section aria-labelledby="seagrass-methods">
     <h3 id="seagrass-methods">Methods and data sources</h3>
     <h4>Source files and record selection</h4>
-    <p>Station observations come from the Florida SEACAR standardized submerged aquatic vegetation (SAV) exports for Charlotte Harbor and Estero Bay. On the program pages, use <strong>Export Standardized Data</strong> to obtain the original files. The map uses the site identifier, reported coordinates, survey year, taxon, cover score, and record count. The station tables also retain the reported sampling date, quadrat identifier when available, and individual cover score. <a href="https://data.florida-seacar.org/programs/details/570">Program 570</a> · <a href="https://data.florida-seacar.org/programs/details/571">Program 571</a></p>
+    <p>Station observations come from the Florida SEACAR standardized submerged aquatic vegetation (SAV) exports for Charlotte Harbor and Estero Bay. On the program pages, use <strong>Export Standardized Data</strong> to obtain the original files. The map uses the site identifier, reported coordinates, survey year, taxon, cover score, and record count. The station tables also retain the reported sampling date, quadrat identifier when available, and individual cover score. <a href="https://data.florida-seacar.org/programs/details/570" target="_blank" rel="noopener">Program 570</a> · <a href="https://data.florida-seacar.org/programs/details/571" target="_blank" rel="noopener">Program 571</a></p>
     <p>The analysis uses records flagged for inclusion by SEACAR that report quadrat-level Braun–Blanquet scores in the source’s seagrass group. It excludes presence/absence records, algae, and separate “No grass in quadrat” rows. Total seagrass uses the source’s reported “Total seagrass” scores. Taxon records are grouped by their source identification, including records identified only as <i>Halophila</i> sp.</p>
     <h4>Map and annual calculations</h4>
-    <p>Station labels use the monitoring strata documented by Florida DEP. Stations without a verified stratum show the station code. SEACAR program numbers identify the data source. <a href="https://floridadep.gov/sites/default/files/Southwest-FL-Seagrasses-Report-2022.pdf#page=22">Florida DEP 2022 report, Table 5</a> · <a href="https://chnep.wateratlas.usf.edu/upload/documents/CHAP-Seagrass-Report-1999-2016.pdf#page=7">Charlotte Harbor Aquatic Preserves station map</a></p>
+    <p>Station labels use the monitoring strata documented by Florida DEP. Stations without a verified stratum show the station code. SEACAR program numbers identify the data source. <a href="https://floridadep.gov/sites/default/files/Southwest-FL-Seagrasses-Report-2022.pdf#page=22" target="_blank" rel="noopener">Florida DEP 2022 report, Table 5</a> · <a href="https://chnep.wateratlas.usf.edu/upload/documents/CHAP-Seagrass-Report-1999-2016.pdf#page=7" target="_blank" rel="noopener">Charlotte Harbor Aquatic Preserves station map</a></p>
     <p>The field map groups records by program, station, survey year, and taxon. A station marker uses the most frequently reported coordinates for that station and year. Marker size increases with mean cover score. A hollow marker indicates a sampled station with no score for the selected taxon. Recorded zeros are retained and displayed separately.</p>
     <p>For each annual point, the browser adds the included quadrat scores and divides by the number of scores (<i>n</i>). Scores are on an ordinal 0–5 scale. Each included score has equal weight, so dates with more records contribute more to the mean. The optional error bars extend one sample standard deviation above and below the mean. The script calculates this from the individual scores by taking the square root of the sum of squared deviations from the mean divided by <i>n</i> − 1. Error bars require at least two records and describe the spread among recorded scores. Missing scores remain blank in the tables and appear as gaps in the graphs. The dated observation table shows the records underlying the annual summaries.</p>
     <h4>Historical mapped bed extent</h4>
-    <p>The bed extent view uses single-year records from the Florida Fish and Wildlife Conservation Commission layer and the continuous and patchy seagrass classes from the separate 2018 Southwest Florida Water Management District layer. These layers were clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for display. The mapped footprint and field-station cover scores measure different things, and survey coverage varies by year and agency. <a href="https://chnep.wateratlas.usf.edu/seagrass/">CHNEP Water Atlas seagrass data</a></p>
+    <p>The bed extent view uses single-year records from the Florida Fish and Wildlife Conservation Commission layer and the continuous and patchy seagrass classes from the separate 2018 Southwest Florida Water Management District layer. These layers were clipped to the Southwest Florida map extent and rendered on a 100-meter Web Mercator grid for display. The mapped footprint and field-station cover scores measure different things, and survey coverage varies by year and agency. <a href="https://chnep.wateratlas.usf.edu/seagrass/" target="_blank" rel="noopener">CHNEP Water Atlas seagrass data</a></p>
     <h4>How the code runs</h4>
-    <p>JavaScript runs in the visitor’s browser. The map loads a prepared station summary and the historical map layers. When a visitor selects a station, the graph script loads that station’s quadrat JSON file, checks its record counts and means against the annual summaries, and calculates the statistics from the original scores. The scripts update the maps, graphs, tables, and exports from those files and the visitor’s selections. AI assisted in developing the site code. The published tool runs without AI or calls to an AI service. <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-monitoring.js">Station summary file</a> · <a href="https://github.com/zirzow/zirzow.github.io/tree/main/data/seagrass">Station quadrat files</a> · <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-trends.js">Graph and statistics script</a></p>
+    <p>JavaScript runs in the visitor’s browser. The map loads a prepared station summary and the historical map layers. When a visitor selects a station, the graph script loads that station’s quadrat JSON file, checks its record counts and means against the annual summaries, and calculates the statistics from the original scores. The scripts update the maps, graphs, tables, and exports from those files and the visitor’s selections. AI assisted in developing the site code. The published tool runs without AI or calls to an AI service. <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-monitoring.js" target="_blank" rel="noopener">Station summary file</a> · <a href="https://github.com/zirzow/zirzow.github.io/tree/main/data/seagrass" target="_blank" rel="noopener">Station quadrat files</a> · <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-trends.js" target="_blank" rel="noopener">Graph and statistics script</a></p>
   </section>
 </section>
 <section class="az-wrap" id="seagrass-monitoring-data" aria-labelledby="seagrass-monitoring-title">
@@ -287,12 +287,12 @@
     <article class="az-card">
       <h3>Charlotte Harbor Seagrass Monitoring</h3>
       <p>Annual surveys record species and abundance, including total and species-specific scores, along with shoot counts and blade lengths.</p>
-      <a class="az-button secondary" href="https://data.florida-seacar.org/programs/details/570">Get data from SEACAR Program 570</a>
+      <a class="az-button secondary" href="https://data.florida-seacar.org/programs/details/570" target="_blank" rel="noopener">Get data from SEACAR Program 570</a>
     </article>
     <article class="az-card">
       <h3>Estero Bay Seagrass Monitoring</h3>
       <p>Twice-yearly surveys along fixed transects record species composition, total and species-specific abundance, and water quality measurements.</p>
-      <a class="az-button secondary" href="https://data.florida-seacar.org/programs/details/571">Open SEACAR Program 571</a>
+      <a class="az-button secondary" href="https://data.florida-seacar.org/programs/details/571" target="_blank" rel="noopener">Open SEACAR Program 571</a>
     </article>
   </div>
 </section>
@@ -302,19 +302,19 @@
     <article class="az-card">
       <h3>Volunteer monitoring</h3>
       <p>Eyes on Seagrass began in upper Charlotte Harbor and Lemon Bay. Volunteers survey seagrass and macroalgae. UF/IFAS Extension provides program details and participation information.</p>
-      <a class="az-button" href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/">Visit the official Eyes on Seagrass program</a>
+      <a class="az-button" href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/" target="_blank" rel="noopener">Visit the official Eyes on Seagrass program</a>
     </article>
     <article class="az-card">
       <h3>GIS data from the CHNEP Water Atlas</h3>
       <p>The CHNEP Water Atlas archive contains seagrass and monitoring layers in an Esri file geodatabase.</p>
-      <a class="az-button" href="https://chnep.wateratlas.usf.edu/seagrass/">Get GIS data from the CHNEP Water Atlas</a>
+      <a class="az-button" href="https://chnep.wateratlas.usf.edu/seagrass/" target="_blank" rel="noopener">Get GIS data from the CHNEP Water Atlas</a>
       <p>For other GIS data, contact Ruth Costley, Applications Developer at the Water Institute at USF. <a href="mailto:rcostley@usf.edu">rcostley@usf.edu</a></p>
     </article>
     <article class="az-card">
       <h3>Color Florida wildlife</h3>
       <p>Print a page from the Zirzow Coloring Book and explore animals from Florida’s coastal habitats through art.</p>
       <a class="az-button secondary" href="/art.html#coloring-book">Download from ZirzowLab</a>
-      <p><a href="https://ko-fi.com/s/c8b7573645">Find the coloring book on Ko-fi</a></p>
+      <p><a href="https://ko-fi.com/s/c8b7573645" target="_blank" rel="noopener">Find the coloring book on Ko-fi</a></p>
     </article>
   </div>
 </section>
@@ -325,13 +325,13 @@
   <p>When using a graph or its exported values, cite the tool and the SEACAR program listed in the figure caption. For mapped bed extents, cite the CHNEP Water Atlas and the mapping agency shown for the selected year.</p>
   <h3>References</h3>
   <ul>
-    <li>Florida SEACAR. <a href="https://data.florida-seacar.org/programs/details/570">Charlotte Harbor Seagrass Monitoring (Program 570)</a>. Standardized submerged aquatic vegetation data.</li>
-    <li>Florida SEACAR. <a href="https://data.florida-seacar.org/programs/details/571">Estero Bay Seagrass Monitoring (Program 571)</a>. Standardized submerged aquatic vegetation data.</li>
-    <li>CHNEP Water Atlas. <a href="https://chnep.wateratlas.usf.edu/seagrass/">Seagrass mapping and GIS archive</a>. Includes layers from the Florida Fish and Wildlife Conservation Commission and the Southwest Florida Water Management District.</li>
-    <li>Florida Department of Environmental Protection. <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses">Florida Seagrasses</a>. Common names and species information.</li>
-    <li>UF/IFAS Extension and Florida Sea Grant. <a href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/">Eyes on Seagrass volunteer monitoring</a>.</li>
-    <li>Banner photograph by the NOAA CCMA Biogeography Team. <a href="https://commons.wikimedia.org/wiki/File:Halophila_decipiens_in_La_Parguera%2C_Lajas%2C_Puerto_Rico.jpg">Paddle grass meadow in La Parguera, Puerto Rico</a>. Public domain.</li>
-    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/assets/seagrass/README.md">Species image credits and licenses</a>.</li>
+    <li>Florida SEACAR. <a href="https://data.florida-seacar.org/programs/details/570" target="_blank" rel="noopener">Charlotte Harbor Seagrass Monitoring (Program 570)</a>. Standardized submerged aquatic vegetation data.</li>
+    <li>Florida SEACAR. <a href="https://data.florida-seacar.org/programs/details/571" target="_blank" rel="noopener">Estero Bay Seagrass Monitoring (Program 571)</a>. Standardized submerged aquatic vegetation data.</li>
+    <li>CHNEP Water Atlas. <a href="https://chnep.wateratlas.usf.edu/seagrass/" target="_blank" rel="noopener">Seagrass mapping and GIS archive</a>. Includes layers from the Florida Fish and Wildlife Conservation Commission and the Southwest Florida Water Management District.</li>
+    <li>Florida Department of Environmental Protection. <a href="https://floridadep.gov/rcp/rcp/content/florida-seagrasses" target="_blank" rel="noopener">Florida Seagrasses</a>. Common names and species information.</li>
+    <li>UF/IFAS Extension and Florida Sea Grant. <a href="https://sfyl.ifas.ufl.edu/charlotte/sea-grant/eyes-on-seagrass/" target="_blank" rel="noopener">Eyes on Seagrass volunteer monitoring</a>.</li>
+    <li>Banner photograph by the NOAA CCMA Biogeography Team. <a href="https://commons.wikimedia.org/wiki/File:Halophila_decipiens_in_La_Parguera%2C_Lajas%2C_Puerto_Rico.jpg" target="_blank" rel="noopener">Paddle grass meadow in La Parguera, Puerto Rico</a>. Public domain.</li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/assets/seagrass/README.md" target="_blank" rel="noopener">Species image credits and licenses</a>.</li>
   </ul>
 </section>
 <section class="az-wrap" aria-labelledby="seagrass-developer-title">
@@ -347,11 +347,11 @@
   </ol>
   <h3>Source files</h3>
   <ul>
-    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass.html">Page markup, styles, and script order</a></li>
-    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-map.js">Leaflet map, controls, and station selection</a></li>
-    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-trends.js">Station statistics, charts, tables, and exports</a></li>
-    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-compare.js">Multi-station selection and comparison charts</a></li>
-    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-monitoring.js">Prepared monitoring summaries</a>, <a href="https://github.com/zirzow/zirzow.github.io/tree/main/data/seagrass">station quadrat files</a>, and <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-layers.js">historical raster layers</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass.html" target="_blank" rel="noopener">Page markup, styles, and script order</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-map.js" target="_blank" rel="noopener">Leaflet map, controls, and station selection</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-trends.js" target="_blank" rel="noopener">Station statistics, charts, tables, and exports</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-compare.js" target="_blank" rel="noopener">Multi-station selection and comparison charts</a></li>
+    <li><a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-monitoring.js" target="_blank" rel="noopener">Prepared monitoring summaries</a>, <a href="https://github.com/zirzow/zirzow.github.io/tree/main/data/seagrass" target="_blank" rel="noopener">station quadrat files</a>, and <a href="https://github.com/zirzow/zirzow.github.io/blob/main/seagrass-layers.js" target="_blank" rel="noopener">historical raster layers</a></li>
   </ul>
 </section>
 </main>

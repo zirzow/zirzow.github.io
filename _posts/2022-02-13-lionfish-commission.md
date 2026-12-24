@@ -25,7 +25,7 @@ In Florida waters, invasive lionfish prey on native reef fishes and other small 
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/lionfish-commission.webp' | relative_url }}" width="960" height="721" alt="A red lionfish with striped fins photographed underwater" loading="lazy" decoding="async">
-  <figcaption>A red lionfish with striped fins photographed underwater. Photo by <a href="https://commons.wikimedia.org/wiki/File:Pterois_volitans_%28Lionfish_-_Caribbean_invasive%29.jpg">Nick Hobgood</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · resized for the web.</figcaption>
+  <figcaption>A red lionfish with striped fins photographed underwater. Photo by <a href="https://commons.wikimedia.org/wiki/File:Pterois_volitans_%28Lionfish_-_Caribbean_invasive%29.jpg" target="_blank" rel="noopener">Nick Hobgood</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · resized for the web.</figcaption>
 </figure>
 
 The sea turtle painting uses a similarly dark underwater setting, but its main lines sweep outward with the turtles’ flippers instead of radiating from a single face. [Read *Winter Wonderland*]({{ '/studio-notes/winter-wonderland/' | relative_url }}).

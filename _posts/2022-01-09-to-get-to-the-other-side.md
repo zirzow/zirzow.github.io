@@ -24,7 +24,7 @@ The long, curved tail feathers make a rooster easy to recognize in silhouette. F
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/to-get-to-the-other-side.webp' | relative_url }}" width="960" height="694" alt="A rooster with a red comb and curved tail feathers" loading="lazy" decoding="async">
-  <figcaption>A rooster with a red comb and curved tail feathers. Photo by <a href="https://commons.wikimedia.org/wiki/File:Roosterhawaii.jpg">Dgrady3</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized for the web.</figcaption>
+  <figcaption>A rooster with a red comb and curved tail feathers. Photo by <a href="https://commons.wikimedia.org/wiki/File:Roosterhawaii.jpg" target="_blank" rel="noopener">Dgrady3</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · resized for the web.</figcaption>
 </figure>
 
 The lovebirds take up a similar amount of space, but they share a branch instead of a street. Look at what the two paintings do with the gap between the animal and its surroundings. [Read *A Flower for My Lovebird*]({{ '/studio-notes/a-flower-for-my-lovebird/' | relative_url }}).

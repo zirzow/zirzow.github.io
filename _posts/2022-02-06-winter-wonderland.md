@@ -24,7 +24,7 @@ Sea turtle diets differ by species and can change with age. Leatherbacks are esp
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/winter-wonderland.webp' | relative_url }}" width="960" height="630" alt="A green sea turtle underwater, shown for comparison" loading="lazy" decoding="async">
-  <figcaption>A green sea turtle underwater, shown for comparison. Photo by <a href="https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg">David Vogel / U.S. Fish and Wildlife Service</a> · Public domain in the United States · resized for the web.</figcaption>
+  <figcaption>A green sea turtle underwater, shown for comparison. Photo by <a href="https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg" target="_blank" rel="noopener">David Vogel / U.S. Fish and Wildlife Service</a> · Public domain in the United States · resized for the web.</figcaption>
 </figure>
 
 The split-level manatee painting also takes the viewer beneath the surface. Here, with the shoreline out of view, the animals and the marks around them supply the sense of depth. [Read *Manatee Park in the Starry Night*]({{ '/studio-notes/manatee-park-in-the-starry-night/' | relative_url }}).

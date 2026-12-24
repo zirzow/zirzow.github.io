@@ -1,3 +1,44 @@
+/* External website links open a separate tab, including asynchronously added links. */
+(() => {
+  const siteHosts = new Set(['zirzowlab.org', 'www.zirzowlab.org', 'zirzow.github.io', 'amandazirzow.com', 'www.amandazirzow.com']);
+  const isExternal = href => {
+    try {
+      const url = new URL(href, document.baseURI);
+      return (url.protocol === 'http:' || url.protocol === 'https:') &&
+        url.hostname !== location.hostname && !siteHosts.has(url.hostname);
+    } catch (_) { return false; }
+  };
+  function prepare(link) {
+    if (!link || !link.matches('a[href], area[href]') || !isExternal(link.getAttribute('href'))) return;
+    if (link.getAttribute('target') !== '_blank') link.setAttribute('target', '_blank');
+    const rel = (link.getAttribute('rel') || '').split(/\s+/).filter(Boolean).filter(token => token.toLowerCase() !== 'opener');
+    if (!rel.some(token => token.toLowerCase() === 'noopener')) rel.push('noopener');
+    const safeRel = rel.join(' ');
+    if (link.getAttribute('rel') !== safeRel) link.setAttribute('rel', safeRel);
+  }
+  function scan(root) {
+    if (root.nodeType === 1) prepare(root);
+    if (root.querySelectorAll) root.querySelectorAll('a[href], area[href]').forEach(prepare);
+  }
+  scan(document);
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') prepare(record.target);
+      else record.addedNodes.forEach(scan);
+    }
+  });
+  observer.observe(document.documentElement, {
+    childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'target', 'rel']
+  });
+  // A link may be activated immediately after insertion, before the observer fires.
+  for (const eventName of ['click', 'auxclick', 'focusin', 'contextmenu']) {
+    document.addEventListener(eventName, event => {
+      const link = event.target.closest?.('a[href], area[href]');
+      if (link) prepare(link);
+    }, true);
+  }
+})();
+
 /* Read aloud is shared by pages, tools, games, and journal layouts. */
 (() => {
   const reader = document.createElement('script');

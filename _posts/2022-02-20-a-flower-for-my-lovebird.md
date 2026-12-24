@@ -24,7 +24,7 @@ Lovebirds are small parrots with curved bills and feet adapted for gripping. Loo
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/a-flower-for-my-lovebird.webp' | relative_url }}" width="960" height="960" alt="A rosy-faced lovebird showing its curved bill and green plumage" loading="lazy" decoding="async">
-  <figcaption>A rosy-faced lovebird showing its curved bill and green plumage. Photo by <a href="https://commons.wikimedia.org/wiki/File:Rosy-faced_lovebird_%28Agapornis_roseicollis_roseicollis%29.jpg">Charles J. Sharp</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized for the web.</figcaption>
+  <figcaption>A rosy-faced lovebird showing its curved bill and green plumage. Photo by <a href="https://commons.wikimedia.org/wiki/File:Rosy-faced_lovebird_%28Agapornis_roseicollis_roseicollis%29.jpg" target="_blank" rel="noopener">Charles J. Sharp</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · resized for the web.</figcaption>
 </figure>
 
 The flamingos offer a very different pair of birds to study. Compare the shapes of the bills and the way each pair shares the space between them. [Read *Flamingos in the Starry Night*]({{ '/studio-notes/flamingos-in-the-starry-night/' | relative_url }}).

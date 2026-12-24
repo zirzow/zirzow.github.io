@@ -24,7 +24,7 @@ Wading birds can share a shoreline and move through it in different ways. Watch 
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/dancing-with-the-stars.webp' | relative_url }}" width="960" height="720" alt="A tricolored heron, shown as a comparison for the painted wading birds" loading="lazy" decoding="async">
-  <figcaption>A tricolored heron, shown as a comparison for the painted wading birds. Photo by <a href="https://commons.wikimedia.org/wiki/File:Tricolored_Heron.jpg">Ltshears</a> · Public domain · resized for the web.</figcaption>
+  <figcaption>A tricolored heron, shown as a comparison for the painted wading birds. Photo by <a href="https://commons.wikimedia.org/wiki/File:Tricolored_Heron.jpg" target="_blank" rel="noopener">Ltshears</a> · Public domain · resized for the web.</figcaption>
 </figure>
 
 The flamingos also spread their wings over water. Compare the long, looping necks there with the sharper angles of the two birds in this painting. [Read *Flamingos in the Starry Night*]({{ '/studio-notes/flamingos-in-the-starry-night/' | relative_url }}).

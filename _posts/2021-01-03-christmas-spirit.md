@@ -24,7 +24,7 @@ Blue crabs have flattened rear legs that serve as swimming paddles. The jointed 
 
 <figure>
   <img src="{{ '/images/art/studio-notes/wildlife/christmas-spirit.webp' | relative_url }}" width="960" height="640" alt="A male blue crab photographed in southern Louisiana" loading="lazy" decoding="async">
-  <figcaption>A male blue crab photographed in southern Louisiana. Photo by <a href="https://commons.wikimedia.org/wiki/File:Blue_crab_%28Callinectes_sapidus%29.JPG">Karkinos19</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized for the web.</figcaption>
+  <figcaption>A male blue crab photographed in southern Louisiana. Photo by <a href="https://commons.wikimedia.org/wiki/File:Blue_crab_%28Callinectes_sapidus%29.JPG" target="_blank" rel="noopener">Karkinos19</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · resized for the web.</figcaption>
 </figure>
 
 The hermit crab painting moves from the underwater scene to the shoreline and gives another crustacean a very different silhouette. [Read *The Hermit Crab in the Starry Night*]({{ '/studio-notes/the-hermit-crab-in-the-starry-night/' | relative_url }}).
