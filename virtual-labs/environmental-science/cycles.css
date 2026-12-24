@@ -35,7 +35,7 @@
 .cycle-progress progress{accent-color:#3b987b;width:min(100%,230px);height:1rem}
 .cycle-dialog{box-sizing:border-box;max-width:min(94vw,550px);width:100%;padding:clamp(1rem,4vw,2rem);border:1px solid var(--cycle-border);border-radius:1rem;color:var(--cycle-text);background:var(--cycle-bg);box-shadow:0 1rem 3rem #0005}
 .cycle-dialog::backdrop{background:#061923ad;backdrop-filter:blur(3px)}
-.cycle-dialog h2{margin-top:.8rem}.cycle-dialog .cycle-detail{border-inline-start:4px solid var(--cycle-accent);padding:.75rem;background:var(--cycle-soft);color:var(--cycle-text)}
+.cycle-dialog h2{margin-top:.8rem}.cycle-dialog .cycle-detail{padding:.9rem 1rem;background:var(--cycle-soft);background:color-mix(in srgb,var(--cycle-soft) 72%,var(--cycle-bg));color:var(--cycle-text);border:1px solid var(--cycle-border);border-radius:.75rem;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
 .cycle-close{display:flex;justify-content:flex-end}.cycle-close button{background:transparent;color:inherit;font:inherit;cursor:pointer;border:1px solid var(--cycle-border);border-radius:8px;padding:.4rem .8rem}
 .cycle-process{font-weight:650;padding:1rem;background:var(--cycle-soft);border-inline-start:4px solid var(--az-accent);border-radius:4px;line-height:1.7}
 .cycle-path{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 0}
@@ -147,10 +147,15 @@ html[data-az-motion-paused] .cycle-hero img,html[data-az-motion-paused] .cycle-h
 .cycle-place-section{margin:.9rem 0}
 .cycle-place-section h3{font-size:1.05rem;margin:0 0 .25rem}
 .cycle-place-section p{margin:0;line-height:1.6}
-.cycle-place-why{padding:.8rem 1rem;border-inline-start:4px solid #2e8e6b;background:var(--cycle-soft);border-radius:.4rem;color:var(--cycle-text)}
+.cycle-place-why{padding:.9rem 1rem;border:1px solid var(--cycle-border);background:var(--cycle-soft);background:color-mix(in srgb,var(--cycle-soft) 72%,var(--cycle-bg));border-radius:.75rem;color:var(--cycle-text)}
 .cycle-place-sources{font-size:.85rem;margin:.8rem 0}
 .cycle-place-dialog [hidden]{display:none!important}
 .cycle-place-actions{gap:.5rem;margin-top:1rem}
 .cycle-place-dialog button:disabled{opacity:.5;cursor:not-allowed}
 .cycle-place-dialog button:focus-visible{outline:3px solid var(--az-accent);outline-offset:3px}
 @media(max-width:480px){.cycle-place-dialog{padding:1rem}.cycle-place-section h3{font-size:1rem}.cycle-place-section p{font-size:.95rem}.cycle-place-actions{align-items:stretch}.cycle-place-actions .az-button{flex-basis:100%}}
+
+/* Popup emphasis: balanced, rounded cards; never a colored vertical accent bar. */
+.cycle-dialog :is(.cycle-process,.cycle-feedback,.carbon-callout,.cycle-life-callout,.cycle-local){border:1px solid var(--cycle-border);border-radius:.75rem;padding:.9rem 1rem;background:var(--cycle-soft);background:color-mix(in srgb,var(--cycle-soft) 72%,var(--cycle-bg));color:var(--cycle-text)}
+.cycle-place-dialog .cycle-place-why h3{font-weight:750;margin-bottom:.4rem}
+.cycle-dialog .cycle-detail,.cycle-place-dialog .cycle-place-why{box-shadow:none}
