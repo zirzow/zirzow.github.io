@@ -113,3 +113,5 @@ html[data-az-motion-paused] .learn-hero-copy > * { animation: none; }
   .learn-grid, .learn-game { grid-template-columns: 1fr; }
   .learn-game img { grid-row: 1; height: 12rem; min-height: 0; }
 }
+
+.learn-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.learn-course-grid .course-entry{display:flex;flex-direction:column}.course-entry img{width:100%;aspect-ratio:2.35;object-fit:cover}.course-entry>div{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:1.25rem}.course-entry h3{padding:0;font-size:1.35rem}.course-entry p{color:var(--az-muted);margin:.6rem 0 1rem}.course-entry .learn-link{margin-top:auto}@media(max-width:680px){.learn-course-grid{grid-template-columns:1fr}}

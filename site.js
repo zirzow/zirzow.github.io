@@ -95,7 +95,7 @@ html[data-az-motion-paused] .az-page-language [role="status"][data-loading="true
 .az-header .az-lab-menu > button[aria-expanded=true] {transform:rotate(180deg)}
 .az-header .az-lab-menu > ul {
   grid-column:1/-1; list-style:none; padding:0 0 0 5px; margin:0 0 5px 10px;
-  border-inline-start:2px solid var(--az-accent); background:var(--az-soft);
+  border-radius:8px; background:var(--az-soft);
 }
 .az-header .az-lab-menu > ul[hidden] {display:none}
 .az-header .az-lab-menu > ul li a {font-size:14px}
@@ -220,11 +220,17 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Microbiology', '/virtual-labs/microbiology/'],
     ['Environmental Science', '/virtual-labs/environmental-science/']
   ];
+  const coursePages = [
+    ['General Biology I', '/learn/biology-i/', /^\/learn\/biology-i\//],
+    ['General Biology II', '/learn/biology-ii/', /^\/learn\/biology-ii\//],
+    ['Microbiology', '/learn/microbiology/', /^\/learn\/microbiology\//],
+    ['Introduction to Environmental Science', '/learn/environmental-science/', /^\/learn\/environmental-science\//]
+  ];
   const learnPages = [
+    ['Courses', '/learn/courses/', /^\/learn\/(?:courses|biology-i|biology-ii|microbiology|environmental-science)\//],
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
     ['Biology Games', '/games.html', /^\/games\//],
     ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
-    ['Introduction to Environmental Science', '/learn/environmental-science/', /^\/learn\/environmental-science\//],
     ['Educator Tools', '/learn.html#educator-tools', /^\/learn\/grade-analysis\//],
     ['Open-Access Article Search', '/learn/article-search/'],
     ['Screenshot Survival Guide', '/learn/screenshots/']
@@ -262,22 +268,23 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     const submenu = document.createElement('ul');
     submenu.id = 'az-' + label.toLowerCase() + '-submenu-' + index;
     toggle.setAttribute('aria-controls', submenu.id);
-    let closeCourses;
+    const closeSubmenus = [];
     for (const page of pages) {
       const item = document.createElement('li');
       const link = makeLink(page);
       link.addEventListener('click', () => setOpen(false));
       item.append(link);
-      if (page[1] === '/virtual-labs/') {
+      const entries = page[1] === '/virtual-labs/' ? labCourses : page[1] === '/learn/courses/' ? coursePages : null;
+      if (entries) {
         item.className = 'az-lab-menu';
         const arrow = document.createElement('button');
         arrow.type = 'button';
         arrow.textContent = '▾';
-        arrow.setAttribute('aria-label', 'Virtual Labs courses');
+        arrow.setAttribute('aria-label', page[0] + ' submenu');
         const courses = document.createElement('ul');
-        courses.id = 'az-lab-courses-' + index;
+        courses.id = 'az-' + (page[1] === '/virtual-labs/' ? 'lab' : 'overview') + '-courses-' + index;
         arrow.setAttribute('aria-controls', courses.id);
-        for (const course of labCourses) {
+        for (const course of entries) {
           const row = document.createElement('li');
           const courseLink = makeLink(course);
           courseLink.addEventListener('click', () => setOpen(false));
@@ -288,7 +295,9 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
           courses.hidden = !open;
           arrow.setAttribute('aria-expanded', String(open));
         }
-        closeCourses = () => showCourses(false);
+        const closeCourses = () => showCourses(false);
+        closeSubmenus.push(closeCourses);
+        showCourses(false);
         arrow.addEventListener('click', () => showCourses(courses.hidden));
         item.addEventListener('keydown', event => {
           if (event.key === 'Escape' && !courses.hidden) {
@@ -305,7 +314,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
       submenu.hidden = !open;
-      if (!open) closeCourses?.();
+      if (!open) closeSubmenus.forEach(close => close());
     }
 
     setOpen(false);

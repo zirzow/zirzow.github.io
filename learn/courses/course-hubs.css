@@ -1,0 +1,7 @@
+.course-hub .course-switcher,.vl .course-switcher{margin-bottom:28px;padding:12px 0;border-bottom:1px solid var(--az-edge)}
+.course-hub .course-resources,.course-hub .course-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+.course-hub .course-resources article img{aspect-ratio:2.5;object-fit:cover}
+.course-hub .course-topics{margin-top:38px}.course-hub .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.course-hub .topic-card{border:1px solid var(--az-edge);border-radius:16px;padding:20px;background:var(--az-card)}
+.course-hub .topic-card h3{margin:0 0 12px;font-size:1.25rem}.course-hub .topic-card ul{padding:0;margin:0;list-style:none}.course-hub .topic-card li+li{border-top:1px solid var(--az-edge)}.course-hub .topic-card a{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.8rem 0;font-weight:650;text-decoration:none}.course-hub .topic-card a:hover{text-decoration:underline}
+@media(max-width:680px){.course-hub .course-resources,.course-hub .course-directory{grid-template-columns:1fr}}
