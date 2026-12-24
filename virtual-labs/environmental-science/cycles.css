@@ -135,3 +135,22 @@ html[data-az-motion-paused] .cycle-hero img,html[data-az-motion-paused] .cycle-h
 
 /* SVG hit areas are intentionally interactive even though the surrounding arrow art is not. */
 .cycle-click-label .cycle-caption-hit{pointer-events:all}
+
+/* Reservoir discovery cards are independent of the six process stations. */
+.cycle-place-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0;color:var(--az-muted);font-size:.85rem}
+.cycle-place-summary span:first-child{font-weight:700;color:var(--cycle-text)}
+.cycle-place.cycle-reservoir-label{cursor:pointer;pointer-events:all}
+.cycle-reservoir-label[data-place-visited] rect{stroke:#227957;stroke-width:3;fill:#ddf2d0}
+.cycle-reservoir-label:is(:hover,:focus-visible) rect{fill:#fff2c4;stroke:#145b58;stroke-width:3.5}
+.cycle-place-dialog{max-width:min(94vw,660px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.cycle-place-dialog>h2{margin:.45rem 0 1rem;line-height:1.12}
+.cycle-place-section{margin:.9rem 0}
+.cycle-place-section h3{font-size:1.05rem;margin:0 0 .25rem}
+.cycle-place-section p{margin:0;line-height:1.6}
+.cycle-place-why{padding:.8rem 1rem;border-inline-start:4px solid #2e8e6b;background:var(--cycle-soft);border-radius:.4rem;color:var(--cycle-text)}
+.cycle-place-sources{font-size:.85rem;margin:.8rem 0}
+.cycle-place-dialog [hidden]{display:none!important}
+.cycle-place-actions{gap:.5rem;margin-top:1rem}
+.cycle-place-dialog button:disabled{opacity:.5;cursor:not-allowed}
+.cycle-place-dialog button:focus-visible{outline:3px solid var(--az-accent);outline-offset:3px}
+@media(max-width:480px){.cycle-place-dialog{padding:1rem}.cycle-place-section h3{font-size:1rem}.cycle-place-section p{font-size:.95rem}.cycle-place-actions{align-items:stretch}.cycle-place-actions .az-button{flex-basis:100%}}

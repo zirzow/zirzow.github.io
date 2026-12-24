@@ -44,6 +44,40 @@ by('cycle-next-station').addEventListener('click',()=>{
 });
 dialog.addEventListener('close',()=>lastTrigger?.focus());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+// Every simple label opens its own lesson. Process stations remain independently required.
+const placeDialog=by('cycle-place-dialog');
+if(placeDialog){
+ const places=JSON.parse(by('cycle-place-data').textContent),placeLabels=[...document.querySelectorAll('[data-place-index]')],seenPlaces=new Set();
+ let activePlace=0,placeTrigger=null,transitionToStation=false;
+ function showPlace(i,trigger){
+  if(!places[i])return;
+  activePlace=i;if(trigger)placeTrigger=trigger;
+  const p=places[i];seenPlaces.add(i);
+  placeLabels.forEach(b=>{if(seenPlaces.has(Number(b.dataset.placeIndex)))b.dataset.placeVisited='true';});
+  by('cycle-place-progress').textContent=seenPlaces.size+' of '+places.length+' simple labels explored';
+  by('cycle-place-number').textContent='Discover the landscape · '+(i+1)+' of '+places.length;
+  by('cycle-place-title').textContent=p.title;
+  by('cycle-place-what').textContent=p.what;
+  by('cycle-place-how').textContent=p.how;
+  by('cycle-place-why').textContent=p.why;
+  by('cycle-place-chem').textContent=p.chem;
+  const more=by('cycle-place-more');by('cycle-place-more-wrap').hidden=!p.more;
+  if(p.more){more.href=p.more.href;more.textContent=p.more.label;}else{more.removeAttribute('href');more.textContent='';}
+  by('cycle-place-related').hidden=!Number.isInteger(p.station);
+  by('cycle-place-related').textContent=Number.isInteger(p.station)?'Explore '+data.stations[p.station][0]+' →':'Explore related process →';
+  by('cycle-place-prev').disabled=i===0;
+  by('cycle-place-next').textContent=i===places.length-1?'Close label':'Next label →';
+  if(!placeDialog.open)placeDialog.showModal();
+  by('cycle-place-title').focus();
+ }
+ placeLabels.forEach(b=>{const i=Number(b.dataset.placeIndex);b.addEventListener('click',()=>showPlace(i,b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPlace(i,b);}});});
+ by('cycle-place-close').addEventListener('click',()=>placeDialog.close());
+ by('cycle-place-prev').addEventListener('click',()=>{if(activePlace>0)showPlace(activePlace-1);});
+ by('cycle-place-next').addEventListener('click',()=>{if(activePlace===places.length-1)placeDialog.close();else showPlace(activePlace+1);});
+ by('cycle-place-related').addEventListener('click',()=>{const s=places[activePlace].station;if(!Number.isInteger(s))return;transitionToStation=true;placeDialog.close();openStation(s,placeTrigger);});
+ placeDialog.addEventListener('close',()=>{if(!transitionToStation&&!dialog.open)placeTrigger?.focus();transitionToStation=false;});
+ placeDialog.addEventListener('click',e=>{if(e.target===placeDialog){const r=placeDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)placeDialog.close();}});
+}
 const lab=by('cycle-lab'), questions=by('cycle-questions'), options=by('cycle-path-options'), sequence=by('cycle-path'), pathText=by('cycle-path-feedback');
 function roundedShuffle(items){
  const out=items.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;
