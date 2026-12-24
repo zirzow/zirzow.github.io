@@ -140,7 +140,7 @@ document.head.append(headerControlsStyle);
       apply(theme);
     });
   }
-  apply(saved === 'light' ? 'light' : 'dark');
+  apply(saved === 'dark' ? 'dark' : 'light');
 })();
 
 /* Shared footer: retain fallback if the request fails, and update copyright year after loading. */
