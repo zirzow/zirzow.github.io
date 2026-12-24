@@ -36,10 +36,10 @@
   questions.forEach((q,i)=>{
     const feedback=q.querySelector('.gc-answer'), original=feedback.textContent;
     q.querySelector('.gc-check').addEventListener('click',()=>{
-      const selected=q.querySelector('input:checked');
+      const selected=Array.from(q.querySelectorAll('input:checked')).map(x=>x.value),expected=q.dataset.answer.split(',');
       feedback.hidden=false;
-      if(!selected){feedback.textContent='Choose an answer first.';return;}
-      if(selected.value===q.dataset.answer){
+      if(!selected.length){feedback.textContent='Choose an answer first.';return;} if(expected.length>1&&selected.length!==expected.length){feedback.textContent='Select exactly '+expected.length+' answers, then check again.';return;}
+      if(selected.length===expected.length&&expected.every(v=>selected.includes(v))){
         correct.add(i);q.dataset.result='correct';feedback.textContent='Correct! '+original;
         q.querySelectorAll('input').forEach(input=>input.disabled=true);q.querySelector('.gc-check').disabled=true;
       }else{

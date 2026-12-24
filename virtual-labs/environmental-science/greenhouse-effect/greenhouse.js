@@ -67,15 +67,15 @@ function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.
 $('gh-csv').addEventListener('click',()=>{if(!records.size)return;const rows=['trial,CO2_ppm,CH4_ppb,N2O_ppb,initial_forcing_W_m2,equilibrium_temperature_change_C'];presets.forEach((p,i)=>{if(records.has(i)){let r=records.get(i);rows.push([names[i],...p,rounded(r.f).toFixed(3),rounded(r.t).toFixed(3)].join(','));}});downloadBlob(new Blob([rows.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}),'greenhouse-effect-lab-notebook.csv');});
 qfields.forEach((q,i)=>{
  const feedback=q.querySelector('.gh-feedback'),explanation=feedback.textContent,check=q.querySelector('.gh-check');check.addEventListener('click',()=>{
- if(records.size!==5||mastered.has(i))return;const answer=q.querySelector('input:checked');feedback.hidden=false;
- if(!answer){feedback.textContent='Choose an answer first.';return;}
- if(answer.value===q.dataset.answer){mastered.add(i);q.dataset.result='correct';feedback.textContent='Correct! '+explanation;check.disabled=true;q.querySelectorAll('input').forEach(input=>input.disabled=true);}
+ if(records.size!==5||mastered.has(i))return;const answer=Array.from(q.querySelectorAll('input:checked')).map(x=>x.value),expected=q.dataset.answer.split(',');feedback.hidden=false;
+ if(!answer.length){feedback.textContent='Choose an answer first.';return;}if(expected.length>1&&answer.length!==expected.length){feedback.textContent='Select exactly '+expected.length+' answers, then check again.';return;}
+ if(answer.length===expected.length&&expected.every(v=>answer.includes(v))){mastered.add(i);q.dataset.result='correct';feedback.textContent='Correct! '+explanation;check.disabled=true;q.querySelectorAll('input').forEach(input=>input.disabled=true);}
  else{q.dataset.result='incorrect';feedback.textContent='Not quite. '+explanation+' Try again.';}
- $('gh-quiz-score').textContent=mastered.size+' of 6 questions mastered';
+ $('gh-quiz-score').textContent=mastered.size+' of '+qfields.length+' questions mastered';
  if(mastered.size===qfields.length)$('certificate-region').hidden=false;
  });q.addEventListener('change',()=>{if(!mastered.has(i)){delete q.dataset.result;feedback.hidden=true;}});
 });
-const eligible=()=>records.size===5&&mastered.size===6;
+const eligible=()=>records.size===5&&mastered.size===qfields.length;
 const cert=$('cycle-certificate');
 $('gh-name').addEventListener('input',()=>$('gh-name').setCustomValidity(''));
 $('gh-cert-form').addEventListener('submit',e=>{e.preventDefault();if(!eligible())return;const name=$('gh-name').value.trim();if(!name){$('gh-name').setCustomValidity('Enter your name.');$('gh-name').reportValidity();return;}issuedName=name;issuedDate=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});$('gh-cert-student').textContent=issuedName;$('gh-cert-date').textContent=issuedDate;cert.hidden=false;$('gh-cert-actions').hidden=false;$('gh-cert-heading').focus();});
@@ -87,7 +87,7 @@ $('gh-download').addEventListener('click',async()=>{
  const image=$('gh-cert-image');await image.decode();const dw=1220,dh=275,s=Math.max(dw/image.naturalWidth,dh/image.naturalHeight),sw=dw/s,sh=dh/s;ctx.drawImage(image,(image.naturalWidth-sw)/2,(image.naturalHeight-sh)/2,sw,sh,140,80,dw,dh);
  ctx.textAlign='center';ctx.fillStyle='#173c42';ctx.font='700 31px sans-serif';ctx.fillText('ZIRZOWLAB • INTRODUCTION TO ENVIRONMENTAL SCIENCE',750,410);ctx.font='700 59px Georgia';ctx.fillText('Certificate of Completion',750,495);ctx.font='30px sans-serif';ctx.fillText('Presented to',750,552);
  let size=66;do{ctx.font='italic 700 '+size+'px Georgia';if(ctx.measureText(name).width<=1220)break;size--;}while(size>21);ctx.fillStyle='#14594f';ctx.fillText(name,750,645,1220);
- ctx.fillStyle='#173c42';ctx.font='30px sans-serif';ctx.fillText('for completing the virtual laboratory investigation',750,713);ctx.font='700 42px Georgia';ctx.fillText('Greenhouse Effect & Global Warming',750,783,1220);ctx.font='27px sans-serif';ctx.fillText('5 of 5 experiments recorded • 6 of 6 questions mastered',750,864);ctx.fillText(date,750,925);
+ ctx.fillStyle='#173c42';ctx.font='30px sans-serif';ctx.fillText('for completing the virtual laboratory investigation',750,713);ctx.font='700 42px Georgia';ctx.fillText('Greenhouse Effect & Global Warming',750,783,1220);ctx.font='27px sans-serif';ctx.fillText('5 of 5 experiments recorded • '+qfields.length+' of '+qfields.length+' questions mastered',750,864);ctx.fillText(date,750,925);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Image unavailable');downloadBlob(blob,'greenhouse-effect-global-warming-certificate.png');message.textContent='Certificate prepared. Check your downloads.';
  }catch(e){message.textContent='Unable to export PNG. Use Print / Save as PDF.';}finally{button.disabled=false;}
 });
