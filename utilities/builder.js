@@ -1,6 +1,7 @@
 
 import * as THREE from 'three';
 import {buildEditTopology,groupPoint,moveGroups,brushEdit} from './mesh-edit.js?v=1';
+import {extrudeMeshFaces,subdivideMeshFaces,splitMeshEdges,insertMeshVertices,connectMeshVertices} from './mesh-topology.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -419,6 +420,10 @@ function updateEditPanel(redraw=true){
  $('mesh-edit-hint').textContent=({vertex:'Click near a visible vertex. Shift-click or Add to selection selects multiple vertices.',edge:'Click near an edge of a visible triangle. Shift-click or Add to selection selects multiple edges.',face:'Click a visible triangular face. Shift-click or Add to selection selects multiple faces.',brush:'Drag on the model to apply the active brush. Use Navigate to orbit, or Alt-drag with a mouse.',navigate:'Drag to orbit, scroll or pinch to zoom. Choose an editing mode when ready.'})[mode];
  $('mesh-edit-selection').textContent=s.picks.size?s.picks.size+' '+(mode==='vertex'?(s.picks.size===1?'vertex':'vertices'):mode+(s.picks.size===1?'':'s'))+' selected · '+selectedEditGroups().size+' linked vertices':'No elements selected';
  $('mesh-edit-move').disabled=!element||!s.picks.size||!!s.stroke;$('mesh-edit-clear').disabled=!s.picks.size;$('mesh-edit-remove').hidden=mode!=='face';$('mesh-edit-remove').disabled=mode!=='face'||!s.picks.size||!!s.stroke;
+ for(const kind of ['vertex','edge','face'])$('mesh-topology-'+kind).hidden=mode!==kind;
+ $('mesh-connect-vertices').disabled=mode!=='vertex'||s.picks.size!==2||!!s.stroke;
+ $('mesh-split-edge').disabled=mode!=='edge'||!s.picks.size||!!s.stroke;
+ for(const id of ['mesh-extrude-faces','mesh-subdivide-faces','mesh-insert-vertex'])$(id).disabled=mode!=='face'||!s.picks.size||!!s.stroke;
  if(redraw)drawEditGuide();
 }
 function drawEditGuide(){
@@ -435,7 +440,7 @@ function drawEditGuide(){
 function refreshEditButton(){const b=$('mesh-edit-toggle');if(b)b.disabled=!selected||repairBusy||booleanBusy;}
 function enterMeshEdit(){
  if(!selected||repairBusy||booleanBusy||meshEdit)return;
- try{const data=editMeshData(selected.geometry);meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null};transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
+ try{const data=editMeshData(selected.geometry);meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null};$('mesh-extrude-distance').value=Number((Math.max(data.top.span,1e-8)*.1).toPrecision(4));transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
  catch(e){setStatus('Mesh edit: '+e.message);}
 }
 function leaveMeshEdit(attach=true){
@@ -447,7 +452,7 @@ function editHit(e){
 function pickElement(hit,add,keep=false){
  const s=meshEdit;if(!hit){if(!add)s.picks.clear();updateEditPanel();return;}const face=s.data.top.faces[hit.face];if(!face||new Set(face).size<3)return;
  let item;
- if(s.mode==='face')item={key:'f'+hit.face,ids:face,face:hit.face};
+ if(s.mode==='face')item={key:'f'+hit.face,ids:face,face:hit.face,point:hit.point.toArray()};
  else if(s.mode==='vertex'){let best=null,dist=Infinity;for(const id of face){const d=hit.point.distanceToSquared(new THREE.Vector3(...editPoint(id)));if(d<dist){dist=d;best=id;}}item={key:'v'+best,ids:[best]};}
  else{let best=null,dist=Infinity;for(let i=0;i<3;i++){const a=face[i],b=face[(i+1)%3],line=new THREE.Line3(new THREE.Vector3(...editPoint(a)),new THREE.Vector3(...editPoint(b))),d=line.closestPointToPoint(hit.point,true,new THREE.Vector3()).distanceToSquared(hit.point);if(d<dist){dist=d;best=[Math.min(a,b),Math.max(a,b)];}}item={key:'e'+best.join(','),ids:best};}
  if(keep&&s.picks.has(item.key)){updateEditPanel();return;}if(!add)s.picks.clear();if(add&&s.picks.has(item.key))s.picks.delete(item.key);else s.picks.set(item.key,item);updateEditPanel();
@@ -472,6 +477,58 @@ function removeSelectedFaces(){
  try{const removed=new Set([...s.picks.values()].map(p=>p.face)),keep=[];for(let i=0;i<s.data.indices.length;i+=3)if(!removed.has(i/3))keep.push(s.data.indices[i],s.data.indices[i+1],s.data.indices[i+2]);if(!keep.length)throw Error('Cannot remove every face of an object.');g=editWorkingGeometry(s);g.setIndex(new THREE.BufferAttribute(new Uint32Array(keep),1));commitEditGeometry(g,'Deleted '+removed.size+' triangular face(s).',s.geometry);g=null;}
  catch(e){g?.dispose();setStatus('Mesh edit: '+e.message);}
 }
+/* Topology-changing actions preserve color and conforming adjacent triangles. */
+function topologyEditData(s){
+ const c=s.geometry.getAttribute('color');let colors=null;if(c){colors=new Float32Array(c.count*3);for(let i=0;i<c.count;i++)colors.set([c.getX(i),c.getY(i),c.getZ(i)],i*3);}
+ return {...s.data,colors};
+}
+function topologyGeometry(result){
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(result.positions,3));g.setIndex(new THREE.BufferAttribute(result.indices,1));if(result.colors)g.setAttribute('color',new THREE.BufferAttribute(result.colors,3));updateWorkingGeometry(g);return g;
+}
+function selectTopologyResult(result,op){
+ const s=meshEdit;if(!s)return;s.picks.clear();
+ if(result.selectedFaces.length){
+  s.mode='face';for(const i of result.selectedFaces){const ids=s.data.top.faces[i];if(!ids)continue;s.picks.set('f'+i,{key:'f'+i,ids,face:i});}
+ }else if(result.newVertices.length||result.connected){
+  // encodeMesh compacts raw indices, so recover selection using exact Float32
+  // positions rather than stale indices from before the edit.
+  const points=result.connected||result.newVertices,lookup=new Map(),pointKey=p=>Array.from(new Float32Array(p)).join(',');
+  for(const p of points)lookup.set(pointKey(p),null);
+  for(let id=0;id<s.data.top.groups.length;id++){const k=pointKey(editPoint(id));if(lookup.has(k))lookup.set(k,id);}
+  if(result.connected){s.mode='edge';const ids=result.connected.map(p=>lookup.get(pointKey(p)));if(ids.every(Number.isInteger)&&ids[0]!==ids[1]){ids.sort((a,b)=>a-b);s.picks.set('e'+ids.join(','),{key:'e'+ids.join(','),ids});}}
+  else{s.mode='vertex';for(const id of lookup.values())if(Number.isInteger(id))s.picks.set('v'+id,{key:'v'+id,ids:[id]});}
+ }
+ updateEditPanel();
+}
+function runTopologyEdit(op){
+ const s=meshEdit;if(!s||!s.picks.size||s.stroke)return;let g=null;
+ try{
+  const data=topologyEditData(s),picks=[...s.picks.values()],faces=picks.map(p=>p.face),before=data.indices.length/3;
+  let result,message;
+  if(op==='extrude'&&s.mode==='face'){
+   const distance=Number($('mesh-extrude-distance').value);result=extrudeMeshFaces(data,faces,distance,MESH_MAX_TRIANGLES);message='Extruded '+faces.length+' selected face(s) in '+result.components+' patch(es).';
+  }else if(op==='subdivide'&&s.mode==='face'){
+   result=subdivideMeshFaces(data,faces,MESH_MAX_TRIANGLES);message='Subdivided '+faces.length+' face(s); adjacent edges stitched.';
+  }else if(op==='split'&&s.mode==='edge'){
+   result=splitMeshEdges(data,picks.map(p=>p.ids),MESH_MAX_TRIANGLES);message='Split '+result.splitEdges+' edge(s); new midpoint vertices selected.';
+  }else if(op==='insert'&&s.mode==='face'){
+   const usePicked=$('mesh-insert-location').value==='picked',entries=picks.map(p=>{
+    let weights=[1/3,1/3,1/3];
+    if(usePicked){if(!p.point)throw Error('Pick a position on each face first, or use Face center.');const r=Array.from(data.indices.subarray(p.face*3,p.face*3+3)),verts=r.map(i=>new THREE.Vector3().fromArray(data.positions,i*3)),w=THREE.Triangle.getBarycoord(new THREE.Vector3(...p.point),...verts,new THREE.Vector3());if(!w)throw Error('Could not locate the picked point.');weights=w.toArray();}
+    return {face:p.face,weights};
+   });result=insertMeshVertices(data,entries,MESH_MAX_TRIANGLES);message='Inserted '+result.newVertices.length+' vertex/vertices and connected them to the face corners.';
+  }else if(op==='connect'&&s.mode==='vertex'){
+   result=connectMeshVertices(data,picks.map(p=>p.ids[0]),MESH_MAX_TRIANGLES);message='Connected the selected vertices by replacing the shared diagonal.';
+  }else return;
+  g=topologyGeometry(result);
+  // An edit of a closed surface should not introduce open or irregular edges.
+  if(checkMeshTopology(s.geometry)==='closed'&&checkMeshTopology(g)!=='closed')throw Error('Edit would break closed edge topology. Original retained; repair or choose a smaller region.');
+  const after=result.indices.length/3;
+  commitEditGeometry(g,message+' '+before.toLocaleString()+' → '+after.toLocaleString()+' triangles.',s.geometry);g=null;selectTopologyResult(result,op);
+ }catch(e){g?.dispose();setStatus('Mesh topology: '+e.message);}
+}
+for(const [id,operation] of [['mesh-extrude-faces','extrude'],['mesh-subdivide-faces','subdivide'],['mesh-split-edge','split'],['mesh-insert-vertex','insert'],['mesh-connect-vertices','connect']])$(id).addEventListener('click',()=>runTopologyEdit(operation));
+
 function brushRadius(){return Math.max(1e-9,meshEdit.data.top.span*Number($('mesh-brush-radius').value)/100);}
 function showBrush(hit){
  if(!meshEdit||meshEdit.mode!=='brush'||!hit){brushRing.visible=false;return;}brushRing.position.copy(hit.point);brushRing.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),hit.normal);brushRing.scale.setScalar(brushRadius());brushRing.visible=true;syncEditGuide();
