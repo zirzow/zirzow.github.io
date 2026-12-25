@@ -42,33 +42,35 @@ function parsePoints(raw,dims,min){
 }
 /* Compact immutable mesh payloads preserve Boolean results through project saves,
    duplication and undo/redo. Typed arrays avoid rounding a cut's vertices. */
-const MESH_MAX_VERTICES=360000,MESH_MAX_TRIANGLES=180000;
+const MESH_MAX_VERTICES=540000,MESH_MAX_TRIANGLES=180000;
 function packArray(array){const bytes=new Uint8Array(array.buffer,array.byteOffset,array.byteLength);let s='';for(let i=0;i<bytes.length;i+=24576)s+=String.fromCharCode(...bytes.subarray(i,i+24576));return btoa(s);}
 function unpackArray(value,Type,max){
- if(typeof value!=='string'||value.length>Math.ceil(max*Type.BYTES_PER_ELEMENT/3)*4+4||!value.length)throw Error('Invalid or oversized Boolean mesh.');
- let raw;try{raw=atob(value);}catch{throw Error('Invalid Boolean mesh encoding.');}
- if(raw.length%Type.BYTES_PER_ELEMENT||raw.length/Type.BYTES_PER_ELEMENT>max)throw Error('Invalid Boolean mesh length.');
+ if(typeof value!=='string'||value.length>Math.ceil(max*Type.BYTES_PER_ELEMENT/3)*4+4||!value.length)throw Error('Invalid or oversized mesh.');
+ let raw;try{raw=atob(value);}catch{throw Error('Invalid mesh encoding.');}
+ if(raw.length%Type.BYTES_PER_ELEMENT||raw.length/Type.BYTES_PER_ELEMENT>max)throw Error('Invalid mesh length.');
  const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Type(bytes.buffer);
 }
 function decodeMesh(payload){
- if(!payload||payload.version!==1)throw Error('Invalid Boolean mesh data.');
+ if(!payload||payload.version!==1)throw Error('Invalid mesh data.');
  const p=unpackArray(payload.positions,Float32Array,MESH_MAX_VERTICES*3),n=unpackArray(payload.normals,Float32Array,MESH_MAX_VERTICES*3),i=unpackArray(payload.indices,Uint32Array,MESH_MAX_TRIANGLES*3);
- if(p.length<9||p.length%3||n.length!==p.length||i.length<3||i.length%3||p.some(v=>!Number.isFinite(v)||Math.abs(v)>1e8)||n.some(v=>!Number.isFinite(v))||i.some(v=>v>=p.length/3))throw Error('Invalid Boolean mesh attributes.');
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3));g.setIndex(new THREE.BufferAttribute(i,1));g.computeBoundingBox();g.computeBoundingSphere();return g;
+ if(p.length<9||p.length%3||n.length!==p.length||i.length<3||i.length%3||p.some(v=>!Number.isFinite(v)||Math.abs(v)>1e8)||n.some(v=>!Number.isFinite(v))||i.some(v=>v>=p.length/3))throw Error('Invalid mesh attributes.');
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3));g.setIndex(new THREE.BufferAttribute(i,1));
+ if(payload.colors){const c=unpackArray(payload.colors,Float32Array,MESH_MAX_VERTICES*3);if(c.length!==p.length||c.some(v=>!Number.isFinite(v)||v<0||v>1)){g.dispose();throw Error('Invalid mesh colors.');}g.setAttribute('color',new THREE.BufferAttribute(c,3));}
+ g.computeBoundingBox();g.computeBoundingSphere();return g;
 }
 function encodeMesh(geometry){
- const p=geometry.getAttribute('position'),n=geometry.getAttribute('normal'),index=geometry.index,available=index?index.count:p.count;
+ const p=geometry.getAttribute('position'),n=geometry.getAttribute('normal'),color=geometry.getAttribute('color'),index=geometry.index,available=index?index.count:p.count;
  const start=geometry.drawRange.start||0,end=Math.min(available,Number.isFinite(geometry.drawRange.count)?start+geometry.drawRange.count:available);
  if(end-start<3)throw Error('The operation would remove the entire base object.');
  if((end-start)/3>MESH_MAX_TRIANGLES)throw Error('Result is too detailed; reduce segment counts before combining.');
- const positions=[],normals=[],indices=[],map=new Map();
+ const positions=[],normals=[],colors=[],indices=[],map=new Map();
  for(let offset=start;offset+2<end;offset+=3){
   const tri=[0,1,2].map(k=>index?index.getX(offset+k):offset+k);
-  for(const old of tri){if(!map.has(old)){map.set(old,positions.length/3);positions.push(p.getX(old),p.getY(old),p.getZ(old));normals.push(n.getX(old),n.getY(old),n.getZ(old));}indices.push(map.get(old));}
+  for(const old of tri){if(!map.has(old)){map.set(old,positions.length/3);positions.push(p.getX(old),p.getY(old),p.getZ(old));normals.push(n.getX(old),n.getY(old),n.getZ(old));if(color)colors.push(color.getX(old),color.getY(old),color.getZ(old));}indices.push(map.get(old));}
  }
  if(positions.length/3>MESH_MAX_VERTICES)throw Error('Result has too many vertices; reduce segment counts.');
  if(positions.some(v=>!Number.isFinite(v))||normals.some(v=>!Number.isFinite(v)))throw Error('Boolean operation returned invalid coordinates.');
- return {version:1,positions:packArray(new Float32Array(positions)),normals:packArray(new Float32Array(normals)),indices:packArray(new Uint32Array(indices))};
+ return {version:1,positions:packArray(new Float32Array(positions)),normals:packArray(new Float32Array(normals)),indices:packArray(new Uint32Array(indices)),...(color?{colors:packArray(new Float32Array(colors))}:{})};
 }
 function geometry(data){
  const n=segments(data.detail),o=data.options, t=data.type;
@@ -94,7 +96,7 @@ const setStatus=(s)=>{status.textContent=s;};
 const vec=(v)=>[v.x,v.y,v.z];
 const projectName=()=>$('project-name').value.trim()||'Untitled model';
 const basename=()=>projectName().replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60)||'zirzow-model';
-function dataOf(m){return {type:m.userData.type,name:m.name,color:'#'+m.material.color.getHexString(),detail:m.userData.detail,options:clone(m.userData.options),profile:m.userData.profile||'',position:vec(m.position),rotation:[m.rotation.x,m.rotation.y,m.rotation.z],scale:vec(m.scale),...(m.userData.mesh?{mesh:m.userData.mesh}:{})};}
+function dataOf(m){return {type:m.userData.type,name:m.name,color:'#'+m.material.color.getHexString(),detail:m.userData.detail,options:clone(m.userData.options),profile:m.userData.profile||'',position:vec(m.position),rotation:[m.rotation.x,m.rotation.y,m.rotation.z],scale:vec(m.scale),...(m.userData.mesh?{mesh:m.userData.mesh}:{}) ,...(m.userData.importSource?{importSource:m.userData.importSource}:{})};}
 function snapshot(){return {format:'zirzow-3d-project',version:2,name:projectName(),objects:models.children.map(dataOf)};}
 function validate(data){
  if(!data||data.format!=='zirzow-3d-project'||![1,2].includes(data.version)||!Array.isArray(data.objects)||data.objects.length>150)throw Error('Not a valid Zirzow Lab project (maximum 150 objects).');
@@ -102,10 +104,10 @@ function validate(data){
  if(!d||!Object.hasOwn(defaults,d.type))throw Error('Unsupported shape in project.');
  const def=defaults[d.type],option={};for(const k of Object.keys(def.options))option[k]=number(d.options?.[k],k==='top'||k==='bottom'||k==='bevel'||k==='subdivision'?0:.001,k==='turns'?20:k==='subdivision'?4:100,def.options[k]);
  const v=(arr,def,lo,hi)=>Array.isArray(arr)&&arr.length===3?arr.map((x,i)=>number(x,lo,hi,def[i])):def;
- return {type:d.type,name:String(d.name||def.name).slice(0,80),color:/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#2f9eb3',detail:segments(d.detail),options:option,profile:String(d.profile??def.profile??'').slice(0,10000),position:v(d.position,[0,0,0],-10000,10000),rotation:v(d.rotation,[0,0,0],-1000,1000),scale:v(d.scale,[1,1,1],.001,10000),...(d.type==='mesh'?{mesh:d.mesh}:{})};
+ return {type:d.type,name:String(d.name||def.name).slice(0,80),color:/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#2f9eb3',detail:segments(d.detail),options:option,profile:String(d.profile??def.profile??'').slice(0,10000),position:v(d.position,[0,0,0],-10000,10000),rotation:v(d.rotation,[0,0,0],-1000,1000),scale:v(d.scale,[1,1,1],.001,10000),...(d.type==='mesh'?{mesh:d.mesh,...(d.importSource?{importSource:cleanImportSource(d.importSource)}:{})}:{})};
  })};
 }
-function makeMesh(d){const g=geometry(d),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:d.color,roughness:.57,metalness:.07,side:THREE.DoubleSide,wireframe:$('wireframe').checked}));m.name=d.name;m.userData={type:d.type,detail:d.detail,options:clone(d.options),profile:d.profile,...(d.mesh?{mesh:d.mesh}:{})};m.position.fromArray(d.position);m.rotation.set(...d.rotation);m.scale.fromArray(d.scale);return m;}
+function makeMesh(d){const g=geometry(d),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:d.color,roughness:.57,metalness:.07,side:THREE.DoubleSide,wireframe:$('wireframe').checked,vertexColors:!!g.getAttribute('color')}));m.name=d.name;m.userData={type:d.type,detail:d.detail,options:clone(d.options),profile:d.profile,...(d.mesh?{mesh:d.mesh}:{}) ,...(d.importSource?{importSource:d.importSource}:{})};m.position.fromArray(d.position);m.rotation.set(...d.rotation);m.scale.fromArray(d.scale);return m;}
 function disposeMesh(m){m.geometry.dispose();m.material.dispose();models.remove(m);}
 function clearMeshes(){select(null);for(const m of [...models.children])disposeMesh(m);}
 function restore(raw){const data=validate(raw),fresh=[];try{for(const d of data.objects)fresh.push(makeMesh(d));}catch(e){for(const m of fresh){m.geometry.dispose();m.material.dispose();}throw e;}clearMeshes();$('project-name').value=data.name;for(const m of fresh)models.add(m);serial=models.children.length;refreshList();updateStats();select(models.children.at(-1)||null);}
@@ -154,7 +156,10 @@ $('multi-select')?.addEventListener('click',()=>{multiMode=!multiMode;$('multi-s
 $('clear-selection')?.addEventListener('click',()=>select(null));
 $('boolean-target')?.addEventListener('change',e=>{const i=Number(e.target.value);if(i>0&&i<selection.length){const [m]=selection.splice(i,1);selection.unshift(m);refreshSelection();$('boolean-target')?.focus({preventScroll:true});}});
 function updateStats(){let triangles=0,verts=0;for(const m of models.children){const g=m.geometry;verts+=g.attributes.position.count;triangles+=(g.index?g.index.count:g.attributes.position.count)/3;}$('scene-stats').textContent=models.children.length+' objects · '+Math.round(triangles).toLocaleString()+' triangles · '+verts.toLocaleString()+' vertices';}
-function syncInspector(full=false){if(!selected)return;const m=selected;$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron'||t==='mesh';if($('boolean-mesh-info'))$('boolean-mesh-info').hidden=t!=='mesh';profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
+function syncInspector(full=false){if(!selected)return;const m=selected;$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron'||t==='mesh';if($('boolean-mesh-info'))$('boolean-mesh-info').hidden=t!=='mesh';
+ if($('object-color-label'))$('object-color-label').textContent=m.geometry.getAttribute('color')?'Tint':'Color';
+ if($('import-mesh-info')){const info=$('import-mesh-info'),source=m.userData.importSource;info.hidden=!source;if(source)info.textContent=source.format.toUpperCase()+' import · '+source.file+' · '+(source.topology==='closed'?'Closed mesh: Boolean operations available.':'Mesh may be open or non-manifold: repair before solid Boolean operations.');}
+ profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
 function replaceGeometry(d){try{const g=geometry(d);checkpoint();selected.geometry.dispose();selected.geometry=g;selected.userData.detail=d.detail;selected.userData.options=clone(d.options);selected.userData.profile=d.profile;syncInspector(true);updateStats();setStatus('Geometry updated.');}catch(e){setStatus(e.message);}}
 function add(t,offset=[0,.5,0]){if(models.children.length>=150){setStatus('Maximum 150 objects.');return;}const def=defaults[t],i=serial++;const d={type:t,name:def.name+' '+(i+1),color:colors[i%colors.length],detail:32,options:clone(def.options),profile:def.profile||'',position:offset,rotation:[0,0,0],scale:[1,1,1]};try{const mesh=makeMesh(d);checkpoint();models.add(mesh);select(mesh);updateStats();setStatus('Added '+mesh.name+'.');}catch(e){setStatus(e.message);}}
 for(const b of document.querySelectorAll('[data-shape]'))b.addEventListener('click',()=>{const off=models.children.length?[(models.children.length%5)*.3,.5,0]:[0,.5,0];add(b.dataset.shape,off);if(models.children.length===1)fit();});
@@ -289,11 +294,202 @@ $('settle-platform')?.addEventListener('click',settleOnPlatform);
 $('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
 $('new-project').addEventListener('click',()=>{if(models.children.length&&!confirm('Start a new empty project? Save the current project first if needed.'))return;checkpoint();clearMeshes();$('project-name').value='Untitled model';serial=0;refreshList();updateStats();fit();});
 $('demo').addEventListener('click',()=>{if(models.children.length&&!confirm('Replace the scene with an example model? You can undo this.'))return;checkpoint();const obj=(type,name,color,position,scale,options,profile,rotation=[0,0,0])=>({type,name,color,position,scale,options,profile,rotation,detail:64});restore({format:'zirzow-3d-project',version:1,name:'Molecular model example',objects:[obj('sphere','Central atom','#399dc0',[0,0,0],[1.8,1.8,1.8],{},''),...[[1.6,0,0],[-.8,1.35,0],[-.8,-1.35,0],[0,0,1.6]].flatMap((p,i)=>{const v=new THREE.Vector3(...p),mid=v.clone().multiplyScalar(.5),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize()),e=new THREE.Euler().setFromQuaternion(q);return [obj('cylinder','Bond '+(i+1),'#9aaec1',vec(mid),[.22,v.length(),.22],{top:.5,bottom:.5,height:1},'', [e.x,e.y,e.z]),obj('sphere','Peripheral atom '+(i+1),'#dfae57',p,[1.05,1.05,1.05],{},'')];})]});select(null);fit();setStatus('Example loaded. Select any object to edit it.');});
+/* Local STL/OBJ/GLB import. Source files are parsed entirely on-device. */
+const IMPORT_MAX_BYTES=50_000_000;
+let importBusy=false;
+function cleanImportSource(source){
+ const format=['stl','obj','glb'].includes(source?.format)?source.format:'obj';
+ return {format,file:String(source?.file||'Imported model').slice(0,160),topology:source?.topology==='closed'?'closed':'check'};
+}
+function representativeColor(mesh){
+ const attribute=mesh.geometry.getAttribute('color'),tint=mesh.material.color;
+ if(!attribute)return '#'+tint.getHexString();
+ let r=0,g=0,b=0,count=0;const step=Math.max(1,Math.ceil(attribute.count/10000));
+ for(let i=0;i<attribute.count;i+=step){r+=attribute.getX(i);g+=attribute.getY(i);b+=attribute.getZ(i);count++;}
+ return '#'+new THREE.Color(r/Math.max(1,count)*tint.r,g/Math.max(1,count)*tint.g,b/Math.max(1,count)*tint.b).getHexString();
+}
+function checkMeshTopology(g){
+ const p=g.attributes.position,i=g.index;if(!p||!i||i.count<12)return 'check';
+ g.computeBoundingBox();const box=g.boundingBox,span=Math.max(box.max.x-box.min.x,box.max.y-box.min.y,box.max.z-box.min.z);
+ if(!(span>0))return 'check';
+ // Position welding joins OBJ/STL seams even when the file duplicates vertices
+ // for different face normals, colors, or UVs. Only connectivity is inspected.
+ const eps=Math.max(span*1e-7,1e-10),weld=new Map(),ids=new Uint32Array(p.count);
+ for(let j=0;j<p.count;j++){const key=Math.round((p.getX(j)-box.min.x)/eps)+','+Math.round((p.getY(j)-box.min.y)/eps)+','+Math.round((p.getZ(j)-box.min.z)/eps);let id=weld.get(key);if(id===undefined){id=weld.size;weld.set(key,id);}ids[j]=id;}
+ const edges=new Map();
+ function add(a,b){if(a===b)return;const key=Math.min(a,b)+','+Math.max(a,b),value=edges.get(key)||[0,0];value[0]++;value[1]+=a<b?1:-1;edges.set(key,value);}
+ for(let j=0;j+2<i.count;j+=3){const a=ids[i.getX(j)],b=ids[i.getX(j+1)],c=ids[i.getX(j+2)];if(a===b||b===c||c===a)continue;add(a,b);add(b,c);add(c,a);}
+ if(!edges.size)return 'check';
+ for(const [count,balance] of edges.values())if(count!==2||balance!==0)return 'check';
+ return 'closed';
+}
+function glbGeometryOnly(buffer){
+ // Validate the binary GLB container before invoking GLTFLoader, and strip
+ // image dependencies because this editor retains geometry/base colors, not textures.
+ if(buffer.byteLength<20)throw Error('Invalid GLB file.');
+ const v=new DataView(buffer);
+ if(v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('Only valid glTF 2.0 binary (.glb) files are supported.');
+ const chunks=[];let documentJSON=null;
+ for(let offset=12;offset<buffer.byteLength;){
+  if(offset+8>buffer.byteLength)throw Error('Invalid GLB chunk header.');
+  const length=v.getUint32(offset,true),type=v.getUint32(offset+4,true);offset+=8;
+  if(length%4||offset+length>buffer.byteLength)throw Error('Invalid GLB chunk length.');
+  const bytes=new Uint8Array(buffer,offset,length);offset+=length;
+  if(type===0x4e4f534a){if(documentJSON)throw Error('GLB has duplicate JSON chunks.');documentJSON=JSON.parse(new TextDecoder().decode(bytes).trimEnd());}
+  else chunks.push({type,bytes});
+ }
+ if(!documentJSON||documentJSON.asset?.version!=='2.0')throw Error('GLB JSON data is missing or unsupported.');
+ for(const b of documentJSON.buffers||[])if(b.uri&&!String(b.uri).startsWith('data:'))throw Error('This GLB references external geometry. Export it as a self-contained GLB.');
+ const ext=new Set([...(documentJSON.extensionsUsed||[]),...(documentJSON.extensionsRequired||[])]);
+ for(const material of documentJSON.materials||[]){delete material.normalTexture;delete material.occlusionTexture;delete material.emissiveTexture;if(material.pbrMetallicRoughness){delete material.pbrMetallicRoughness.baseColorTexture;delete material.pbrMetallicRoughness.metallicRoughnessTexture;}if(material.extensions){const unlit=material.extensions.KHR_materials_unlit;delete material.extensions;if(unlit)material.extensions={KHR_materials_unlit:unlit};}}
+ const keepExtension=name=>!(/^(?:KHR|EXT|MSFT)_texture_|^KHR_materials_/.test(name)&&name!=='KHR_materials_unlit');
+ for(const key of ['extensionsUsed','extensionsRequired'])if(Array.isArray(documentJSON[key]))documentJSON[key]=documentJSON[key].filter(keepExtension);
+ delete documentJSON.images;delete documentJSON.textures;delete documentJSON.samplers;
+ const json=new TextEncoder().encode(JSON.stringify(documentJSON)),padded=new Uint8Array(Math.ceil(json.length/4)*4);padded.fill(32);padded.set(json);
+ const all=[{type:0x4e4f534a,bytes:padded},...chunks],size=12+all.reduce((sum,c)=>sum+8+c.bytes.length,0),output=new Uint8Array(size),view=new DataView(output.buffer);
+ view.setUint32(0,0x46546c67,true);view.setUint32(4,2,true);view.setUint32(8,size,true);
+ let offset=12;for(const c of all){view.setUint32(offset,c.bytes.length,true);view.setUint32(offset+4,c.type,true);output.set(c.bytes,offset+8);offset+=8+c.bytes.length;}
+ return {buffer:output.buffer,extensions:ext};
+}
+async function readImportedRoot(file,format){
+ if(format==='stl'){
+  const {STLLoader}=await import('three/addons/loaders/STLLoader.js'),g=new STLLoader().parse(await file.arrayBuffer());
+  return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:g.getAttribute('color')?0xffffff:0x2f9eb3,vertexColors:!!g.getAttribute('color')}));
+ }
+ if(format==='obj'){
+  const {OBJLoader}=await import('three/addons/loaders/OBJLoader.js');
+  return new OBJLoader().parse(await file.text());
+ }
+ const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),clean=glbGeometryOnly(await file.arrayBuffer()),manager=new THREE.LoadingManager();
+ // No remote asset URLs from untrusted user files. Only their embedded data.
+ manager.setURLModifier(url=>{if(/^data:|^blob:/i.test(url))return url;throw Error('External GLB assets are not supported.');});
+ const loader=new GLTFLoader(manager);let draco;
+ try{
+  if(clean.extensions.has('KHR_draco_mesh_compression')){const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/');loader.setDRACOLoader(draco);}
+  if(clean.extensions.has('EXT_meshopt_compression')){const {MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js');loader.setMeshoptDecoder(MeshoptDecoder);}
+  const gltf=await loader.parseAsync(clean.buffer,'');if(!gltf.scene)throw Error('GLB does not contain a scene.');return gltf.scene;
+ }finally{draco?.dispose();}
+}
+function releaseImport(root){
+ const geometries=new Set(),materials=new Set(),textures=new Set();
+ root?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m){materials.add(m);for(const value of Object.values(m))if(value?.isTexture)textures.add(value);}});
+ for(const t of textures)t.dispose();for(const m of materials)m.dispose();for(const g of geometries)g.dispose();
+}
+function collectImportParts(root){
+ root.updateMatrixWorld(true);const parts=[],bounds=new THREE.Box3();let triangles=0;
+ root.traverse(o=>{
+  if(!o.isMesh||!o.geometry?.attributes.position)return;
+  const g=o.geometry,p=g.attributes.position,index=g.index,available=index?index.count:p.count,start=g.drawRange.start||0,end=Math.min(available,Number.isFinite(g.drawRange.count)?start+g.drawRange.count:available),count=Math.floor((end-start)/3);
+  if(count<=0)return;
+  const copies=o.isInstancedMesh?o.count:1;triangles+=count*copies;
+  if(triangles>MESH_MAX_TRIANGLES||copies>1000)throw Error('The file exceeds the '+MESH_MAX_TRIANGLES.toLocaleString()+' triangle import limit. Reduce mesh detail before importing.');
+  g.computeBoundingBox();
+  for(let i=0;i<copies;i++){
+   const matrix=o.matrixWorld.clone();if(o.isInstancedMesh){const inst=new THREE.Matrix4();o.getMatrixAt(i,inst);matrix.multiply(inst);}
+   bounds.union(g.boundingBox.clone().applyMatrix4(matrix));
+   const name=(o.name||'Mesh')+(copies>1?' '+(i+1):'');parts.push({object:o,matrix,name});
+  }
+ });
+ if(!parts.length||bounds.isEmpty())throw Error('No triangle mesh found in this file.');
+ return {parts,bounds,triangles};
+}
+function flattenImport(parts,pivot,factor){
+ const positions=[],normals=[],colors=[],indices=[];let recalcNormals=false;
+ const pvec=new THREE.Vector3(),nvec=new THREE.Vector3(),defaultColor=new THREE.Color(0x2f9eb3);
+ for(const part of parts){
+  const m=part.object,g=m.geometry,p=g.attributes.position,n=g.attributes.normal,c=g.attributes.color,i=g.index,available=i?i.count:p.count,start=g.drawRange.start||0,end=Math.min(available,Number.isFinite(g.drawRange.count)?start+g.drawRange.count:available),groups=[...g.groups].sort((a,b)=>a.start-b.start),matrix=part.matrix,normalMatrix=new THREE.Matrix3().getNormalMatrix(matrix),flip=matrix.determinant()<0,lookup=new Map();let group=0;
+  recalcNormals ||= !n||m.isSkinnedMesh||!!m.morphTargetInfluences?.some(v=>v!==0);
+  for(let offset=start;offset+2<end;offset+=3){
+   while(group<groups.length&&offset>=groups[group].start+groups[group].count)group++;
+   const materialIndex=groups[group]&&offset>=groups[group].start?groups[group].materialIndex:0;
+   const mat=Array.isArray(m.material)?m.material[materialIndex]:m.material,base=mat?.color||defaultColor;
+   const mapped=[];
+   for(const k of [0,flip?2:1,flip?1:2]){
+    const old=i?i.getX(offset+k):offset+k,key=old+':'+materialIndex;
+    if(!lookup.has(key)){
+     const id=positions.length/3;if(id>=MESH_MAX_VERTICES)throw Error('The file has too many mesh vertices.');
+     lookup.set(key,id);
+     if(m.isSkinnedMesh||m.morphTargetInfluences?.some(v=>v!==0))m.getVertexPosition(old,pvec);else pvec.fromBufferAttribute(p,old);
+     pvec.applyMatrix4(matrix).sub(pivot).multiplyScalar(factor);
+     if(!Number.isFinite(pvec.x)||!Number.isFinite(pvec.y)||!Number.isFinite(pvec.z))throw Error('The file contains invalid vertex coordinates.');
+     positions.push(pvec.x,pvec.y,pvec.z);
+     if(n)nvec.fromBufferAttribute(n,old).applyNormalMatrix(normalMatrix);else nvec.set(0,0,0);
+     normals.push(Number.isFinite(nvec.x)?nvec.x:0,Number.isFinite(nvec.y)?nvec.y:0,Number.isFinite(nvec.z)?nvec.z:0);
+     colors.push(THREE.MathUtils.clamp(base.r*(c?c.getX(old):1),0,1),THREE.MathUtils.clamp(base.g*(c?c.getY(old):1),0,1),THREE.MathUtils.clamp(base.b*(c?c.getZ(old):1),0,1));
+    }
+    mapped.push(lookup.get(key));
+   }
+   if(new Set(mapped).size===3)indices.push(...mapped);
+  }
+ }
+ if(indices.length<3||positions.length<9)throw Error('The imported mesh is empty.');
+ const out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));out.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));out.setIndex(new THREE.BufferAttribute(new Uint32Array(indices),1));
+ if(recalcNormals)out.computeVertexNormals();
+ let uniform=true;for(let i=3;i<colors.length&&uniform;i++)if(Math.abs(colors[i]-colors[i%3])>1e-6)uniform=false;
+ const color=uniform?'#'+new THREE.Color(colors[0],colors[1],colors[2]).getHexString():'#ffffff';
+ if(!uniform)out.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ out.computeBoundingBox();out.computeBoundingSphere();return {geometry:out,color};
+}
+async function importModelFile(file){
+ if(importBusy||!file)return;
+ const format=file.name.split('.').at(-1)?.toLowerCase();
+ if(!['stl','obj','glb'].includes(format)){setStatus('Choose an STL, OBJ or GLB model file.');return;}
+ if(!file.size||file.size>IMPORT_MAX_BYTES){setStatus('Choose a nonempty 3D model smaller than 50 MB.');return;}
+ const fitSize=$('import-size')?.value==='fit',separate=!!$('import-separate')?.checked&&format!=='stl',temporary=[],fresh=[];let root=null,committed=false;
+ importBusy=true;for(const id of ['import-model','import-quick'])if($(id))$(id).disabled=true;
+ try{
+  setStatus('Reading '+file.name+' locally…');
+  root=await readImportedRoot(file,format);const imported=collectImportParts(root),pivot=imported.bounds.getCenter(new THREE.Vector3()),size=imported.bounds.getSize(new THREE.Vector3()),span=Math.max(size.x,size.y,size.z);
+  if(!Number.isFinite(span)||span<=0)throw Error('The model has no usable dimensions.');
+  if(!fitSize&&span>10000)throw Error('The model is larger than the workspace supports at original size. Choose Fit longest side to 3 units.');
+  if(!fitSize&&span<1e-7)throw Error('The model is too small at original size. Choose Fit longest side to 3 units.');
+  const factor=fitSize?3/span:1,sets=separate?imported.parts.map(p=>[p]):[imported.parts];
+  if(sets.length+models.children.length>150)throw Error('Too many separate mesh parts. Import as one object instead, or clear some scene objects.');
+  setStatus('Preparing '+imported.triangles.toLocaleString()+' triangles…');await new Promise(r=>requestAnimationFrame(r));
+  const flat=sets.map(part=>{const f=flattenImport(part,pivot,factor);temporary.push(f.geometry);return {name:part[0].name,...f};});
+  const groupBox=new THREE.Box3();for(const f of flat)groupBox.union(f.geometry.boundingBox);
+  if(fitSize){const actual=groupBox.getSize(new THREE.Vector3()),s=3/Math.max(actual.x,actual.y,actual.z);if(Number.isFinite(s)&&s>0){groupBox.makeEmpty();for(const f of flat){f.geometry.scale(s,s,s);f.geometry.computeBoundingBox();groupBox.union(f.geometry.boundingBox);}}}
+  // Keep original dimensions and all relative part transforms, but place the
+  // new model(s) next to existing scene objects, with the lowest point on y=0.
+  const localCenter=groupBox.getCenter(new THREE.Vector3()),localSize=groupBox.getSize(new THREE.Vector3());
+  models.updateMatrixWorld(true);const existing=new THREE.Box3().setFromObject(models,true);
+  const gap=Math.max(.15,Math.max(localSize.x,localSize.y,localSize.z)*.08);
+  const offset=new THREE.Vector3(existing.isEmpty()?-localCenter.x:existing.max.x+gap-groupBox.min.x,-groupBox.min.y,-localCenter.z);
+  const base=file.name.replace(/\.[^.]+$/,'').slice(0,60)||'Imported model';let closed=0;
+  for(const [i,f] of flat.entries()){
+   const c=f.geometry.boundingBox.getCenter(new THREE.Vector3()),position=c.clone().add(offset);
+   if([position.x,position.y,position.z].some(v=>!Number.isFinite(v)||Math.abs(v)>10000))throw Error('The model would be outside the editable workspace. Fit it to 3 units or clear the existing scene.');
+   f.geometry.translate(-c.x,-c.y,-c.z);f.geometry.computeBoundingBox();f.geometry.computeBoundingSphere();
+   const topology=checkMeshTopology(f.geometry);
+   if(topology==='closed'){
+    closed++;
+    // Correct globally inward-facing closed shells before solid operations.
+    if(meshVolume(f.geometry,true)<0){const idx=f.geometry.index,n=f.geometry.attributes.normal;for(let j=0;j+2<idx.count;j+=3){const b=idx.getX(j+1);idx.setX(j+1,idx.getX(j+2));idx.setX(j+2,b);}for(let j=0;j<n.count;j++)n.setXYZ(j,-n.getX(j),-n.getY(j),-n.getZ(j));}
+   }
+   const payload=encodeMesh(f.geometry),name=(separate?base+' · '+f.name:base).slice(0,80);
+   const d={type:'mesh',name,color:f.color,detail:32,options:{},profile:'',mesh:payload,importSource:{format,file:file.name.slice(0,160),topology},position:vec(position),rotation:[0,0,0],scale:[1,1,1]};
+   fresh.push(makeMesh(d));
+  }
+  if(models.children.length+fresh.length>150)throw Error('Maximum 150 scene objects.');
+  const payloadBytes=m=>{const d=m.userData.mesh;return d?d.positions.length+d.normals.length+d.indices.length+(d.colors?.length||0):0;};
+  if([...models.children,...fresh].reduce((a,m)=>a+payloadBytes(m),0)>90_000_000)throw Error('The editable project would be too large. Remove some imported meshes first.');
+  checkpoint();for(const m of fresh)models.add(m);committed=true;select(fresh[0]);updateStats();fit();
+  setStatus('Imported '+file.name+' as '+fresh.length+' editable object'+(fresh.length===1?'':'s')+'. '+(closed===fresh.length?'Closed geometry: ready for Boolean modeling within detail limits.':'Some geometry is open or non-manifold; those parts can be edited but need repair before solid cuts.'));
+ }catch(e){setStatus('Import failed: '+e.message);}
+ finally{
+  if(!committed)for(const m of fresh){m.geometry.dispose();m.material.dispose();}
+  for(const g of temporary)g.dispose();releaseImport(root);importBusy=false;for(const id of ['import-model','import-quick'])if($(id))$(id).disabled=false;
+ }
+}
+for(const id of ['import-model','import-quick'])$(id)?.addEventListener('click',()=>$('model-file')?.click());
+$('model-file')?.addEventListener('change',async e=>{const file=e.target.files[0];try{await importModelFile(file);}finally{e.target.value='';}});
+
 /* Solid constructive geometry. The BVH library is loaded only when needed,
    so the standard editor still works if the optional engine is unavailable. */
 let csgModule;
 function solidDescription(m){
  const t=m.userData.type,o=m.userData.options;
+ if(m.userData.importSource&&checkMeshTopology(m.geometry)!=='closed')throw Error(m.name+' has open, non-manifold or inconsistently oriented surfaces. Edit it normally, but repair the mesh before solid Boolean operations.');
  if(t==='tube'||t==='helix')throw Error(m.name+' is open-ended. Choose a closed solid such as a box, cylinder, sphere, torus or closed extrusion.');
  if(t==='torus'&&o.tube>=o.radius)throw Error(m.name+' has a self-intersecting torus profile. Set tube radius below major radius.');
  if(t==='cylinder'&&o.top===0&&o.bottom===0)throw Error(m.name+' has zero volume.');
@@ -302,14 +498,14 @@ function solidDescription(m){
   if(!(Math.abs(a[0])<1e-8&&Math.abs(b[0])<1e-8)&&!(Math.abs(a[0]-b[0])<1e-8&&Math.abs(a[1]-b[1])<1e-8))throw Error(m.name+' has an open lathe profile. Close both ends at radius 0 or make the first and last profile points identical.');
  }
 }
-function meshVolume(g){
+function meshVolume(g,signed=false){
  const p=g.attributes.position,i=g.index,count=i?i.count:p.count,first=g.drawRange.start||0,end=Math.min(count,Number.isFinite(g.drawRange.count)?first+g.drawRange.count:count);let volume=0;
  for(let j=first;j+2<end;j+=3){
   const a=i?i.getX(j):j,b=i?i.getX(j+1):j+1,c=i?i.getX(j+2):j+2;
   const ax=p.getX(a),ay=p.getY(a),az=p.getZ(a),bx=p.getX(b),by=p.getY(b),bz=p.getZ(b),cx=p.getX(c),cy=p.getY(c),cz=p.getZ(c);
   volume+=ax*(by*cz-bz*cy)+ay*(bz*cx-bx*cz)+az*(bx*cy-by*cx);
  }
- return Math.abs(volume/6);
+ return signed?volume/6:Math.abs(volume/6);
 }
 function prepareSolid(m,normalization){
  const g=m.geometry.clone(),matrix=new THREE.Matrix4().multiplyMatrices(normalization,m.matrixWorld);
@@ -342,7 +538,7 @@ async function runBoolean(kind){
  try{
   for(const m of operands)solidDescription(m);
   let total=0;for(const m of operands){const g=m.geometry;total+=(g.index?g.index.count:g.attributes.position.count)/3;}
-  if(total>90000)throw Error('This selection is too detailed for a single browser operation. Reduce segment counts or combine in smaller steps.');
+  if(total>180000)throw Error('This selection exceeds the 180,000-triangle Boolean-operation limit. Use lower-detail models or combine in smaller steps.');
   setStatus(kind==='union'?'Preparing solid union…':'Preparing subtraction…');
   try{csgModule ||= import('three-bvh-csg');await csgModule;}catch(e){csgModule=null;throw Error('The optional Boolean engine could not load. Check your connection and try again.');}
   const {Brush,Evaluator,ADDITION,SUBTRACTION}=await csgModule;
@@ -372,7 +568,7 @@ async function runBoolean(kind){
   }
   // Restore world dimensions, using the shared center as the new object pivot.
   const finalGeometry=result.geometry.clone();allocated.add(finalGeometry);finalGeometry.scale(span,span,span);
-  const payload=encodeMesh(finalGeometry),d={type:'mesh',name:(base.name+(kind==='union'?' union':' cut')).slice(0,80),color:'#'+base.material.color.getHexString(),detail:32,options:{},profile:'',mesh:payload,position:vec(center),rotation:[0,0,0],scale:[1,1,1]};
+  const payload=encodeMesh(finalGeometry),d={type:'mesh',name:(base.name+(kind==='union'?' union':' cut')).slice(0,80),color:representativeColor(base),detail:32,options:{},profile:'',mesh:payload,position:vec(center),rotation:[0,0,0],scale:[1,1,1]};
   const mesh=makeMesh(d);
   checkpoint();select(null);for(const m of operands)disposeMesh(m);models.add(mesh);select(mesh);updateStats();fit();
   setStatus(kind==='union'?'Combined '+operands.length+' objects into one mesh. Undo restores the originals.':'Cut '+(operands.length-1)+' cutter'+(operands.length===2?'':'s')+' from '+base.name+'. Undo restores the originals.');
@@ -456,7 +652,7 @@ setupWorkspaceLayout();
 function animate(){requestAnimationFrame(animate);if(!busy){orbit.update();renderer.render(scene,camera);}}animate();
 function download(data,name,type){const blob=data instanceof Blob?data:new Blob([data],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;($('builder-workspace')||document.body).append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 $('save-project').addEventListener('click',()=>{download(JSON.stringify(snapshot(),null,2),basename()+'.zirzow3d.json','application/json');setStatus('Editable project downloaded.');});
-$('open-project').addEventListener('click',()=>$('project-file').click());$('project-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>50_000_000)throw Error('Project file is too large.');const d=JSON.parse(await file.text()),before=snapshot();restore(d);undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();fit();setStatus('Project opened.');}catch(e){setStatus('Could not open project: '+e.message);}finally{e.target.value='';}});
+$('open-project').addEventListener('click',()=>$('project-file').click());$('project-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100_000_000)throw Error('Project file is too large.');const d=JSON.parse(await file.text()),before=snapshot();restore(d);undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();fit();setStatus('Project opened.');}catch(e){setStatus('Could not open project: '+e.message);}finally{e.target.value='';}});
 $('export-model').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape first.');return;}const b=$('export-model'),format=$('export-format').value;b.disabled=true;const wire=models.children.map(m=>m.material.wireframe);try{models.updateMatrixWorld(true);models.children.forEach(m=>m.material.wireframe=false);if(format==='glb'){const buf=await new GLTFExporter().parseAsync(models,{binary:true,onlyVisible:true});download(buf,basename()+'.glb','model/gltf-binary');}else if(format==='obj'){download(new OBJExporter().parse(models),basename()+'.obj','text/plain');}else{const stl=new STLExporter().parse(models,{binary:true});download(stl,basename()+'.stl','model/stl');}setStatus(format.toUpperCase()+' model downloaded.');}catch(e){setStatus('Export failed: '+e.message);}finally{models.children.forEach((m,i)=>m.material.wireframe=wire[i]??false);b.disabled=false;}});
 function pngBytes(){const encoded=renderer.domElement.toDataURL('image/png').split(',')[1],str=atob(encoded),bytes=new Uint8Array(str.length);for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);return bytes;}
 function captureCurrent(){const was=gizmo.visible,wasOutlines=selectionOutlines.visible;gizmo.visible=false;selectionOutlines.visible=false;try{renderer.render(scene,camera);return pngBytes();}finally{gizmo.visible=was;selectionOutlines.visible=wasOutlines;renderer.render(scene,camera);}}
