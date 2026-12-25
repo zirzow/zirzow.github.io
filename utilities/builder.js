@@ -1404,11 +1404,35 @@ function showWorkspacePanel(target='none',focus=false){
  if(focus&&target==='none')workspace.querySelector('[data-panel-target="'+previous+'"]')?.focus({preventScroll:true});
  requestAnimationFrame(resize);
 }
+
+/* Render the same default meshes used by Add Shape into a tiny offscreen
+   target. No extra WebGL context, network assets, or changes to the model. */
+function renderShapePreviews(){
+ const tiles=[...document.querySelectorAll('#shape-buttons [data-shape]')].filter(b=>!b.querySelector('img')?.getAttribute('src'));
+ if(!tiles.length||busy)return;
+ const width=176,height=136,thumbScene=new THREE.Scene(),thumbCamera=new THREE.OrthographicCamera(-1,1,1,-1,.01,100),target=new THREE.WebGLRenderTarget(width,height,{depthBuffer:true,stencilBuffer:false}),previousTarget=renderer.getRenderTarget(),previousColor=renderer.getClearColor(new THREE.Color()).clone(),previousAlpha=renderer.getClearAlpha(),pixels=new Uint8Array(width*height*4),canvas=document.createElement('canvas');
+ target.texture.colorSpace=THREE.SRGBColorSpace;canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx){target.dispose();return;}
+ const image=ctx.createImageData(width,height);
+ thumbScene.add(new THREE.HemisphereLight(0xf2f8ff,0x667786,2.1));
+ for(const [x,y,z,power] of [[3,5,4,2.6],[-4,1,-2,1.3]]){const light=new THREE.DirectionalLight(0xffffff,power);light.position.set(x,y,z);thumbScene.add(light);}
+ try{
+  renderer.setClearColor(0x000000,0);renderer.setRenderTarget(target);
+  tiles.forEach((button,i)=>{let g,mat,mesh;const visual=button.querySelector('.ut-shape-visual'),img=button.querySelector('img'),type=button.dataset.shape;
+   try{const d=defaults[type];if(!d||!img)return;g=geometry({type,detail:32,options:d.options,profile:d.profile||''});g.computeBoundingSphere();const center=g.boundingSphere.center,radius=Math.max(.01,g.boundingSphere.radius);
+    mat=new THREE.MeshStandardMaterial({color:colors[i%colors.length],roughness:.57,metalness:.07,side:THREE.DoubleSide});mesh=new THREE.Mesh(g,mat);thumbScene.add(mesh);
+    const view=new THREE.Vector3(2.4,1.65,2.7).normalize(),half=radius*1.15,aspect=width/height;thumbCamera.left=-half*aspect;thumbCamera.right=half*aspect;thumbCamera.top=half;thumbCamera.bottom=-half;thumbCamera.position.copy(center).addScaledVector(view,radius*4+2);thumbCamera.lookAt(center);thumbCamera.updateProjectionMatrix();
+    renderer.clear();renderer.render(thumbScene,thumbCamera);renderer.readRenderTargetPixels(target,0,0,width,height,pixels);
+    for(let y=0;y<height;y++)image.data.set(pixels.subarray((height-1-y)*width*4,(height-y)*width*4),y*width*4);ctx.putImageData(image,0,0);img.src=canvas.toDataURL('image/png');img.hidden=false;visual.hidden=false;
+   }catch(e){if(visual)visual.hidden=true;console.warn('Shape preview unavailable:',type,e.message);}finally{if(mesh)thumbScene.remove(mesh);g?.dispose();mat?.dispose();}
+  });
+ }finally{renderer.setRenderTarget(previousTarget);renderer.setClearColor(previousColor,previousAlpha);target.dispose();}
+}
+
 function setupWorkspaceLayout(){
  const workspace=$('builder-workspace'),toggle=$('fullscreen'),label=$('fullscreen-label');
  if(!workspace||!toggle||!label)return;
  const project=$('project-actions'),shapeMenu=$('shape-menu');
- if(project)project.open=true;
+ if(project)project.open=true;shapeMenu.addEventListener('toggle',()=>{if(shapeMenu.open)requestAnimationFrame(renderShapePreviews);});
  workspace.dataset.enhanced='true';showWorkspacePanel('none');
  for(const button of workspace.querySelectorAll('[data-panel-target]')){
   button.addEventListener('click',()=>{shapeMenu.open=false;const target=button.dataset.panelTarget;showWorkspacePanel(workspace.dataset.panel===target?'none':target);});
