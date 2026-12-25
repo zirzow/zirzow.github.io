@@ -17,6 +17,7 @@ const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=tr
 const transform=new TransformControls(camera,renderer.domElement);
 const gizmo=transform.getHelper();scene.add(gizmo);
 const selectionOutlines=new THREE.Group();scene.add(selectionOutlines);
+const repairGuide=new THREE.Group();repairGuide.matrixAutoUpdate=false;scene.add(repairGuide);
 const grid=new THREE.GridHelper(30,30,0x557c9b,0x324b65);grid.position.y=-.02;scene.add(grid);
 const ambient=new THREE.HemisphereLight(0xe4f5ff,0x596479,2.0);scene.add(ambient);
 for(const [x,y,z,intensity] of [[5,8,6,2.8],[-6,3,-4,1.5],[0,-5,4,1.0]]){const light=new THREE.DirectionalLight(0xffffff,intensity);light.position.set(x,y,z);scene.add(light);}
@@ -90,13 +91,13 @@ function geometry(data){
  default:throw Error('Unknown shape.');
  }
 }
-let selected=null,selection=[],multiMode=false,booleanBusy=false,undoStack=[],redoStack=[],busy=false,serial=0;
+let selected=null,selection=[],multiMode=false,booleanBusy=false,repairBusy=false,repairAnalysis=null,undoStack=[],redoStack=[],busy=false,serial=0;
 const axes=['x','y','z'];
 const setStatus=(s)=>{status.textContent=s;};
 const vec=(v)=>[v.x,v.y,v.z];
 const projectName=()=>$('project-name').value.trim()||'Untitled model';
 const basename=()=>projectName().replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60)||'zirzow-model';
-function dataOf(m){return {type:m.userData.type,name:m.name,color:'#'+m.material.color.getHexString(),detail:m.userData.detail,options:clone(m.userData.options),profile:m.userData.profile||'',position:vec(m.position),rotation:[m.rotation.x,m.rotation.y,m.rotation.z],scale:vec(m.scale),...(m.userData.mesh?{mesh:m.userData.mesh}:{}) ,...(m.userData.importSource?{importSource:m.userData.importSource}:{})};}
+function dataOf(m){return {type:m.userData.type,name:m.name,color:'#'+m.material.color.getHexString(),detail:m.userData.detail,options:clone(m.userData.options),profile:m.userData.profile||'',position:vec(m.position),rotation:[m.rotation.x,m.rotation.y,m.rotation.z],scale:vec(m.scale),...(m.userData.mesh?{mesh:m.userData.mesh}:{}) ,...(m.userData.importSource?{importSource:m.userData.importSource}:{}) ,...(m.userData.repaired?{repaired:true}:{})};}
 function snapshot(){return {format:'zirzow-3d-project',version:2,name:projectName(),objects:models.children.map(dataOf)};}
 function validate(data){
  if(!data||data.format!=='zirzow-3d-project'||![1,2].includes(data.version)||!Array.isArray(data.objects)||data.objects.length>150)throw Error('Not a valid Zirzow Lab project (maximum 150 objects).');
@@ -104,10 +105,10 @@ function validate(data){
  if(!d||!Object.hasOwn(defaults,d.type))throw Error('Unsupported shape in project.');
  const def=defaults[d.type],option={};for(const k of Object.keys(def.options))option[k]=number(d.options?.[k],k==='top'||k==='bottom'||k==='bevel'||k==='subdivision'?0:.001,k==='turns'?20:k==='subdivision'?4:100,def.options[k]);
  const v=(arr,def,lo,hi)=>Array.isArray(arr)&&arr.length===3?arr.map((x,i)=>number(x,lo,hi,def[i])):def;
- return {type:d.type,name:String(d.name||def.name).slice(0,80),color:/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#2f9eb3',detail:segments(d.detail),options:option,profile:String(d.profile??def.profile??'').slice(0,10000),position:v(d.position,[0,0,0],-10000,10000),rotation:v(d.rotation,[0,0,0],-1000,1000),scale:v(d.scale,[1,1,1],.001,10000),...(d.type==='mesh'?{mesh:d.mesh,...(d.importSource?{importSource:cleanImportSource(d.importSource)}:{})}:{})};
+ return {type:d.type,name:String(d.name||def.name).slice(0,80),color:/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#2f9eb3',detail:segments(d.detail),options:option,profile:String(d.profile??def.profile??'').slice(0,10000),position:v(d.position,[0,0,0],-10000,10000),rotation:v(d.rotation,[0,0,0],-1000,1000),scale:v(d.scale,[1,1,1],.001,10000),...(d.type==='mesh'?{mesh:d.mesh,...(d.importSource?{importSource:cleanImportSource(d.importSource)}:{}) ,...(d.repaired?{repaired:true}:{})}:{})};
  })};
 }
-function makeMesh(d){const g=geometry(d),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:d.color,roughness:.57,metalness:.07,side:THREE.DoubleSide,wireframe:$('wireframe').checked,vertexColors:!!g.getAttribute('color')}));m.name=d.name;m.userData={type:d.type,detail:d.detail,options:clone(d.options),profile:d.profile,...(d.mesh?{mesh:d.mesh}:{}) ,...(d.importSource?{importSource:d.importSource}:{})};m.position.fromArray(d.position);m.rotation.set(...d.rotation);m.scale.fromArray(d.scale);return m;}
+function makeMesh(d){const g=geometry(d),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:d.color,roughness:.57,metalness:.07,side:THREE.DoubleSide,wireframe:$('wireframe').checked,vertexColors:!!g.getAttribute('color')}));m.name=d.name;m.userData={type:d.type,detail:d.detail,options:clone(d.options),profile:d.profile,...(d.mesh?{mesh:d.mesh}:{}) ,...(d.importSource?{importSource:d.importSource}:{}) ,...(d.repaired?{repaired:true}:{})};m.position.fromArray(d.position);m.rotation.set(...d.rotation);m.scale.fromArray(d.scale);return m;}
 function disposeMesh(m){m.geometry.dispose();m.material.dispose();models.remove(m);}
 function clearMeshes(){select(null);for(const m of [...models.children])disposeMesh(m);}
 function restore(raw){const data=validate(raw),fresh=[];try{for(const d of data.objects)fresh.push(makeMesh(d));}catch(e){for(const m of fresh){m.geometry.dispose();m.material.dispose();}throw e;}clearMeshes();$('project-name').value=data.name;for(const m of fresh)models.add(m);serial=models.children.length;refreshList();updateStats();select(models.children.at(-1)||null);}
@@ -123,7 +124,7 @@ function refreshSelection(){
  if($('selected-label'))$('selected-label').textContent=selection.length>1?selection.length+' selected · Base: '+selection[0].name:selected?'Selected: '+selected.name:'No object selected';
  $('no-selection').hidden=!!selected;if(!selected)$('no-selection').textContent=selection.length>1?'Multiple objects selected. Select a single object to edit its properties, or use Combine & cut.':'Select or add a shape to edit it.';
  $('object-fields').disabled=!selected;$('duplicate').disabled=!selected;$('delete').disabled=!selected;if($('settle-platform'))$('settle-platform').disabled=!selected;
- updateBooleanControls();refreshList();syncInspector(true);
+ updateBooleanControls();resetRepairInspector();refreshList();syncInspector(true);
 }
 function select(m,additive=false){
  if(additive){if(!m)return;const i=selection.indexOf(m);if(i>=0)selection.splice(i,1);else selection.push(m);}
@@ -156,7 +157,7 @@ $('multi-select')?.addEventListener('click',()=>{multiMode=!multiMode;$('multi-s
 $('clear-selection')?.addEventListener('click',()=>select(null));
 $('boolean-target')?.addEventListener('change',e=>{const i=Number(e.target.value);if(i>0&&i<selection.length){const [m]=selection.splice(i,1);selection.unshift(m);refreshSelection();$('boolean-target')?.focus({preventScroll:true});}});
 function updateStats(){let triangles=0,verts=0;for(const m of models.children){const g=m.geometry;verts+=g.attributes.position.count;triangles+=(g.index?g.index.count:g.attributes.position.count)/3;}$('scene-stats').textContent=models.children.length+' objects · '+Math.round(triangles).toLocaleString()+' triangles · '+verts.toLocaleString()+' vertices';}
-function syncInspector(full=false){if(!selected)return;const m=selected;$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron'||t==='mesh';if($('boolean-mesh-info'))$('boolean-mesh-info').hidden=t!=='mesh';
+function syncInspector(full=false){if(!selected)return;const m=selected;if(repairAnalysis&&(repairAnalysis.object!==m||repairAnalysis.geometry!==m.geometry))resetRepairInspector();syncRepairGuide();$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron'||t==='mesh';if($('boolean-mesh-info'))$('boolean-mesh-info').hidden=t!=='mesh';
  if($('object-color-label'))$('object-color-label').textContent=m.geometry.getAttribute('color')?'Tint':'Color';
  if($('import-mesh-info')){const info=$('import-mesh-info'),source=m.userData.importSource;info.hidden=!source;if(source)info.textContent=source.format.toUpperCase()+' import · '+source.file+' · '+(source.topology==='closed'?'Closed mesh: Boolean operations available.':'Mesh may be open or non-manifold: repair before solid Boolean operations.');}
  profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
@@ -294,6 +295,96 @@ $('settle-platform')?.addEventListener('click',settleOnPlatform);
 $('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
 $('new-project').addEventListener('click',()=>{if(models.children.length&&!confirm('Start a new empty project? Save the current project first if needed.'))return;checkpoint();clearMeshes();$('project-name').value='Untitled model';serial=0;refreshList();updateStats();fit();});
 $('demo').addEventListener('click',()=>{if(models.children.length&&!confirm('Replace the scene with an example model? You can undo this.'))return;checkpoint();const obj=(type,name,color,position,scale,options,profile,rotation=[0,0,0])=>({type,name,color,position,scale,options,profile,rotation,detail:64});restore({format:'zirzow-3d-project',version:1,name:'Molecular model example',objects:[obj('sphere','Central atom','#399dc0',[0,0,0],[1.8,1.8,1.8],{},''),...[[1.6,0,0],[-.8,1.35,0],[-.8,-1.35,0],[0,0,1.6]].flatMap((p,i)=>{const v=new THREE.Vector3(...p),mid=v.clone().multiplyScalar(.5),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize()),e=new THREE.Euler().setFromQuaternion(q);return [obj('cylinder','Bond '+(i+1),'#9aaec1',vec(mid),[.22,v.length(),.22],{top:.5,bottom:.5,height:1},'', [e.x,e.y,e.z]),obj('sphere','Peripheral atom '+(i+1),'#dfae57',p,[1.05,1.05,1.05],{},'')];})]});select(null);fit();setStatus('Example loaded. Select any object to edit it.');});
+/* Repair tools operate on a copy in a module worker. The editable object is
+   replaced only after a successful operation and all edits enter the undo history. */
+function clearRepairGuide(){for(const line of [...repairGuide.children]){repairGuide.remove(line);line.geometry.dispose();line.material.dispose();}}
+function syncRepairGuide(){
+ if(!selected||!repairAnalysis||repairAnalysis.object!==selected)return;
+ selected.updateWorldMatrix(true,false);repairGuide.matrix.copy(selected.matrixWorld);repairGuide.matrixWorldNeedsUpdate=true;
+}
+function refreshRepairButtons(){
+ if($('mesh-repair-open'))$('mesh-repair-open').disabled=!selected||repairBusy;
+ if($('repair-fields'))$('repair-fields').disabled=!selected||repairBusy;
+ if($('repair-fill')){const index=Number($('repair-hole')?.value??-1),report=repairAnalysis?.report,eligible=index<0?report?.loopCount>0:report?.loops.some(l=>l.index===index&&l.size<=1000);$('repair-fill').disabled=!selected||repairBusy||!eligible;}
+}
+function resetRepairInspector(){
+ repairAnalysis=null;clearRepairGuide();
+ const report=$('repair-report');if(report){const p=document.createElement('p');p.textContent=selected?'Inspect the selected mesh before choosing holes.':'Select one object to use mesh repair.';report.replaceChildren(p);}
+ const selectHole=$('repair-hole');if(selectHole){selectHole.replaceChildren();const o=document.createElement('option');o.value='-1';o.textContent='Small simple openings';selectHole.append(o);}
+ refreshRepairButtons();
+}
+function drawRepairGuide(){
+ clearRepairGuide();
+ if(!selected||!repairAnalysis||!$('repair-preview')?.checked)return;
+ const index=Number($('repair-hole')?.value??-1);
+ const lines=index<0?repairAnalysis.report.boundaryLines:repairAnalysis.report.loops.find(l=>l.index===index)?.lines;
+ if(!lines?.length)return;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(lines,3));
+ const line=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xff9c43,depthTest:false,transparent:true,opacity:.95}));line.renderOrder=20;repairGuide.add(line);syncRepairGuide();
+}
+function showRepairReport(result,object){
+ repairAnalysis={object,geometry:object.geometry,report:result.report,tolerance:repairTolerance()};
+ const {report,cleanup}=result,box=$('repair-report');if(!box)return;
+ box.replaceChildren();
+ const heading=document.createElement('strong');heading.textContent=report.closed?'Closed edge topology':'Open or irregular topology';box.append(heading);
+ const add=s=>{const p=document.createElement('p');p.textContent=s;box.append(p);};
+ add(report.triangles.toLocaleString()+' triangles · '+report.vertices.toLocaleString()+' vertices');
+ add(report.loopCount+' simple opening(s) · '+report.boundaryCount+' boundary edges');
+ add(report.nonManifold+' non-manifold edges · '+report.winding+' inconsistent edges'+(report.unresolved?' · '+report.unresolved+' unresolved boundary edges':''));
+ if(result.summary.startsWith('Inspection only'))add('Cleanup preview: '+cleanup.welded+' vertices can be welded; '+(cleanup.degenerate+cleanup.duplicate)+' duplicate or degenerate triangles; '+cleanup.rawWinding+' winding issues. Geometry is unchanged.');
+ else add(result.summary);
+ if(report.previewLimited)add('Preview limited to the first 20,000 boundary edges and 250 simple rims.');
+ add(report.closed?'Closed edge check passed; self-intersections still require visual review.':'Fill intended defects only. Branched or non-manifold boundaries may require manual repair.');
+ const hole=$('repair-hole');if(hole){hole.replaceChildren();const all=document.createElement('option');all.value='-1';all.textContent='Small simple openings';hole.append(all);for(const item of report.loops){const option=document.createElement('option');option.value=String(item.index);option.textContent='Opening '+(item.index+1)+' · '+item.size+' edges'+(item.size>1000?' (too large)':'');option.disabled=item.size>1000;hole.append(option);}hole.value='-1';}
+ drawRepairGuide();refreshRepairButtons();
+}
+const repairTolerance=()=>number($('repair-tolerance')?.value,.000001,.5,.001);
+function repairJobData(object,op){
+ const g=object.geometry,p=g.attributes.position,c=g.attributes.color,idx=g.index,available=idx?idx.count:p.count,start=g.drawRange.start||0,end=Math.min(available,Number.isFinite(g.drawRange.count)?start+g.drawRange.count:available),count=Math.floor((end-start)/3)*3;
+ if(count<3||count/3>MESH_MAX_TRIANGLES)throw Error('Repair supports meshes of up to '+MESH_MAX_TRIANGLES.toLocaleString()+' triangles.');
+ const positions=new Float32Array(p.count*3),colors=c?new Float32Array(p.count*3):null,indices=new Uint32Array(count);
+ for(let i=0;i<p.count;i++){positions.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);if(colors)colors.set([c.getX(i),c.getY(i),c.getZ(i)],i*3);}
+ for(let i=0;i<count;i++)indices[i]=idx?idx.getX(start+i):start+i;
+ return {op,positions,colors,indices,tolerance:repairTolerance(),holeIndex:Number($('repair-hole')?.value??-1),maxEdges:number($('repair-hole-limit')?.value,3,1000,64),iterations:number($('repair-iterations')?.value,1,30,5),keepPercent:number($('repair-keep')?.value,10,95,50)};
+}
+async function executeRepairJob(job){
+ if(typeof Worker==='undefined'){const {runRepairJob}=await import('/utilities/mesh-repair.js?v=1');return runRepairJob(job);}
+ let worker;
+ try{worker=new Worker('/utilities/mesh-repair-worker.js?v=1',{type:'module'});}catch{const {runRepairJob}=await import('/utilities/mesh-repair.js?v=1');return runRepairJob(job);}
+ let workerFailure=false;
+ try{return await new Promise((resolve,reject)=>{
+  worker.onmessage=e=>e.data.ok?resolve(e.data.result):reject(Error(e.data.error));
+  worker.onerror=e=>{workerFailure=true;reject(Error(e.message||'Mesh repair worker unavailable.'));};
+  worker.postMessage(job);
+ });}catch(e){if(!workerFailure)throw e;const {runRepairJob}=await import('/utilities/mesh-repair.js?v=1');return runRepairJob(job);}finally{worker.terminate();}
+}
+async function runRepair(op){
+ if(repairBusy||!selected)return;
+ const object=selected,source=object.geometry;repairBusy=true;refreshRepairButtons();
+ let geometryResult=null;
+ try{
+  if(op==='fill'&&(!repairAnalysis||repairAnalysis.object!==object||repairAnalysis.geometry!==source||repairAnalysis.tolerance!==repairTolerance()))throw Error('Inspect the mesh again before filling openings.');
+  const data=repairJobData(object,op);setStatus('Working on '+object.name+'…');if($('repair-report'))$('repair-report').textContent='Processing mesh…';
+  const result=await executeRepairJob(data);
+  if(selected!==object||object.geometry!==source||!models.children.includes(object))throw Error('Selection or geometry changed. Select the object and inspect again.');
+  if(op!=='inspect'){
+   geometryResult=new THREE.BufferGeometry();geometryResult.setAttribute('position',new THREE.BufferAttribute(result.positions,3));geometryResult.setIndex(new THREE.BufferAttribute(result.indices,1));if(result.colors)geometryResult.setAttribute('color',new THREE.BufferAttribute(result.colors,3));geometryResult.computeVertexNormals();geometryResult.computeBoundingBox();geometryResult.computeBoundingSphere();
+   const payload=encodeMesh(geometryResult);
+   checkpoint();object.geometry.dispose();object.geometry=geometryResult;geometryResult=null;object.userData.type='mesh';object.userData.options={};object.userData.profile='';object.userData.mesh=payload;object.userData.repaired=true;
+   if(object.userData.importSource)object.userData.importSource={...object.userData.importSource,topology:result.report.closed?'closed':'check'};
+   object.material.vertexColors=!!result.colors;object.material.needsUpdate=true;
+   updateStats();syncInspector(true);
+  }
+  showRepairReport(result,object);setStatus(result.summary+(result.report.closed?' Closed edge topology.':' Open or irregular edges remain.'));
+ }catch(error){setStatus('Mesh repair: '+error.message);if(selected===object&&$('repair-report')){if(repairAnalysis?.object===object&&repairAnalysis.geometry===object.geometry){const p=document.createElement('p');p.textContent=error.message;$('repair-report').replaceChildren(p);}else $('repair-report').textContent=error.message;}}
+ finally{geometryResult?.dispose();repairBusy=false;refreshRepairButtons();}
+}
+$('mesh-repair-open')?.addEventListener('click',()=>{if(!selected)return;const tab=document.querySelector('[data-panel-target="properties"]');if(tab&&matchMedia('(max-width: 850px)').matches)tab.click();const panel=$('mesh-repair-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});}});
+for(const [id,op] of [['repair-inspect','inspect'],['repair-clean','clean'],['repair-fill','fill'],['repair-smooth','smooth'],['repair-simplify','simplify']])$(id)?.addEventListener('click',()=>runRepair(op));
+$('repair-hole')?.addEventListener('change',()=>{drawRepairGuide();refreshRepairButtons();});
+$('repair-preview')?.addEventListener('change',drawRepairGuide);
+$('repair-tolerance')?.addEventListener('change',resetRepairInspector);
+
 /* Local STL/OBJ/GLB import. Source files are parsed entirely on-device. */
 const IMPORT_MAX_BYTES=50_000_000;
 let importBusy=false;
@@ -489,7 +580,7 @@ $('model-file')?.addEventListener('change',async e=>{const file=e.target.files[0
 let csgModule;
 function solidDescription(m){
  const t=m.userData.type,o=m.userData.options;
- if(m.userData.importSource&&checkMeshTopology(m.geometry)!=='closed')throw Error(m.name+' has open, non-manifold or inconsistently oriented surfaces. Edit it normally, but repair the mesh before solid Boolean operations.');
+ if((m.userData.importSource||m.userData.repaired)&&checkMeshTopology(m.geometry)!=='closed')throw Error(m.name+' has open, non-manifold or inconsistently oriented surfaces. Use Mesh repair to inspect, clean, and close unintended openings before solid Boolean operations.');
  if(t==='tube'||t==='helix')throw Error(m.name+' is open-ended. Choose a closed solid such as a box, cylinder, sphere, torus or closed extrusion.');
  if(t==='torus'&&o.tube>=o.radius)throw Error(m.name+' has a self-intersecting torus profile. Set tube radius below major radius.');
  if(t==='cylinder'&&o.top===0&&o.bottom===0)throw Error(m.name+' has zero volume.');
@@ -655,10 +746,10 @@ $('save-project').addEventListener('click',()=>{download(JSON.stringify(snapshot
 $('open-project').addEventListener('click',()=>$('project-file').click());$('project-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100_000_000)throw Error('Project file is too large.');const d=JSON.parse(await file.text()),before=snapshot();restore(d);undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();fit();setStatus('Project opened.');}catch(e){setStatus('Could not open project: '+e.message);}finally{e.target.value='';}});
 $('export-model').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape first.');return;}const b=$('export-model'),format=$('export-format').value;b.disabled=true;const wire=models.children.map(m=>m.material.wireframe);try{models.updateMatrixWorld(true);models.children.forEach(m=>m.material.wireframe=false);if(format==='glb'){const buf=await new GLTFExporter().parseAsync(models,{binary:true,onlyVisible:true});download(buf,basename()+'.glb','model/gltf-binary');}else if(format==='obj'){download(new OBJExporter().parse(models),basename()+'.obj','text/plain');}else{const stl=new STLExporter().parse(models,{binary:true});download(stl,basename()+'.stl','model/stl');}setStatus(format.toUpperCase()+' model downloaded.');}catch(e){setStatus('Export failed: '+e.message);}finally{models.children.forEach((m,i)=>m.material.wireframe=wire[i]??false);b.disabled=false;}});
 function pngBytes(){const encoded=renderer.domElement.toDataURL('image/png').split(',')[1],str=atob(encoded),bytes=new Uint8Array(str.length);for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);return bytes;}
-function captureCurrent(){const was=gizmo.visible,wasOutlines=selectionOutlines.visible;gizmo.visible=false;selectionOutlines.visible=false;try{renderer.render(scene,camera);return pngBytes();}finally{gizmo.visible=was;selectionOutlines.visible=wasOutlines;renderer.render(scene,camera);}}
+function captureCurrent(){const was=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRepair=repairGuide.visible;gizmo.visible=false;selectionOutlines.visible=false;repairGuide.visible=false;try{renderer.render(scene,camera);return pngBytes();}finally{gizmo.visible=was;selectionOutlines.visible=wasOutlines;repairGuide.visible=wasRepair;renderer.render(scene,camera);}}
 $('screenshot').addEventListener('click',()=>{try{download(captureCurrent(),basename()+'-current-view.png','image/png');setStatus('Current view downloaded.');}catch(e){setStatus('Screenshot failed: '+e.message);}});
 /* A standards-compliant uncompressed ZIP containing six independent PNG files. */
 function zipFiles(files){const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;const table=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;table[i]=c>>>0;}const crc=data=>{let c=0xffffffff;for(const b of data)c=table[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;};const packet=n=>{const b=new Uint8Array(n);return [b,new DataView(b.buffer)];};for(const f of files){const name=enc.encode(f.name),sum=crc(f.data),size=f.data.length,[h,v]=packet(30);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,sum,true);v.setUint32(18,size,true);v.setUint32(22,size,true);v.setUint16(26,name.length,true);parts.push(h,name,f.data);const [c,d]=packet(46);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint32(16,sum,true);d.setUint32(20,size,true);d.setUint32(24,size,true);d.setUint16(28,name.length,true);d.setUint32(42,offset,true);central.push(c,name);centralSize+=46+name.length;offset+=30+name.length+size;}const [end,e]=packet(22);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'});}
-$('six-views').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape before exporting views.');return;}if(busy)return;busy=true;const button=$('six-views'),wasGrid=grid.visible,wasGizmo=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRatio=renderer.getPixelRatio(),savedSize=renderer.getSize(new THREE.Vector2());button.disabled=true;setStatus('Rendering six orthographic views…');try{await new Promise(r=>requestAnimationFrame(r));grid.visible=false;gizmo.visible=false;selectionOutlines.visible=false;renderer.setPixelRatio(1);renderer.setSize(1024,1024,false);const {center,radius}=bounds(),half=radius*1.18,distance=radius*4+1,cam=new THREE.OrthographicCamera(-half,half,half,-half,.001,distance+radius*3+10),files=[];for(const direction of ['front','back','left','right','top','bottom']){cam.position.copy(center).addScaledVector(new THREE.Vector3(...dirs[direction]),distance);cam.up.set(0,1,0);if(direction==='top')cam.up.set(0,0,-1);if(direction==='bottom')cam.up.set(0,0,1);cam.lookAt(center);cam.updateMatrixWorld(true);renderer.render(scene,cam);files.push({name:direction+'.png',data:pngBytes()});}download(zipFiles(files),basename()+'-six-views.zip','application/zip');setStatus('Six 1024 × 1024 PNG views downloaded in one ZIP.');}catch(e){setStatus('Snapshot export failed: '+e.message);}finally{grid.visible=wasGrid;gizmo.visible=wasGizmo;selectionOutlines.visible=wasOutlines;renderer.setPixelRatio(wasRatio);renderer.setSize(savedSize.x,savedSize.y,false);busy=false;button.disabled=false;resize();renderer.render(scene,camera);}});
+$('six-views').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape before exporting views.');return;}if(busy)return;busy=true;const button=$('six-views'),wasGrid=grid.visible,wasGizmo=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRepair=repairGuide.visible,wasRatio=renderer.getPixelRatio(),savedSize=renderer.getSize(new THREE.Vector2());button.disabled=true;setStatus('Rendering six orthographic views…');try{await new Promise(r=>requestAnimationFrame(r));grid.visible=false;gizmo.visible=false;selectionOutlines.visible=false;repairGuide.visible=false;renderer.setPixelRatio(1);renderer.setSize(1024,1024,false);const {center,radius}=bounds(),half=radius*1.18,distance=radius*4+1,cam=new THREE.OrthographicCamera(-half,half,half,-half,.001,distance+radius*3+10),files=[];for(const direction of ['front','back','left','right','top','bottom']){cam.position.copy(center).addScaledVector(new THREE.Vector3(...dirs[direction]),distance);cam.up.set(0,1,0);if(direction==='top')cam.up.set(0,0,-1);if(direction==='bottom')cam.up.set(0,0,1);cam.lookAt(center);cam.updateMatrixWorld(true);renderer.render(scene,cam);files.push({name:direction+'.png',data:pngBytes()});}download(zipFiles(files),basename()+'-six-views.zip','application/zip');setStatus('Six 1024 × 1024 PNG views downloaded in one ZIP.');}catch(e){setStatus('Snapshot export failed: '+e.message);}finally{grid.visible=wasGrid;gizmo.visible=wasGizmo;selectionOutlines.visible=wasOutlines;repairGuide.visible=wasRepair;renderer.setPixelRatio(wasRatio);renderer.setSize(savedSize.x,savedSize.y,false);busy=false;button.disabled=false;resize();renderer.render(scene,camera);}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,button,[contenteditable]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}else if(e.key==='Delete')$('delete').click();else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target===renderer.domElement){const key=e.key.toLowerCase();if(key==='m'||key==='r'||key==='s'){e.preventDefault();setMode({m:'translate',r:'rotate',s:'scale'}[key]);}else if(key==='f'){e.preventDefault();fit();}else if(key==='g'){e.preventDefault();settleOnPlatform();}}});
 select(null);checkHistory();updateStats();add('sphere',[0,.5,0]);undoStack=[];checkHistory();fit(dirs.perspective);setStatus('Select the starter sphere or add a new shape. Drag to orbit, scroll or pinch to zoom.');
