@@ -1,5 +1,6 @@
 
 import * as THREE from 'three';
+import {buildEditTopology,groupPoint,moveGroups,brushEdit} from './mesh-edit.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -18,6 +19,8 @@ const transform=new TransformControls(camera,renderer.domElement);
 const gizmo=transform.getHelper();scene.add(gizmo);
 const selectionOutlines=new THREE.Group();scene.add(selectionOutlines);
 const repairGuide=new THREE.Group();repairGuide.matrixAutoUpdate=false;scene.add(repairGuide);
+const editGuide=new THREE.Group(),brushGuide=new THREE.Group();editGuide.matrixAutoUpdate=false;brushGuide.matrixAutoUpdate=false;scene.add(editGuide,brushGuide);
+const brushRing=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:64},(_,i)=>new THREE.Vector3(Math.cos(i*Math.PI/32),Math.sin(i*Math.PI/32),0))),new THREE.LineBasicMaterial({color:0xffce62,depthTest:false,depthWrite:false}));brushRing.renderOrder=25;brushRing.visible=false;brushGuide.add(brushRing);
 const grid=new THREE.GridHelper(30,30,0x557c9b,0x324b65);grid.position.y=-.02;scene.add(grid);
 const ambient=new THREE.HemisphereLight(0xe4f5ff,0x596479,2.0);scene.add(ambient);
 for(const [x,y,z,intensity] of [[5,8,6,2.8],[-6,3,-4,1.5],[0,-5,4,1.0]]){const light=new THREE.DirectionalLight(0xffffff,intensity);light.position.set(x,y,z);scene.add(light);}
@@ -91,6 +94,7 @@ function geometry(data){
  default:throw Error('Unknown shape.');
  }
 }
+let meshEdit=null;
 let selected=null,selection=[],multiMode=false,booleanBusy=false,repairBusy=false,repairAnalysis=null,undoStack=[],redoStack=[],busy=false,serial=0;
 const axes=['x','y','z'];
 const setStatus=(s)=>{status.textContent=s;};
@@ -117,6 +121,7 @@ function checkpoint(){undoStack.push(snapshot());if(undoStack.length>40)undoStac
 function undo(){if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());checkHistory();setStatus('Undid last edit.');}
 function redo(){if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());checkHistory();setStatus('Redid edit.');}
 function refreshSelection(){
+ if(meshEdit)leaveMeshEdit(false);
  selected=selection.length===1?selection[0]:null;
  transform.detach();if(selected)transform.attach(selected);
  for(const h of [...selectionOutlines.children]){selectionOutlines.remove(h);h.geometry.dispose();h.material.dispose();}
@@ -132,6 +137,7 @@ function select(m,additive=false){
  refreshSelection();
 }
 function updateBooleanControls(){
+ refreshEditButton();
  const target=$('boolean-target'),multiple=selection.length>=2;
  if($('boolean-union'))$('boolean-union').disabled=!multiple||booleanBusy;
  if($('boolean-subtract'))$('boolean-subtract').disabled=!multiple||booleanBusy;
@@ -157,7 +163,7 @@ $('multi-select')?.addEventListener('click',()=>{multiMode=!multiMode;$('multi-s
 $('clear-selection')?.addEventListener('click',()=>select(null));
 $('boolean-target')?.addEventListener('change',e=>{const i=Number(e.target.value);if(i>0&&i<selection.length){const [m]=selection.splice(i,1);selection.unshift(m);refreshSelection();$('boolean-target')?.focus({preventScroll:true});}});
 function updateStats(){let triangles=0,verts=0;for(const m of models.children){const g=m.geometry;verts+=g.attributes.position.count;triangles+=(g.index?g.index.count:g.attributes.position.count)/3;}$('scene-stats').textContent=models.children.length+' objects · '+Math.round(triangles).toLocaleString()+' triangles · '+verts.toLocaleString()+' vertices';}
-function syncInspector(full=false){if(!selected)return;const m=selected;if(repairAnalysis&&(repairAnalysis.object!==m||repairAnalysis.geometry!==m.geometry))resetRepairInspector();syncRepairGuide();$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron'||t==='mesh';if($('boolean-mesh-info'))$('boolean-mesh-info').hidden=t!=='mesh';
+function syncInspector(full=false){if(!selected)return;const m=selected;if(meshEdit&&meshEdit.geometry!==m.geometry&&!meshEdit.stroke)leaveMeshEdit();syncEditGuide();if(repairAnalysis&&(repairAnalysis.object!==m||repairAnalysis.geometry!==m.geometry))resetRepairInspector();syncRepairGuide();$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron'||t==='mesh';if($('boolean-mesh-info'))$('boolean-mesh-info').hidden=t!=='mesh';
  if($('object-color-label'))$('object-color-label').textContent=m.geometry.getAttribute('color')?'Tint':'Color';
  if($('import-mesh-info')){const info=$('import-mesh-info'),source=m.userData.importSource;info.hidden=!source;if(source)info.textContent=source.format.toUpperCase()+' import · '+source.file+' · '+(source.topology==='closed'?'Closed mesh: Boolean operations available.':'Mesh may be open or non-manifold: repair before solid Boolean operations.');}
  profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
@@ -248,6 +254,7 @@ function mergeSweepIntervals(intervals,eps){
  return merged;
 }
 function settleOnPlatform(){
+ if(meshEdit)leaveMeshEdit();
  if(!selected)return;
  models.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(selected,true);
@@ -303,6 +310,7 @@ function syncRepairGuide(){
  selected.updateWorldMatrix(true,false);repairGuide.matrix.copy(selected.matrixWorld);repairGuide.matrixWorldNeedsUpdate=true;
 }
 function refreshRepairButtons(){
+ refreshEditButton();
  if($('mesh-repair-open'))$('mesh-repair-open').disabled=!selected||repairBusy;
  if($('repair-fields'))$('repair-fields').disabled=!selected||repairBusy;
  if($('repair-fill')){const index=Number($('repair-hole')?.value??-1),report=repairAnalysis?.report,eligible=index<0?report?.loopCount>0:report?.loops.some(l=>l.index===index&&l.size<=1000);$('repair-fill').disabled=!selected||repairBusy||!eligible;}
@@ -359,6 +367,7 @@ async function executeRepairJob(job){
  });}catch(e){if(!workerFailure)throw e;const {runRepairJob}=await import('/utilities/mesh-repair.js?v=1');return runRepairJob(job);}finally{worker.terminate();}
 }
 async function runRepair(op){
+ if(meshEdit)leaveMeshEdit();
  if(repairBusy||!selected)return;
  const object=selected,source=object.geometry;repairBusy=true;refreshRepairButtons();
  let geometryResult=null;
@@ -379,11 +388,130 @@ async function runRepair(op){
  }catch(error){setStatus('Mesh repair: '+error.message);if(selected===object&&$('repair-report')){if(repairAnalysis?.object===object&&repairAnalysis.geometry===object.geometry){const p=document.createElement('p');p.textContent=error.message;$('repair-report').replaceChildren(p);}else $('repair-report').textContent=error.message;}}
  finally{geometryResult?.dispose();repairBusy=false;refreshRepairButtons();}
 }
-$('mesh-repair-open')?.addEventListener('click',()=>{if(!selected)return;const tab=document.querySelector('[data-panel-target="properties"]');if(tab&&matchMedia('(max-width: 850px)').matches)tab.click();const panel=$('mesh-repair-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});}});
+$('mesh-repair-open')?.addEventListener('click',()=>{if(meshEdit)leaveMeshEdit();if(!selected)return;const tab=document.querySelector('[data-panel-target="properties"]');if(tab&&matchMedia('(max-width: 850px)').matches)tab.click();const panel=$('mesh-repair-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});}});
 for(const [id,op] of [['repair-inspect','inspect'],['repair-clean','clean'],['repair-fill','fill'],['repair-smooth','smooth'],['repair-simplify','simplify']])$(id)?.addEventListener('click',()=>runRepair(op));
 $('repair-hole')?.addEventListener('change',()=>{drawRepairGuide();refreshRepairButtons();});
 $('repair-preview')?.addEventListener('change',drawRepairGuide);
 $('repair-tolerance')?.addEventListener('change',resetRepairInspector);
+
+/* Element edit and local sculpt. Geometry changes are committed once per action/stroke. */
+function clearEditGuide(){for(const child of [...editGuide.children]){editGuide.remove(child);child.geometry.dispose();child.material.dispose();}}
+function syncEditGuide(){if(!meshEdit)return;meshEdit.object.updateWorldMatrix(true,false);editGuide.matrix.copy(meshEdit.object.matrixWorld);editGuide.matrixWorldNeedsUpdate=true;brushGuide.matrix.copy(meshEdit.object.matrixWorld);brushGuide.matrixWorldNeedsUpdate=true;}
+function editMeshData(g){
+ const p=g.attributes.position,index=g.index,n=index?index.count:p.count;if(n/3>MESH_MAX_TRIANGLES||p.count>MESH_MAX_VERTICES)throw Error('Mesh exceeds the editing limit of '+MESH_MAX_TRIANGLES.toLocaleString()+' triangles.');
+ if(n%3||g.drawRange.start||Number.isFinite(g.drawRange.count)&&g.drawRange.count<n)throw Error('This mesh has a partial draw range; repair it before element editing.');
+ const positions=new Float32Array(p.count*3),indices=new Uint32Array(n);for(let i=0;i<p.count;i++)positions.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);for(let i=0;i<n;i++)indices[i]=index?index.getX(i):i;
+ return {positions,indices,top:buildEditTopology(positions,indices)};
+}
+function editPoint(id){return groupPoint(meshEdit.data.positions,meshEdit.data.top,id);}
+function editGeometry(list,kind,color,opacity=1,size=5){
+ if(!list.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(list,3));let o;
+ if(kind==='points')o=new THREE.Points(g,new THREE.PointsMaterial({color,size,sizeAttenuation:false,depthTest:opacity<1,depthWrite:false,transparent:opacity<1,opacity}));
+ else if(kind==='lines')o=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color,depthTest:opacity<1,depthWrite:false,transparent:opacity<1,opacity}));
+ else o=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,depthTest:false,depthWrite:false,transparent:true,opacity,polygonOffset:true,polygonOffsetFactor:-2}));
+ o.renderOrder=23;editGuide.add(o);
+}
+function selectedEditGroups(){const result=new Set();if(!meshEdit)return result;for(const item of meshEdit.picks.values())for(const id of item.ids)result.add(id);return result;}
+function updateEditPanel(redraw=true){
+ if(!meshEdit)return;const s=meshEdit,mode=s.mode,element=['vertex','edge','face'].includes(mode);$('mesh-edit-elements').hidden=!element;$('mesh-edit-brush').hidden=mode!=='brush';host.dataset.editMode=mode;
+ for(const b of document.querySelectorAll('[data-edit-mode]'))b.setAttribute('aria-pressed',String(b.dataset.editMode===mode));
+ for(const b of document.querySelectorAll('[data-edit-brush]'))b.setAttribute('aria-pressed',String(b.dataset.editBrush===s.brush));
+ $('mesh-edit-hint').textContent=({vertex:'Click near a visible vertex. Shift-click or Add to selection selects multiple vertices.',edge:'Click near an edge of a visible triangle. Shift-click or Add to selection selects multiple edges.',face:'Click a visible triangular face. Shift-click or Add to selection selects multiple faces.',brush:'Drag on the model to apply the active brush. Use Navigate to orbit, or Alt-drag with a mouse.',navigate:'Drag to orbit, scroll or pinch to zoom. Choose an editing mode when ready.'})[mode];
+ $('mesh-edit-selection').textContent=s.picks.size?s.picks.size+' '+(mode==='vertex'?(s.picks.size===1?'vertex':'vertices'):mode+(s.picks.size===1?'':'s'))+' selected · '+selectedEditGroups().size+' linked vertices':'No elements selected';
+ $('mesh-edit-move').disabled=!element||!s.picks.size||!!s.stroke;$('mesh-edit-clear').disabled=!s.picks.size;$('mesh-edit-remove').hidden=mode!=='face';$('mesh-edit-remove').disabled=mode!=='face'||!s.picks.size||!!s.stroke;
+ if(redraw)drawEditGuide();
+}
+function drawEditGuide(){
+ clearEditGuide();if(!meshEdit)return;const s=meshEdit,mode=s.mode,top=s.data.top;
+ if(['vertex','edge','face'].includes(mode)&&$('mesh-edit-wire').checked){
+  if(mode==='vertex'){const pts=[];const step=Math.max(1,Math.ceil(top.groups.length/45000));for(let i=0;i<top.groups.length;i+=step)pts.push(...editPoint(i));editGeometry(pts,'points',0x91d4f0,.55,3);}
+  else{const wire=new THREE.WireframeGeometry(s.object.geometry),o=new THREE.LineSegments(wire,new THREE.LineBasicMaterial({color:0x81bdd6,transparent:true,opacity:.32,depthWrite:false}));o.renderOrder=21;editGuide.add(o);}
+ }
+ const points=[],lines=[],triangles=[];for(const pick of s.picks.values()){
+  const q=pick.ids.map(editPoint);if(mode==='vertex')points.push(...q[0]);else if(mode==='edge')lines.push(...q[0],...q[1]);else if(mode==='face'){triangles.push(...q.flat());for(let i=0;i<3;i++)lines.push(...q[i],...q[(i+1)%3]);}
+ }
+ editGeometry(triangles,'faces',0xffc352,.44);editGeometry(lines,'lines',0xffc352,1);editGeometry(points,'points',0xffc352,1,10);syncEditGuide();
+}
+function refreshEditButton(){const b=$('mesh-edit-toggle');if(b)b.disabled=!selected||repairBusy||booleanBusy;}
+function enterMeshEdit(){
+ if(!selected||repairBusy||booleanBusy||meshEdit)return;
+ try{const data=editMeshData(selected.geometry);meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null};transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
+ catch(e){setStatus('Mesh edit: '+e.message);}
+}
+function leaveMeshEdit(attach=true){
+ if(!meshEdit)return;cancelEditStroke();meshEdit=null;clearEditGuide();brushRing.visible=false;delete host.dataset.editMode;$('mesh-edit-panel').hidden=true;$('mesh-edit-toggle').setAttribute('aria-pressed','false');$('mesh-edit-toggle').textContent='Edit mesh';orbit.enabled=true;$('object-fields').disabled=!selected;if(attach&&selected&&models.children.includes(selected)){transform.detach();transform.attach(selected);}
+}
+function editHit(e){
+ if(!meshEdit)return null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);meshEdit.object.updateWorldMatrix(true,false);const hit=ray.intersectObject(meshEdit.object,false)[0];if(!hit||!hit.face)return null;return {face:hit.faceIndex,point:meshEdit.object.worldToLocal(hit.point.clone()),normal:hit.face.normal.clone().normalize()};
+}
+function pickElement(hit,add,keep=false){
+ const s=meshEdit;if(!hit){if(!add)s.picks.clear();updateEditPanel();return;}const face=s.data.top.faces[hit.face];if(!face||new Set(face).size<3)return;
+ let item;
+ if(s.mode==='face')item={key:'f'+hit.face,ids:face,face:hit.face};
+ else if(s.mode==='vertex'){let best=null,dist=Infinity;for(const id of face){const d=hit.point.distanceToSquared(new THREE.Vector3(...editPoint(id)));if(d<dist){dist=d;best=id;}}item={key:'v'+best,ids:[best]};}
+ else{let best=null,dist=Infinity;for(let i=0;i<3;i++){const a=face[i],b=face[(i+1)%3],line=new THREE.Line3(new THREE.Vector3(...editPoint(a)),new THREE.Vector3(...editPoint(b))),d=line.closestPointToPoint(hit.point,true,new THREE.Vector3()).distanceToSquared(hit.point);if(d<dist){dist=d;best=[Math.min(a,b),Math.max(a,b)];}}item={key:'e'+best.join(','),ids:best};}
+ if(keep&&s.picks.has(item.key)){updateEditPanel();return;}if(!add)s.picks.clear();if(add&&s.picks.has(item.key))s.picks.delete(item.key);else s.picks.set(item.key,item);updateEditPanel();
+}
+function editWorkingGeometry(s){
+ const g=s.object.geometry.clone();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(s.data.positions),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(s.data.indices),1));g.clearGroups();g.setDrawRange(0,Infinity);return g;
+}
+function updateWorkingGeometry(g){g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();}
+function commitEditGeometry(g,message,source){
+ const s=meshEdit;if(!s||s.object.geometry!==source&&s.object.geometry!==g)throw Error('Selected object changed.');
+ updateWorkingGeometry(g);const payload=encodeMesh(g),finalGeometry=decodeMesh(payload),topology=checkMeshTopology(finalGeometry),data=editMeshData(finalGeometry);
+ checkpoint();s.object.geometry=finalGeometry;if(source!==g)source.dispose();g.dispose();g=finalGeometry;s.object.userData.type='mesh';s.object.userData.options={};s.object.userData.profile='';s.object.userData.mesh=payload;s.object.userData.repaired=true;if(s.object.userData.importSource)s.object.userData.importSource={...s.object.userData.importSource,topology};
+ s.object.material.vertexColors=!!g.attributes.color;s.object.material.needsUpdate=true;s.geometry=g;s.data=data;s.picks.clear();resetRepairInspector();updateStats();syncInspector(true);updateEditPanel();setStatus(message+(topology==='closed'?' Closed edge topology.':' Open or irregular edges: inspect with Mesh repair.'));
+}
+function moveSelectedElements(){
+ const s=meshEdit;if(!s||!s.picks.size||s.stroke)return;let g;
+ try{const delta=['x','y','z'].map(a=>Number($('mesh-edit-'+a).value));if(delta.some(v=>!Number.isFinite(v)||Math.abs(v)>1e6))throw Error('Enter finite offsets in model units.');if(!delta.some(v=>v))return;g=editWorkingGeometry(s);const count=moveGroups(g.attributes.position.array,s.data.top,selectedEditGroups(),delta);commitEditGeometry(g,'Moved '+count+' linked vertices.',s.geometry);g=null;for(const a of ['x','y','z'])$('mesh-edit-'+a).value='0';}
+ catch(e){g?.dispose();setStatus('Mesh edit: '+e.message);}
+}
+function removeSelectedFaces(){
+ const s=meshEdit;if(!s||s.mode!=='face'||!s.picks.size||s.stroke)return;let g;
+ try{const removed=new Set([...s.picks.values()].map(p=>p.face)),keep=[];for(let i=0;i<s.data.indices.length;i+=3)if(!removed.has(i/3))keep.push(s.data.indices[i],s.data.indices[i+1],s.data.indices[i+2]);if(!keep.length)throw Error('Cannot remove every face of an object.');g=editWorkingGeometry(s);g.setIndex(new THREE.BufferAttribute(new Uint32Array(keep),1));commitEditGeometry(g,'Deleted '+removed.size+' triangular face(s).',s.geometry);g=null;}
+ catch(e){g?.dispose();setStatus('Mesh edit: '+e.message);}
+}
+function brushRadius(){return Math.max(1e-9,meshEdit.data.top.span*Number($('mesh-brush-radius').value)/100);}
+function showBrush(hit){
+ if(!meshEdit||meshEdit.mode!=='brush'||!hit){brushRing.visible=false;return;}brushRing.position.copy(hit.point);brushRing.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),hit.normal);brushRing.scale.setScalar(brushRadius());brushRing.visible=true;syncEditGuide();
+}
+function dabBrush(hit){
+ const s=meshEdit,stroke=s?.stroke;if(!stroke||!hit)return;const g=stroke.geometry,radius=stroke.radius;
+ const changed=brushEdit(g.attributes.position.array,s.data.top,{face:hit.face,center:hit.point.toArray(),normal:hit.normal.toArray(),radius,strength:Number($('mesh-brush-strength').value)/100,tool:s.brush,protect:$('mesh-brush-protect').checked});
+ if(changed){stroke.changed+=changed;updateWorkingGeometry(g);}showBrush(hit);
+}
+function beginEditStroke(e,hit){
+ const s=meshEdit;if(!hit||s.stroke)return;const geometry=editWorkingGeometry(s);s.stroke={geometry,source:s.geometry,changed:0,pointerId:e.pointerId,lastX:e.clientX,lastY:e.clientY,radius:brushRadius()};s.object.geometry=geometry;renderer.domElement.setPointerCapture(e.pointerId);dabBrush(hit);
+}
+function beginElementDrag(e,hit){
+ const s=meshEdit;if(!hit||!s.picks.size||s.stroke)return;const geometry=editWorkingGeometry(s),world=s.object.localToWorld(hit.point.clone()),normal=camera.getWorldDirection(new THREE.Vector3()),plane=new THREE.Plane().setFromNormalAndCoplanarPoint(normal,world);
+ s.stroke={kind:'move',geometry,source:s.geometry,changed:0,pointerId:e.pointerId,lastX:e.clientX,lastY:e.clientY,plane,start:hit.point.clone(),groups:selectedEditGroups()};s.object.geometry=geometry;editGuide.visible=false;renderer.domElement.setPointerCapture(e.pointerId);
+}
+function dragElements(e){
+ const s=meshEdit,stroke=s.stroke,rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.ray.intersectPlane(stroke.plane,new THREE.Vector3());if(!hit)return;const delta=s.object.worldToLocal(hit).sub(stroke.start);if(!Number.isFinite(delta.lengthSq()))return;
+ const a=stroke.geometry.attributes.position.array;a.set(s.data.positions);stroke.changed=delta.lengthSq()>1e-16?moveGroups(a,s.data.top,stroke.groups,delta.toArray()):0;updateWorkingGeometry(stroke.geometry);
+}
+function cancelEditStroke(){
+ const s=meshEdit,stroke=s?.stroke;if(!stroke)return;s.stroke=null;s.object.geometry=stroke.source;stroke.geometry.dispose();editGuide.visible=true;if(renderer.domElement.hasPointerCapture(stroke.pointerId))renderer.domElement.releasePointerCapture(stroke.pointerId);brushRing.visible=false;
+}
+function finishEditStroke(){
+ const s=meshEdit,stroke=s?.stroke;if(!stroke)return;s.stroke=null;
+ if(renderer.domElement.hasPointerCapture(stroke.pointerId))renderer.domElement.releasePointerCapture(stroke.pointerId);editGuide.visible=true;
+ if(!stroke.changed){s.object.geometry=stroke.source;stroke.geometry.dispose();setStatus(stroke.kind==='move'?'Selection unchanged.':'No vertices affected. Increase the brush radius or use a denser mesh.');return;}
+ try{commitEditGeometry(stroke.geometry,stroke.kind==='move'?'Moved selected elements.':'Sculpt stroke applied.',stroke.source);}
+ catch(e){s.object.geometry=stroke.source;stroke.geometry.dispose();setStatus('Sculpt stroke cancelled: '+e.message);}
+}
+$('mesh-edit-toggle').addEventListener('click',()=>meshEdit?leaveMeshEdit():enterMeshEdit());$('mesh-edit-done').addEventListener('click',()=>leaveMeshEdit());
+for(const b of document.querySelectorAll('[data-edit-mode]'))b.addEventListener('click',()=>{if(!meshEdit)return;cancelEditStroke();meshEdit.mode=b.dataset.editMode;meshEdit.picks.clear();brushRing.visible=false;updateEditPanel();});
+for(const b of document.querySelectorAll('[data-edit-brush]'))b.addEventListener('click',()=>{if(meshEdit){meshEdit.brush=b.dataset.editBrush;updateEditPanel(false);}});
+$('mesh-edit-clear').addEventListener('click',()=>{if(meshEdit){meshEdit.picks.clear();updateEditPanel();}});$('mesh-edit-wire').addEventListener('change',drawEditGuide);$('mesh-edit-move').addEventListener('click',moveSelectedElements);$('mesh-edit-remove').addEventListener('click',removeSelectedFaces);
+for(const id of ['mesh-brush-radius','mesh-brush-strength'])$(id).addEventListener('input',()=>$(id+'-value').textContent=$(id).value+'%');
+const editCanvas=renderer.domElement;
+editCanvas.addEventListener('pointerdown',e=>{if(!meshEdit||meshEdit.mode==='navigate'||e.altKey||e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();editCanvas.focus({preventScroll:true});const hit=editHit(e);if(meshEdit.mode==='brush')beginEditStroke(e,hit);else{const add=e.shiftKey||e.ctrlKey||e.metaKey||$('mesh-edit-multi').checked,drag=$('mesh-edit-drag').checked&&!add;pickElement(hit,add,drag);if(drag)beginElementDrag(e,hit);}},true);
+editCanvas.addEventListener('pointermove',e=>{if(!meshEdit)return;const stroke=meshEdit.stroke;if(!stroke&&meshEdit.mode!=='brush')return;if(stroke){e.preventDefault();e.stopImmediatePropagation();if(e.pointerId!==stroke.pointerId)return;if(Math.hypot(e.clientX-stroke.lastX,e.clientY-stroke.lastY)<5)return;stroke.lastX=e.clientX;stroke.lastY=e.clientY;if(stroke.kind==='move')dragElements(e);else dabBrush(editHit(e));}else if(!e.buttons)showBrush(editHit(e));},true);
+editCanvas.addEventListener('pointerup',e=>{if(!meshEdit)return;if(meshEdit.stroke&&e.pointerId===meshEdit.stroke.pointerId){e.preventDefault();e.stopImmediatePropagation();finishEditStroke();}},true);
+editCanvas.addEventListener('pointercancel',()=>cancelEditStroke(),true);editCanvas.addEventListener('lostpointercapture',()=>{if(meshEdit?.stroke)cancelEditStroke();});editCanvas.addEventListener('pointerleave',()=>{if(!meshEdit?.stroke)brushRing.visible=false;});
 
 /* Local STL/OBJ/GLB import. Source files are parsed entirely on-device. */
 const IMPORT_MAX_BYTES=50_000_000;
@@ -669,12 +797,12 @@ async function runBoolean(kind){
 $('boolean-union')?.addEventListener('click',()=>runBoolean('union'));
 $('boolean-subtract')?.addEventListener('click',()=>runBoolean('subtract'));
 
-function setMode(m){transform.setMode(m);for(const [id,mode] of [['move','translate'],['rotate','rotate'],['scale','scale']])$(id).setAttribute('aria-pressed',String(mode===m));}
+function setMode(m){if(meshEdit)leaveMeshEdit();transform.setMode(m);for(const [id,mode] of [['move','translate'],['rotate','rotate'],['scale','scale']])$(id).setAttribute('aria-pressed',String(mode===m));}
 for(const [id,m] of [['move','translate'],['rotate','rotate'],['scale','scale']])$(id).addEventListener('click',()=>setMode(m));$('snap').addEventListener('change',()=>{const on=$('snap').checked;transform.setTranslationSnap(on?.1:null);transform.setRotationSnap(on?Math.PI/12:null);transform.setScaleSnap(on?.1:null);});
 $('show-grid').addEventListener('change',()=>grid.visible=$('show-grid').checked);$('wireframe').addEventListener('change',()=>{for(const m of models.children)m.material.wireframe=$('wireframe').checked;});
 let dragStart=null;transform.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(e.value)dragStart=snapshot();else if(dragStart){if(JSON.stringify(dragStart)!==JSON.stringify(snapshot())){undoStack.push(dragStart);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();}dragStart=null;syncInspector();}});transform.addEventListener('objectChange',()=>syncInspector());
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
-renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,axis:transform.axis};});renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;if(transform.dragging||d.axis||Math.hypot(e.clientX-d.x,e.clientY-d.y)>5)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);select(ray.intersectObjects(models.children,false)[0]?.object||null,multiMode||e.shiftKey||e.ctrlKey||e.metaKey);});
+renderer.domElement.addEventListener('pointerdown',e=>{if(meshEdit){down=null;return;}down={x:e.clientX,y:e.clientY,axis:transform.axis};});renderer.domElement.addEventListener('pointerup',e=>{if(meshEdit){down=null;return;}if(!down)return;const d=down;down=null;if(transform.dragging||d.axis||Math.hypot(e.clientX-d.x,e.clientY-d.y)>5)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);select(ray.intersectObjects(models.children,false)[0]?.object||null,multiMode||e.shiftKey||e.ctrlKey||e.metaKey);});
 function bounds(){models.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(models);if(b.isEmpty())return {center:new THREE.Vector3(0,.5,0),radius:1};const sphere=b.getBoundingSphere(new THREE.Sphere());return {center:sphere.center,radius:Math.max(.03,sphere.radius)};}
 const dirs={front:[0,0,1],back:[0,0,-1],left:[-1,0,0],right:[1,0,0],top:[0,1,0],bottom:[0,-1,0],perspective:[1,.72,1.2]};
 function fit(dir=null){const {center,radius}=bounds();const direction=dir?new THREE.Vector3(...dir).normalize():camera.position.clone().sub(orbit.target).normalize();if(direction.lengthSq()<.01)direction.set(1,.7,1).normalize();const vfov=THREE.MathUtils.degToRad(camera.fov/2),hfov=Math.atan(Math.tan(vfov)*camera.aspect),dist=radius/Math.sin(Math.min(vfov,hfov))*1.18;orbit.target.copy(center);camera.position.copy(center).addScaledVector(direction,dist);if(Math.abs(direction.y)>.999){camera.position.z+=.00001;}camera.near=Math.max(.0001,dist/1500);camera.far=Math.max(1000,dist*20);camera.updateProjectionMatrix();orbit.update();}
@@ -740,16 +868,16 @@ function setupWorkspaceLayout(){
 }
 setupWorkspaceLayout();
 
-function animate(){requestAnimationFrame(animate);if(!busy){orbit.update();renderer.render(scene,camera);}}animate();
+function animate(){requestAnimationFrame(animate);if(!busy){orbit.update();if(meshEdit)syncEditGuide();renderer.render(scene,camera);}}animate();
 function download(data,name,type){const blob=data instanceof Blob?data:new Blob([data],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;($('builder-workspace')||document.body).append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 $('save-project').addEventListener('click',()=>{download(JSON.stringify(snapshot(),null,2),basename()+'.zirzow3d.json','application/json');setStatus('Editable project downloaded.');});
 $('open-project').addEventListener('click',()=>$('project-file').click());$('project-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100_000_000)throw Error('Project file is too large.');const d=JSON.parse(await file.text()),before=snapshot();restore(d);undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();fit();setStatus('Project opened.');}catch(e){setStatus('Could not open project: '+e.message);}finally{e.target.value='';}});
 $('export-model').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape first.');return;}const b=$('export-model'),format=$('export-format').value;b.disabled=true;const wire=models.children.map(m=>m.material.wireframe);try{models.updateMatrixWorld(true);models.children.forEach(m=>m.material.wireframe=false);if(format==='glb'){const buf=await new GLTFExporter().parseAsync(models,{binary:true,onlyVisible:true});download(buf,basename()+'.glb','model/gltf-binary');}else if(format==='obj'){download(new OBJExporter().parse(models),basename()+'.obj','text/plain');}else{const stl=new STLExporter().parse(models,{binary:true});download(stl,basename()+'.stl','model/stl');}setStatus(format.toUpperCase()+' model downloaded.');}catch(e){setStatus('Export failed: '+e.message);}finally{models.children.forEach((m,i)=>m.material.wireframe=wire[i]??false);b.disabled=false;}});
 function pngBytes(){const encoded=renderer.domElement.toDataURL('image/png').split(',')[1],str=atob(encoded),bytes=new Uint8Array(str.length);for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);return bytes;}
-function captureCurrent(){const was=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRepair=repairGuide.visible;gizmo.visible=false;selectionOutlines.visible=false;repairGuide.visible=false;try{renderer.render(scene,camera);return pngBytes();}finally{gizmo.visible=was;selectionOutlines.visible=wasOutlines;repairGuide.visible=wasRepair;renderer.render(scene,camera);}}
+function captureCurrent(){const was=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRepair=repairGuide.visible,wasEdit=editGuide.visible,wasBrush=brushGuide.visible;gizmo.visible=false;selectionOutlines.visible=false;repairGuide.visible=false;editGuide.visible=false;brushGuide.visible=false;try{renderer.render(scene,camera);return pngBytes();}finally{gizmo.visible=was;selectionOutlines.visible=wasOutlines;repairGuide.visible=wasRepair;editGuide.visible=wasEdit;brushGuide.visible=wasBrush;renderer.render(scene,camera);}}
 $('screenshot').addEventListener('click',()=>{try{download(captureCurrent(),basename()+'-current-view.png','image/png');setStatus('Current view downloaded.');}catch(e){setStatus('Screenshot failed: '+e.message);}});
 /* A standards-compliant uncompressed ZIP containing six independent PNG files. */
 function zipFiles(files){const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;const table=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;table[i]=c>>>0;}const crc=data=>{let c=0xffffffff;for(const b of data)c=table[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;};const packet=n=>{const b=new Uint8Array(n);return [b,new DataView(b.buffer)];};for(const f of files){const name=enc.encode(f.name),sum=crc(f.data),size=f.data.length,[h,v]=packet(30);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,sum,true);v.setUint32(18,size,true);v.setUint32(22,size,true);v.setUint16(26,name.length,true);parts.push(h,name,f.data);const [c,d]=packet(46);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint32(16,sum,true);d.setUint32(20,size,true);d.setUint32(24,size,true);d.setUint16(28,name.length,true);d.setUint32(42,offset,true);central.push(c,name);centralSize+=46+name.length;offset+=30+name.length+size;}const [end,e]=packet(22);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'});}
-$('six-views').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape before exporting views.');return;}if(busy)return;busy=true;const button=$('six-views'),wasGrid=grid.visible,wasGizmo=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRepair=repairGuide.visible,wasRatio=renderer.getPixelRatio(),savedSize=renderer.getSize(new THREE.Vector2());button.disabled=true;setStatus('Rendering six orthographic views…');try{await new Promise(r=>requestAnimationFrame(r));grid.visible=false;gizmo.visible=false;selectionOutlines.visible=false;repairGuide.visible=false;renderer.setPixelRatio(1);renderer.setSize(1024,1024,false);const {center,radius}=bounds(),half=radius*1.18,distance=radius*4+1,cam=new THREE.OrthographicCamera(-half,half,half,-half,.001,distance+radius*3+10),files=[];for(const direction of ['front','back','left','right','top','bottom']){cam.position.copy(center).addScaledVector(new THREE.Vector3(...dirs[direction]),distance);cam.up.set(0,1,0);if(direction==='top')cam.up.set(0,0,-1);if(direction==='bottom')cam.up.set(0,0,1);cam.lookAt(center);cam.updateMatrixWorld(true);renderer.render(scene,cam);files.push({name:direction+'.png',data:pngBytes()});}download(zipFiles(files),basename()+'-six-views.zip','application/zip');setStatus('Six 1024 × 1024 PNG views downloaded in one ZIP.');}catch(e){setStatus('Snapshot export failed: '+e.message);}finally{grid.visible=wasGrid;gizmo.visible=wasGizmo;selectionOutlines.visible=wasOutlines;repairGuide.visible=wasRepair;renderer.setPixelRatio(wasRatio);renderer.setSize(savedSize.x,savedSize.y,false);busy=false;button.disabled=false;resize();renderer.render(scene,camera);}});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,button,[contenteditable]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}else if(e.key==='Delete')$('delete').click();else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target===renderer.domElement){const key=e.key.toLowerCase();if(key==='m'||key==='r'||key==='s'){e.preventDefault();setMode({m:'translate',r:'rotate',s:'scale'}[key]);}else if(key==='f'){e.preventDefault();fit();}else if(key==='g'){e.preventDefault();settleOnPlatform();}}});
+$('six-views').addEventListener('click',async()=>{if(!models.children.length){setStatus('Add at least one shape before exporting views.');return;}if(busy)return;busy=true;const button=$('six-views'),wasGrid=grid.visible,wasGizmo=gizmo.visible,wasOutlines=selectionOutlines.visible,wasRepair=repairGuide.visible,wasEdit=editGuide.visible,wasBrush=brushGuide.visible,wasRatio=renderer.getPixelRatio(),savedSize=renderer.getSize(new THREE.Vector2());button.disabled=true;setStatus('Rendering six orthographic views…');try{await new Promise(r=>requestAnimationFrame(r));grid.visible=false;gizmo.visible=false;selectionOutlines.visible=false;repairGuide.visible=false;editGuide.visible=false;brushGuide.visible=false;renderer.setPixelRatio(1);renderer.setSize(1024,1024,false);const {center,radius}=bounds(),half=radius*1.18,distance=radius*4+1,cam=new THREE.OrthographicCamera(-half,half,half,-half,.001,distance+radius*3+10),files=[];for(const direction of ['front','back','left','right','top','bottom']){cam.position.copy(center).addScaledVector(new THREE.Vector3(...dirs[direction]),distance);cam.up.set(0,1,0);if(direction==='top')cam.up.set(0,0,-1);if(direction==='bottom')cam.up.set(0,0,1);cam.lookAt(center);cam.updateMatrixWorld(true);renderer.render(scene,cam);files.push({name:direction+'.png',data:pngBytes()});}download(zipFiles(files),basename()+'-six-views.zip','application/zip');setStatus('Six 1024 × 1024 PNG views downloaded in one ZIP.');}catch(e){setStatus('Snapshot export failed: '+e.message);}finally{grid.visible=wasGrid;gizmo.visible=wasGizmo;selectionOutlines.visible=wasOutlines;repairGuide.visible=wasRepair;editGuide.visible=wasEdit;brushGuide.visible=wasBrush;renderer.setPixelRatio(wasRatio);renderer.setSize(savedSize.x,savedSize.y,false);busy=false;button.disabled=false;resize();renderer.render(scene,camera);}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,button,[contenteditable]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}else if(e.key==='Escape'&&meshEdit){if(meshEdit.stroke)cancelEditStroke();else leaveMeshEdit();}else if(e.key==='Delete'){if(meshEdit){if(meshEdit.mode==='face')removeSelectedFaces();}else $('delete').click();}else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target===renderer.domElement){const key=e.key.toLowerCase();if(key==='m'||key==='r'||key==='s'){e.preventDefault();setMode({m:'translate',r:'rotate',s:'scale'}[key]);}else if(key==='f'){e.preventDefault();fit();}else if(key==='g'){e.preventDefault();settleOnPlatform();}}});
 select(null);checkHistory();updateStats();add('sphere',[0,.5,0]);undoStack=[];checkHistory();fit(dirs.perspective);setStatus('Select the starter sphere or add a new shape. Drag to orbit, scroll or pinch to zoom.');
