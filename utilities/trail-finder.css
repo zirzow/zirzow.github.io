@@ -36,3 +36,22 @@
 @media(max-width:950px){.tf-workspace .tf-detail{max-height:none}}
 @media(max-width:540px){.tf-filter-fields{grid-template-columns:1fr 1fr;gap:6px}.tf-filter-fields button{min-height:44px}.tf-filter-fields .tf-field{min-width:0}.tf-filter-fields select{font-size:14px;padding-inline:6px}.tf-map-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.tf-map-actions #tf-recenter{grid-column:1/-1;grid-row:1}.tf-location-state{width:100%;justify-content:space-between}.tf-location-state button{min-height:40px}.tf-workspace .tf-result-list{min-height:150px}}
 @media(max-height:500px) and (orientation:landscape){.tf-map-card.tf-expanded .tf-map-actions{flex-wrap:wrap}}
+
+/* Route planner */
+.tf-route-planner{padding:14px 16px;margin:0 0 12px}
+.tf-route-planner summary{font-weight:750;font-size:1.05rem;cursor:pointer;min-height:32px;padding:4px 0}
+.tf-route-planner summary span{font-size:.77rem;font-weight:500;margin-left:8px;color:var(--az-muted,#64748b)}
+.tf-route-fields{display:grid;grid-template-columns:minmax(120px,1fr) repeat(2,minmax(105px,1fr)) minmax(155px,1.3fr) auto;align-items:end;gap:10px;margin:8px 0}
+.tf-route-fields .tf-field{min-width:0}
+.tf-route-fields input,.tf-route-fields select{width:100%;min-height:44px;box-sizing:border-box;font:inherit;border:1px solid var(--az-border,#b6c5cc);padding:8px;border-radius:8px;background:var(--az-surface,#fff);color:inherit}
+.tf-route-fields button,.tf-route-actions button{min-height:44px}
+.tf-route-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tf-route-actions p{flex:1 1 220px;margin:0;font-size:.86rem;line-height:1.4}
+.tf-route-summary{border-left:4px solid #782bd1;background:rgba(120,43,209,.07);border-radius:6px;padding:9px 12px;margin:10px 0}
+.tf-route-summary[hidden]{display:none}
+.tf-route-summary strong{font-size:1.28rem;margin-right:12px}
+.tf-route-summary span,.tf-route-summary p{font-size:.85rem}
+.tf-route-summary p{margin:4px 0 0;line-height:1.45}
+.tf-line.tf-planned{background:#782bd1;border-color:#782bd1}
+@media(max-width:850px){.tf-route-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.tf-route-fields button{grid-column:1/-1}.tf-route-planner{padding:12px}.tf-route-actions p{flex-basis:100%}}
+@media(max-width:380px){.tf-route-fields input,.tf-route-fields select{font-size:16px}.tf-route-actions button{flex:1}}
