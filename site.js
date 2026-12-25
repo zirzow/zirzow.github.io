@@ -276,6 +276,10 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Open-Access Article Search', '/learn/article-search/'],
     ['Screenshot Survival Guide', '/learn/screenshots/']
   ];
+  const utilityPages = [
+    ['Scientific Calculator', '/utilities/scientific-calculator.html'],
+    ['3D Model Builder', '/utilities/3d-builder.html']
+  ];
   const links = [
     ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
     ['Art', '/art.html'],
@@ -380,7 +384,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     const learn = makeDisclosure('Learn', '/learn.html', learnPages, index);
     const research = makeDisclosure('Research', '/research.html', researchPages, index);
     const [endurance, art, gifts, journal, about] = links.map(makeLink);
-    nav.replaceChildren(learn, research, journal, art, endurance, about, gifts);
+    const utilities = makeDisclosure('Utilities', '/utilities/', utilityPages, index);
+    nav.replaceChildren(learn, research, utilities, journal, art, endurance, about, gifts);
   }
 })();
 
