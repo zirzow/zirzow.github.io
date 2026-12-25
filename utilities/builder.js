@@ -1,7 +1,7 @@
 
 import * as THREE from 'three';
 import {mergeAtlases,remapUV,paintTriangle,projectTextureTriangle,transformTextureUV} from './mesh-texture.js?v=2';
-import {physicalUnits,physicalScale,exportScale,validTextureData,makeColorAtlas,atlasUV} from './mesh-appearance.js?v=2';
+import {physicalUnits,physicalScale,exportScale,validTextureData,makeColorAtlas,atlasUV} from './mesh-appearance.js?v=3';
 import {distance3,angle3,validCalibration,createCalibration,calibrated,snapCoordinate,alignmentOffsets,distributionOffsets,meshMetrics} from './mesh-measure.js?v=1';
 import {buildEditTopology,groupPoint,moveGroups,brushEdit,symmetricBrushEdit} from './mesh-edit.js?v=2';
 import {mirrorPoint,reflectedMesh,reflectedRotation,arrayPlacements,placeObject,reflectedBrushTargets} from './mesh-patterns.js?v=1';
@@ -113,14 +113,14 @@ const vec=(v)=>[v.x,v.y,v.z];
 const projectName=()=>$('project-name').value.trim()||'Untitled model';
 const basename=()=>projectName().replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60)||'zirzow-model';
 function dataOf(m){return {type:m.userData.type,name:m.name,color:'#'+m.material.color.getHexString(),detail:m.userData.detail,options:clone(m.userData.options),profile:m.userData.profile||'',position:vec(m.position),rotation:[m.rotation.x,m.rotation.y,m.rotation.z],scale:vec(m.scale),...(m.userData.mesh?{mesh:m.userData.mesh}:{}) ,...(m.userData.importSource?{importSource:m.userData.importSource}:{}) ,...(m.userData.repaired?{repaired:true}:{}) ,...(m.userData.appearance?{appearance:m.userData.appearance}:{})};}
-function snapshot(){const textures={},lookup=new Map(),objects=models.children.map(m=>{const d=dataOf(m),atlas=d.appearance?.atlas;if(atlas){let id=lookup.get(atlas);if(!id){id='texture'+(lookup.size+1);lookup.set(atlas,id);textures[id]=atlas;}d.appearance={texture:id};}return d;});return {format:'zirzow-3d-project',version:2,name:projectName(),calibration:{...calibration},modelUnit,textures,objects};}
+function snapshot(){const textures={},lookup=new Map(),objects=models.children.map(m=>{const d=dataOf(m),atlas=d.appearance?.atlas;if(atlas){let id=lookup.get(atlas);if(!id){id='texture'+(lookup.size+1);lookup.set(atlas,id);textures[id]=atlas;}d.appearance={texture:id,...(d.appearance.layout?{layout:d.appearance.layout}:{})};}return d;});return {format:'zirzow-3d-project',version:2,name:projectName(),calibration:{...calibration},modelUnit,textures,objects};}
 function validate(data){
  if(!data||data.format!=='zirzow-3d-project'||![1,2].includes(data.version)||!Array.isArray(data.objects)||data.objects.length>150)throw Error('Not a valid Zirzow Lab project (maximum 150 objects).');
  return {format:data.format,version:2,name:String(data.name||'Untitled model').slice(0,80),calibration:validCalibration(data.calibration),modelUnit:physicalUnits[data.modelUnit]?data.modelUnit:null,objects:data.objects.map(d=>{
  if(!d||!Object.hasOwn(defaults,d.type))throw Error('Unsupported shape in project.');
  const def=defaults[d.type],option={};for(const k of Object.keys(def.options))option[k]=number(d.options?.[k],k==='top'||k==='bottom'||k==='bevel'||k==='subdivision'?0:.001,k==='turns'?20:k==='subdivision'?4:100,def.options[k]);
  const v=(arr,def,lo,hi)=>Array.isArray(arr)&&arr.length===3?arr.map((x,i)=>number(x,lo,hi,def[i])):def;
- return {type:d.type,name:String(d.name||def.name).slice(0,80),color:/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#2f9eb3',detail:segments(d.detail),options:option,profile:String(d.profile??def.profile??'').slice(0,10000),position:v(d.position,[0,0,0],-10000,10000),rotation:v(d.rotation,[0,0,0],-1000,1000),scale:v(d.scale,[1,1,1],.001,10000),...(d.type==='mesh'?{mesh:d.mesh,...(d.importSource?{importSource:cleanImportSource(d.importSource)}:{}) ,...(d.repaired?{repaired:true}:{}),...(validTextureData(d.appearance?.atlas||data.textures?.[d.appearance?.texture])?{appearance:{atlas:d.appearance?.atlas||data.textures[d.appearance.texture]}}:{})}:{})};
+ return {type:d.type,name:String(d.name||def.name).slice(0,80),color:/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#2f9eb3',detail:segments(d.detail),options:option,profile:String(d.profile??def.profile??'').slice(0,10000),position:v(d.position,[0,0,0],-10000,10000),rotation:v(d.rotation,[0,0,0],-1000,1000),scale:v(d.scale,[1,1,1],.001,10000),...(d.type==='mesh'?{mesh:d.mesh,...(d.importSource?{importSource:cleanImportSource(d.importSource)}:{}) ,...(d.repaired?{repaired:true}:{}),...(validTextureData(d.appearance?.atlas||data.textures?.[d.appearance?.texture])?{appearance:{atlas:d.appearance?.atlas||data.textures[d.appearance.texture],layout:d.appearance.layout}}:{})}:{})};
  })};
 }
 function makeMesh(d){const g=geometry(d),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:d.color,roughness:.57,metalness:.07,side:THREE.DoubleSide,wireframe:$('wireframe').checked,vertexColors:!!g.getAttribute('color')}));m.name=d.name;m.userData={type:d.type,detail:d.detail,options:clone(d.options),profile:d.profile,...(d.mesh?{mesh:d.mesh}:{}) ,...(d.importSource?{importSource:d.importSource}:{}) ,...(d.repaired?{repaired:true}:{})};m.position.fromArray(d.position);m.rotation.set(...d.rotation);m.scale.fromArray(d.scale);if(d.appearance&&g.attributes.uv)assignAppearance(m,d.appearance);return m;}
@@ -395,7 +395,7 @@ async function runRepair(op){
    const payload=encodeMesh(geometryResult);
    checkpoint();object.geometry.dispose();object.geometry=geometryResult;geometryResult=null;object.userData.type='mesh';object.userData.options={};object.userData.profile='';object.userData.mesh=payload;object.userData.repaired=true;
    if(object.userData.importSource)object.userData.importSource={...object.userData.importSource,topology:result.report.closed?'closed':'check'};
-   if(appearance){clearAppearance(object);assignAppearance(object,appearance);}object.material.vertexColors=!!object.geometry.attributes.color;object.material.needsUpdate=true;
+   if(appearance){clearAppearance(object);assignAppearance(object,appearance);}else if(object.userData.appearance?.layout)delete object.userData.appearance.layout;object.material.vertexColors=!!object.geometry.attributes.color;object.material.needsUpdate=true;
    updateStats();syncInspector(true);
   }
   showRepairReport(result,object);setStatus(result.summary+(result.report.closed?' Closed edge topology.':' Open or irregular edges remain.'));
@@ -488,7 +488,7 @@ function updateEditPanel(redraw=true){
  $('mesh-bevel-edges').disabled=mode!=='edge'||!s.picks.size||!!s.stroke;
  $('mesh-bridge-edges').disabled=mode!=='edge'||s.picks.size<2||!!s.stroke;
  $('mesh-bridge-faces').disabled=mode!=='face'||s.picks.size<2||!!s.stroke;
- if(redraw)drawEditGuide();
+ $('mesh-texture-face-tools').hidden=mode!=='face';$('mesh-texture-open').disabled=mode!=='face'||!s.picks.size||!!s.stroke;$('mesh-texture-grow').disabled=$('mesh-texture-open').disabled;refreshTextureRegionUI();if(redraw)drawEditGuide();
 }
 function drawEditGuide(){
  clearEditGuide();if(!meshEdit)return;const s=meshEdit,mode=s.mode,top=s.data.top;
@@ -508,7 +508,7 @@ function enterMeshEdit(){
  catch(e){setStatus('Mesh edit: '+e.message);}
 }
 function leaveMeshEdit(attach=true){
- if(!meshEdit)return;cancelEditStroke();meshEdit=null;clearEditGuide();hideBrushPreview();delete host.dataset.editMode;$('mesh-edit-panel').hidden=true;$('mesh-edit-toggle').setAttribute('aria-pressed','false');$('mesh-edit-toggle').textContent='Edit mesh';orbit.enabled=true;$('object-fields').disabled=!selected;if(attach&&selected&&models.children.includes(selected)){transform.detach();transform.attach(selected);}
+ if(!meshEdit)return;cancelEditStroke();meshEdit=null;clearEditGuide();hideBrushPreview();delete host.dataset.editMode;$('mesh-edit-panel').hidden=true;$('mesh-edit-toggle').setAttribute('aria-pressed','false');$('mesh-edit-toggle').textContent='Edit mesh';orbit.enabled=true;$('object-fields').disabled=!selected;if(attach&&selected&&models.children.includes(selected)){transform.detach();transform.attach(selected);}refreshTextureRegionUI();
 }
 function editHit(e){
  if(!meshEdit)return null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);meshEdit.object.updateWorldMatrix(true,false);const hit=ray.intersectObject(meshEdit.object,false)[0];if(!hit||!hit.face)return null;return {face:hit.faceIndex,point:meshEdit.object.worldToLocal(hit.point.clone()),normal:hit.face.normal.clone().normalize()};
@@ -529,7 +529,7 @@ function commitEditGeometry(g,message,source,appearance=null){
  const s=meshEdit;if(!s||s.object.geometry!==source&&s.object.geometry!==g)throw Error('Selected object changed.');
  updateWorkingGeometry(g);const payload=encodeMesh(g),finalGeometry=decodeMesh(payload),topology=checkMeshTopology(finalGeometry),data=editMeshData(finalGeometry);
  checkpoint();s.object.geometry=finalGeometry;if(source!==g)source.dispose();g.dispose();g=finalGeometry;s.object.userData.type='mesh';s.object.userData.options={};s.object.userData.profile='';s.object.userData.mesh=payload;s.object.userData.repaired=true;if(s.object.userData.importSource)s.object.userData.importSource={...s.object.userData.importSource,topology};
- if(appearance){clearAppearance(s.object);assignAppearance(s.object,appearance);}s.object.material.vertexColors=!!g.attributes.color;s.object.material.needsUpdate=true;s.geometry=g;s.data=data;s.textureNeighbors=null;s.picks.clear();resetRepairInspector();updateStats();syncInspector(true);updateEditPanel();setStatus(message+(topology==='closed'?' Closed edge topology.':' Open or irregular edges: inspect with Mesh repair.'));
+ if(appearance){clearAppearance(s.object);assignAppearance(s.object,appearance);}else if(s.object.userData.appearance?.layout)delete s.object.userData.appearance.layout;s.object.material.vertexColors=!!g.attributes.color;s.object.material.needsUpdate=true;s.geometry=g;s.data=data;s.textureNeighbors=null;s.picks.clear();resetRepairInspector();updateStats();syncInspector(true);updateEditPanel();setStatus(message+(topology==='closed'?' Closed edge topology.':' Open or irregular edges: inspect with Mesh repair.'));
 }
 function moveSelectedElements(){
  const s=meshEdit;if(!s||!s.picks.size||s.stroke)return;let g;
@@ -949,7 +949,7 @@ function requireTextureImage(m){const image=m.material.map?.image;if(!image?.wid
 function makeBooleanAtlas(operands){
  const textured=operands.filter(m=>m.userData.appearance);if(!textured.length)return null;const images=[],lookup=new Map(),byObject=new Map();for(const m of textured){const key=m.userData.appearance.atlas;let i=lookup.get(key);if(i===undefined){i=images.length;lookup.set(key,i);images.push(requireTextureImage(m));}byObject.set(m,i);}
  // Reuse an identical atlas without repacking where every operand already uses it.
- if(images.length===1&&textured.length===operands.length)return {appearance:textured[0].userData.appearance,layout:null,byObject};
+ if(images.length===1&&textured.length===operands.length)return {appearance:{atlas:textured[0].userData.appearance.atlas},layout:null,byObject};
  for(const m of operands)if(!byObject.has(m)){const blank=document.createElement('canvas');blank.width=blank.height=256;const ctx=blank.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,256,256);byObject.set(m,images.length);images.push(blank);}const atlas=mergeAtlases(images,textureLimit());return {appearance:atlasData(atlas.canvas),layout:atlas,byObject};
 }
 function colorAndUV(g,m,atlas){
@@ -989,23 +989,97 @@ function dabTexture(hit){
  if(changed){stroke.changed+=changed;stroke.ctx.putImageData(stroke.pixels,0,0);s.object.material.map.needsUpdate=true;}showBrush(hit,{hits:[],expected:0});
 }
 function cancelTextureStroke(s,stroke){s.object.material.map.image=stroke.originalImage;s.object.material.map.needsUpdate=true;}
-function finishTextureStroke(s,stroke){if(!stroke.changed){cancelTextureStroke(s,stroke);setStatus('No texture pixels affected. This surface may not have a usable UV island.');return;}try{const appearance=atlasData(stroke.canvas);checkpoint();s.object.userData.appearance=appearance;s.object.userData.textureReady=Promise.resolve(true);s.object.material.map.image=stroke.canvas;s.object.material.map.needsUpdate=true;setStatus('Texture painted at its existing resolution. Undo restores the previous image.');}catch(e){cancelTextureStroke(s,stroke);setStatus('Texture paint cancelled: '+e.message);}}
+function finishTextureStroke(s,stroke){if(!stroke.changed){cancelTextureStroke(s,stroke);setStatus('No texture pixels affected. This surface may not have a usable UV island.');return;}try{const appearance={...atlasData(stroke.canvas),...(s.object.userData.appearance?.layout?{layout:s.object.userData.appearance.layout}:{})};checkpoint();s.object.userData.appearance=appearance;s.object.userData.textureReady=Promise.resolve(true);s.object.material.map.image=stroke.canvas;s.object.material.map.needsUpdate=true;setStatus('Texture painted at its existing resolution. Undo restores the previous image.');}catch(e){cancelTextureStroke(s,stroke);setStatus('Texture paint cancelled: '+e.message);}}
 
 function assignAppearance(m,appearance){
  if(!validTextureData(appearance?.atlas)||!m.geometry.attributes.uv)return;
  const tex=new THREE.Texture(),image=new Image();tex.colorSpace=THREE.SRGBColorSpace;tex.flipY=false;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
- m.material.map=tex;m.material.needsUpdate=true;m.userData.appearance={atlas:appearance.atlas};m.userData.textureReady=new Promise(resolve=>{image.onload=()=>{tex.image=image;tex.needsUpdate=true;resolve(true);};image.onerror=()=>resolve(false);image.src=appearance.atlas;});
+ m.material.map=tex;m.material.needsUpdate=true;m.userData.appearance={atlas:appearance.atlas,...(validRegionLayout(appearance.layout,m.geometry)?{layout:appearance.layout}:{})};m.userData.textureReady=new Promise(resolve=>{image.onload=()=>{tex.image=image;tex.needsUpdate=true;resolve(true);};image.onerror=()=>resolve(false);image.src=appearance.atlas;});
 }
 function clearAppearance(m){m.material.map?.dispose();m.material.map=null;delete m.userData.appearance;delete m.userData.textureReady;m.material.needsUpdate=true;}
 const textureDrafts=new WeakMap();
+
+function regionFaces(){
+ return meshEdit?.object===selected&&meshEdit.mode==='face'&&!meshEdit.stroke?[...meshEdit.picks.values()].map(p=>p.face).sort((a,b)=>a-b):[];
+}
+function validRegionLayout(layout,g){
+ if(!layout||!Array.isArray(layout.regions)||layout.regions.length>64)return false;
+ const count=(g.index?.count||g.attributes.position.count)/3,rect=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isInteger)&&r[0]>=0&&r[1]>=0&&r[2]>0&&r[3]>0&&r[0]+r[2]<=8192&&r[1]+r[3]<=8192;
+ if(layout.base!==null&&!rect(layout.base))return false;
+ const seen=new Set(),ids=new Set();for(const r of layout.regions){if(!r||typeof r.id!=='string'||r.id.length>80||ids.has(r.id)||typeof r.name!=='string'||r.name.length>60||!rect(r.rect)||!rect(r.source)||r.source[0]+r.source[2]>r.rect[2]||r.source[1]+r.source[3]>r.rect[3]||!Array.isArray(r.faces)||!r.faces.length||r.faces.length>count)return false;ids.add(r.id);for(const i of r.faces){if(!Number.isInteger(i)||i<0||i>=count||seen.has(i))return false;seen.add(i);}}
+ return layout.base!==null||seen.size===count;
+}
+function selectRegionFaces(ids){
+ if(!meshEdit)enterMeshEdit();if(!meshEdit)return;meshEdit.mode='face';meshEdit.picks.clear();
+ for(const i of ids){const face=meshEdit.data.top.faces[i];if(face&&new Set(face).size===3)meshEdit.picks.set('f'+i,{key:'f'+i,ids:face,face:i});}
+ updateEditPanel();
+}
+function openFaceTextures(){if(!selected)return;if(!meshEdit||meshEdit.mode!=='face')selectRegionFaces([]);$('texture-target').value='faces';$('mesh-edit-multi').checked=true;openAppearance();refreshTextureUpload();}
+function refreshTextureRegionUI(){
+ const target=$('texture-target');if(!target)return;const active=target.value==='faces',faces=regionFaces(),regions=selected?.userData.appearance?.layout?.regions||[],list=$('texture-region-list'),old=list.value;
+ $('texture-region-tools').hidden=!active;
+ if(list.dataset.signature!==JSON.stringify(regions.map(r=>[r.id,r.name,r.faces.length]))){list.replaceChildren(new Option('Choose a region',''));for(const r of regions)list.add(new Option(r.name+' ('+r.faces.length+' faces)',r.id));list.value=old;list.dataset.signature=JSON.stringify(regions.map(r=>[r.id,r.name,r.faces.length]));}
+ $('texture-use-region').disabled=!active||!list.value;
+ $('texture-region-status').textContent=faces.length?faces.length+' triangular faces selected. Apply affects only these faces.':'Select faces on the model, or load a saved region.';
+ $('texture-apply').disabled=!selected||!textureDrafts.get(selected)?.image||repairBusy||booleanBusy||(active&&!faces.length);
+}
+function cropTexture(image,rect){const [x,y,w,h]=rect;if(x+w>image.width||y+h>image.height)throw Error('Texture region bounds are invalid.');const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(image,x,y,w,h,0,0,w,h);return canvas;}
+const regionRect=r=>[r.x,r.y,r.width,r.height];
+function readRegionSettings(r){const s=r?.settings||{};return {projection:['box','xy','xz','yz','cylinder','sphere'].includes(s.projection)?s.projection:'box',wrap:['repeat','mirror','clamp'].includes(s.wrap)?s.wrap:'repeat',repeatU:number(s.repeatU,.1,8,1),repeatV:number(s.repeatV,.1,8,1),offsetU:number(s.offsetU,-4,4,0),offsetV:number(s.offsetV,-4,4,0),rotation:number(s.rotation,-180,180,0),keepColors:!!s.keepColors};}
+function showRegionSettings(r){const s=readRegionSettings(r);for(const [id,v] of Object.entries({'texture-projection':s.projection,'texture-wrap':s.wrap,'texture-repeat-u':s.repeatU,'texture-repeat-v':s.repeatV,'texture-offset-u':s.offsetU,'texture-offset-v':s.offsetV,'texture-rotation':s.rotation}))$(id).value=v;$('texture-keep-colors').checked=s.keepColors;}
+async function loadTextureRegion(){
+ const m=selected,r=m?.userData.appearance?.layout?.regions.find(r=>r.id===$('texture-region-list').value);if(!r)return;
+ try{const geom=m.geometry;if(!(await m.userData.textureReady)||selected!==m||m.geometry!==geom)throw Error('Selection or image changed.');
+ const image=requireTextureImage(m),rect=[r.rect[0]+r.source[0],r.rect[1]+r.source[1],r.source[2],r.source[3]],canvas=cropTexture(image,rect),data=canvas.toDataURL('image/png');
+ const src=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Could not load region image'));i.src=data;});
+ if(selected!==m||m.geometry!==geom)throw Error('Selection changed.');
+ textureDrafts.set(m,{image:src,name:r.name,geometry:geom,baseUV:initialTextureUV(m),regionId:r.id});$('texture-target').value='faces';$('texture-region-name').value=r.name;selectRegionFaces(r.faces);showRegionSettings(r);refreshTextureUpload();setStatus('Region loaded. Adjust its settings and Apply to update only the selected faces.');
+ }catch(e){setStatus('Load region: '+e.message);}
+}
+function mappedRegionGeometry(m,d,settings,faces){
+ const g=m.geometry,p=g.attributes.position,n=g.attributes.normal,c=g.attributes.color,uv=g.attributes.uv,idx=g.index,count=(idx?idx.count:p.count)/3,selectedFaces=new Set(faces);
+ if(!faces.length||faces.some(i=>!Number.isInteger(i)||i<0||i>=count))throw Error('Select valid faces first.');
+ if(count>MESH_MAX_TRIANGLES)throw Error('Mesh exceeds editable limit.');
+ const sourceImage=m.userData.appearance?requireTextureImage(m):null,oldLayout=m.userData.appearance?.layout,layout=validRegionLayout(oldLayout,g)?oldLayout:null;
+ const baseImage=sourceImage||document.createElement('canvas');if(!sourceImage){baseImage.width=baseImage.height=16;const ctx=baseImage.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,16,16);}
+ const baseRect=layout?layout.base:[0,0,baseImage.width,baseImage.height],oldRegions=layout?.regions||[],owners=new Map();
+ for(const r of oldRegions)for(const f of r.faces)owners.set(f,r);
+ const matching=oldRegions.find(r=>r.faces.length===faces.length&&r.faces.every(f=>selectedFaces.has(f))),remaining=oldRegions.map(r=>({...r,faces:r.faces.filter(f=>!selectedFaces.has(f))})).filter(r=>r.faces.length);
+ if(remaining.length>=64)throw Error('Region limit reached. Combine selected regions or replace the entire texture.');
+ const pointsFor=i=>[0,1,2].map(k=>{const j=idx?idx.getX(i*3+k):i*3+k;return [p.getX(j),p.getY(j),p.getZ(j)];});
+ const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};for(const i of faces)for(const q of pointsFor(i))for(let a=0;a<3;a++){bounds.min[a]=Math.min(bounds.min[a],q[a]);bounds.max[a]=Math.max(bounds.max[a],q[a]);}
+ const coords=new Map(),min=[Infinity,Infinity],max=[-Infinity,-Infinity];for(const i of faces){const mapped=projectTextureTriangle(pointsFor(i),null,settings.projection,bounds).map(v=>transformTextureUV(v,settings));coords.set(i,mapped);for(const v of mapped)for(let a=0;a<2;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}}
+ const key={},newAtlas=makeColorAtlas([{texture:key,image:d.image,min,max,wrapU:settings.wrap,wrapV:settings.wrap}],textureLimit()),entry=newAtlas.map.get(key),tile=cropTexture(newAtlas.canvas,[entry.x,entry.y,entry.width,entry.height]),images=[],slots=new Map();
+ const needBase=faces.length+remaining.reduce((n,r)=>n+r.faces.length,0)<count;
+ if(needBase){if(!baseRect)throw Error('Missing base texture.');slots.set('base',images.length);images.push(cropTexture(baseImage,baseRect));}
+ for(const r of remaining){slots.set(r.id,images.length);images.push(cropTexture(baseImage,r.rect));}
+ const newSlot=images.length;images.push(tile);const packed=mergeAtlases(images,textureLimit()),newRect=packed.rects[newSlot],appearance=atlasData(packed.canvas),name=$('texture-region-name').value.trim().slice(0,60)||matching?.name||d.name.slice(0,60)||'Texture region',id=matching?.id||'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const records=remaining.map(r=>({...r,rect:regionRect(packed.rects[slots.get(r.id)])}));records.push({id,name,faces:faces.slice(),rect:regionRect(newRect),source:[-entry.u.start*d.image.naturalWidth,-entry.v.start*d.image.naturalHeight,d.image.naturalWidth,d.image.naturalHeight],settings:{...settings}});
+ appearance.layout={base:needBase?regionRect(packed.rects[slots.get('base')]):null,regions:records};
+ const positions=[],normals=[],colors=[],uvs=[],indices=[],lookup=new Map(),tint=m.material.color;
+ for(let i=0;i<count;i++){const active=selectedFaces.has(i),owner=owners.get(i),old=owner?.rect||baseRect,rect=active?newRect:packed.rects[slots.get(owner?.id||'base')];
+ for(let k=0;k<3;k++){const j=idx?idx.getX(i*3+k):i*3+k;let v;
+ if(active){const raw=coords.get(i)[k];v=[(raw[0]-entry.u.start)/(entry.u.end-entry.u.start),(raw[1]-entry.v.start)/(entry.v.end-entry.v.start)];}
+ else if(sourceImage&&uv)v=[(uv.getX(j)*baseImage.width-old[0])/old[2],(uv.getY(j)*baseImage.height-old[1])/old[3]];else v=[.5,.5];
+ const mapped=remapUV(v[0],v[1],rect,packed.width,packed.height),col=active&&!settings.keepColors?[1,1,1]:[tint.r*(c?c.getX(j):1),tint.g*(c?c.getY(j):1),tint.b*(c?c.getZ(j):1)],key=j+':'+mapped.map(x=>x.toFixed(9)).join(':')+':'+col.join(':');let vi=lookup.get(key);
+ if(vi===undefined){vi=positions.length/3;if(vi>=MESH_MAX_VERTICES)throw Error('Texture seams exceed the editable vertex limit.');lookup.set(key,vi);positions.push(p.getX(j),p.getY(j),p.getZ(j));normals.push(n.getX(j),n.getY(j),n.getZ(j));colors.push(...col);uvs.push(...mapped);}indices.push(vi);}
+ }
+ const out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));out.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));out.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));out.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));out.setIndex(new THREE.BufferAttribute(new Uint32Array(indices),1));out.computeBoundingBox();out.computeBoundingSphere();return {g:out,appearance,id};
+}
+$('texture-target').addEventListener('change',()=>{if($('texture-target').value==='faces')openFaceTextures();else refreshTextureUpload();});
+$('texture-pick-faces').addEventListener('click',()=>{if(!meshEdit||meshEdit.mode!=='face')selectRegionFaces([]);$('mesh-edit-multi').checked=true;host.scrollIntoView({block:'nearest'});setStatus('Select triangular faces. Add to selection is enabled. Use Grow face selection for a larger patch.');});
+$('texture-region-list').addEventListener('change',refreshTextureRegionUI);$('texture-use-region').addEventListener('click',loadTextureRegion);
+$('mesh-texture-open').addEventListener('click',openFaceTextures);
+$('mesh-texture-grow').addEventListener('click',()=>{const faces=regionFaces();if(!faces.length)return;const adj=textureFaceNeighbors(meshEdit),grown=new Set(faces);for(const i of faces)for(const j of adj[i]||[])grown.add(j);selectRegionFaces(grown);});
+
 function refreshTextureUpload(){
  const d=selected&&textureDrafts.get(selected),preview=$('texture-preview'),available=!!d?.image;
  $('texture-source').hidden=!available;$('texture-info').textContent=available?d.name+' · '+d.image.naturalWidth+' × '+d.image.naturalHeight+' px':'';
  if(available){if(preview.getAttribute('src')!==d.image.src)preview.src=d.image.src;}else preview.removeAttribute('src');
  $('texture-apply').disabled=!available||repairBusy||booleanBusy||!!d?.loading;
- const hasUV=!!(d&&d.geometry===selected?.geometry?d.baseUV:selected?.geometry.attributes.uv);
+ const hasUV=$('texture-target').value!=='faces'&&!!(d&&d.geometry===selected?.geometry?d.baseUV:selected?.geometry.attributes.uv);
  const opt=$('texture-projection').querySelector('option[value="existing"]');opt.disabled=!hasUV;
- if(!hasUV&&$('texture-projection').value==='existing')$('texture-projection').value='box';
+ if(!hasUV&&$('texture-projection').value==='existing')$('texture-projection').value='box';refreshTextureRegionUI();
 }
 function resetTextureMapping(){for(const [id,v] of Object.entries({'texture-repeat-u':1,'texture-repeat-v':1,'texture-offset-u':0,'texture-offset-v':0,'texture-rotation':0,'texture-wrap':'repeat'}))$(id).value=v;$('texture-keep-colors').checked=false;$('texture-projection').value=selected?.geometry.attributes.uv?'existing':'box';refreshTextureUpload();}
 function initialTextureUV(m){const uv=m.geometry.attributes.uv;if(!uv)return null;const out=new Float32Array(uv.count*2),imageSpace=!!m.userData.appearance;for(let i=0;i<uv.count;i++){out[i*2]=uv.getX(i);out[i*2+1]=imageSpace?uv.getY(i):1-uv.getY(i);}return out;}
@@ -1030,9 +1104,10 @@ function mappedTextureGeometry(m,d,settings){
  return {g,appearance:{atlas:atlas.data},baseUV:d.baseUV?new Float32Array(base):null};
 }
 function applyImageTexture(){
- if(!selected||repairBusy||booleanBusy)return;const m=selected,d=textureDrafts.get(m);if(!d?.image)return;if(meshEdit)leaveMeshEdit();let g;
+ if(!selected||repairBusy||booleanBusy)return;const m=selected,d=textureDrafts.get(m);if(!d?.image)return;const regional=$('texture-target').value==='faces',faces=regional?regionFaces():[];if(regional&&!faces.length){setStatus('Select faces first.');return;}if(!regional&&meshEdit)leaveMeshEdit();let g;
  try{const read=(id,min,max)=>{const v=Number($(id).value);if(!$(id).value||!Number.isFinite(v)||v<min||v>max)throw Error('Check the mapping values and allowed ranges.');return v;};
  const settings={projection:$('texture-projection').value,wrap:$('texture-wrap').value,repeatU:read('texture-repeat-u',.1,8),repeatV:read('texture-repeat-v',.1,8),offsetU:read('texture-offset-u',-4,4),offsetV:read('texture-offset-v',-4,4),rotation:read('texture-rotation',-180,180),keepColors:$('texture-keep-colors').checked};
+ if(regional){const result=mappedRegionGeometry(m,d,settings,faces);g=result.g;leaveMeshEdit();setAppearanceGeometry(m,g,0xffffff,true);g=null;assignAppearance(m,result.appearance);d.geometry=m.geometry;d.baseUV=initialTextureUV(m);d.regionId=result.id;selectRegionFaces(faces);$('texture-region-list').value=result.id;refreshTextureUpload();refreshList();setStatus('Image applied to '+faces.length+' selected faces. Other regions retained. Adjust and Apply again or load another region.');return;}
  const result=mappedTextureGeometry(m,d,settings);g=result.g;setAppearanceGeometry(m,g,settings.keepColors?m.material.color.getHex():0xffffff,true);g=null;assignAppearance(m,result.appearance);d.geometry=m.geometry;d.baseUV=result.baseUV;refreshAppearanceControls();refreshList();setStatus('Image applied at native pixel density. Adjust mapping and Apply again, or export as GLB. Undo restores prior texture.');
  }catch(e){g?.dispose();setStatus('Image mapping: '+e.message);}
 }
