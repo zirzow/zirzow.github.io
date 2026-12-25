@@ -211,4 +211,122 @@ for(const id of ['tf-length','tf-surface','tf-difficulty'])$(id).addEventListene
 $('tf-clear-filters').addEventListener('click',()=>{for(const id of ['tf-length','tf-surface','tf-difficulty'])$(id).value='';drawResults();clearLocal();updateLocalButton();});
 function toggleExpanded(on){expanded=on;const button=$('tf-fullscreen');if(on){oldOverflow=document.body.style.overflow;oldRoot=document.documentElement.style.overflow;savedScroll=window.scrollY;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';}else{document.body.style.overflow=oldOverflow;document.documentElement.style.overflow=oldRoot;window.scrollTo(0,savedScroll);}mapCard.classList.toggle('tf-expanded',on);button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',on?'Exit expanded map':'Expand map');button.textContent=on?'✕ Close expanded map':'⛶ Expand';requestAnimationFrame(()=>map.invalidateSize({pan:false}));}
 $('tf-fullscreen').addEventListener('click',()=>toggleExpanded(!expanded));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pick)setPick(false);else if(expanded)toggleExpanded(false);else if(selected)closeDetail();}});new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('tf-map'));
+
+/* Mileage planner: routes follow connected OpenStreetMap ways, never straight-line guesses. */
+const routeLayer=L.layerGroup().addTo(map);
+let plannedRoute=null,routeController=null;
+const routeStatus=$('tf-route-status');
+function routeMessage(s){routeStatus.textContent=s;}
+const routeHighways='footway|path|cycleway|track|pedestrian|bridleway|steps|residential|living_street|unclassified|service|tertiary|secondary';
+function routeQuery(p,r){return '[out:json][timeout:30];way(around:'+Math.round(r)+','+p[0].toFixed(5)+','+p[1].toFixed(5)+')["highway"~"^('+routeHighways+')$"]["area"!="yes"];out geom 20001;';}
+function routeAccess(t,mode){
+ const h=t.highway, bike=mode==='bike', allowed=v=>/^(yes|designated|permissive|official)$/.test(v||''), denied=v=>/^(no|private|customers|military|destination|delivery|agricultural|forestry|permit|use_sidepath|dismount)$/.test(v||'');
+ if(denied(t.access)||denied(t.vehicle)&&bike||denied(bike?t.bicycle:t.foot)||t['access:conditional']||t[bike?'bicycle:conditional':'foot:conditional']||t.construction||t.highway==='construction'||t.area==='yes')return false;
+ if(h==='service'&&/^(driveway|parking_aisle|drive-through|emergency_access)$/.test(t.service||''))return false;
+ if(bike&&(h==='steps'||/^(footway|pedestrian|bridleway)$/.test(h)&&!allowed(t.bicycle)))return false;
+ if(!bike&&h==='cycleway'&&!allowed(t.foot)&&t.segregated!=='yes')return false;
+ if(/^(secondary|tertiary)$/.test(h)){
+  if(bike&&!allowed(t.bicycle)&&!Object.keys(t).some(k=>/^cycleway(:|$)/.test(k)&&/lane|track|shared_lane/.test(t[k])))return false;
+  if(!bike&&!allowed(t.foot)&&!Object.keys(t).some(k=>/^sidewalk(:|$)/.test(k)&&/^(yes|both|left|right)$/.test(t[k])))return false;
+ }
+ return new RegExp('^('+routeHighways+')$').test(h);
+}
+function routeDirections(t,mode){
+ let ow=mode==='bike'?(t['oneway:bicycle']??t.oneway):(t['oneway:foot']??'no');
+ if(mode==='bike'&&ow==null&&t.junction==='roundabout')ow='yes';
+ return ow==='-1'?[false,true]:/^(yes|1|true)$/.test(ow||'')?[true,false]:[true,true];
+}
+function routeGraph(elements,origin,r,mode,shape){
+ if(elements.length>20000)throw Error('Too many mapped paths in this area. Try a shorter distance.');
+ const nodes=[],adj=[],rev=[],ids=new Map(),segments=[];
+ const node=(id,p)=>{if(ids.has(id))return ids.get(id);const i=nodes.length;ids.set(id,i);nodes.push(p);adj.push([]);rev.push([]);return i;};
+ function add(u,v,id,weight,both){const len=distance(nodes[u],nodes[v]);if(len<.02)return;const e={u,v,id,len,cost:len*weight,both};adj[u].push(e);rev[v].push(e);}
+ let snap=null;
+ for(const w of elements){const t=w.tags||{};if(w.type!=='way'||!routeAccess(t,mode)||!w.nodes||!w.geometry)continue;
+  const dirs=routeDirections(t,mode),both=dirs[0]&&dirs[1],weight=/^(footway|cycleway|path|pedestrian|track)$/.test(t.highway)?1:/^(living_street|residential)$/.test(t.highway)?1.12:1.23;
+  for(let i=1;i<w.nodes.length;i++){const a=coord(w.geometry[i-1]),b=coord(w.geometry[i]);if(!a||!b||distance(a,origin)>r+250&&distance(b,origin)>r+250||distance(a,b)<.02)continue;
+   const u=node(w.nodes[i-1],a),v=node(w.nodes[i],b);if(u===v)continue;const id=segments.length,seg={u,v,id,dirs,both,weight};segments.push(seg);
+   if(dirs[0])add(u,v,id,weight,both);if(dirs[1])add(v,u,id,weight,both);
+   const near=nearestPoint([a,b],origin);if((shape!=='outback'||both)&&(!snap||near.d<snap.d))snap={...near,seg};
+  }
+ }
+ if(!snap||snap.d>250)throw Error('No eligible mapped route within 250 m of the starting point. Choose a nearby path or another start.');
+ const {u,v,id,dirs,both,weight}=snap.seg;
+ let start=distance(nodes[u],snap.point)<.5?u:distance(nodes[v],snap.point)<.5?v:node('start',snap.point);
+ if(start!==u&&start!==v){
+  for(const a of [u,v]){adj[a]=adj[a].filter(e=>e.id!==id);rev[a]=rev[a].filter(e=>e.id!==id);}
+  const i=segments.length; if(dirs[0]){add(u,start,i,weight,both);add(start,v,i+1,weight,both);}if(dirs[1]){add(v,start,i+1,weight,both);add(start,u,i,weight,both);}
+ }
+ return {nodes,adj,rev,start,offset:distance(origin,nodes[start])};
+}
+class RouteHeap{
+ constructor(){this.a=[];}
+ push(x){let i=this.a.length;this.a.push(x);while(i){const p=(i-1)>>1;if(this.a[p][0]<=x[0])break;this.a[i]=this.a[p];i=p;}this.a[i]=x;}
+ pop(){const a=this.a,top=a[0],last=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=last[0])break;a[i]=a[j];i=j;}a[i]=last;}return top;}
+}
+function routeTree(g,{reverse=false,both=false,max=Infinity}={}){
+ const n=g.nodes.length,score=new Float64Array(n).fill(Infinity),len=new Float64Array(n).fill(Infinity),prev=new Array(n),heap=new RouteHeap();score[g.start]=len[g.start]=0;heap.push([0,g.start]);
+ while(heap.a.length){const [d,u]=heap.pop();if(d!==score[u])continue;if(d>max)break;
+  for(const e of (reverse?g.rev:g.adj)[u]){if(both&&!e.both)continue;const v=reverse?e.u:e.v,c=d+e.cost;if(c<score[v]&&c<=max){score[v]=c;len[v]=len[u]+e.len;prev[v]=e;heap.push([c,v]);}}
+ }return {score,len,prev};
+}
+function routePath(tree,start,end,reverse=false){const path=[];let u=reverse?start:end,finish=reverse?end:start;while(u!==finish){const e=tree.prev[u];if(!e)return null;path.push(e);u=reverse?e.v:e.u;}return reverse?path:path.reverse();}
+function routePoints(g,edges){return [g.nodes[g.start],...edges.map(e=>g.nodes[e.v])];}
+function routeLength(points){let d=0;for(let i=1;i<points.length;i++)d+=distance(points[i-1],points[i]);return d;}
+function routeOutAndBack(g,target){
+ const half=target/2,t=routeTree(g,{both:true,max:target*2+1000});let best=null;
+ for(let u=0;u<g.nodes.length;u++)if(u!==g.start&&Number.isFinite(t.len[u])){const length=t.len[u],diff=Math.abs(length-half),exact=length>=half,quality=t.score[u]/length;const rank=(exact?0:diff)+quality*half*.018+(exact?diff*.003:0);if(!best||rank<best.rank)best={u,rank};}
+ if(!best)return null;const edges=routePath(t,g.start,best.u);if(!edges?.length)return null;
+ const pts=[g.nodes[g.start]];let d=0;for(const e of edges){const a=g.nodes[e.u],b=g.nodes[e.v];if(d+e.len>=half){const f=Math.max(0,Math.min(1,(half-d)/e.len));pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);break;}pts.push(b);d+=e.len;}
+ if(routeLength(pts)<25)return null;
+ return {points:[...pts,...pts.slice(0,-1).reverse()],turn:pts[pts.length-1],overlap:null};
+}
+function routeLoop(g,target){
+ const max=target*1.7+1500,f=routeTree(g,{max}),b=routeTree(g,{reverse:true,max}),candidates=[];
+ for(let u=0;u<g.nodes.length;u++)if(Number.isFinite(f.len[u]))for(const e of g.adj[u]){
+  if(!Number.isFinite(b.len[e.v])||f.prev[u]?.id===e.id||b.prev[e.v]?.id===e.id)continue;
+  const len=f.len[u]+e.len+b.len[e.v];if(len<Math.max(80,target*.25)||len>target*2.5)continue;
+  candidates.push({e,len,diff:Math.abs(len-target)});
+ }
+ candidates.sort((a,b)=>a.diff-b.diff);
+ // Sample across distance rankings so a short shared stem does not crowd out genuine loops.
+ const shortlist=candidates.slice(0,350);if(candidates.length>350){const step=Math.max(1,Math.floor((candidates.length-350)/550));for(let i=350;i<candidates.length&&shortlist.length<900;i+=step)shortlist.push(candidates[i]);}
+ let best=null;
+ for(const c of shortlist){const p=routePath(f,g.start,c.e.u),q=routePath(b,c.e.v,g.start,true);if(!p||!q)continue;const edges=[...p,c.e,...q],seen=new Set();let repeated=0,total=0,weighted=0;
+  for(const e of edges){if(seen.has(e.id))repeated+=e.len;seen.add(e.id);total+=e.len;weighted+=e.cost;}
+  const overlap=repeated/total;if(overlap>.2||seen.size<3)continue;
+  const rank=Math.abs(total-target)+overlap*target*.7+(weighted-total)*.06;
+  if(!best||rank<best.rank)best={points:routePoints(g,edges),overlap:overlap*2,rank};
+ }return best;
+}
+function gpxText(route){const name='Zirzow Lab '+(route.mode==='bike'?'cycling':'running')+' '+(route.shape==='loop'?'loop':'out and back')+' '+(route.length/MI).toFixed(2)+' mi';return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Zirzow Lab Trail Finder" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+name+'</name><desc>Suggested route on OpenStreetMap; verify local access and conditions.</desc></metadata>\n<trk><name>'+name+'</name><trkseg>\n'+route.points.map(p=>'<trkpt lat="'+p[0].toFixed(7)+'" lon="'+p[1].toFixed(7)+'"/>').join('\n')+'\n</trkseg></trk>\n</gpx>';}
+function resetRoute(){routeLayer.clearLayers();plannedRoute=null;$('tf-route-export').disabled=true;$('tf-route-clear').disabled=true;$('tf-route-summary').hidden=true;}
+function showRoute(route){
+ resetRoute();plannedRoute=route;const line=L.polyline(route.points,{color:'#782bd1',weight:6,opacity:.95,lineJoin:'round',interactive:false}).addTo(routeLayer);
+ L.circleMarker(route.points[0],{radius:8,color:'#fff',weight:3,fillColor:'#782bd1',fillOpacity:1}).addTo(routeLayer).bindTooltip('Route start / finish');
+ if(route.turn)L.circleMarker(route.turn,{radius:7,color:'#fff',weight:3,fillColor:'#a34615',fillOpacity:1}).addTo(routeLayer).bindTooltip('Turnaround point');
+ if(route.offset>10)L.polyline([route.origin,route.points[0]],{color:'#782bd1',weight:2,dashArray:'4 7',opacity:.65,interactive:false}).addTo(routeLayer);
+ const miles=route.length/MI,delta=(route.length-route.target)/MI;
+ $('tf-route-actual').textContent=miles.toFixed(2)+' mi';
+ $('tf-route-difference').textContent=Math.abs(delta)<.01?'On target':(delta>0?'+':'−')+Math.abs(delta).toFixed(2)+' mi vs target';
+ $('tf-route-start-note').textContent=(route.offset>10?'Starts '+Math.round(route.offset)+' m from your selected position, on the nearest eligible mapped path. The dotted connector is not part of your GPX. ':'Starts on the nearest eligible mapped path. ')+(route.shape==='loop'&&route.overlap>.03?'Includes '+Math.round(route.overlap*100)+'% shared out-and-back segments. ':'')+'Check local access, crossings and conditions before your activity.';
+ $('tf-route-summary').hidden=false;$('tf-route-export').disabled=false;$('tf-route-clear').disabled=false;
+ routeMessage(Math.abs(delta)>.2?'Closest route found — actual distance differs from the target.':'Route ready.');map.fitBounds(line.getBounds(),{padding:[24,24],maxZoom:17});line.bringToFront();
+ if(innerWidth<=950&&!expanded)$('tf-map').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('tf-route-form').addEventListener('submit',async e=>{
+ e.preventDefault();const miles=Number($('tf-route-miles').value);if(!Number.isFinite(miles)||miles<.5||miles>50){routeMessage('Enter a distance from 0.5 to 50 miles.');return;}
+ const mode=$('tf-route-mode').value,shape=$('tf-route-shape').value,source=$('tf-route-start').value,p=source==='gps'?userPosition:center;
+ if(!p){routeMessage(source==='gps'?'Waiting for your location. Allow location access, or select Search location as the start.':'Search a city or choose a point on the map first.');if(source==='gps')startLocation('recenter');return;}
+ routeController?.abort();const ctrl=new AbortController();routeController=ctrl;resetRoute();$('tf-route-plan').disabled=true;$('tf-route-clear').disabled=false;routeMessage('Loading connected paths and planning your route…');
+ const target=miles*MI,r=Math.min(12*MI,Math.max(MI,target*(shape==='loop'?.29:.51)+500));
+ try{const data=await overpass(routeQuery(p,r),ctrl.signal);if(ctrl.signal.aborted)return;const g=routeGraph(data.elements,p,r,mode,shape);const result=shape==='loop'?routeLoop(g,target):routeOutAndBack(g,target);
+  if(!result)throw Error(shape==='loop'?'No connected loop found at this start. Try a different distance or an out-and-back route.':'No suitable two-way path found. Choose a different start or activity.');
+  showRoute({...result,mode,shape,target,origin:p,offset:g.offset,length:routeLength(result.points)});
+ }catch(err){if(!ctrl.signal.aborted){routeMessage(err.message&&/^(Too many|No eligible|No connected|No suitable)/.test(err.message)?err.message:'Route data is temporarily unavailable. Try a shorter distance or try again later.');$('tf-route-clear').disabled=true;}}
+ finally{if(routeController===ctrl){routeController=null;$('tf-route-plan').disabled=false;}}
+});
+$('tf-route-clear').addEventListener('click',()=>{routeController?.abort();routeController=null;$('tf-route-plan').disabled=false;resetRoute();routeMessage('Enter your distance to plan another route.');});
+$('tf-route-export').addEventListener('click',()=>{if(!plannedRoute)return;const route=plannedRoute,url=URL.createObjectURL(new Blob([gpxText(route)],{type:'application/gpx+xml'})),a=document.createElement('a');a.href=url;a.download='zirzow-'+route.mode+'-'+route.shape+'-'+(route.length/MI).toFixed(2)+'mi.gpx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});
+
 })();
