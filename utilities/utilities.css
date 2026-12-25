@@ -122,3 +122,5 @@
 .ut-measure-overlay{position:absolute;z-index:6;top:9px;right:9px;left:auto;max-width:min(72%,340px);display:flex;align-items:center;gap:7px;background:#152838df;color:#f7fafe;border:1px solid #7ab6cf;border-radius:8px;padding:6px 8px;font-size:.78rem;pointer-events:none}.ut-measure-overlay[hidden],.ut-measure-overlay button[hidden]{display:none!important}.ut-measure-overlay button{pointer-events:auto;font-size:.75rem;padding:4px 8px;min-height:28px;white-space:nowrap}.ut-measure-overlay span{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 
 #appearance-panel input[type=color],#paint-brush-options input[type=color]{width:100%;height:42px;padding:3px}#appearance-panel .ut-control-group{flex-wrap:wrap}#paint-brush-options[hidden]{display:none!important}#paint-brush-options p{grid-column:1/-1;margin:0}#calibration-resize{align-self:end}
+
+#texture-paint-mode-wrap[hidden],#paint-prepare[hidden]{display:none!important}#texture-paint-mode-wrap select{width:100%;min-width:0}#appearance-panel .ut-note{overflow-wrap:anywhere}
