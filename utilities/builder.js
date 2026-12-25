@@ -383,12 +383,12 @@ async function runRepair(op){
  const object=selected,source=object.geometry;repairBusy=true;refreshRepairButtons();
  let geometryResult=null;
  try{
+  if(op!=='inspect'&&object.userData.appearance)throw Error('Bake appearance to vertex colors in Repaint before changing mesh topology.');
   if(op==='fill'&&(!repairAnalysis||repairAnalysis.object!==object||repairAnalysis.geometry!==source||repairAnalysis.tolerance!==repairTolerance()))throw Error('Inspect the mesh again before filling openings.');
   const data=repairJobData(object,op);setStatus('Working on '+object.name+'…');if($('repair-report'))$('repair-report').textContent='Processing mesh…';
   const result=await executeRepairJob(data);
   if(selected!==object||object.geometry!==source||!models.children.includes(object))throw Error('Selection or geometry changed. Select the object and inspect again.');
   if(op!=='inspect'){
-   if(object.userData.appearance)throw Error('Bake appearance to vertex colors in Repaint before changing mesh topology.');
    geometryResult=new THREE.BufferGeometry();geometryResult.setAttribute('position',new THREE.BufferAttribute(result.positions,3));geometryResult.setIndex(new THREE.BufferAttribute(result.indices,1));if(result.colors)geometryResult.setAttribute('color',new THREE.BufferAttribute(result.colors,3));geometryResult.computeVertexNormals();geometryResult.computeBoundingBox();geometryResult.computeBoundingSphere();
    const payload=encodeMesh(geometryResult);
    checkpoint();object.geometry.dispose();object.geometry=geometryResult;geometryResult=null;object.userData.type='mesh';object.userData.options={};object.userData.profile='';object.userData.mesh=payload;object.userData.repaired=true;
@@ -948,7 +948,7 @@ function refreshAppearanceControls(){if(!$('appearance-fields'))return;const dis
  if(!selected){$('appearance-status').textContent='Select one model.';return;}const textured=!!selected.userData.appearance;$('appearance-status').textContent=textured?'Original base-color texture retained. Tint or repaint; bake before topology changes.':selected.geometry.attributes.color?'Vertex colors retained. Paint individual connected areas.':'Solid material color. Repaint or bake for local painting.';}
 function openAppearance(){const p=$('appearance-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});if(selected)$('repaint-color').value='#'+selected.material.color.getHexString();}
 function setAppearanceGeometry(m,g,color,removeTexture){
- const payload=encodeMesh(g),topology=checkMeshTopology(g);checkpoint();const old=m.geometry;m.geometry=g;old.dispose();m.userData.type='mesh';m.userData.options={};m.userData.profile='';m.userData.mesh=payload;m.userData.repaired=true;if(m.userData.importSource)m.userData.importSource={...m.userData.importSource,topology};if(removeTexture)clearAppearance(m);m.material.color.set(color);m.material.vertexColors=!!g.attributes.color;m.material.needsUpdate=true;syncInspector(true);updateStats();
+ const payload=encodeMesh(g),finalGeometry=decodeMesh(payload),topology=checkMeshTopology(finalGeometry);checkpoint();const old=m.geometry;m.geometry=finalGeometry;old.dispose();g.dispose();g=finalGeometry;m.userData.type='mesh';m.userData.options={};m.userData.profile='';m.userData.mesh=payload;m.userData.repaired=true;if(m.userData.importSource)m.userData.importSource={...m.userData.importSource,topology};if(removeTexture)clearAppearance(m);m.material.color.set(color);m.material.vertexColors=!!g.attributes.color;m.material.needsUpdate=true;syncInspector(true);updateStats();
 }
 function solidRepaint(){if(!selected)return;if(meshEdit)leaveMeshEdit();const m=selected,color=$('repaint-color').value;let g;try{if(m.userData.type!=='mesh'&&!m.geometry.attributes.color&&!m.userData.appearance){checkpoint();m.material.color.set(color);syncInspector(true);refreshList();setStatus('Applied solid color.');return;}g=m.geometry.clone();g.deleteAttribute('color');setAppearanceGeometry(m,g,color,true);g=null;refreshList();setStatus('Repainted model with a solid color. Undo restores original appearance.');}catch(e){g?.dispose();setStatus('Repaint: '+e.message);}}
 async function bakeAppearance(){
