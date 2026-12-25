@@ -24,3 +24,22 @@ export function paintTriangle(pixels,width,height,uv,xyz,center,radius,strength,
  const i=(y*width+x)*4,luma=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2],targetLum=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];for(let k=0;k<3;k++){const target=mode==='colorize'?Math.max(0,Math.min(255,rgb[k]+luma-targetLum)):rgb[k];pixels[i+k]=Math.round(pixels[i+k]+(target-pixels[i+k])*alpha);}changed++;}
  return changed;
 }
+
+/* UV coordinates are stored in image space (V=0 at the top). Angular
+   projections unwrap each triangle locally to avoid stretching across seams. */
+export function projectTextureTriangle(points,existing,mode,bounds){
+ if(mode==='existing'){if(!existing)throw Error('This model has no UV layout. Choose a projection.');return existing.map(v=>v.slice());}
+ const size=bounds.max.map((v,i)=>Math.max(1e-12,v-bounds.min[i])),center=bounds.max.map((v,i)=>(v+bounds.min[i])/2),norm=p=>p.map((v,i)=>(v-bounds.min[i])/size[i]);
+ let axis=mode;
+ if(mode==='box'){const [a,b,c]=points,d=b.map((v,i)=>v-a[i]),e=c.map((v,i)=>v-a[i]),n=[Math.abs(d[1]*e[2]-d[2]*e[1]),Math.abs(d[2]*e[0]-d[0]*e[2]),Math.abs(d[0]*e[1]-d[1]*e[0])];axis=n[0]>=n[1]&&n[0]>=n[2]?'yz':n[1]>=n[2]?'xz':'xy';}
+ if(['xy','xz','yz'].includes(axis))return points.map(p=>{const q=norm(p);return axis==='xy'?[q[0],1-q[1]]:axis==='xz'?[q[0],1-q[2]]:[q[2],1-q[1]];});
+ if(!['cylinder','sphere'].includes(axis))throw Error('Unknown texture projection.');
+ const uv=points.map(p=>{const q=p.map((v,i)=>v-center[i]),r=Math.hypot(...q),u=Math.atan2(q[2],q[0])/(2*Math.PI)+.5,v=axis==='sphere'?(r>1e-12?Math.acos(Math.max(-1,Math.min(1,q[1]/r)))/Math.PI:.5):1-norm(p)[1];return [u,v];});
+ const nonPole=points.map((p,i)=>({i,r:Math.hypot(p[0]-center[0],p[2]-center[2])})).filter(p=>p.r>1e-10);
+ if(nonPole.length){const us=nonPole.map(p=>uv[p.i][0]);if(Math.max(...us)-Math.min(...us)>.5)for(const {i} of nonPole)if(uv[i][0]<.5)uv[i][0]+=1;const mid=nonPole.reduce((s,{i})=>s+uv[i][0],0)/nonPole.length;for(let i=0;i<3;i++)if(!nonPole.some(p=>p.i===i))uv[i][0]=mid;}
+ return uv;
+}
+export function transformTextureUV(uv,{repeatU=1,repeatV=1,offsetU=0,offsetV=0,rotation=0}={}){
+ const a=rotation*Math.PI/180,c=Math.cos(a),s=Math.sin(a),x=(uv[0]-.5)*repeatU,y=(uv[1]-.5)*repeatV;
+ return [x*c-y*s+.5+offsetU,x*s+y*c+.5+offsetV].map(v=>Math.abs(v-Math.round(v))<1e-10?Math.round(v):v);
+}
