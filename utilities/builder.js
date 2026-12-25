@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {mergeAtlases,remapUV,paintTriangle,projectTextureTriangle,transformTextureUV} from './mesh-texture.js?v=2';
 import {physicalUnits,physicalScale,exportScale,validTextureData,makeColorAtlas,atlasUV} from './mesh-appearance.js?v=3';
-import {distance3,angle3,validCalibration,createCalibration,calibrated,snapCoordinate,alignmentOffsets,distributionOffsets,meshMetrics} from './mesh-measure.js?v=1';
+import {distance3,angle3,validCalibration,createCalibration,calibrated,snapCoordinate,alignmentOffsets,alignmentTarget,distributionOffsets,meshMetrics} from './mesh-measure.js?v=2';
 import {buildEditTopology,groupPoint,moveGroups,brushEdit,symmetricBrushEdit} from './mesh-edit.js?v=2';
 import {mirrorPoint,reflectedMesh,reflectedRotation,arrayPlacements,placeObject,reflectedBrushTargets} from './mesh-patterns.js?v=1';
 import {extrudeMeshFaces,subdivideMeshFaces,splitMeshEdges,insertMeshVertices,connectMeshVertices} from './mesh-topology.js?v=2';
@@ -1275,23 +1275,32 @@ function updateSnapSettings(){
  catch(e){transform.setTranslationSnap(null);transform.setRotationSnap(null);transform.setScaleSnap(null);$('snap-unit-label').textContent='Snapping not active: '+e.message;}
 }
 function boundsOfSelection(){return selection.map(m=>{m.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(m,true);return {min:b.min.toArray(),max:b.max.toArray()};});}
+function alignmentDescription(axis,feature,reference){const vertical=axis==='y',f=feature==='min'?(vertical?'bottom edges':'minimum edges'):feature==='max'?(vertical?'top edges':'maximum edges'):'centers';return {feature:f,reference:reference==='first'?'first-selected '+selection[0]?.name:reference==='average'?'average selected '+f:reference+' selected '+f};}
 function drawAlignmentGuide(){
- disposeGuide(alignmentGuide);if(!$('precision-panel').open||!$('align-guides').checked||!selection.length)return;
- const b=new THREE.Box3().setFromObject(selection[0],true);if(b.isEmpty())return;const center=b.getCenter(new THREE.Vector3()),size=b.getSize(new THREE.Vector3()),span=Math.max(size.x,size.y,size.z,.1),axis=$('align-axis').value,feature=$('align-feature').value;
- for(const [a,color] of [['x',0xf17a83],['y',0x92e5a4],['z',0x73bcff]]){const p=center.clone(),q=center.clone();p[a]-=span*.9;q[a]+=span*.9;guideSegments(alignmentGuide,[p,q],color,.65);}
- const u=axes.filter(a=>a!==axis),plane=feature==='min'?b.min[axis]:feature==='max'?b.max[axis]:center[axis],corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>{const p=center.clone();p[axis]=plane;p[u[0]]+=x*span*.65;p[u[1]]+=y*span*.65;return p;});guideSegments(alignmentGuide,corners.flatMap((p,i)=>[p,corners[(i+1)%4]]),0xffdd76,.85);
+ disposeGuide(alignmentGuide);
+ if(selection.length<2){$('align-status').textContent='Select at least two objects to align. Choose an axis, a matching feature, and the target reference.';return;}
+ try{
+ const bounds=boundsOfSelection(),axis=$('align-axis').value,feature=$('align-feature').value,reference=$('align-reference').value,plane=alignmentTarget(bounds,axis,feature,reference),desc=alignmentDescription(axis,feature,reference),factor=calibration.unit!=='model units'?calibration.factor:1;
+ $('align-status').textContent=selection.length+' selected · '+axis.toUpperCase()+' '+desc.feature+' → '+desc.reference+' ('+measureFormat(plane*factor)+' '+calibration.unit+').';
+ if(!$('precision-panel').open||!$('align-guides').checked)return;
+ const lo=new THREE.Vector3(...[0,1,2].map(i=>Math.min(...bounds.map(b=>b.min[i])))),hi=new THREE.Vector3(...[0,1,2].map(i=>Math.max(...bounds.map(b=>b.max[i])))),center=lo.clone().add(hi).multiplyScalar(.5),size=hi.clone().sub(lo),span=Math.max(size.x,size.y,size.z,.1);
+ center[axis]=plane;
+ for(const [a,color] of [['x',0xf17a83],['y',0x92e5a4],['z',0x73bcff]]){const p=center.clone(),q=center.clone(),half=Math.max(size[a]*.55,span*.1);p[a]-=half;q[a]+=half;guideSegments(alignmentGuide,[p,q],color,.65);}
+ const u=axes.filter(a=>a!==axis),corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>{const p=center.clone();p[u[0]]+=x*Math.max(size[u[0]]*.57,span*.12);p[u[1]]+=y*Math.max(size[u[1]]*.57,span*.12);return p;});
+ guideSegments(alignmentGuide,corners.flatMap((p,i)=>[p,corners[(i+1)%4]]),0xffdd76,.9);
+ }catch(e){$('align-status').textContent='Alignment unavailable: '+e.message;}
 }
 function refreshPrecisionSelection(invalidate=true){
  $('calibration-resize').disabled=calibration.unit==='model units'||!models.children.length;
- if(invalidate)meshMeasurement=null;$('measure-mesh').disabled=!selection.length;$('snap-origins').disabled=!selection.length;$('align-apply').disabled=selection.length<2;$('distribute-apply').disabled=selection.length<3;
- $('align-status').textContent=selection.length>1?'Reference: '+selection[0].name+' · '+selection.length+' selected.':'Select at least two objects to align. First selection is the reference.';refreshGeometryResult();drawAlignmentGuide();updateMeasurementGuides();
+ if(invalidate)meshMeasurement=null;$('measure-mesh').disabled=!selection.length;$('snap-origins').disabled=!selection.length;$('align-apply').disabled=selection.length<2||repairBusy||booleanBusy;$('distribute-apply').disabled=selection.length<3||repairBusy||booleanBusy;$('quick-align').hidden=selection.length<2;for(const id of ['align-top-highest','align-bottom-lowest','align-average-center','align-more'])$(id).disabled=selection.length<2||repairBusy||booleanBusy;
+ refreshGeometryResult();drawAlignmentGuide();updateMeasurementGuides();
 }
 function precisionPosition(kind){
- if(!selection.length)return;if(meshEdit)leaveMeshEdit();stopMeasure();try{const axis=$('align-axis').value;let target;
+ if(!selection.length||repairBusy||booleanBusy||kind==='align'&&selection.length<2||kind==='distribute'&&selection.length<3)return;if(meshEdit)leaveMeshEdit();stopMeasure();try{const axis=$('align-axis').value;let target;
   if(kind==='snap'){const step=translationStep();target=selection.map(m=>m.position.toArray().map(v=>snapCoordinate(v,step)));}
-  else{const bounds=boundsOfSelection(),offset=kind==='align'?alignmentOffsets(bounds,axis,$('align-feature').value):distributionOffsets(bounds,axis);target=selection.map((m,i)=>{const p=m.position.clone();p[axis]+=offset[i];return p.toArray();});}
+  else{const bounds=boundsOfSelection(),offset=kind==='align'?alignmentOffsets(bounds,axis,$('align-feature').value,$('align-reference').value):distributionOffsets(bounds,axis);target=selection.map((m,i)=>{const p=m.position.clone();p[axis]+=offset[i];return p.toArray();});}
   if(target.some(p=>p.some(v=>!Number.isFinite(v)||Math.abs(v)>10000)))throw Error('Position exceeds supported range.');if(!target.some((p,i)=>p.some((v,a)=>Math.abs(v-selection[i].position.toArray()[a])>1e-12))){setStatus('Selection is already positioned at the requested alignment.');return;}
-  checkpoint();for(let i=0;i<selection.length;i++){selection[i].position.fromArray(target[i]);selection[i].updateWorldMatrix(true,false);}refreshSelection();updateStats();setStatus(kind==='snap'?'Snapped selection origins to grid.':kind==='align'?'Aligned selected mesh bounds along '+axis.toUpperCase()+'.':'Distributed selected centers evenly along '+axis.toUpperCase()+'.');
+  checkpoint();for(let i=0;i<selection.length;i++){selection[i].position.fromArray(target[i]);selection[i].updateWorldMatrix(true,false);}refreshSelection();updateStats();setStatus(kind==='snap'?'Snapped selection origins to grid.':kind==='align'?'Aligned '+selection.length+' objects’ '+alignmentDescription(axis,$('align-feature').value,$('align-reference').value).feature+' to the '+alignmentDescription(axis,$('align-feature').value,$('align-reference').value).reference+' along '+axis.toUpperCase()+'.':'Distributed selected centers evenly along '+axis.toUpperCase()+'.');
  }catch(e){setStatus('Precision placement: '+e.message);}
 }
 $('precision-open').addEventListener('click',()=>{const p=$('precision-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});drawAlignmentGuide();});
@@ -1300,7 +1309,9 @@ for(const b of document.querySelectorAll('[data-measure-mode]'))b.addEventListen
 $('measure-done').addEventListener('click',()=>stopMeasure());$('measure-overlay-done').addEventListener('click',()=>stopMeasure());$('measure-clear').addEventListener('click',clearMeasurement);$('calibration-apply').addEventListener('click',applyCalibration);$('calibration-reset').addEventListener('click',resetCalibration);$('measure-mesh').addEventListener('click',calculateGeometry);
 $('measure-precision').addEventListener('change',()=>{refreshCalibrationUI();refreshMeasureUI();});$('precision-snap').addEventListener('change',()=>{$('snap').checked=$('precision-snap').checked;updateSnapSettings();});
 for(const id of ['snap-distance','snap-angle','snap-scale','snap-calibrated'])$(id).addEventListener('change',updateSnapSettings);
-for(const id of ['align-axis','align-feature','align-guides'])$(id).addEventListener('change',drawAlignmentGuide);
+for(const id of ['align-axis','align-feature','align-reference','align-guides'])$(id).addEventListener('change',drawAlignmentGuide);
+for(const [id,feature,reference] of [['align-top-highest','max','highest'],['align-bottom-lowest','min','lowest'],['align-average-center','center','average']])$(id).addEventListener('click',()=>{$('align-axis').value='y';$('align-feature').value=feature;$('align-reference').value=reference;precisionPosition('align');drawAlignmentGuide();});
+$('align-more').addEventListener('click',()=>{const p=$('precision-panel');p.open=true;$('alignment-section').scrollIntoView({block:'nearest',behavior:'auto'});$('align-axis').focus({preventScroll:true});drawAlignmentGuide();});
 $('snap-origins').addEventListener('click',()=>precisionPosition('snap'));$('align-apply').addEventListener('click',()=>precisionPosition('align'));$('distribute-apply').addEventListener('click',()=>precisionPosition('distribute'));
 const measureCanvas=renderer.domElement;
 measureCanvas.addEventListener('pointerdown',e=>{if(!measureMode||e.altKey||e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();measureCanvas.focus({preventScroll:true});const point=measureRayHit(e);measurePress={point,x:e.clientX,y:e.clientY,id:e.pointerId};if(point)measureCanvas.setPointerCapture(e.pointerId);},true);
