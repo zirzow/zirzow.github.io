@@ -24,5 +24,5 @@ export function makeColorAtlas(entries,max=8192){
   ctx.drawImage(canvas,x,y,1,height,x-2,y,2,height);ctx.drawImage(canvas,x+width-1,y,1,height,x+width,y,2,height);ctx.drawImage(canvas,x-2,y,width+4,1,x-2,y-2,width+4,2);ctx.drawImage(canvas,x-2,y+height-1,width+4,1,x-2,y+height,width+4,2);
  }
  const data=canvas.toDataURL('image/png');if(!validTextureData(data))throw Error('Texture atlas exceeds the image budget. Import fewer parts or optimize the source textures.');
- return {data,map,white,width:canvas.width,height:canvas.height,downsampled:false};
+ return {data,map,white,width:canvas.width,height:canvas.height,canvas,downsampled:false};
 }
