@@ -1,11 +1,12 @@
 
 import * as THREE from 'three';
-import {physicalUnits,physicalScale,exportScale,validTextureData,makeColorAtlas,atlasUV} from './mesh-appearance.js?v=1';
+import {mergeAtlases,remapUV,paintTriangle} from './mesh-texture.js?v=1';
+import {physicalUnits,physicalScale,exportScale,validTextureData,makeColorAtlas,atlasUV} from './mesh-appearance.js?v=2';
 import {distance3,angle3,validCalibration,createCalibration,calibrated,snapCoordinate,alignmentOffsets,distributionOffsets,meshMetrics} from './mesh-measure.js?v=1';
 import {buildEditTopology,groupPoint,moveGroups,brushEdit,symmetricBrushEdit} from './mesh-edit.js?v=2';
 import {mirrorPoint,reflectedMesh,reflectedRotation,arrayPlacements,placeObject,reflectedBrushTargets} from './mesh-patterns.js?v=1';
-import {extrudeMeshFaces,subdivideMeshFaces,splitMeshEdges,insertMeshVertices,connectMeshVertices} from './mesh-topology.js?v=1';
-import {bevelMeshEdges,roundMeshCorners,insetMeshFaces,bridgeMeshEdges,bridgeMeshFaces} from './mesh-finish.js?v=1';
+import {extrudeMeshFaces,subdivideMeshFaces,splitMeshEdges,insertMeshVertices,connectMeshVertices} from './mesh-topology.js?v=2';
+import {bevelMeshEdges,roundMeshCorners,insetMeshFaces,bridgeMeshEdges,bridgeMeshFaces} from './mesh-finish.js?v=2';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -78,7 +79,7 @@ function encodeMesh(geometry){
  const positions=[],normals=[],colors=[],uvs=[],indices=[],map=new Map();
  for(let offset=start;offset+2<end;offset+=3){
   const tri=[0,1,2].map(k=>index?index.getX(offset+k):offset+k);
-  for(const old of tri){if(!map.has(old)){map.set(old,positions.length/3);positions.push(p.getX(old),p.getY(old),p.getZ(old));normals.push(n.getX(old),n.getY(old),n.getZ(old));if(color)colors.push(color.getX(old),color.getY(old),color.getZ(old));if(uv)uvs.push(uv.getX(old),uv.getY(old));}indices.push(map.get(old));}
+  for(const old of tri){if(!map.has(old)){map.set(old,positions.length/3);positions.push(p.getX(old),p.getY(old),p.getZ(old));normals.push(n.getX(old),n.getY(old),n.getZ(old));if(color)colors.push(THREE.MathUtils.clamp(color.getX(old),0,1),THREE.MathUtils.clamp(color.getY(old),0,1),THREE.MathUtils.clamp(color.getZ(old),0,1));if(uv)uvs.push(uv.getX(old),uv.getY(old));}indices.push(map.get(old));}
  }
  if(positions.length/3>MESH_MAX_VERTICES)throw Error('Result has too many vertices; reduce segment counts.');
  if(positions.some(v=>!Number.isFinite(v))||normals.some(v=>!Number.isFinite(v)))throw Error('Boolean operation returned invalid coordinates.');
@@ -383,17 +384,18 @@ async function runRepair(op){
  const object=selected,source=object.geometry;repairBusy=true;refreshRepairButtons();
  let geometryResult=null;
  try{
-  if(op!=='inspect'&&object.userData.appearance)throw Error('Bake appearance to vertex colors in Repaint before changing mesh topology.');
+  
   if(op==='fill'&&(!repairAnalysis||repairAnalysis.object!==object||repairAnalysis.geometry!==source||repairAnalysis.tolerance!==repairTolerance()))throw Error('Inspect the mesh again before filling openings.');
   const data=repairJobData(object,op);setStatus('Working on '+object.name+'…');if($('repair-report'))$('repair-report').textContent='Processing mesh…';
   const result=await executeRepairJob(data);
   if(selected!==object||object.geometry!==source||!models.children.includes(object))throw Error('Selection or geometry changed. Select the object and inspect again.');
   if(op!=='inspect'){
    geometryResult=new THREE.BufferGeometry();geometryResult.setAttribute('position',new THREE.BufferAttribute(result.positions,3));geometryResult.setIndex(new THREE.BufferAttribute(result.indices,1));if(result.colors)geometryResult.setAttribute('color',new THREE.BufferAttribute(result.colors,3));geometryResult.computeVertexNormals();geometryResult.computeBoundingBox();geometryResult.computeBoundingSphere();
+   let appearance=null;if(object.userData.appearance){const added=await transferRepairUV(geometryResult,source,op);if(selected!==object||object.geometry!==source)throw Error('Selection changed during texture transfer.');appearance=addTextureIslands(geometryResult,object,added);}
    const payload=encodeMesh(geometryResult);
    checkpoint();object.geometry.dispose();object.geometry=geometryResult;geometryResult=null;object.userData.type='mesh';object.userData.options={};object.userData.profile='';object.userData.mesh=payload;object.userData.repaired=true;
    if(object.userData.importSource)object.userData.importSource={...object.userData.importSource,topology:result.report.closed?'closed':'check'};
-   object.material.vertexColors=!!result.colors;object.material.needsUpdate=true;
+   if(appearance){clearAppearance(object);assignAppearance(object,appearance);}object.material.vertexColors=!!object.geometry.attributes.color;object.material.needsUpdate=true;
    updateStats();syncInspector(true);
   }
   showRepairReport(result,object);setStatus(result.summary+(result.report.closed?' Closed edge topology.':' Open or irregular edges remain.'));
@@ -472,7 +474,7 @@ function editGeometry(list,kind,color,opacity=1,size=5){
 }
 function selectedEditGroups(){const result=new Set();if(!meshEdit)return result;for(const item of meshEdit.picks.values())for(const id of item.ids)result.add(id);return result;}
 function updateEditPanel(redraw=true){
- if(!meshEdit)return;$('paint-brush-options').hidden=meshEdit.brush!=='paint';const s=meshEdit,mode=s.mode,element=['vertex','edge','face'].includes(mode);$('mesh-edit-elements').hidden=!element;$('mesh-edit-brush').hidden=mode!=='brush';host.dataset.editMode=mode;
+ if(!meshEdit)return;$('paint-brush-options').hidden=!['paint','texture'].includes(meshEdit.brush);$('paint-prepare').hidden=meshEdit.brush!=='paint';$('texture-paint-mode-wrap').hidden=meshEdit.brush!=='texture';$('paint-mode-note').textContent=meshEdit.brush==='texture'?'Paint image pixels directly; Colorize retains existing shading and detail. Shared UV islands share painted pixels.':'Vertex paint needs baked appearance; image detail may be lost. Undo restores the original.';const s=meshEdit,mode=s.mode,element=['vertex','edge','face'].includes(mode);$('mesh-edit-elements').hidden=!element;$('mesh-edit-brush').hidden=mode!=='brush';host.dataset.editMode=mode;
  for(const b of document.querySelectorAll('[data-edit-mode]'))b.setAttribute('aria-pressed',String(b.dataset.editMode===mode));
  for(const b of document.querySelectorAll('[data-edit-brush]'))b.setAttribute('aria-pressed',String(b.dataset.editBrush===s.brush));
  $('mesh-edit-hint').textContent=({vertex:'Click near a visible vertex. Shift-click or Add to selection selects multiple vertices.',edge:'Click near an edge of a visible triangle. Shift-click or Add to selection selects multiple edges.',face:'Click a visible triangular face. Shift-click or Add to selection selects multiple faces.',brush:'Drag on the model to apply the active brush. Use Navigate to orbit, or Alt-drag with a mouse.',navigate:'Drag to orbit, scroll or pinch to zoom. Choose an editing mode when ready.'})[mode];
@@ -523,11 +525,11 @@ function editWorkingGeometry(s){
  const g=s.object.geometry.clone();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(s.data.positions),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(s.data.indices),1));g.clearGroups();g.setDrawRange(0,Infinity);return g;
 }
 function updateWorkingGeometry(g){g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();}
-function commitEditGeometry(g,message,source){
+function commitEditGeometry(g,message,source,appearance=null){
  const s=meshEdit;if(!s||s.object.geometry!==source&&s.object.geometry!==g)throw Error('Selected object changed.');
  updateWorkingGeometry(g);const payload=encodeMesh(g),finalGeometry=decodeMesh(payload),topology=checkMeshTopology(finalGeometry),data=editMeshData(finalGeometry);
  checkpoint();s.object.geometry=finalGeometry;if(source!==g)source.dispose();g.dispose();g=finalGeometry;s.object.userData.type='mesh';s.object.userData.options={};s.object.userData.profile='';s.object.userData.mesh=payload;s.object.userData.repaired=true;if(s.object.userData.importSource)s.object.userData.importSource={...s.object.userData.importSource,topology};
- s.object.material.vertexColors=!!g.attributes.color;s.object.material.needsUpdate=true;s.geometry=g;s.data=data;s.picks.clear();resetRepairInspector();updateStats();syncInspector(true);updateEditPanel();setStatus(message+(topology==='closed'?' Closed edge topology.':' Open or irregular edges: inspect with Mesh repair.'));
+ if(appearance){clearAppearance(s.object);assignAppearance(s.object,appearance);}s.object.material.vertexColors=!!g.attributes.color;s.object.material.needsUpdate=true;s.geometry=g;s.data=data;s.textureNeighbors=null;s.picks.clear();resetRepairInspector();updateStats();syncInspector(true);updateEditPanel();setStatus(message+(topology==='closed'?' Closed edge topology.':' Open or irregular edges: inspect with Mesh repair.'));
 }
 function moveSelectedElements(){
  const s=meshEdit;if(!s||!s.picks.size||s.stroke)return;let g;
@@ -541,11 +543,11 @@ function removeSelectedFaces(){
 }
 /* Topology-changing actions preserve color and conforming adjacent triangles. */
 function topologyEditData(s){
- const c=s.geometry.getAttribute('color');let colors=null;if(c){colors=new Float32Array(c.count*3);for(let i=0;i<c.count;i++)colors.set([c.getX(i),c.getY(i),c.getZ(i)],i*3);}
- return {...s.data,colors};
+ const c=s.geometry.getAttribute('color'),uv=s.geometry.getAttribute('uv');let colors=null;if(c){colors=new Float32Array(c.count*3);for(let i=0;i<c.count;i++)colors.set([c.getX(i),c.getY(i),c.getZ(i)],i*3);}
+ const uvs=uv?new Float32Array(uv.count*2):null;if(uv)for(let i=0;i<uv.count;i++)uvs.set([uv.getX(i),uv.getY(i)],i*2);return {...s.data,colors,uvs};
 }
 function topologyGeometry(result){
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(result.positions,3));g.setIndex(new THREE.BufferAttribute(result.indices,1));if(result.colors)g.setAttribute('color',new THREE.BufferAttribute(result.colors,3));updateWorkingGeometry(g);return g;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(result.positions,3));g.setIndex(new THREE.BufferAttribute(result.indices,1));if(result.colors)g.setAttribute('color',new THREE.BufferAttribute(result.colors,3));if(result.uvs)g.setAttribute('uv',new THREE.BufferAttribute(result.uvs,2));updateWorkingGeometry(g);return g;
 }
 function selectTopologyResult(result,op){
  const s=meshEdit;if(!s)return;s.picks.clear();
@@ -563,7 +565,7 @@ function selectTopologyResult(result,op){
  updateEditPanel();
 }
 function runTopologyEdit(op){
- const s=meshEdit;if(!s||!s.picks.size||s.stroke)return;if(s.object.userData.appearance){setStatus('Bake appearance to vertex colors in Repaint before topology-changing operations, or keep the texture and use movement/sculpt tools.');return;}let g=null;
+ const s=meshEdit;if(!s||!s.picks.size||s.stroke)return;let g=null;
  try{
   const data=topologyEditData(s),picks=[...s.picks.values()],faces=picks.map(p=>p.face),before=data.indices.length/3;
   let result,message;
@@ -592,11 +594,11 @@ function runTopologyEdit(op){
   }else if(op==='bridge-face'&&s.mode==='face'){
    result=bridgeMeshFaces(data,faces,MESH_MAX_TRIANGLES);message='Bridged selected face patches; new connecting walls selected.';
   }else return;
-  g=topologyGeometry(result);
+  g=topologyGeometry(result);const appearance=s.object.userData.appearance?addTextureIslands(g,s.object,result.newSurfaceFaces):null;
   // An edit of a closed surface should not introduce open or irregular edges.
   if(checkMeshTopology(s.geometry)==='closed'&&checkMeshTopology(g)!=='closed')throw Error('Edit would break closed edge topology. Original retained; repair or choose a smaller region.');
   const after=result.indices.length/3;
-  commitEditGeometry(g,message+' '+before.toLocaleString()+' → '+after.toLocaleString()+' triangles.',s.geometry);g=null;selectTopologyResult(result,op);
+  commitEditGeometry(g,message+' '+before.toLocaleString()+' → '+after.toLocaleString()+' triangles.',s.geometry,appearance);g=null;selectTopologyResult(result,op);
  }catch(e){g?.dispose();setStatus('Mesh topology: '+e.message);}
 }
 for(const [id,operation] of [['mesh-extrude-faces','extrude'],['mesh-subdivide-faces','subdivide'],['mesh-split-edge','split'],['mesh-insert-vertex','insert'],['mesh-connect-vertices','connect'],['mesh-bevel-edges','bevel'],['mesh-round-corners','round'],['mesh-inset-faces','inset'],['mesh-bridge-edges','bridge-edge'],['mesh-bridge-faces','bridge-face']])$(id).addEventListener('click',()=>runTopologyEdit(operation));
@@ -606,7 +608,7 @@ function sculptAxes(){return ['x','y','z'].filter(a=>$('sculpt-sym-'+a).checked)
 function hideBrushPreview(){brushRing.visible=false;for(const ring of symmetryRings)ring.visible=false;}
 function symmetryMatches(hit,radius){
  const s=meshEdit,axes=sculptAxes(),origin=$('sculpt-sym-center').value==='origin'?[0,0,0]:s.symmetryCenter;
- if(!axes.length||s.brush==='paint')return {hits:[],expected:0};
+ if(!axes.length||['paint','texture'].includes(s.brush))return {hits:[],expected:0};
  const targets=reflectedBrushTargets(hit.point.toArray(),hit.normal.toArray(),axes,origin),hits=[],object=s.object,rc=new THREE.Raycaster(),reach=Math.max(radius*.65,s.data.top.span*1e-6),tolerance=Math.max(radius*.45,s.data.top.span*1e-6);
  for(const target of targets){
   const p=new THREE.Vector3(...target.point),n=new THREE.Vector3(...target.normal).normalize(),start=object.localToWorld(p.clone().addScaledVector(n,reach)),end=object.localToWorld(p.clone().addScaledVector(n,-reach)),direction=end.clone().sub(start);rc.set(start,direction.clone().normalize());rc.near=0;rc.far=direction.length()+1e-7;
@@ -625,14 +627,14 @@ function showBrush(hit,matches=null){
  $('sculpt-sym-status').textContent=sym.expected?sym.hits.length+' of '+sym.expected+' reflected brush locations matched.':'Symmetry off.';syncEditGuide();
 }
 function dabBrush(hit){
- const s=meshEdit,stroke=s?.stroke;if(!stroke||!hit)return;const g=stroke.geometry,radius=stroke.radius,sym=symmetryMatches(hit,radius);
+ const s=meshEdit,stroke=s?.stroke;if(!stroke||!hit)return;if(stroke.kind==='texture'){dabTexture(hit);return;}const g=stroke.geometry,radius=stroke.radius,sym=symmetryMatches(hit,radius);
  if(s.brush==='paint'){const changed=paintDab(g,hit,radius,Number($('mesh-brush-strength').value)/100,new THREE.Color($('paint-brush-color').value),s.data.top);stroke.changed+=changed;showBrush(hit,{hits:[],expected:0});return;}
  const brush=h=>({face:h.face,center:h.point.toArray(),normal:h.normal.toArray(),radius,strength:Number($('mesh-brush-strength').value)/100,tool:s.brush,protect:$('mesh-brush-protect').checked}),options=brush(hit);
  const changed=sym.hits.length?symmetricBrushEdit(g.attributes.position.array,s.data.top,[options,...sym.hits.map(brush)]):brushEdit(g.attributes.position.array,s.data.top,options);
  if(changed){stroke.changed+=changed;updateWorkingGeometry(g);}showBrush(hit,sym);
 }
 function beginEditStroke(e,hit){
- const s=meshEdit;if(!hit||s.stroke)return;if(s.brush==='paint'&&!readyToPaint(s.object)){setStatus('Bake appearance for vertex paint before using the paint brush.');return;}const geometry=editWorkingGeometry(s);s.stroke={kind:s.brush==='paint'?'paint':'sculpt',geometry,source:s.geometry,changed:0,pointerId:e.pointerId,lastX:e.clientX,lastY:e.clientY,radius:brushRadius()};s.object.geometry=geometry;renderer.domElement.setPointerCapture(e.pointerId);dabBrush(hit);
+ const s=meshEdit;if(!hit||s.stroke)return;if(s.brush==='texture'){beginTextureStroke(e,hit);return;}if(s.brush==='paint'&&!readyToPaint(s.object)){setStatus('Bake appearance for vertex paint before using the paint brush.');return;}const geometry=editWorkingGeometry(s);s.stroke={kind:s.brush==='paint'?'paint':'sculpt',geometry,source:s.geometry,changed:0,pointerId:e.pointerId,lastX:e.clientX,lastY:e.clientY,radius:brushRadius()};s.object.geometry=geometry;renderer.domElement.setPointerCapture(e.pointerId);dabBrush(hit);
 }
 function beginElementDrag(e,hit){
  const s=meshEdit;if(!hit||!s.picks.size||s.stroke)return;const geometry=editWorkingGeometry(s),world=s.object.localToWorld(hit.point.clone()),normal=camera.getWorldDirection(new THREE.Vector3()),plane=new THREE.Plane().setFromNormalAndCoplanarPoint(normal,world);
@@ -643,11 +645,12 @@ function dragElements(e){
  const a=stroke.geometry.attributes.position.array;a.set(s.data.positions);stroke.changed=delta.lengthSq()>1e-16?moveGroups(a,s.data.top,stroke.groups,delta.toArray()):0;updateWorkingGeometry(stroke.geometry);
 }
 function cancelEditStroke(){
- const s=meshEdit,stroke=s?.stroke;if(!stroke)return;s.stroke=null;s.object.geometry=stroke.source;stroke.geometry.dispose();editGuide.visible=true;if(renderer.domElement.hasPointerCapture(stroke.pointerId))renderer.domElement.releasePointerCapture(stroke.pointerId);hideBrushPreview();
+ const s=meshEdit,stroke=s?.stroke;if(!stroke)return;s.stroke=null;if(stroke.kind==='texture')cancelTextureStroke(s,stroke);else{s.object.geometry=stroke.source;stroke.geometry.dispose();}editGuide.visible=true;if(renderer.domElement.hasPointerCapture(stroke.pointerId))renderer.domElement.releasePointerCapture(stroke.pointerId);hideBrushPreview();
 }
 function finishEditStroke(){
  const s=meshEdit,stroke=s?.stroke;if(!stroke)return;s.stroke=null;
  if(renderer.domElement.hasPointerCapture(stroke.pointerId))renderer.domElement.releasePointerCapture(stroke.pointerId);editGuide.visible=true;
+ if(stroke.kind==='texture'){finishTextureStroke(s,stroke);return;}
  if(!stroke.changed){s.object.geometry=stroke.source;stroke.geometry.dispose();setStatus(stroke.kind==='move'?'Selection unchanged.':'No vertices affected. Increase the brush radius or use a denser mesh.');return;}
  try{commitEditGeometry(stroke.geometry,stroke.kind==='move'?'Moved selected elements.':stroke.kind==='paint'?'Paint stroke applied.':'Sculpt stroke applied.',stroke.source);}
  catch(e){s.object.geometry=stroke.source;stroke.geometry.dispose();setStatus('Sculpt stroke cancelled: '+e.message);}
@@ -746,7 +749,7 @@ function collectImportParts(root){
  return {parts,bounds,triangles};
 }
 function textureUV(g,texture,index){const uv=g.getAttribute(texture.channel?'uv'+texture.channel:'uv');if(!uv)return null;const v=new THREE.Vector2().fromBufferAttribute(uv,index).applyMatrix3(texture.matrix);if(texture.flipY)v.y=1-v.y;return v;}
-function prepareImportAtlas(parts){const entries=new Map(),wrap=v=>v===THREE.RepeatWrapping?'repeat':v===THREE.MirroredRepeatWrapping?'mirror':'clamp';for(const part of parts){const g=part.object.geometry;for(const mat of Array.isArray(part.object.material)?part.object.material:[part.object.material]){const t=mat?.map;if(!t||!g.getAttribute(t.channel?'uv'+t.channel:'uv'))continue;t.updateMatrix();let e=entries.get(t);if(!e){e={texture:t,image:t.image,min:[Infinity,Infinity],max:[-Infinity,-Infinity],wrapU:wrap(t.wrapS),wrapV:wrap(t.wrapT)};if(!e.image)throw Error('Texture image not loaded.');entries.set(t,e);}const uv=g.getAttribute(t.channel?'uv'+t.channel:'uv');for(let i=0;i<uv.count;i++){const v=textureUV(g,t,i);if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y))throw Error('Invalid texture coordinates.');e.min[0]=Math.min(e.min[0],v.x);e.min[1]=Math.min(e.min[1],v.y);e.max[0]=Math.max(e.max[0],v.x);e.max[1]=Math.max(e.max[1],v.y);}}}return makeColorAtlas([...entries.values()]);}
+function prepareImportAtlas(parts){const entries=new Map(),wrap=v=>v===THREE.RepeatWrapping?'repeat':v===THREE.MirroredRepeatWrapping?'mirror':'clamp';for(const part of parts){const g=part.object.geometry;for(const mat of Array.isArray(part.object.material)?part.object.material:[part.object.material]){const t=mat?.map;if(!t||!g.getAttribute(t.channel?'uv'+t.channel:'uv'))continue;t.updateMatrix();let e=entries.get(t);if(!e){e={texture:t,image:t.image,min:[Infinity,Infinity],max:[-Infinity,-Infinity],wrapU:wrap(t.wrapS),wrapV:wrap(t.wrapT)};if(!e.image)throw Error('Texture image not loaded.');entries.set(t,e);}const uv=g.getAttribute(t.channel?'uv'+t.channel:'uv');for(let i=0;i<uv.count;i++){const v=textureUV(g,t,i);if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y))throw Error('Invalid texture coordinates.');e.min[0]=Math.min(e.min[0],v.x);e.min[1]=Math.min(e.min[1],v.y);e.max[0]=Math.max(e.max[0],v.x);e.max[1]=Math.max(e.max[1],v.y);}}}return makeColorAtlas([...entries.values()],textureLimit());}
 function flattenImport(parts,pivot,factor){
  const atlas=prepareImportAtlas(parts),positions=[],normals=[],colors=[],uvs=[],indices=[];let recalcNormals=false;
  const pvec=new THREE.Vector3(),nvec=new THREE.Vector3(),defaultColor=new THREE.Color(0x2f9eb3);
@@ -861,12 +864,12 @@ function meshVolume(g,signed=false){
  }
  return signed?volume/6:Math.abs(volume/6);
 }
-function prepareSolid(m,normalization){
+function prepareSolid(m,normalization,atlas){
  const g=m.geometry.clone(),matrix=new THREE.Matrix4().multiplyMatrices(normalization,m.matrixWorld);
  try{
   const det=matrix.determinant();if(!Number.isFinite(det)||det===0)throw Error(m.name+' has invalid scale.');
   g.applyMatrix4(matrix);g.clearGroups();
-  for(const attr of Object.keys(g.attributes))if(attr!=='position'&&attr!=='normal')g.deleteAttribute(attr);
+  colorAndUV(g,m,atlas);for(const attr of Object.keys(g.attributes))if(!['position','normal','color',...(atlas?['uv']:[])].includes(attr))g.deleteAttribute(attr);
   if(!g.attributes.normal)g.computeVertexNormals();
   // Always use an explicit compact index and remove degenerate triangles.
   const p=g.attributes.position,i=g.index,available=i?i.count:p.count,start=g.drawRange.start||0,end=Math.min(available,Number.isFinite(g.drawRange.count)?start+g.drawRange.count:available),indices=[];
@@ -885,7 +888,7 @@ function prepareSolid(m,normalization){
 }
 async function runBoolean(kind){
  if(booleanBusy||selection.length<2)return;
- if(selection.some(m=>m.userData.appearance)){setStatus('Bake textured operands to vertex colors in Repaint first. Boolean results use the base representative color.');return;}
+ 
  if(selection.length>12){setStatus('Choose up to 12 objects per Boolean operation.');return;}
  const operands=[...selection],base=operands[0],before=JSON.stringify(snapshot());
  booleanBusy=true;updateBooleanControls();
@@ -905,8 +908,8 @@ async function runBoolean(kind){
   if(!Number.isFinite(span)||span<=1e-9)throw Error('The selected objects are too small or have invalid dimensions.');
   const normalization=new THREE.Matrix4().makeScale(1/span,1/span,1/span).multiply(new THREE.Matrix4().makeTranslation(-center.x,-center.y,-center.z));
   const toBrush=g=>{allocated.add(g);const b=new Brush(g,material);b.updateMatrixWorld(true);brushes.push(b);return b;};
-  const prepared=operands.map(m=>toBrush(prepareSolid(m,normalization)));
-  const evaluator=new Evaluator();evaluator.attributes=['position','normal'];evaluator.useGroups=false;
+  const textureReady=await Promise.all(operands.filter(m=>m.userData.appearance).map(m=>m.userData.textureReady));if(textureReady.some(x=>!x))throw Error('A source texture failed to load.');if(before!==JSON.stringify(snapshot())||selection.some((m,i)=>m!==operands[i])||selection.length!==operands.length)throw Error('Scene changed while textures loaded.');const atlas=makeBooleanAtlas(operands),prepared=operands.map(m=>toBrush(prepareSolid(m,normalization,atlas)));
+  const evaluator=new Evaluator();evaluator.attributes=['position','normal','color',...(atlas?['uv']:[])];evaluator.useGroups=false;
   let result=prepared[0];
   for(let i=1;i<prepared.length;i++){
    if(kind==='subtract'&&!result.geometry.boundingBox.intersectsBox(prepared[i].geometry.boundingBox))throw Error(operands[i].name+' does not overlap the base. Move the cutter into the base and try again.');
@@ -923,7 +926,7 @@ async function runBoolean(kind){
   }
   // Restore world dimensions, using the shared center as the new object pivot.
   const finalGeometry=result.geometry.clone();allocated.add(finalGeometry);finalGeometry.scale(span,span,span);
-  const payload=encodeMesh(finalGeometry),d={type:'mesh',name:(base.name+(kind==='union'?' union':' cut')).slice(0,80),color:representativeColor(base),detail:32,options:{},profile:'',mesh:payload,position:vec(center),rotation:[0,0,0],scale:[1,1,1]};
+  const payload=encodeMesh(finalGeometry),d={type:'mesh',name:(base.name+(kind==='union'?' union':' cut')).slice(0,80),color:'#ffffff',detail:32,options:{},profile:'',mesh:payload,...(atlas?{appearance:atlas.appearance}:{}),position:vec(center),rotation:[0,0,0],scale:[1,1,1]};
   const mesh=makeMesh(d);
   checkpoint();select(null);for(const m of operands)disposeMesh(m);models.add(mesh);select(mesh);updateStats();fit();
   setStatus(kind==='union'?'Combined '+operands.length+' objects into one mesh. Undo restores the originals.':'Cut '+(operands.length-1)+' cutter'+(operands.length===2?'':'s')+' from '+base.name+'. Undo restores the originals.');
@@ -938,6 +941,56 @@ for(const [id,m] of [['move','translate'],['rotate','rotate'],['scale','scale']]
 $('show-grid').addEventListener('change',()=>grid.visible=$('show-grid').checked);$('wireframe').addEventListener('change',()=>{for(const m of models.children)m.material.wireframe=$('wireframe').checked;});
 let dragStart=null;transform.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(e.value)dragStart=snapshot();else if(dragStart){if(JSON.stringify(dragStart)!==JSON.stringify(snapshot())){undoStack.push(dragStart);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();}dragStart=null;syncInspector();}});transform.addEventListener('objectChange',()=>syncInspector());
 /* Local base-color appearance, painting and physical calibration. */
+/* Preserve images and UV islands; assign new, paintable UV space only to
+   surfaces that did not exist on the input mesh. */
+function textureLimit(){return Math.min(8192,renderer.capabilities.maxTextureSize||4096);}
+function atlasData(canvas){const data=canvas.toDataURL('image/png');if(!validTextureData(data))throw Error('Result texture exceeds the project image budget. Original preserved.');return {atlas:data};}
+function requireTextureImage(m){const image=m.material.map?.image;if(!image?.width||!image?.height)throw Error('Texture is still loading. Try again once it is visible.');return image;}
+function makeBooleanAtlas(operands){
+ const textured=operands.filter(m=>m.userData.appearance);if(!textured.length)return null;const images=[],lookup=new Map(),byObject=new Map();for(const m of textured){const key=m.userData.appearance.atlas;let i=lookup.get(key);if(i===undefined){i=images.length;lookup.set(key,i);images.push(requireTextureImage(m));}byObject.set(m,i);}
+ // Reuse an identical atlas without repacking where every operand already uses it.
+ if(images.length===1&&textured.length===operands.length)return {appearance:textured[0].userData.appearance,layout:null,byObject};
+ for(const m of operands)if(!byObject.has(m)){const blank=document.createElement('canvas');blank.width=blank.height=256;const ctx=blank.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,256,256);byObject.set(m,images.length);images.push(blank);}const atlas=mergeAtlases(images,textureLimit());return {appearance:atlasData(atlas.canvas),layout:atlas,byObject};
+}
+function colorAndUV(g,m,atlas){
+ const p=g.attributes.position,c=g.attributes.color,oldUV=g.attributes.uv,colors=new Float32Array(p.count*3),uvs=new Float32Array(p.count*2),tint=m.material.color;
+ const has=!!m.userData.appearance&&!!oldUV;
+ for(let i=0;i<p.count;i++){colors.set([tint.r*(c?c.getX(i):1),tint.g*(c?c.getY(i):1),tint.b*(c?c.getZ(i):1)],i*3);if(atlas){let uv=atlas.layout?.white||[0,0];if(has)uv=atlas.layout?remapUV(oldUV.getX(i),oldUV.getY(i),atlas.layout.rects[atlas.byObject.get(m)],atlas.layout.width,atlas.layout.height):[oldUV.getX(i),oldUV.getY(i)];else if(oldUV&&atlas.layout&&atlas.byObject.has(m))uv=remapUV(THREE.MathUtils.clamp(oldUV.getX(i),0,1),THREE.MathUtils.clamp(oldUV.getY(i),0,1),atlas.layout.rects[atlas.byObject.get(m)],atlas.layout.width,atlas.layout.height);uvs.set(uv,i*2);}}
+ g.setAttribute('color',new THREE.BufferAttribute(colors,3));if(atlas)g.setAttribute('uv',new THREE.BufferAttribute(uvs,2));
+}
+function addTextureIslands(g,m,faceList){
+ const faces=[...new Set(faceList||[])];if(!faces.length)return null;const image=requireTextureImage(m),side=faces.length>4096?16:32,cols=Math.ceil(Math.sqrt(faces.length)),rows=Math.ceil(faces.length/cols),blank=document.createElement('canvas');blank.width=cols*side;blank.height=rows*side;const ctx=blank.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,blank.width,blank.height);
+ const layout=mergeAtlases([image,blank],textureLimit()),appearance=atlasData(layout.canvas),old=g.attributes.uv,p=g.attributes.position,n=g.attributes.normal,c=g.attributes.color,idx=g.index,indices=Array.from(idx.array),positions=[],normals=[],colors=[],uvs=[];
+ for(let i=0;i<p.count;i++){positions.push(p.getX(i),p.getY(i),p.getZ(i));normals.push(n.getX(i),n.getY(i),n.getZ(i));if(c)colors.push(c.getX(i),c.getY(i),c.getZ(i));uvs.push(...remapUV(old?old.getX(i):0,old?old.getY(i):0,layout.rects[0],layout.width,layout.height));}
+ faces.forEach((face,j)=>{if(face<0||face*3+2>=indices.length)return;const x=j%cols*side,y=Math.floor(j/cols)*side,tile=[[x+2,y+2],[x+side-2,y+2],[x+2,y+side-2]];for(let k=0;k<3;k++){const i=indices[face*3+k],id=positions.length/3;if(id>=MESH_MAX_VERTICES)throw Error('New UV islands exceed the editable vertex limit. Use a smaller operation.');positions.push(...positions.slice(i*3,i*3+3));normals.push(...normals.slice(i*3,i*3+3));if(c)colors.push(...colors.slice(i*3,i*3+3));uvs.push(...remapUV(tile[k][0]/blank.width,tile[k][1]/blank.height,layout.rects[1],layout.width,layout.height));indices[face*3+k]=id;}});
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(new THREE.BufferAttribute(new Uint32Array(indices),1));return appearance;
+}
+async function transferRepairUV(g,source,op){
+ const {MeshBVH}=await import('three-mesh-bvh'),reference=source.clone();try{if(!reference.index)reference.setIndex(new THREE.BufferAttribute(Uint32Array.from({length:reference.attributes.position.count},(_,i)=>i),1));const tree=new MeshBVH(reference),rp=reference.attributes.position,ru=reference.attributes.uv,rc=reference.attributes.color,ri=reference.index,p=g.attributes.position,n=g.attributes.normal,idx=g.index,positions=[],normals=[],colors=[],uvs=[],newFaces=[],map=new Map(),indices=[],tri=new THREE.Triangle(),center=new THREE.Vector3(),hit={},v=new THREE.Vector3(),closest=new THREE.Vector3(),weights=new THREE.Vector3();
+ reference.computeBoundingBox();const span=reference.boundingBox.getSize(new THREE.Vector3()).length();
+ for(let face=0;face<idx.count/3;face++){const ids=[idx.getX(face*3),idx.getX(face*3+1),idx.getX(face*3+2)];center.set(0,0,0);for(const i of ids)center.add(v.fromBufferAttribute(p,i));center.multiplyScalar(1/3);const nearest=tree.closestPointToPoint(center,hit);if(!nearest||nearest.faceIndex===undefined)throw Error('Could not transfer source UV coordinates.');
+  const src=[ri.getX(nearest.faceIndex*3),ri.getX(nearest.faceIndex*3+1),ri.getX(nearest.faceIndex*3+2)];tri.set(...src.map(i=>new THREE.Vector3().fromBufferAttribute(rp,i)));
+  if(op==='fill'&&nearest.distance>span*.001)newFaces.push(face);
+  for(const i of ids){v.fromBufferAttribute(p,i);tri.closestPointToPoint(v,closest);tri.getBarycoord(closest,weights);let w=weights.toArray();if(w.some(x=>!Number.isFinite(x)||x<-.001||x>1.001))w=[1,0,0];const u=w.reduce((sum,x,j)=>sum+x*ru.getX(src[j]),0),vv=w.reduce((sum,x,j)=>sum+x*ru.getY(src[j]),0),color=rc?[0,1,2].map(k=>w.reduce((sum,x,j)=>sum+x*(k===0?rc.getX(src[j]):k===1?rc.getY(src[j]):rc.getZ(src[j])),0)):null,key=i+':'+u.toFixed(8)+':'+vv.toFixed(8)+(color?':'+color.map(v=>v.toFixed(6)).join(','):'');
+   let id=map.get(key);if(id===undefined){id=positions.length/3;if(id>=MESH_MAX_VERTICES)throw Error('UV transfer exceeds vertex limit. Original preserved.');map.set(key,id);positions.push(p.getX(i),p.getY(i),p.getZ(i));normals.push(n.getX(i),n.getY(i),n.getZ(i));uvs.push(u,vv);if(color)colors.push(...color.map(v=>THREE.MathUtils.clamp(v,0,1)));}indices.push(id);}
+ }
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));if(rc)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));else g.deleteAttribute('color');g.setIndex(new THREE.BufferAttribute(new Uint32Array(indices),1));g.computeBoundingBox();g.computeBoundingSphere();return newFaces;
+ }finally{reference.dispose();}
+}
+function textureFaceNeighbors(s){if(s.textureNeighbors)return s.textureNeighbors;const f=s.data.top.faces,adj=Array.from({length:f.length},()=>[]),edges=new Map();for(let i=0;i<f.length;i++)for(let k=0;k<3;k++){const a=f[i][k],b=f[i][(k+1)%3],key=Math.min(a,b)+','+Math.max(a,b),previous=edges.get(key);if(previous!==undefined){adj[i].push(previous);adj[previous].push(i);}else edges.set(key,i);}s.textureNeighbors=adj;return adj;}
+function beginTextureStroke(e,hit){
+ const s=meshEdit,m=s.object;if(!m.userData.appearance||!m.geometry.attributes.uv){setStatus('Select a textured model to paint its texture. Use vertex paint for untextured models.');return;}
+ try{const image=requireTextureImage(m),canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;if(canvas.width*canvas.height>33554432)throw Error('This texture is too large for interactive painting. Original resolution retained.');const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);s.stroke={kind:'texture',canvas,ctx,pixels,originalImage:image,changed:0,pointerId:e.pointerId,lastX:e.clientX,lastY:e.clientY,radius:brushRadius()};m.material.map.image=canvas;m.material.map.needsUpdate=true;renderer.domElement.setPointerCapture(e.pointerId);dabTexture(hit);}
+ catch(err){setStatus('Texture paint: '+err.message);}
+}
+function dabTexture(hit){
+ const s=meshEdit,stroke=s?.stroke;if(!stroke||stroke.kind!=='texture'||!hit)return;const g=s.geometry,p=g.attributes.position,uv=g.attributes.uv,index=g.index,adj=textureFaceNeighbors(s),queue=[hit.face],seen=new Set(),brush=new THREE.Color($('paint-brush-color').value),srgb=brush.clone().convertLinearToSRGB(),rgb=[srgb.r*255,srgb.g*255,srgb.b*255],strength=Number($('mesh-brush-strength').value)/100,radius=stroke.radius,coverage=new Map();let changed=0;
+ for(let j=0;j<queue.length;j++){const face=queue[j];if(seen.has(face))continue;seen.add(face);const ids=[0,1,2].map(k=>index?index.getX(face*3+k):face*3+k),verts=ids.map(i=>new THREE.Vector3().fromBufferAttribute(p,i)),tri=new THREE.Triangle(...verts);if(tri.closestPointToPoint(hit.point,new THREE.Vector3()).distanceTo(hit.point)>radius)continue;const coords=ids.map(i=>[uv.getX(i),uv.getY(i)]);changed+=paintTriangle(stroke.pixels.data,stroke.canvas.width,stroke.canvas.height,coords,verts.map(v=>v.toArray()),hit.point.toArray(),radius,strength,rgb,$('texture-paint-mode').value,coverage);for(const next of adj[face]||[])if(!seen.has(next))queue.push(next);}
+ if(changed){stroke.changed+=changed;stroke.ctx.putImageData(stroke.pixels,0,0);s.object.material.map.needsUpdate=true;}showBrush(hit,{hits:[],expected:0});
+}
+function cancelTextureStroke(s,stroke){s.object.material.map.image=stroke.originalImage;s.object.material.map.needsUpdate=true;}
+function finishTextureStroke(s,stroke){if(!stroke.changed){cancelTextureStroke(s,stroke);setStatus('No texture pixels affected. This surface may not have a usable UV island.');return;}try{const appearance=atlasData(stroke.canvas);checkpoint();s.object.userData.appearance=appearance;s.object.userData.textureReady=Promise.resolve(true);s.object.material.map.image=stroke.canvas;s.object.material.map.needsUpdate=true;setStatus('Texture painted at its existing resolution. Undo restores the previous image.');}catch(e){cancelTextureStroke(s,stroke);setStatus('Texture paint cancelled: '+e.message);}}
+
 function assignAppearance(m,appearance){
  if(!validTextureData(appearance?.atlas)||!m.geometry.attributes.uv)return;
  const tex=new THREE.Texture(),image=new Image();tex.colorSpace=THREE.SRGBColorSpace;tex.flipY=false;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
@@ -945,7 +998,7 @@ function assignAppearance(m,appearance){
 }
 function clearAppearance(m){m.material.map?.dispose();m.material.map=null;delete m.userData.appearance;delete m.userData.textureReady;m.material.needsUpdate=true;}
 function refreshAppearanceControls(){if(!$('appearance-fields'))return;const disabled=!selected||repairBusy||booleanBusy;$('appearance-open').disabled=disabled;$('appearance-fields').disabled=disabled;
- if(!selected){$('appearance-status').textContent='Select one model.';return;}const textured=!!selected.userData.appearance;$('appearance-status').textContent=textured?'Original base-color texture retained. Tint or repaint; bake before topology changes.':selected.geometry.attributes.color?'Vertex colors retained. Paint individual connected areas.':'Solid material color. Repaint or bake for local painting.';}
+ if(!selected){$('appearance-status').textContent='Select one model.';return;}const textured=!!selected.userData.appearance;$('appearance-status').textContent=textured?'Original base-color texture retained. Paint directly on image pixels or edit geometry without baking.':selected.geometry.attributes.color?'Vertex colors retained. Paint individual connected areas.':'Solid material color. Repaint or bake for local painting.';}
 function openAppearance(){const p=$('appearance-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});if(selected)$('repaint-color').value='#'+selected.material.color.getHexString();}
 function setAppearanceGeometry(m,g,color,removeTexture){
  const payload=encodeMesh(g),finalGeometry=decodeMesh(payload),topology=checkMeshTopology(finalGeometry);checkpoint();const old=m.geometry;m.geometry=finalGeometry;old.dispose();g.dispose();g=finalGeometry;m.userData.type='mesh';m.userData.options={};m.userData.profile='';m.userData.mesh=payload;m.userData.repaired=true;if(m.userData.importSource)m.userData.importSource={...m.userData.importSource,topology};if(removeTexture)clearAppearance(m);m.material.color.set(color);m.material.vertexColors=!!g.attributes.color;m.material.needsUpdate=true;syncInspector(true);updateStats();
@@ -961,7 +1014,7 @@ async function bakeAppearance(){
  }catch(e){g?.dispose();setStatus('Bake appearance: '+e.message);return false;}
 }
 function readyToPaint(m){return !m.userData.appearance&&!!m.geometry.attributes.color&&m.material.color.getHex()===0xffffff;}
-function choosePaintBrush(){if(!selected)return;if(!meshEdit)enterMeshEdit();if(meshEdit){meshEdit.mode='brush';meshEdit.brush='paint';meshEdit.picks.clear();updateEditPanel();host.scrollIntoView({block:'nearest',behavior:'auto'});setStatus(readyToPaint(selected)?'Paint connected areas with the selected brush color.':'Bake appearance for vertex paint before painting.');}}
+function choosePaintBrush(kind='texture'){if(!selected)return;if(!meshEdit)enterMeshEdit();if(meshEdit){meshEdit.mode='brush';meshEdit.brush=kind;meshEdit.picks.clear();updateEditPanel();host.scrollIntoView({block:'nearest',behavior:'auto'});setStatus(kind==='texture'?(selected.userData.appearance?'Paint directly on the texture at its current resolution.':'No texture attached. Choose vertex paint instead.'):(readyToPaint(selected)?'Paint connected areas with the selected brush color.':'Bake appearance for vertex paint before painting.'));}}
 function paintDab(g,hit,radius,strength,brushColor,top){
  const p=g.attributes.position.array,c=g.attributes.color;if(!c)return 0;const center=hit.point.toArray(),seen=new Set(),queue=[...top.faces[hit.face]||[]],target=[brushColor.r,brushColor.g,brushColor.b];let moved=0;
  for(let j=0;j<queue.length;j++){const id=queue[j];if(seen.has(id))continue;seen.add(id);const q=groupPoint(p,top,id),d=Math.hypot(q[0]-center[0],q[1]-center[1],q[2]-center[2]);if(d>radius)continue;const weight=(1-d/radius)**2*strength;if(weight>0){for(const i of top.groups[id]){const old=[c.getX(i),c.getY(i),c.getZ(i)],next=old.map((v,k)=>v+(target[k]-v)*weight);c.setXYZ(i,...next);}moved++;}for(const next of top.neighbors[id])if(!seen.has(next))queue.push(next);}
@@ -974,7 +1027,7 @@ function resizeCalibration(){
  }catch(e){if(!committed)releasePatternObjects(fresh);setStatus('Resize calibration: '+e.message);}
 }
 $('appearance-open').addEventListener('click',openAppearance);$('repaint-tint').addEventListener('click',()=>{if(!selected)return;checkpoint();selected.material.color.set($('repaint-color').value);syncInspector(true);refreshList();setStatus('Tint applied; original texture and vertex colors preserved.');});
-$('repaint-solid').addEventListener('click',solidRepaint);$('appearance-bake').addEventListener('click',bakeAppearance);$('appearance-paint').addEventListener('click',choosePaintBrush);$('paint-prepare').addEventListener('click',async()=>{if(await bakeAppearance())choosePaintBrush();});$('calibration-resize').addEventListener('click',resizeCalibration);
+$('repaint-solid').addEventListener('click',solidRepaint);$('appearance-bake').addEventListener('click',bakeAppearance);$('appearance-paint').addEventListener('click',()=>choosePaintBrush('texture'));$('appearance-vertex-paint').addEventListener('click',()=>choosePaintBrush('paint'));$('paint-prepare').addEventListener('click',async()=>{if(await bakeAppearance())choosePaintBrush('paint');});$('calibration-resize').addEventListener('click',resizeCalibration);
 
 /* Precision tools: measurement points are attached to local surface coordinates;
    the displayed calibration is project-wide and does not modify exported meshes. */
