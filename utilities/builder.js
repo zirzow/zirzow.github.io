@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {buildEditTopology,groupPoint,moveGroups,brushEdit} from './mesh-edit.js?v=1';
 import {extrudeMeshFaces,subdivideMeshFaces,splitMeshEdges,insertMeshVertices,connectMeshVertices} from './mesh-topology.js?v=1';
+import {bevelMeshEdges,roundMeshCorners,insetMeshFaces,bridgeMeshEdges,bridgeMeshFaces} from './mesh-finish.js?v=1';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -423,7 +424,11 @@ function updateEditPanel(redraw=true){
  for(const kind of ['vertex','edge','face'])$('mesh-topology-'+kind).hidden=mode!==kind;
  $('mesh-connect-vertices').disabled=mode!=='vertex'||s.picks.size!==2||!!s.stroke;
  $('mesh-split-edge').disabled=mode!=='edge'||!s.picks.size||!!s.stroke;
- for(const id of ['mesh-extrude-faces','mesh-subdivide-faces','mesh-insert-vertex'])$(id).disabled=mode!=='face'||!s.picks.size||!!s.stroke;
+ for(const id of ['mesh-extrude-faces','mesh-subdivide-faces','mesh-insert-vertex','mesh-inset-faces'])$(id).disabled=mode!=='face'||!s.picks.size||!!s.stroke;
+ $('mesh-round-corners').disabled=mode!=='vertex'||!s.picks.size||!!s.stroke;
+ $('mesh-bevel-edges').disabled=mode!=='edge'||!s.picks.size||!!s.stroke;
+ $('mesh-bridge-edges').disabled=mode!=='edge'||s.picks.size<2||!!s.stroke;
+ $('mesh-bridge-faces').disabled=mode!=='face'||s.picks.size<2||!!s.stroke;
  if(redraw)drawEditGuide();
 }
 function drawEditGuide(){
@@ -440,7 +445,7 @@ function drawEditGuide(){
 function refreshEditButton(){const b=$('mesh-edit-toggle');if(b)b.disabled=!selected||repairBusy||booleanBusy;}
 function enterMeshEdit(){
  if(!selected||repairBusy||booleanBusy||meshEdit)return;
- try{const data=editMeshData(selected.geometry);meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null};$('mesh-extrude-distance').value=Number((Math.max(data.top.span,1e-8)*.1).toPrecision(4));transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
+ try{const data=editMeshData(selected.geometry);meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null};$('mesh-extrude-distance').value=Number((Math.max(data.top.span,1e-8)*.1).toPrecision(4));$('mesh-inset-distance').value=Number((Math.max(data.top.span,1e-8)*.05).toPrecision(4));transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
  catch(e){setStatus('Mesh edit: '+e.message);}
 }
 function leaveMeshEdit(attach=true){
@@ -517,8 +522,18 @@ function runTopologyEdit(op){
     if(usePicked){if(!p.point)throw Error('Pick a position on each face first, or use Face center.');const r=Array.from(data.indices.subarray(p.face*3,p.face*3+3)),verts=r.map(i=>new THREE.Vector3().fromArray(data.positions,i*3)),w=THREE.Triangle.getBarycoord(new THREE.Vector3(...p.point),...verts,new THREE.Vector3());if(!w)throw Error('Could not locate the picked point.');weights=w.toArray();}
     return {face:p.face,weights};
    });result=insertMeshVertices(data,entries,MESH_MAX_TRIANGLES);message='Inserted '+result.newVertices.length+' vertex/vertices and connected them to the face corners.';
-  }else if(op==='connect'&&s.mode==='vertex'){
+   }else if(op==='connect'&&s.mode==='vertex'){
    result=connectMeshVertices(data,picks.map(p=>p.ids[0]),MESH_MAX_TRIANGLES);message='Connected the selected vertices by replacing the shared diagonal.';
+  }else if(op==='bevel'&&s.mode==='edge'){
+   result=bevelMeshEdges(data,picks.map(p=>p.ids),Number($('mesh-bevel-width').value)/100,MESH_MAX_TRIANGLES);message='Beveled '+result.count+' crease edge(s); chamfer faces selected.';
+  }else if(op==='round'&&s.mode==='vertex'){
+   result=roundMeshCorners(data,picks.map(p=>p.ids[0]),Number($('mesh-round-width').value)/100,Number($('mesh-round-segments').value),MESH_MAX_TRIANGLES);message='Rounded '+result.count+' corner(s); new surface selected.';
+  }else if(op==='inset'&&s.mode==='face'){
+   result=insetMeshFaces(data,faces,Number($('mesh-inset-distance').value),MESH_MAX_TRIANGLES);message='Inset '+result.count+' face patch(es); inner faces selected.';
+  }else if(op==='bridge-edge'&&s.mode==='edge'){
+   result=bridgeMeshEdges(data,picks.map(p=>p.ids),MESH_MAX_TRIANGLES);message='Bridged open boundaries; new connecting faces selected.';
+  }else if(op==='bridge-face'&&s.mode==='face'){
+   result=bridgeMeshFaces(data,faces,MESH_MAX_TRIANGLES);message='Bridged selected face patches; new connecting walls selected.';
   }else return;
   g=topologyGeometry(result);
   // An edit of a closed surface should not introduce open or irregular edges.
@@ -527,7 +542,7 @@ function runTopologyEdit(op){
   commitEditGeometry(g,message+' '+before.toLocaleString()+' → '+after.toLocaleString()+' triangles.',s.geometry);g=null;selectTopologyResult(result,op);
  }catch(e){g?.dispose();setStatus('Mesh topology: '+e.message);}
 }
-for(const [id,operation] of [['mesh-extrude-faces','extrude'],['mesh-subdivide-faces','subdivide'],['mesh-split-edge','split'],['mesh-insert-vertex','insert'],['mesh-connect-vertices','connect']])$(id).addEventListener('click',()=>runTopologyEdit(operation));
+for(const [id,operation] of [['mesh-extrude-faces','extrude'],['mesh-subdivide-faces','subdivide'],['mesh-split-edge','split'],['mesh-insert-vertex','insert'],['mesh-connect-vertices','connect'],['mesh-bevel-edges','bevel'],['mesh-round-corners','round'],['mesh-inset-faces','inset'],['mesh-bridge-edges','bridge-edge'],['mesh-bridge-faces','bridge-face']])$(id).addEventListener('click',()=>runTopologyEdit(operation));
 
 function brushRadius(){return Math.max(1e-9,meshEdit.data.top.span*Number($('mesh-brush-radius').value)/100);}
 function showBrush(hit){
