@@ -210,3 +210,92 @@
  #builder-workspace .ut-fullscreen-icon{font-size:15px}
  #builder-workspace .ut-workspace-tools>button,#builder-workspace .ut-shape-menu>summary{min-height:36px}
 }
+
+/* Touch-first tools: on-canvas camera/edit controls, 44px targets and a
+   docked compact inspector on phones/tablets so the model remains centered. */
+#builder-workspace .ut-touch-nav,#builder-workspace .ut-touch-edit,#builder-workspace .ut-touch-start-edit,#builder-workspace .ut-touch-nudge,#builder-workspace #drawer-expand{display:none}
+#builder-workspace:fullscreen,#builder-workspace.ut-fullscreen-fallback{height:var(--ut-screen-height,100dvh);max-height:var(--ut-screen-height,100dvh)}
+#builder-workspace .ut-viewport canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(any-pointer:coarse),(max-width:850px){
+ #builder-workspace .ut-touch-nav{position:absolute;right:8px;top:8px;display:grid;gap:5px;z-index:10;touch-action:manipulation}
+ #builder-workspace .ut-touch-nav button,#builder-workspace .ut-touch-start-edit,#builder-workspace .ut-touch-edit button{background:#122b42ed;color:#fff;border:1px solid #7393aa;border-radius:8px;padding:5px 8px;min-width:44px;min-height:44px;font-size:13px;line-height:1.1;box-shadow:0 2px 6px #0003;touch-action:manipulation}
+ #builder-workspace .ut-touch-nav button:first-child,#builder-workspace .ut-touch-nav button:nth-child(2){font-size:24px}
+ #builder-workspace .ut-touch-nav button[aria-pressed=true],#builder-workspace .ut-touch-edit button[aria-pressed=true]{background:#146d8a;border-color:#b4e8f4;box-shadow:inset 0 0 0 1px #b4e8f4}
+ #builder-workspace .ut-touch-start-edit{display:block;position:absolute;bottom:8px;left:8px;z-index:10}
+ #builder-workspace .ut-touch-edit{display:flex;flex-wrap:wrap;position:absolute;bottom:8px;left:8px;right:8px;gap:5px;z-index:10;pointer-events:none}
+ #builder-workspace .ut-touch-edit button{pointer-events:auto;min-width:44px;padding-inline:7px}
+ #builder-workspace .ut-touch-edit[hidden],#builder-workspace .ut-touch-start-edit[hidden]{display:none!important}
+ #builder-workspace .ut-touch-nudge{display:block;border:1px solid var(--az-edge);border-radius:9px;padding:8px;margin:10px 0}
+ #builder-workspace .ut-touch-nudge h3{margin:0 0 7px}
+ #builder-workspace .ut-touch-nudge-buttons{align-self:end;display:flex;flex-wrap:nowrap;gap:5px}
+ #builder-workspace .ut-touch-nudge-buttons button{flex:1;font-size:20px;min-width:44px}
+ #builder-workspace .ut-workspace-tools>button,#builder-workspace .ut-shape-menu>summary,#builder-workspace .ut-viewport-toolbar button,#builder-workspace .ut-viewport-toolbar select,#builder-workspace .ut-quick-actions button,#builder-workspace .ut-drawer-scroll button,#builder-workspace .ut-drawer-header button,#builder-workspace .ut-shape-popup button,#builder-workspace .ut-drawer-scroll summary{min-height:44px;min-width:44px;touch-action:manipulation}
+ #builder-workspace .ut-drawer-scroll input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),#builder-workspace .ut-drawer-scroll select,#builder-workspace .ut-drawer-scroll textarea,#builder-workspace .ut-workspace-title input{font-size:16px;min-height:44px}
+ #builder-workspace .ut-drawer-scroll input[type=checkbox],#builder-workspace .ut-drawer-scroll input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--az-accent)}
+ #builder-workspace .ut-drawer-scroll label:has(input[type=checkbox]),#builder-workspace .ut-drawer-scroll label:has(input[type=radio]){min-height:44px;align-items:center}
+ #builder-workspace .ut-object-list>div{min-height:44px}
+ #builder-workspace .ut-drawer-scroll input[type=range]{min-height:44px;touch-action:pan-y}
+ #builder-workspace .ut-drawer-scroll{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+ #builder-workspace .ut-shape-popup .ut-shapes button{min-height:46px}
+ #builder-workspace .ut-viewport-toolbar .ut-camera-tools select{font-size:16px}
+ #builder-workspace #measure-overlay{right:62px;max-width:calc(100% - 76px)}
+}
+/* Tablet: dock the drawer to the side, never over the rendering area. */
+@media(max-width:1024px) and (min-width:701px){
+ #builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{grid-template-columns:minmax(0,1fr) minmax(240px,30%);grid-template-areas:"view drawer"}
+ #builder-workspace .ut-workspace-drawer{position:static;inset:auto;width:auto;height:auto;box-shadow:none}
+}
+/* Portrait phones: small docked, independently scrolling sheet. Expanding
+   the sheet is an explicit temporary action and closing it restores canvas. */
+@media(max-width:700px) and (orientation:portrait){
+ #builder-workspace .ut-build-grid,#builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{height:max(540px,83dvh);grid-template-columns:minmax(0,1fr)}
+ #builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{grid-template-areas:"view" "drawer";grid-template-rows:minmax(0,1fr) min(28dvh,245px);gap:6px}
+ #builder-workspace[data-panel]:not([data-panel="none"])[data-drawer-expanded="true"] .ut-build-grid{grid-template-rows:minmax(0,1fr) min(43dvh,360px)}
+ #builder-workspace:fullscreen .ut-build-grid,#builder-workspace.ut-fullscreen-fallback .ut-build-grid{height:auto}
+ #builder-workspace .ut-workspace-drawer{position:static;inset:auto;width:auto;height:auto;box-shadow:none}
+ #builder-workspace #drawer-expand{display:block;margin-left:auto;font-size:12px}
+ #builder-workspace .ut-drawer-header{padding:4px 8px}
+ #builder-workspace .ut-workspace-header{gap:4px}
+ #builder-workspace .ut-workspace-tools{gap:4px}
+ #builder-workspace .ut-workspace-tools>button,#builder-workspace .ut-shape-menu>summary{min-height:44px;font-size:12px;padding-inline:8px}
+ #builder-workspace .ut-viewport-toolbar .ut-control-group{flex-wrap:nowrap}
+ #builder-workspace .ut-viewport-toolbar .ut-camera-tools select{max-width:105px}
+ #builder-workspace .ut-touch-edit{gap:4px}
+ #builder-workspace .ut-touch-edit button{font-size:11px;padding-inline:6px}
+ #builder-workspace .ut-touch-nav{right:6px;top:6px}
+ #builder-workspace .ut-view-meta{font-size:11px}
+ #builder-workspace #builder-status{max-height:2.9em}
+}
+/* Short landscape phones retain side-by-side canvas and tools. */
+@media(max-height:520px) and (orientation:landscape){
+ #builder-workspace .ut-build-grid,#builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"view";height:max(320px,86dvh)}
+ #builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{grid-template-columns:minmax(0,1fr) minmax(210px,29%);grid-template-areas:"view drawer"}
+ #builder-workspace .ut-workspace-drawer{position:static;inset:auto;width:auto;height:auto;box-shadow:none}
+ #builder-workspace:fullscreen .ut-build-grid,#builder-workspace.ut-fullscreen-fallback .ut-build-grid{height:auto}
+ #builder-workspace .ut-touch-nav{top:5px;right:5px;grid-template-columns:repeat(2,44px);gap:4px}
+ #builder-workspace .ut-touch-edit{bottom:4px;left:4px;gap:3px}
+ #builder-workspace .ut-touch-edit button{font-size:11px;padding-inline:5px}
+ #builder-workspace .ut-touch-start-edit{bottom:4px;left:4px}
+ #builder-workspace .ut-workspace-tools,#builder-workspace .ut-viewport-toolbar{gap:4px}
+ #builder-workspace .ut-workspace-tools>button,#builder-workspace .ut-shape-menu>summary,#builder-workspace .ut-viewport-toolbar button{padding-inline:6px;font-size:12px}
+}
+
+#builder-workspace .ut-short-label{display:none}
+@media(max-width:700px){
+ #builder-workspace .ut-long-label{display:none}
+ #builder-workspace .ut-short-label{display:inline}
+ #builder-workspace .ut-workspace-tools>button,#builder-workspace .ut-shape-menu>summary{padding-inline:6px}
+ #builder-workspace .ut-viewport-toolbar .ut-camera-tools>label,#builder-workspace #fullscreen-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ #builder-workspace #fullscreen{min-width:44px;min-height:44px}
+ #builder-workspace #fullscreen .ut-fullscreen-icon{font-size:21px}
+ #builder-workspace .ut-workspace-title input{min-width:0}
+ #builder-workspace .ut-viewport-toolbar .ut-camera-tools select{max-width:105px;min-width:70px}
+ #builder-workspace .ut-viewport-toolbar .ut-control-group{gap:3px}
+ #builder-workspace .ut-touch-nav{grid-template-columns:repeat(2,44px);gap:4px}
+ #builder-workspace .ut-touch-nav button{padding-inline:4px;font-size:11px}
+ #builder-workspace #touch-orbit{min-width:44px;width:44px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{grid-template-rows:minmax(0,1fr) min(25dvh,220px)}
+ #builder-workspace[data-panel]:not([data-panel="none"])[data-drawer-expanded="true"] .ut-build-grid{grid-template-rows:minmax(0,1fr) min(43dvh,360px)}
+}
