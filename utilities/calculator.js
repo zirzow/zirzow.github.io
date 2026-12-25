@@ -1,0 +1,32 @@
+/* Zirzow Lab scientific expression parser. No eval or executable user input. */
+function calculate(source,mode='deg',ans=0,memory=0){
+ const tokens=[];let s=source.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replaceAll('π','pi').replaceAll('√','sqrt').replaceAll('²','^2').replaceAll('³','^3').trim();
+ while(s.length){const m=s.match(/^\s*(?:(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?|([a-zA-Z]+)|([+\-*/^!%(),]))/);if(!m)throw Error('Unrecognized input near '+s.slice(0,12));tokens.push(m[1]!==undefined?Number(m[1]+(m[2]||'')):(m[3]||m[4]).toLowerCase());s=s.slice(m[0].length).trimStart();if(tokens.length>300)throw Error('Expression is too long.');}
+ let i=0;const peek=()=>tokens[i],take=()=>tokens[i++],accept=t=>peek()===t&&(i++,true),expect=t=>{if(!accept(t))throw Error('Expected '+t);};
+ const rad=x=>mode==='deg'?x*Math.PI/180:x,angle=x=>mode==='deg'?x*180/Math.PI:x;
+ const fn={sin:x=>Math.sin(rad(x)),cos:x=>Math.cos(rad(x)),tan:x=>{if(Math.abs(Math.cos(rad(x)))<1e-14)throw Error('Tangent is undefined at this angle.');return Math.tan(rad(x));},asin:x=>angle(Math.asin(x)),acos:x=>angle(Math.acos(x)),atan:x=>angle(Math.atan(x)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,sqrt:Math.sqrt,cbrt:Math.cbrt,ln:Math.log,log:Math.log10,exp:Math.exp,abs:Math.abs,floor:Math.floor,ceil:Math.ceil,round:Math.round};
+ const constants={pi:Math.PI,e:Math.E,ans,m:memory};
+ function atom(){if(accept('(')){const a=sum();expect(')');return a;}const t=take();if(typeof t==='number')return t;if(Object.hasOwn(constants,t))return constants[t];if(Object.hasOwn(fn,t)){expect('(');const a=sum();expect(')');return fn[t](a);}throw Error('Expected a number, constant, or function.');}
+ function postfix(){let a=atom();while(peek()==='!'||peek()==='%'){if(take()==='%')a/=100;else{if(!Number.isInteger(a)||a<0||a>170)throw Error('Factorial requires an integer from 0 to 170.');let v=1;for(let k=2;k<=a;k++)v*=k;a=v;}}return a;}
+ function power(){const a=postfix();return accept('^')?Math.pow(a,unary()):a;}
+ function unary(){if(accept('+'))return unary();if(accept('-'))return -unary();return power();}
+ function product(){let a=unary();while(i<tokens.length){if(accept('*'))a*=unary();else if(accept('/')){const b=unary();if(b===0)throw Error('Cannot divide by zero.');a/=b;}else if(peek()==='('||typeof peek()==='number'||(typeof peek()==='string'&&/^[a-z]+$/.test(peek())))a*=unary();else break;}return a;}
+ function sum(){let a=product();while(i<tokens.length){if(accept('+'))a+=product();else if(accept('-'))a-=product();else break;}return a;}
+ if(!tokens.length)throw Error('Enter an expression.');const out=sum();if(i!==tokens.length)throw Error('Unexpected token: '+peek());if(!Number.isFinite(out))throw Error('Result is outside the real-number range or undefined.');return Object.is(out,-0)?0:out;
+}
+function format(n){return Number(n.toPrecision(13)).toString();}
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id),expr=$('expression'),out=$('answer'),err=$('calc-error'),hist=$('history'),keys=$('keypad');
+ let ans=0,mem=0,history=[],mode='deg';
+ const keyRows=[
+ ['MC','MR','M+','M−','AC'],['sin','cos','tan','(',')'],['asin','acos','atan','π','e'],['log','ln','exp','√','∛'],['x²','x³','xʸ','1/x','!'],['7','8','9','÷','⌫'],['4','5','6','×','%'],['1','2','3','−','abs'],['0','.','EE','+','=']
+ ];
+ const inserts={sin:'sin(',cos:'cos(',tan:'tan(',asin:'asin(',acos:'acos(',atan:'atan(',log:'log(',ln:'ln(',exp:'exp(',abs:'abs(','√':'sqrt(','∛':'cbrt(','x²':'^2','x³':'^3','xʸ':'^','1/x':'1/(','EE':'e','×':'*','÷':'/','−':'-'};
+ function insert(v){const a=expr.selectionStart??expr.value.length,b=expr.selectionEnd??a;expr.setRangeText(v,a,b,'end');expr.focus();err.textContent='';}
+ function result(record=true){try{const source=expr.value.trim();const n=calculate(source,mode,ans,mem);ans=n;out.textContent=format(n);err.textContent='';if(record){history.unshift({source,n,mode});history=history.slice(0,40);renderHistory();}return n;}catch(e){err.textContent=e.message;return null;}}
+ function renderMemory(){$('memory-status').textContent='Memory: '+format(mem);}
+ function renderHistory(){hist.replaceChildren();if(!history.length){const li=document.createElement('li');li.className='ut-note';li.textContent='No calculations yet.';hist.append(li);return;}for(const item of history){const li=document.createElement('li'),b=document.createElement('button'),v=document.createElement('span');b.type='button';b.textContent=item.source+' ('+item.mode.toUpperCase()+')';v.className='ut-result';v.textContent='= '+format(item.n);b.append(v);b.addEventListener('click',()=>{expr.value=item.source;mode=item.mode;document.querySelector('input[name=angle][value='+mode+']').checked=true;expr.focus();});li.append(b);hist.append(li);}}
+ function action(key){if(key==='='){result();return;}if(key==='AC'){expr.value='';out.textContent='0';err.textContent='';expr.focus();return;}if(key==='⌫'){let a=expr.selectionStart,b=expr.selectionEnd;if(a===b)a=Math.max(0,a-1);expr.setRangeText('',a,b,'end');expr.focus();return;}if(key==='MC'){mem=0;renderMemory();return;}if(key==='MR'){insert('m');return;}if(key==='M+'||key==='M−'){const n=expr.value.trim()?result(false):ans;if(n!==null){mem+=key==='M+'?n:-n;if(!Number.isFinite(mem)){mem=0;err.textContent='Memory overflow.';}renderMemory();}return;}insert(inserts[key]??key);}
+ for(const key of keyRows.flat()){const b=document.createElement('button');b.type='button';b.textContent=key;if(/^\d$/.test(key))b.className='ut-key-number';if(key==='=')b.className='ut-key-equals';b.setAttribute('aria-label',({'⌫':'Backspace','AC':'Clear expression','EE':'Scientific notation exponent','MC':'Clear memory','MR':'Recall memory','M+':'Add to memory','M−':'Subtract from memory','xʸ':'Power','√':'Square root','∛':'Cube root','1/x':'Reciprocal'})[key]||key);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>action(key));keys.append(b);}
+ document.querySelectorAll('input[name=angle]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)mode=r.value;}));expr.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();result();}if(e.key==='Escape'){action('AC');}});$('use-ans').addEventListener('click',()=>insert('ans'));$('clear-history').addEventListener('click',()=>{history=[];renderHistory();});$('copy-answer').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(format(ans));err.textContent='Result copied.';}catch{err.textContent='Copy unavailable; select the displayed result.';}});
+}
