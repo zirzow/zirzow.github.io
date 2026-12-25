@@ -171,7 +171,7 @@ function refreshList(){
   button.addEventListener('click',e=>select(m,multiMode||e.shiftKey||e.ctrlKey||e.metaKey));row.append(check,button);list.append(row);
  }
  if(!models.children.length){const p=document.createElement('p');p.className='ut-note';p.textContent='No objects. Add a shape.';list.append(p);}
- if(hadFocus){const controls=[...list.querySelectorAll(kind==='INPUT'?'input':'button')];(controls.find(el=>el.dataset.objectIndex===previous)||controls.at(-1)||$('shape-buttons').querySelector('button'))?.focus({preventScroll:true});}
+ if(hadFocus){const controls=[...list.querySelectorAll(kind==='INPUT'?'input':'button')];(controls.find(el=>el.dataset.objectIndex===previous)||controls.at(-1)||$('shape-menu').querySelector('summary'))?.focus({preventScroll:true});}
 }
 $('multi-select')?.addEventListener('click',()=>{multiMode=!multiMode;$('multi-select').setAttribute('aria-pressed',String(multiMode));setStatus(multiMode?'Multi-select on. Click objects to add or remove them.':'Multi-select off. Click an object to select it alone.');});
 $('clear-selection')?.addEventListener('click',()=>select(null));
@@ -183,7 +183,7 @@ function syncInspector(full=false){if(!selected)return;refreshPrecisionSelection
  profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
 function replaceGeometry(d){try{const g=geometry(d);checkpoint();selected.geometry.dispose();selected.geometry=g;resetMaterialRegions(selected);selected.userData.detail=d.detail;selected.userData.options=clone(d.options);selected.userData.profile=d.profile;syncInspector(true);updateStats();setStatus('Geometry updated.');}catch(e){setStatus(e.message);}}
 function add(t,offset=[0,.5,0]){if(models.children.length>=150){setStatus('Maximum 150 objects.');return;}const def=defaults[t],i=serial++;const d={type:t,name:def.name+' '+(i+1),color:colors[i%colors.length],detail:32,options:clone(def.options),profile:def.profile||'',position:offset,rotation:[0,0,0],scale:[1,1,1]};try{const mesh=makeMesh(d);checkpoint();models.add(mesh);select(mesh);updateStats();setStatus('Added '+mesh.name+'.');}catch(e){setStatus(e.message);}}
-for(const b of document.querySelectorAll('[data-shape]'))b.addEventListener('click',()=>{const off=models.children.length?[(models.children.length%5)*.3,.5,0]:[0,.5,0];add(b.dataset.shape,off);if(models.children.length===1)fit();});
+for(const b of document.querySelectorAll('[data-shape]'))b.addEventListener('click',()=>{const off=models.children.length?[(models.children.length%5)*.3,.5,0]:[0,.5,0];add(b.dataset.shape,off);$('shape-menu').open=false;$('shape-menu').querySelector('summary')?.focus({preventScroll:true});if(models.children.length===1)fit();});
 for(const [key,step] of [['position','.05'],['rotation','1'],['scale','.05']])for(const a of axes){const label=document.createElement('label'),input=document.createElement('input');label.textContent=a.toUpperCase();input.type='number';input.id=key+'-'+a;input.step=step;input.min=key==='scale'?'0.001':'-10000';input.max='10000';label.append(input);$(key+'-fields').append(label);input.addEventListener('change',()=>{if(!selected)return;const v=Number(input.value);if(!Number.isFinite(v)||input.value.trim()===''){syncInspector(true);return;}checkpoint();selected[key][a]=key==='rotation'?THREE.MathUtils.degToRad(number(v,-36000,36000,0)):number(v,key==='scale'?.001:-10000,10000,1);syncInspector();});}
 $('object-name').addEventListener('change',()=>{if(!selected)return;checkpoint();selected.name=$('object-name').value.trim()||'Object';if($('selected-label'))$('selected-label').textContent='Selected: '+selected.name;refreshList();syncInspector();});
 $('object-color').addEventListener('change',()=>{if(!selected)return;checkpoint();baseMat(selected).color.set($('object-color').value);refreshList();});
@@ -404,7 +404,7 @@ async function runRepair(op){
  }catch(error){setStatus('Mesh repair: '+error.message);if(selected===object&&$('repair-report')){if(repairAnalysis?.object===object&&repairAnalysis.geometry===object.geometry){const p=document.createElement('p');p.textContent=error.message;$('repair-report').replaceChildren(p);}else $('repair-report').textContent=error.message;}}
  finally{geometryResult?.dispose();repairBusy=false;refreshRepairButtons();}
 }
-$('mesh-repair-open')?.addEventListener('click',()=>{if(meshEdit)leaveMeshEdit();if(!selected)return;const tab=document.querySelector('[data-panel-target="properties"]');if(tab&&matchMedia('(max-width: 850px)').matches)tab.click();const panel=$('mesh-repair-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});}});
+$('mesh-repair-open')?.addEventListener('click',()=>{if(meshEdit)leaveMeshEdit();if(!selected)return;showWorkspacePanel('properties');const panel=$('mesh-repair-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});}});
 for(const [id,op] of [['repair-inspect','inspect'],['repair-clean','clean'],['repair-fill','fill'],['repair-smooth','smooth'],['repair-simplify','simplify']])$(id)?.addEventListener('click',()=>runRepair(op));
 $('repair-hole')?.addEventListener('change',()=>{drawRepairGuide();refreshRepairButtons();});
 $('repair-preview')?.addEventListener('change',drawRepairGuide);
@@ -452,7 +452,7 @@ function executeMirror(){
   checkpoint();if(!copy)for(const source of operands)disposeMesh(source);for(const m of fresh)models.add(m);committed=true;selection=[...fresh];refreshSelection();updateStats();setStatus((copy?'Created ':'Mirrored ')+fresh.length+' object(s) across '+axis.toUpperCase()+' = '+Number(plane.toPrecision(6))+'. Winding and positive scales preserved.');
  }catch(e){if(!committed)releasePatternObjects(fresh);setStatus('Mirror: '+e.message);}
 }
-$('pattern-open').addEventListener('click',()=>{if(meshEdit)leaveMeshEdit();const panel=$('object-pattern-panel');panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});});
+$('pattern-open').addEventListener('click',()=>{if(meshEdit)leaveMeshEdit();showWorkspacePanel('tools');const panel=$('object-pattern-panel');panel.open=true;panel.scrollIntoView({block:'nearest',behavior:'auto'});panel.querySelector('summary')?.focus({preventScroll:true});});
 $('object-pattern-fields').addEventListener('input',refreshPatternControls);$('object-pattern-fields').addEventListener('change',refreshPatternControls);
 $('pattern-circle-even').addEventListener('click',()=>{const n=Number($('pattern-circle-count').value);if(Number.isInteger(n)&&n>=2&&n<=150)$('pattern-circle-angle').value=360/n;refreshPatternControls();});
 $('mirror-apply').addEventListener('click',executeMirror);$('pattern-apply').addEventListener('click',executePattern);
@@ -506,7 +506,7 @@ function drawEditGuide(){
 function refreshEditButton(){const b=$('mesh-edit-toggle');if(b)b.disabled=!selected||repairBusy||booleanBusy;refreshPatternControls();refreshAppearanceControls();}
 function enterMeshEdit(){
  if(!selected||repairBusy||booleanBusy||meshEdit)return;if(measureMode)stopMeasure();
- try{const data=editMeshData(selected.geometry);selected.geometry.computeBoundingBox();const symmetryCenter=selected.geometry.boundingBox.getCenter(new THREE.Vector3()).toArray();meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null,symmetryCenter};$('mesh-extrude-distance').value=Number((Math.max(data.top.span,1e-8)*.1).toPrecision(4));$('mesh-inset-distance').value=Number((Math.max(data.top.span,1e-8)*.05).toPrecision(4));transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
+ try{const data=editMeshData(selected.geometry);selected.geometry.computeBoundingBox();const symmetryCenter=selected.geometry.boundingBox.getCenter(new THREE.Vector3()).toArray();meshEdit={object:selected,geometry:selected.geometry,data,mode:'vertex',brush:'pull',picks:new Map(),stroke:null,symmetryCenter};$('mesh-extrude-distance').value=Number((Math.max(data.top.span,1e-8)*.1).toPrecision(4));$('mesh-inset-distance').value=Number((Math.max(data.top.span,1e-8)*.05).toPrecision(4));transform.detach();orbit.enabled=true;resetRepairInspector();$('mesh-edit-panel').hidden=false;showWorkspacePanel('tools');$('mesh-edit-panel').scrollIntoView({block:'nearest',behavior:'auto'});$('mesh-edit-toggle').setAttribute('aria-pressed','true');$('mesh-edit-toggle').textContent='Editing mesh';$('object-fields').disabled=true;updateEditPanel();setStatus('Mesh edit mode. Select vertices, edges, faces or Sculpt.');}
  catch(e){setStatus('Mesh edit: '+e.message);}
 }
 function leaveMeshEdit(attach=true){
@@ -1041,7 +1041,7 @@ function refreshMaterialUI(){
  $('material-load').disabled=!list.value||disabled;$('material-apply').disabled=disabled||(active&&!faces.length);$('material-map-preview-wrap').hidden=!d?.map;const preview=$('material-map-preview');if(d?.map){if(preview.getAttribute('src')!==d.map)preview.src=d.map;$('material-map-info').textContent=d.kind==='height'?'Height converted to tangent-space normal map':'RGB normal map';}else preview.removeAttribute('src');
  if($('mesh-material-open'))$('mesh-material-open').disabled=!faces.length||disabled;
 }
-function openSurface(faces=false){if(!selected)return;if(faces){if(!meshEdit||meshEdit.mode!=='face')selectRegionFaces([]);$('material-target').value='faces';$('mesh-edit-multi').checked=true;}else $('material-target').value='whole';if(!surfaceDisplayed.has(selected)||!faces){surfaceDisplayed.set(selected,true);fillSurfaceControls(currentSurface());}const panel=$('material-panel');panel.open=true;panel.scrollIntoView({block:'nearest'});refreshMaterialUI();}
+function openSurface(faces=false){if(!selected)return;if(faces){if(!meshEdit||meshEdit.mode!=='face')selectRegionFaces([]);$('material-target').value='faces';$('mesh-edit-multi').checked=true;}else $('material-target').value='whole';if(!surfaceDisplayed.has(selected)||!faces){surfaceDisplayed.set(selected,true);fillSurfaceControls(currentSurface());}showWorkspacePanel('tools');const panel=$('material-panel');panel.open=true;panel.scrollIntoView({block:'nearest'});refreshMaterialUI();}
 async function uploadSurfaceMap(file){if(!selected||!file)return;const m=selected,kind=$('material-map-kind').value;try{if(file.size>20_000_000||!(/\.(png|jpe?g|webp)$/i.test(file.name)||['image/png','image/jpeg','image/webp'].includes(file.type)))throw Error('Choose PNG, JPEG or WebP up to 20 MB.');const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read image'));reader.readAsDataURL(file);});const image=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Could not decode image'));i.src=src;});if(!models.children.includes(m))return;
  const w=image.naturalWidth,h=image.naturalHeight;if(w*h>16777216||Math.max(w,h)>textureLimit())throw Error('Detail map exceeds device limit. Choose a smaller image.');const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);if(kind==='height'){const pixels=ctx.getImageData(0,0,w,h);pixels.data.set(heightToNormalPixels(pixels.data,w,h));ctx.putImageData(pixels,0,0);}const map=canvas.toDataURL('image/png');if(!validTextureData(map))throw Error('Detail image exceeds project budget.');surfaceDrafts.set(m,{map,kind});if(selected===m){refreshMaterialUI();setStatus('Detail map ready. Apply material to preview.');}
  }catch(e){setStatus('Detail map: '+e.message);}}
@@ -1181,7 +1181,7 @@ $('texture-file').addEventListener('change',e=>{const f=e.target.files[0];e.targ
 $('texture-reset').addEventListener('click',resetTextureMapping);$('texture-apply').addEventListener('click',applyImageTexture);
 function refreshAppearanceControls(){if(!$('appearance-fields'))return;const disabled=!selected||repairBusy||booleanBusy;$('appearance-open').disabled=disabled;$('appearance-fields').disabled=disabled;refreshTextureUpload();refreshMaterialUI();
  if(!selected){$('appearance-status').textContent='Select one model.';return;}const textured=!!selected.userData.appearance;$('appearance-status').textContent=textured?'Original base-color texture retained. Paint directly on image pixels or edit geometry without baking.':selected.geometry.attributes.color?'Vertex colors retained. Paint individual connected areas.':'Solid material color. Repaint or bake for local painting.';}
-function openAppearance(){const p=$('appearance-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});if(selected)$('repaint-color').value='#'+baseMat(selected).color.getHexString();}
+function openAppearance(){showWorkspacePanel('tools');const p=$('appearance-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});if(selected)$('repaint-color').value='#'+baseMat(selected).color.getHexString();}
 function setAppearanceGeometry(m,g,color,removeTexture){
  const payload=encodeMesh(g),finalGeometry=decodeMesh(payload),topology=checkMeshTopology(finalGeometry);checkpoint();const old=m.geometry;m.geometry=finalGeometry;old.dispose();g.dispose();g=finalGeometry;m.userData.type='mesh';m.userData.options={};m.userData.profile='';m.userData.mesh=payload;m.userData.repaired=true;if(m.userData.importSource)m.userData.importSource={...m.userData.importSource,topology};if(removeTexture)clearAppearance(m);baseMat(m).color.set(color);baseMat(m).vertexColors=!!g.attributes.color;baseMat(m).needsUpdate=true;if(m.userData.materialStyle)rebuildMaterialStyle(m);syncInspector(true);updateStats();
 }
@@ -1196,7 +1196,7 @@ async function bakeAppearance(){
  }catch(e){g?.dispose();setStatus('Bake appearance: '+e.message);return false;}
 }
 function readyToPaint(m){return !m.userData.appearance&&!!m.geometry.attributes.color&&baseMat(m).color.getHex()===0xffffff;}
-function choosePaintBrush(kind='texture'){if(!selected)return;if(!meshEdit)enterMeshEdit();if(meshEdit){meshEdit.mode='brush';meshEdit.brush=kind;meshEdit.picks.clear();updateEditPanel();host.scrollIntoView({block:'nearest',behavior:'auto'});setStatus(kind==='texture'?(selected.userData.appearance?'Paint directly on the texture at its current resolution.':'No texture attached. Choose vertex paint instead.'):(readyToPaint(selected)?'Paint connected areas with the selected brush color.':'Bake appearance for vertex paint before painting.'));}}
+function choosePaintBrush(kind='texture'){if(!selected)return;if(!meshEdit)enterMeshEdit();if(meshEdit){meshEdit.mode='brush';meshEdit.brush=kind;meshEdit.picks.clear();updateEditPanel();showWorkspacePanel('tools');$('mesh-edit-panel').scrollIntoView({block:'nearest',behavior:'auto'});setStatus(kind==='texture'?(selected.userData.appearance?'Paint directly on the texture at its current resolution.':'No texture attached. Choose vertex paint instead.'):(readyToPaint(selected)?'Paint connected areas with the selected brush color.':'Bake appearance for vertex paint before painting.'));}}
 function paintDab(g,hit,radius,strength,brushColor,top){
  const p=g.attributes.position.array,c=g.attributes.color;if(!c)return 0;const center=hit.point.toArray(),seen=new Set(),queue=[...top.faces[hit.face]||[]],target=[brushColor.r,brushColor.g,brushColor.b];let moved=0;
  for(let j=0;j<queue.length;j++){const id=queue[j];if(seen.has(id))continue;seen.add(id);const q=groupPoint(p,top,id),d=Math.hypot(q[0]-center[0],q[1]-center[1],q[2]-center[2]);if(d>radius)continue;const weight=(1-d/radius)**2*strength;if(weight>0){for(const i of top.groups[id]){const old=[c.getX(i),c.getY(i),c.getZ(i)],next=old.map((v,k)=>v+(target[k]-v)*weight);c.setXYZ(i,...next);}moved++;}for(const next of top.neighbors[id])if(!seen.has(next))queue.push(next);}
@@ -1292,7 +1292,7 @@ function drawAlignmentGuide(){
 }
 function refreshPrecisionSelection(invalidate=true){
  $('calibration-resize').disabled=calibration.unit==='model units'||!models.children.length;
- if(invalidate)meshMeasurement=null;$('measure-mesh').disabled=!selection.length;$('snap-origins').disabled=!selection.length;$('align-apply').disabled=selection.length<2||repairBusy||booleanBusy;$('distribute-apply').disabled=selection.length<3||repairBusy||booleanBusy;$('quick-align').hidden=selection.length<2;for(const id of ['align-top-highest','align-bottom-lowest','align-average-center','align-more'])$(id).disabled=selection.length<2||repairBusy||booleanBusy;
+ if(invalidate)meshMeasurement=null;$('measure-mesh').disabled=!selection.length;$('snap-origins').disabled=!selection.length;$('align-apply').disabled=selection.length<2||repairBusy||booleanBusy;$('distribute-apply').disabled=selection.length<3||repairBusy||booleanBusy;$('quick-align').hidden=selection.length<2;$('quick-align-open').hidden=selection.length<2;for(const id of ['align-top-highest','align-bottom-lowest','align-average-center','align-more'])$(id).disabled=selection.length<2||repairBusy||booleanBusy;
  refreshGeometryResult();drawAlignmentGuide();updateMeasurementGuides();
 }
 function precisionPosition(kind){
@@ -1303,7 +1303,7 @@ function precisionPosition(kind){
   checkpoint();for(let i=0;i<selection.length;i++){selection[i].position.fromArray(target[i]);selection[i].updateWorldMatrix(true,false);}refreshSelection();updateStats();setStatus(kind==='snap'?'Snapped selection origins to grid.':kind==='align'?'Aligned '+selection.length+' objects’ '+alignmentDescription(axis,$('align-feature').value,$('align-reference').value).feature+' to the '+alignmentDescription(axis,$('align-feature').value,$('align-reference').value).reference+' along '+axis.toUpperCase()+'.':'Distributed selected centers evenly along '+axis.toUpperCase()+'.');
  }catch(e){setStatus('Precision placement: '+e.message);}
 }
-$('precision-open').addEventListener('click',()=>{const p=$('precision-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});drawAlignmentGuide();});
+$('precision-open').addEventListener('click',()=>{showWorkspacePanel('tools');const p=$('precision-panel');p.open=true;p.scrollIntoView({block:'nearest',behavior:'auto'});p.querySelector('summary')?.focus({preventScroll:true});drawAlignmentGuide();});
 $('precision-panel').addEventListener('toggle',drawAlignmentGuide);
 for(const b of document.querySelectorAll('[data-measure-mode]'))b.addEventListener('click',()=>startMeasure(b.dataset.measureMode));
 $('measure-done').addEventListener('click',()=>stopMeasure());$('measure-overlay-done').addEventListener('click',()=>stopMeasure());$('measure-clear').addEventListener('click',clearMeasurement);$('calibration-apply').addEventListener('click',applyCalibration);$('calibration-reset').addEventListener('click',resetCalibration);$('measure-mesh').addEventListener('click',calculateGeometry);
@@ -1311,7 +1311,7 @@ $('measure-precision').addEventListener('change',()=>{refreshCalibrationUI();ref
 for(const id of ['snap-distance','snap-angle','snap-scale','snap-calibrated'])$(id).addEventListener('change',updateSnapSettings);
 for(const id of ['align-axis','align-feature','align-reference','align-guides'])$(id).addEventListener('change',drawAlignmentGuide);
 for(const [id,feature,reference] of [['align-top-highest','max','highest'],['align-bottom-lowest','min','lowest'],['align-average-center','center','average']])$(id).addEventListener('click',()=>{$('align-axis').value='y';$('align-feature').value=feature;$('align-reference').value=reference;precisionPosition('align');drawAlignmentGuide();});
-$('align-more').addEventListener('click',()=>{const p=$('precision-panel');p.open=true;$('alignment-section').scrollIntoView({block:'nearest',behavior:'auto'});$('align-axis').focus({preventScroll:true});drawAlignmentGuide();});
+$('align-more').addEventListener('click',()=>{showWorkspacePanel('tools');const p=$('precision-panel');p.open=true;$('alignment-section').scrollIntoView({block:'nearest',behavior:'auto'});$('align-axis').focus({preventScroll:true});drawAlignmentGuide();});
 $('snap-origins').addEventListener('click',()=>precisionPosition('snap'));$('align-apply').addEventListener('click',()=>precisionPosition('align'));$('distribute-apply').addEventListener('click',()=>precisionPosition('distribute'));
 const measureCanvas=renderer.domElement;
 measureCanvas.addEventListener('pointerdown',e=>{if(!measureMode||e.altKey||e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();measureCanvas.focus({preventScroll:true});const point=measureRayHit(e);measurePress={point,x:e.clientX,y:e.clientY,id:e.pointerId};if(point)measureCanvas.setPointerCapture(e.pointerId);},true);
@@ -1331,24 +1331,35 @@ $('perspective')?.addEventListener('click',()=>chooseView('perspective'));for(co
 orbit.addEventListener('start',()=>{if($('camera-view'))$('camera-view').value='perspective';$('view-label').textContent='Perspective';});
 function resize(){if(busy)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(host);resize();
-/* Workspace display and accessible mobile panel navigation. */
+/* Canvas-first workspace. Panels share one independently scrolling drawer. */
+function showWorkspacePanel(target='none',focus=false){
+ const workspace=$('builder-workspace'),drawer=$('workspace-drawer'),previous=workspace.dataset.panel||'none';
+ if(!['none','scene','properties','tools','project'].includes(target))return;
+ workspace.dataset.panel=target;drawer.hidden=target==='none';
+ for(const name of ['scene','properties','tools','project'])$(name+'-panel').hidden=name!==target;
+ for(const b of workspace.querySelectorAll('[data-panel-target]'))b.setAttribute('aria-pressed',String(b.dataset.panelTarget===target));
+ $('drawer-title').textContent=({scene:'Objects',properties:'Object properties',tools:'Modeling tools',project:'Project & export'})[target]||'Workspace controls';
+ if(previous!==target)$('drawer-scroll').scrollTop=0;
+ if(focus&&target==='none')workspace.querySelector('[data-panel-target="'+previous+'"]')?.focus({preventScroll:true});
+ requestAnimationFrame(resize);
+}
 function setupWorkspaceLayout(){
  const workspace=$('builder-workspace'),toggle=$('fullscreen'),label=$('fullscreen-label');
  if(!workspace||!toggle||!label)return;
- const compact=matchMedia('(max-width: 850px)'),project=$('project-actions');
- if(project)project.open=!compact.matches;
- workspace.dataset.enhanced='true';
+ const project=$('project-actions'),shapeMenu=$('shape-menu');
+ if(project)project.open=true;
+ workspace.dataset.enhanced='true';showWorkspacePanel('none');
  for(const button of workspace.querySelectorAll('[data-panel-target]')){
-  button.addEventListener('click',()=>{
-   workspace.dataset.panel=button.dataset.panelTarget;
-   for(const b of workspace.querySelectorAll('[data-panel-target]'))b.setAttribute('aria-pressed',String(b===button));
-  });
+  button.addEventListener('click',()=>{shapeMenu.open=false;const target=button.dataset.panelTarget;showWorkspacePanel(workspace.dataset.panel===target?'none':target);});
  }
- let fallback=false,oldOverflow='',oldRootOverflow='',scrollPosition=0,background=[];
+ $('drawer-close').addEventListener('click',()=>showWorkspacePanel('none',true));$('quick-align-open').addEventListener('click',()=>{showWorkspacePanel('tools');$('quick-align').scrollIntoView({block:'nearest'});});
+ $('shape-import').addEventListener('click',()=>{shapeMenu.open=false;showWorkspacePanel('scene');$('import-model').click();});
+ document.addEventListener('pointerdown',e=>{if(shapeMenu.open&&!shapeMenu.contains(e.target))shapeMenu.open=false;});
+ let fallback=false,oldOverflow='',oldRootOverflow='',scrollPosition=0,background=[],lastFullscreen=false;
  const nativeElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
  function active(){return fallback||nativeElement()===workspace;}
  function refreshFullscreen(){
-  const on=active();
+  const on=active();if(on&&!lastFullscreen){showWorkspacePanel('none');shapeMenu.open=false;workspace.scrollTop=0;}lastFullscreen=on;
   toggle.setAttribute('aria-pressed',String(on));label.textContent=on?'Exit full screen':'Full screen';
   requestAnimationFrame(()=>{resize();renderer.render(scene,camera);});
  }
@@ -1382,7 +1393,7 @@ function setupWorkspaceLayout(){
  }
  toggle.addEventListener('click',changeFullscreen);
  for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,refreshFullscreen);
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&fallback){event.preventDefault();exitFallback();}});
+ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(shapeMenu.open){event.preventDefault();event.stopImmediatePropagation();shapeMenu.open=false;shapeMenu.querySelector('summary')?.focus({preventScroll:true});return;}if(meshEdit||measureMode)return;if(workspace.dataset.panel!=='none'){event.preventDefault();event.stopImmediatePropagation();showWorkspacePanel('none',true);return;}if(fallback){event.preventDefault();exitFallback();}});
 }
 setupWorkspaceLayout();
 
