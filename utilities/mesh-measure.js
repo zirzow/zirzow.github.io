@@ -7,7 +7,18 @@ export function validCalibration(c){if(!c||!measurementUnits.includes(c.unit)||c
 export function createCalibration(a,b,length,unit){const measured=distance3(a,b),known=Number(length);if(!(measured>0)||!(known>0)||!Number.isFinite(known)||!measurementUnits.includes(unit)||unit==='model units')throw Error('Choose two distinct endpoints, a positive reference length and a physical unit.');const factor=known/measured;if(!Number.isFinite(factor)||factor<1e-15||factor>1e15)throw Error('Calibration factor is outside the supported range.');return {unit,factor};}
 export function calibrated(value,cal,power=1){return value*validCalibration(cal).factor**power;}
 export function snapCoordinate(v,step){if(!(step>0)||!Number.isFinite(step))throw Error('Snap increment must be positive.');return Math.round(v/step)*step;}
-export function alignmentOffsets(bounds,axis,feature){const i=['x','y','z'].indexOf(axis);if(i<0||!['min','center','max'].includes(feature)||!bounds.length)throw Error('Choose a valid alignment axis and feature.');const coord=b=>feature==='center'?(b.min[i]+b.max[i])/2:b[feature][i],target=coord(bounds[0]);return bounds.map(b=>target-coord(b));}
+export function alignmentCoordinates(bounds,axis,feature){
+ const i=['x','y','z'].indexOf(axis);if(i<0||!['min','center','max'].includes(feature)||!bounds.length)throw Error('Choose a valid alignment axis and feature.');
+ return bounds.map(b=>{const lo=b.min[i],hi=b.max[i];if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi)throw Error('Invalid object bounds.');return feature==='center'?lo+(hi-lo)/2:feature==='min'?lo:hi;});
+}
+export function alignmentTarget(bounds,axis,feature,reference='first'){
+ const coordinates=alignmentCoordinates(bounds,axis,feature);
+ switch(reference){case 'first':return coordinates[0];case 'highest':return Math.max(...coordinates);case 'lowest':return Math.min(...coordinates);case 'average':return coordinates.reduce((sum,v)=>sum+v/coordinates.length,0);default:throw Error('Choose a valid alignment reference.');}
+}
+export function alignmentOffsets(bounds,axis,feature,reference='first'){
+ const target=alignmentTarget(bounds,axis,feature,reference);
+ return alignmentCoordinates(bounds,axis,feature).map(v=>target-v);
+}
 export function distributionOffsets(bounds,axis){const i=['x','y','z'].indexOf(axis);if(i<0||bounds.length<3)throw Error('Select at least three objects to distribute.');const center=b=>(b.min[i]+b.max[i])/2,sorted=bounds.map((b,j)=>({j,c:center(b)})).sort((a,b)=>a.c-b.c),step=(sorted.at(-1).c-sorted[0].c)/(sorted.length-1),out=Array(bounds.length).fill(0);sorted.forEach((x,j)=>out[x.j]=sorted[0].c+j*step-x.c);return out;}
 export function meshMetrics(positions,indices,matrix){
  if(positions.length<9||positions.length%3||indices.length%3)throw Error('Invalid triangle geometry.');
