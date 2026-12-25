@@ -148,9 +148,70 @@ function figureReport(ds,isPct,number=1,toolDate='',dataDate=''){
  return {title,caption,observations,refs,toolRef,method,comparison};
 }
 
-function rates(s,src){const [h,...rows]=csv(s),ix=k=>h.findIndex(v=>v.toLowerCase()===k),get=(r,k)=>r[ix(k)];if(['geography','year','births','deaths','population'].some(k=>ix(k)<0))throw Error('Expected geography,year,births,deaths,population.');const seen=new Set;return rows.map(r=>{let name=get(r,'geography'),year=num(get(r,'year'),'Year'),b=num(get(r,'births'),'Births'),d=num(get(r,'deaths'),'Deaths'),p=num(get(r,'population'),'Midyear population',true);if(!name||year<1800||year>2100)throw Error('Enter a geography and a year between 1800 and 2100.');let key=JSON.stringify([name,year]);if(seen.has(key))throw Error('Duplicate geography/year: '+name+' '+year);seen.add(key);return {name,year,b,d,p,cbr:1000*b/p,cdr:1000*d/p,ni:100*(b-d)/p,source:get(r,'source')||src||'Student-supplied vital statistics'}})}
+function rates(s,src,meta={}){const [h,...rows]=csv(s),ix=k=>h.findIndex(v=>v.toLowerCase()===k),get=(r,k)=>r[ix(k)];if(['geography','year','births','deaths','population'].some(k=>ix(k)<0))throw Error('Expected geography,year,births,deaths,population.');const seen=new Set;return rows.map(r=>{let name=get(r,'geography'),year=num(get(r,'year'),'Year'),b=num(get(r,'births'),'Births'),d=num(get(r,'deaths'),'Deaths'),p=num(get(r,'population'),'Midyear population',true);if(!name||year<1800||year>2100)throw Error('Enter a geography and a year between 1800 and 2100.');let key=JSON.stringify([name,year]);if(seen.has(key))throw Error('Duplicate geography/year: '+name+' '+year);seen.add(key);return {name,year,b,d,p,cbr:1000*b/p,cdr:1000*d/p,ni:100*(b-d)/p,source:get(r,'source')||src||'Student-supplied vital statistics',birthsSource:get(r,'births_source')||meta.birthsSource||'',deathsSource:get(r,'deaths_source')||meta.deathsSource||'',populationSource:get(r,'population_source')||meta.populationSource||'',accessDate:get(r,'access_date')||meta.accessDate||''}})}
+
+const isSyntheticRate=r=>/\b(?:synthetic|illustrative|simulated|fictional)\b/i.test(r.source+' '+r.name);
+const rate2=n=>(Math.abs(n)<0.005?0:n).toFixed(2);
+function rateTrend(rows,key,label){
+ const first=rows[0],last=rows[rows.length-1];
+ if(rows.length===1)return label+' was '+rate2(first[key])+' per 1,000 in '+first.year+'; a single year cannot indicate a trend.';
+ const diff=last[key]-first[key],steps=rows.slice(1).map((r,i)=>r[key]-rows[i][key]),epsilon=0.005;
+ const ups=steps.some(v=>v>=epsilon),downs=steps.some(v=>v<=-epsilon);
+ const direction=Math.abs(diff)<epsilon?'was nearly unchanged at the endpoints':diff>0?'increased by '+rate2(diff)+' per 1,000':'decreased by '+rate2(-diff)+' per 1,000';
+ const pattern=ups&&downs?' Rates fluctuated between observed years.':ups?' The recorded values were nondecreasing.':downs?' The recorded values were nonincreasing.':' All recorded values were nearly unchanged at two-decimal precision.';
+ return label+' '+direction+' from '+rate2(first[key])+' in '+first.year+' to '+rate2(last[key])+' in '+last.year+'.'+pattern;
+}
+function describeRatePanel(panel){
+ const rows=[...panel.rows].sort((a,b)=>a.year-b.year),first=rows[0],last=rows[rows.length-1],n=rows.length,missing=last.year-first.year+1-n;
+ const sign=r=>Math.sign(r.b-r.d);
+ const positive=rows.filter(r=>sign(r)>0).length,negative=rows.filter(r=>sign(r)<0).length,equal=n-positive-negative;
+ const gap=r=>Math.abs(r.cbr-r.cdr),largest=Math.max(...rows.map(gap)),peaks=rows.filter(r=>Math.abs(gap(r)-largest)<1e-9);
+ const peakText=peaks.map(r=>r.year).join(', '),peak=peaks[0];
+ const lastText=sign(last)>0?'births exceeded deaths':sign(last)<0?'deaths exceeded births':'births equaled deaths';
+ let changes=[];for(let i=1;i<n;i++){if(rows[i].year!==rows[i-1].year+1)continue;if(sign(rows[i])!==sign(rows[i-1]))changes.push(rows[i-1].year+'–'+rows[i].year)}
+ const status=positive===n?'Positive natural increase throughout the observed years':negative===n?'Negative natural increase throughout the observed years':equal===n?'Zero natural increase throughout the observed years':'Mixed natural increase across observed years';
+ const pattern=n===1?(sign(last)>0?'Positive natural increase in the observed year':sign(last)<0?'Negative natural increase in the observed year':'Zero natural increase in the observed year'):status;
+ const evidence=rateTrend(rows,'cbr','Crude birth rate')+' '+rateTrend(rows,'cdr','Crude death rate')+' '+(missing?'There '+(missing===1?'is ':'are ')+missing+' missing year'+(missing===1?'':'s')+' within the observed range; missing values are not interpolated. ':'')+'The largest absolute birth–death rate gap was '+rate2(largest)+' per 1,000 in '+peakText+(peaks.length===1?' ('+rate2(peak.cbr)+' births and '+rate2(peak.cdr)+' deaths per 1,000)':' (tied)')+'.';
+ const explanation=(n===1?'In the observed year, ':'Across '+n+' observed years, ')+(n===1?lastText+'.':'births exceeded deaths in '+positive+' year'+(positive===1?'':'s')+', deaths exceeded births in '+negative+' year'+(negative===1?'':'s')+', and rates were equal in '+equal+' year'+(equal===1?'':'s')+'.')+' In '+last.year+', natural increase was '+rate2(last.ni)+'% ('+lastText+'; '+(last.b-last.d).toLocaleString('en-US')+' net births minus deaths).'+(changes.length?' The sign of natural increase changed between consecutive observations in '+changes.join(', ')+'.':'')+' Natural increase excludes migration; these data alone cannot establish total population growth, fertility trends, health risk, or causes of rate changes.';
+ return {d:{name:panel.name},type:pattern,evidence,explanation,rows,first,last,missing,positive,negative,equal,largest};
+}
+function rateFigureReport(panels,number=2,toolDate=''){
+ const multi=panels.length>1;
+ const observations=panels.map((p,i)=>({...describeRatePanel(p),panel:multi?String.fromCharCode(65+i):''}));
+ const range=o=>o.first.year===o.last.year?String(o.first.year):o.first.year+'–'+o.last.year;
+ const ranges=[...new Set(observations.map(range))];
+ const title='Figure '+number+'. Annual crude birth and death rates in '+observations.map(o=>o.d.name+(ranges.length>1?' ('+range(o)+')':'')).join(' and ')+(ranges.length===1?' ('+ranges[0]+')':'')+'.';
+ const all=observations.flatMap(o=>o.rows),synthetic=all.every(isSyntheticRate),someSynthetic=all.some(isSyntheticRate);
+ const dataText=observations.map(o=>(o.panel?'('+o.panel+') ':'')+o.d.name+' ('+range(o)+', '+o.rows.length+' annual record'+(o.rows.length===1?'':'s')+')').join('; ');
+ const caption='Annual crude birth rates (CBR) and crude death rates (CDR) for '+dataText+'. Rates are calculated as the annual number of live births or deaths, respectively, divided by the matching midyear population and multiplied by 1,000. Each point represents an observed annual rate; teal lines show birth rates and orange lines show death rates. Lines connect consecutive observed years only; missing years are not interpolated.'+(multi?' Panels share year and vertical axes.':'')+' Natural increase is (CBR − CDR) ÷ 10, expressed as percent per year, excluding migration. '+(synthetic?'All displayed records are synthetic teaching examples, not actual measurements of any city.':someSynthetic?'The selection includes both synthetic example records and imported records; do not treat the synthetic values as observations.':'The displayed records are imported or entered by the user; verify completeness, residency definitions, boundaries and denominator alignment against the original sources.')+' Rates are crude, not age-standardized. Uncertainty is not plotted. Visualization generated with ZirzowLab.';
+ const refs=[];
+ observations.forEach(o=>{
+  const grouped=new Map;
+  for(const r of o.rows){
+   let simulated=isSyntheticRate(r);
+   let key=JSON.stringify([simulated,r.source,r.birthsSource||'',r.deathsSource||'',r.populationSource||'',r.accessDate||'']);
+   if(!grouped.has(key))grouped.set(key,{r,years:[]});
+   grouped.get(key).years.push(r.year);
+  }
+  for(const {r,years} of grouped.values()){
+   const coverage=years.length===1?String(years[0]):years[0]+'–'+years.at(-1)+' ('+years.length+' records)';
+   const prefix=o.d.name+', '+coverage+'. ';
+   if(isSyntheticRate(r)){refs.push({text:prefix+'ZirzowLab synthetic vital-statistics teaching dataset. Not an external demographic data source.'});continue}
+   refs.push({text:prefix+'Combined source as supplied: '+r.source+'.'});
+   for(const [name,value] of [['Live births',r.birthsSource],['All-cause deaths',r.deathsSource],['Midyear population denominator',r.populationSource]]){
+    refs.push({text:name+': '+(value||'[enter the original agency, dataset/table title, year or release, and URL]')+'. Access date: '+(r.accessDate||'[enter original access date]')+'.'});
+   }
+  }
+ });
+ const toolRef='ZirzowLab. “Age Structure & Population Data Virtual Lab” [Interactive visualization tool]. https://zirzowlab.org/virtual-labs/environmental-science/age-structure/.'+(toolDate?' Accessed '+toolDate+'.':'');
+ const method='The report describes changes between the first and last observed years, the direction of recorded year-to-year steps, and the largest absolute rate gap. It does not fit a statistical trend or estimate missing years. Rates are calculated from the supplied counts and denominators. Crude rates reflect age composition; changes can also reflect migration, reporting, or other factors. Check the original vital-statistics and population-estimate sources; do not interpret the descriptive findings as causation, statistical significance, or actual total population growth.';
+ let comparison='';
+ if(multi){let a=observations[0],b=observations[1],common=a.rows.map(r=>r.year).filter(y=>b.rows.some(r=>r.year===y));if(common.length){const year=Math.max(...common),ar=a.rows.find(r=>r.year===year),br=b.rows.find(r=>r.year===year);comparison='Latest common observed year ('+year+'): '+a.d.name+' CBR '+rate2(ar.cbr)+', CDR '+rate2(ar.cdr)+'; '+b.d.name+' CBR '+rate2(br.cbr)+', CDR '+rate2(br.cdr)+' per 1,000. Natural increase was '+rate2(ar.ni)+'% versus '+rate2(br.ni)+'%, respectively. Compare only if the underlying definitions and denominators are comparable.'}else comparison='These datasets have no common observed years; do not make a same-year comparison.';if(someSynthetic&&!synthetic)comparison+=' One selection includes synthetic practice data; it must not be used as a real geographic comparator.'}
+ return {title,caption,observations,refs,toolRef,method,comparison};
+}
+
 const demoRateCSV='geography,year,births,deaths,population,source\nHarbor (illustrative),2020,1450,900,100000,Synthetic example\nHarbor (illustrative),2021,1410,930,101000,Synthetic example\nHarbor (illustrative),2022,1350,970,102000,Synthetic example\nHarbor (illustrative),2023,1270,990,103000,Synthetic example\nHarbor (illustrative),2024,1200,1010,104000,Synthetic example\nBay (illustrative),2020,950,1150,100000,Synthetic example\nBay (illustrative),2021,920,1180,100000,Synthetic example\nBay (illustrative),2022,900,1190,99500,Synthetic example\nBay (illustrative),2023,880,1200,99000,Synthetic example\nBay (illustrative),2024,860,1220,98500,Synthetic example';
 const escapeCSV=s=>'"'+String(s).replace(/"/g,'""')+'"';
 function ageCSV(ds){return 'geography,period,age,male,female,source\n'+ds.flatMap(d=>ages.map((a,i)=>[d.name,d.period,a,d.m[i],d.f[i],d.source].map(escapeCSV).join(','))).join('\n')}
-root.AgeLab={ages,cities,csv,parseAge,metrics,shapeAnalysis,figureReport,rates,demoRateCSV,ageCSV,escapeCSV};
+root.AgeLab={ages,cities,csv,parseAge,metrics,shapeAnalysis,figureReport,rates,rateFigureReport,demoRateCSV,ageCSV,escapeCSV};
 })(typeof window==='undefined'?globalThis:window);
