@@ -16,8 +16,8 @@ export function moveGroups(positions,top,groups,delta){
 }
 // Brush follows the connected surface from the picked triangle rather than
 // affecting a separate nearby shell. Radius and displacement are local units.
-export function brushEdit(positions,top,{face,center,radius,strength,tool,normal,protect=true}){
- if(!Number.isFinite(radius)||radius<=0||!top.faces[face])return 0;
+export function collectBrushChanges(positions,top,{face,center,radius,strength,tool,normal,protect=true}){
+ if(!Number.isFinite(radius)||radius<=0||!top.faces[face])return [];
  const seen=new Set(),queue=[],active=[],r2=radius*radius;
  const dist=id=>{const p=groupPoint(positions,top,id);return p.reduce((s,v,a)=>s+(v-center[a])**2,0);};
  for(const id of top.faces[face])if(!seen.has(id)){seen.add(id);queue.push(id);}
@@ -31,6 +31,10 @@ export function brushEdit(positions,top,{face,center,radius,strength,tool,normal
   }else{const direction=tool==='push'?-1:1;delta=normal.map(v=>v*direction*radius*strength*.25*w);}
   if(delta.every(v=>Number.isFinite(v))&&delta.some(v=>Math.abs(v)>1e-12))changes.push([id,delta]);
  }
- for(const [id,delta] of changes)moveGroups(positions,top,[id],delta);
- return changes.length;
+ return changes;
 }
+export function brushEdit(positions,top,options){const changes=collectBrushChanges(positions,top,options);for(const [id,delta] of changes)moveGroups(positions,top,[id],delta);return changes.length;}
+// Compute all reflected dabs against the same pre-dab geometry, then average
+// overlaps. Vertices on symmetry planes are not deformed twice.
+export function symmetricBrushEdit(positions,top,brushes){const merged=new Map();for(const brush of brushes)for(const [id,delta] of collectBrushChanges(positions,top,brush)){const item=merged.get(id)||{delta:[0,0,0],count:0};for(let i=0;i<3;i++)item.delta[i]+=delta[i];item.count++;merged.set(id,item);}let moved=0;for(const [id,item] of merged){const delta=item.delta.map(v=>v/item.count);if(delta.some(v=>Math.abs(v)>1e-12)){moveGroups(positions,top,[id],delta);moved++;}}return moved;}
+
