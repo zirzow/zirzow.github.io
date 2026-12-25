@@ -94,20 +94,125 @@ $('detail').addEventListener('change',()=>{if(!selected)return;const d=dataOf(se
 $('apply-profile').addEventListener('click',()=>{if(!selected)return;const d=dataOf(selected);d.profile=$('profile').value;replaceGeometry(d);});
 $('duplicate').addEventListener('click',()=>{if(!selected||models.children.length>=150)return;const d=dataOf(selected);d.name+=' copy';d.position[0]+=.5;const m=makeMesh(d);checkpoint();models.add(m);select(m);updateStats();});
 $('delete').addEventListener('click',()=>{if(!selected)return;checkpoint();const m=selected;select(null);disposeMesh(m);refreshList();updateStats();});
-/* Use the transformed vertex bounds, not an approximate rotated local bounding box. */
+/* Vertical mesh sweep: intersect triangle footprints (XZ) and find the highest
+   contact height at their overlapping vertices. No physics engine or mesh
+   modification is required; rotated and scaled geometry is evaluated in world space. */
+function projectedTriangle(a,b,c){
+ const cross=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+ const dx=Math.max(a.x,b.x,c.x)-Math.min(a.x,b.x,c.x),dz=Math.max(a.z,b.z,c.z)-Math.min(a.z,b.z,c.z);
+ if(!Number.isFinite(cross)||Math.abs(cross)<=Math.max(Number.MIN_VALUE,dx*dz*1e-12))return null;
+ if(cross<0)[b,c]=[c,b];
+ const det=Math.abs(cross);
+ return {p:[a,b,c],x0:Math.min(a.x,b.x,c.x),x1:Math.max(a.x,b.x,c.x),z0:Math.min(a.z,b.z,c.z),z1:Math.max(a.z,b.z,c.z),height(x,z){
+  const u=((x-a.x)*(c.z-a.z)-(z-a.z)*(c.x-a.x))/det;
+  const v=((b.x-a.x)*(z-a.z)-(b.z-a.z)*(x-a.x))/det;
+  return a.y+u*(b.y-a.y)+v*(c.y-a.y);
+ }};
+}
+function triangleContact(a,b){
+ if(a.x1<=b.x0||b.x1<=a.x0||a.z1<=b.z0||b.z1<=a.z0)return null;
+ let poly=a.p.map(p=>({x:p.x,z:p.z}));
+ for(let k=0;k<3&&poly.length;k++){
+  const q=b.p[k],r=b.p[(k+1)%3];
+  const side=p=>(r.x-q.x)*(p.z-q.z)-(r.z-q.z)*(p.x-q.x);
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+   const u=poly[i],v=poly[(i+1)%poly.length],su=side(u),sv=side(v);
+   if(su>=0)out.push(u);
+   if((su<0&&sv>0)||(su>0&&sv<0)){const t=su/(su-sv);out.push({x:u.x+(v.x-u.x)*t,z:u.z+(v.z-u.z)*t});}
+  }
+  poly=out;
+ }
+ if(poly.length<3)return null;
+ let area=0,lo=Infinity,hi=-Infinity;
+ const origin=poly[0];
+ for(let i=1;i<poly.length-1;i++)area+=(poly[i].x-origin.x)*(poly[i+1].z-origin.z)-(poly[i].z-origin.z)*(poly[i+1].x-origin.x);
+ // Reject mere edge/point footprint contact, otherwise objects sitting side-by-side can stack.
+ if(Math.abs(area)<=Math.max(Number.MIN_VALUE,(Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*(Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0))*1e-11))return null;
+ for(const p of poly){const y=b.height(p.x,p.z)-a.height(p.x,p.z);lo=Math.min(lo,y);hi=Math.max(hi,y);}
+ return Number.isFinite(lo)&&Number.isFinite(hi)?{lo,hi}:null;
+}
+function worldTriangles(mesh,clip){
+ const g=mesh.geometry,attr=g.attributes.position,idx=g.index;
+ if(!attr)return [];
+ const points=new Array(attr.count),v=new THREE.Vector3();
+ for(let i=0;i<attr.count;i++){v.fromBufferAttribute(attr,i).applyMatrix4(mesh.matrixWorld);points[i]={x:v.x,z:v.z,y:v.y};}
+ const tris=[],count=idx?idx.count:attr.count;
+ for(let i=0;i+2<count;i+=3){
+  const a=points[idx?idx.getX(i):i],b=points[idx?idx.getX(i+1):i+1],c=points[idx?idx.getX(i+2):i+2],t=projectedTriangle(a,b,c);
+  if(t&&(!clip||(t.x1>clip.min.x&&t.x0<clip.max.x&&t.z1>clip.min.z&&t.z0<clip.max.z)))tris.push(t);
+ }
+ return tris;
+}
+function indexFootprints(tris,box){
+ const n=Math.min(48,Math.max(8,Math.ceil(Math.sqrt(tris.length)/2))),dx=(box.max.x-box.min.x)/n,dz=(box.max.z-box.min.z)/n,grid=Array.from({length:n*n},()=>[]);
+ if(!(dx>0&&dz>0))return null;
+ const ix=x=>Math.min(n-1,Math.max(0,Math.floor((x-box.min.x)/dx)));
+ const iz=z=>Math.min(n-1,Math.max(0,Math.floor((z-box.min.z)/dz)));
+ function cells(t,fn){for(let x=ix(t.x0);x<=ix(t.x1);x++)for(let z=iz(t.z0);z<=iz(t.z1);z++)fn(grid[z*n+x]);}
+ tris.forEach((t,i)=>cells(t,cell=>cell.push(i)));
+ return {candidates(t){const ids=new Set();cells(t,cell=>{for(const id of cell)ids.add(id);});return ids;}};
+}
+function meshContactIntervals(selectedTriangles,index,otherTriangles,budget){
+ let lo=Infinity,hi=-Infinity;
+ for(const b of otherTriangles)for(const i of index.candidates(b)){
+  if(--budget.remaining<0)return null;
+  const hit=triangleContact(selectedTriangles[i],b);
+  if(hit){lo=Math.min(lo,hit.lo);hi=Math.max(hi,hit.hi);}
+ }
+ // The contact envelope also prevents a closed solid from dropping through
+ // another solid if it starts completely or partially embedded in it.
+ return Number.isFinite(lo)?[{lo,hi}]:[];
+}
+function mergeSweepIntervals(intervals,eps){
+ intervals.sort((a,b)=>a.lo-b.lo);
+ const merged=[];
+ for(const it of intervals){const last=merged.at(-1);if(last&&it.lo<last.hi-eps){last.hi=Math.max(last.hi,it.hi);if(it.name&&it.hi>=last.hi-eps)last.name=it.name;}else merged.push({...it});}
+ return merged;
+}
 function settleOnPlatform(){
  if(!selected)return;
- selected.updateWorldMatrix(true,false);
+ models.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(selected,true);
  if(box.isEmpty()||!Number.isFinite(box.min.y)){setStatus('This object has no usable geometry.');return;}
- const delta=-box.min.y;
- if(Math.abs(delta)<1e-8){setStatus(selected.name+' is already on the platform.');return;}
+ const ground=-box.min.y,eps=Math.max(1e-8,Math.abs(box.max.y-box.min.y)*1e-7);
+ // A floor offset is the lower limit of the vertical sweep.
+ const tris=worldTriangles(selected),index=indexFootprints(tris,box),intervals=[],budget={remaining:1800000};
+ let approximate=false;
+ for(const other of models.children){
+  if(other===selected)continue;
+  const ob=new THREE.Box3().setFromObject(other,true);
+  if(ob.isEmpty()||ob.max.x<=box.min.x||ob.min.x>=box.max.x||ob.max.z<=box.min.z||ob.min.z>=box.max.z)continue;
+  // In exceptionally dense scenes use conservative collision bounds, never
+  // simply ignore an untested object that might be in the drop path.
+  let hits=index&&budget.remaining>0?meshContactIntervals(tris,index,worldTriangles(other,box),budget):null;
+  if(hits===null){approximate=true;hits=[{lo:ob.min.y-box.max.y,hi:ob.max.y-box.min.y}];}
+  // Treat the vertical contact envelope as solid for overlap recovery.
+  // Holes or gaps in a single mesh can therefore be conservative.
+  for(const it of hits)intervals.push({...it,name:other.name});
+ }
+ const obstacles=mergeSweepIntervals(intervals,eps);
+ let delta;
+ let surface='platform';
+ const initial=Math.max(ground,0);
+ const crossing=obstacles.find(it=>it.lo<initial-eps&&it.hi>initial+eps);
+ if(crossing){
+  // Initial overlap: don't force the mesh through the obstruction. Resolve
+  // by lifting to the contact height; mergeSweepIntervals also covers any
+  // directly connected obstruction above it.
+  delta=Math.max(ground,crossing.hi);surface=crossing.name||'another object';
+ }else{
+  delta=ground;
+  for(const it of obstacles){
+   if(it.hi<=initial+eps&&it.hi>delta+eps){delta=it.hi;surface=it.name||'another object';}
+   else if(it.lo<initial-eps&&it.hi>=initial-eps&&initial>delta){delta=initial;surface=it.name||'another object';}
+  }
+ }
+ if(!Number.isFinite(delta)){setStatus('Unable to find a safe placement.');return;}
+ if(Math.abs(delta)<eps){setStatus(selected.name+' is already resting on '+surface+'.');return;}
  checkpoint();
- // The scene's model group has identity world transform; the Y axis is vertical.
- selected.position.y+=delta;
- selected.updateWorldMatrix(true,false);
- syncInspector();
- setStatus(selected.name+' placed on the platform (Y = 0).');
+ selected.position.y+=delta;selected.updateWorldMatrix(true,false);syncInspector();
+ setStatus(selected.name+' settled on '+surface+'.'+(approximate?' Dense geometry: conservative collision bounds used.':''));
 }
 $('settle-platform')?.addEventListener('click',settleOnPlatform);
 $('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
