@@ -80,7 +80,7 @@ function checkHistory(){ $('undo').disabled=!undoStack.length;$('redo').disabled
 function checkpoint(){undoStack.push(snapshot());if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();}
 function undo(){if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());checkHistory();setStatus('Undid last edit.');}
 function redo(){if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());checkHistory();setStatus('Redid edit.');}
-function select(m){selected=m||null;transform.detach();if(m)transform.attach(m);$('no-selection').hidden=!!m;$('object-fields').disabled=!m;$('duplicate').disabled=!m;$('delete').disabled=!m;refreshList();syncInspector(true);}
+function select(m){selected=m||null;transform.detach();if(m)transform.attach(m);$('no-selection').hidden=!!m;$('object-fields').disabled=!m;$('duplicate').disabled=!m;$('delete').disabled=!m;if($('settle-platform'))$('settle-platform').disabled=!m;refreshList();syncInspector(true);}
 function refreshList(){const list=$('object-list');list.replaceChildren();for(const m of models.children){const b=document.createElement('button');b.type='button';b.textContent=m.name;b.title=m.name;b.setAttribute('aria-pressed',String(m===selected));b.style.borderInlineStart='4px solid #'+m.material.color.getHexString();b.addEventListener('click',()=>select(m));list.append(b);}if(!models.children.length){const p=document.createElement('p');p.className='ut-note';p.textContent='No objects. Add a shape.';list.append(p);}}
 function updateStats(){let triangles=0,verts=0;for(const m of models.children){const g=m.geometry;verts+=g.attributes.position.count;triangles+=(g.index?g.index.count:g.attributes.position.count)/3;}$('scene-stats').textContent=models.children.length+' objects · '+Math.round(triangles).toLocaleString()+' triangles · '+verts.toLocaleString()+' vertices';}
 function syncInspector(full=false){if(!selected)return;const m=selected;$('object-name').value=m.name;$('object-color').value='#'+m.material.color.getHexString();for(const [key,v] of [['position',m.position],['rotation',m.rotation],['scale',m.scale]])for(const a of axes){const el=$(key+'-'+a);if(document.activeElement!==el)el.value=Number((key==='rotation'?THREE.MathUtils.radToDeg(v[a]):v[a]).toFixed(4));}if(!full)return;$('detail').value=m.userData.detail;const t=m.userData.type,profile=$('profile-control');$('detail').disabled=t==='box'||t==='icosahedron';profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
@@ -94,6 +94,22 @@ $('detail').addEventListener('change',()=>{if(!selected)return;const d=dataOf(se
 $('apply-profile').addEventListener('click',()=>{if(!selected)return;const d=dataOf(selected);d.profile=$('profile').value;replaceGeometry(d);});
 $('duplicate').addEventListener('click',()=>{if(!selected||models.children.length>=150)return;const d=dataOf(selected);d.name+=' copy';d.position[0]+=.5;const m=makeMesh(d);checkpoint();models.add(m);select(m);updateStats();});
 $('delete').addEventListener('click',()=>{if(!selected)return;checkpoint();const m=selected;select(null);disposeMesh(m);refreshList();updateStats();});
+/* Use the transformed vertex bounds, not an approximate rotated local bounding box. */
+function settleOnPlatform(){
+ if(!selected)return;
+ selected.updateWorldMatrix(true,false);
+ const box=new THREE.Box3().setFromObject(selected,true);
+ if(box.isEmpty()||!Number.isFinite(box.min.y)){setStatus('This object has no usable geometry.');return;}
+ const delta=-box.min.y;
+ if(Math.abs(delta)<1e-8){setStatus(selected.name+' is already on the platform.');return;}
+ checkpoint();
+ // The scene's model group has identity world transform; the Y axis is vertical.
+ selected.position.y+=delta;
+ selected.updateWorldMatrix(true,false);
+ syncInspector();
+ setStatus(selected.name+' placed on the platform (Y = 0).');
+}
+$('settle-platform')?.addEventListener('click',settleOnPlatform);
 $('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
 $('new-project').addEventListener('click',()=>{if(models.children.length&&!confirm('Start a new empty project? Save the current project first if needed.'))return;checkpoint();clearMeshes();$('project-name').value='Untitled model';serial=0;refreshList();updateStats();fit();});
 $('demo').addEventListener('click',()=>{if(models.children.length&&!confirm('Replace the scene with an example model? You can undo this.'))return;checkpoint();const obj=(type,name,color,position,scale,options,profile,rotation=[0,0,0])=>({type,name,color,position,scale,options,profile,rotation,detail:64});restore({format:'zirzow-3d-project',version:1,name:'Molecular model example',objects:[obj('sphere','Central atom','#399dc0',[0,0,0],[1.8,1.8,1.8],{},''),...[[1.6,0,0],[-.8,1.35,0],[-.8,-1.35,0],[0,0,1.6]].flatMap((p,i)=>{const v=new THREE.Vector3(...p),mid=v.clone().multiplyScalar(.5),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize()),e=new THREE.Euler().setFromQuaternion(q);return [obj('cylinder','Bond '+(i+1),'#9aaec1',vec(mid),[.22,v.length(),.22],{top:.5,bottom:.5,height:1},'', [e.x,e.y,e.z]),obj('sphere','Peripheral atom '+(i+1),'#dfae57',p,[1.05,1.05,1.05],{},'')];})]});select(null);fit();setStatus('Example loaded. Select any object to edit it.');});
