@@ -95,3 +95,16 @@
 
 .ut-import-panel{border:1px solid var(--az-edge);border-radius:9px;background:var(--az-bg);padding:8px;margin:0 0 12px;display:grid;gap:5px;min-width:0}
 .ut-import-panel .ut-note{font-size:12px;margin:0}.ut-import-panel details summary{cursor:pointer;min-height:40px;padding:10px 0;font-weight:700;font-size:13px}.ut-import-panel details label{display:block;font-size:12px;margin:4px 0}.ut-import-panel select{width:100%;min-width:0;font-size:13px}.ut-import-panel .ut-import-check{display:flex;gap:6px;align-items:center;min-height:44px}.ut-import-panel input[type=checkbox]{width:18px;height:18px;flex:none}.ut-inspector #import-mesh-info{overflow-wrap:anywhere;color:var(--az-muted)}
+
+.ut-repair-panel{border:1px solid var(--az-edge);background:var(--az-bg);border-radius:10px;padding:8px 10px;margin:14px 0 0;min-width:0}
+.ut-repair-panel summary{font-size:16px;font-weight:750;min-height:44px;padding:10px 0;cursor:pointer}
+.ut-repair-panel .ut-note{font-size:12px;margin:3px 0 8px;line-height:1.45}
+.ut-repair-panel #repair-fields{display:grid;gap:5px;min-width:0}
+.ut-repair-panel h3{margin:10px 0 0}
+.ut-repair-panel select,.ut-repair-panel input:not([type=checkbox]){width:100%;min-width:0}
+.ut-repair-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:3px}
+.ut-repair-actions button{padding:8px 5px;font-size:12px}
+.ut-repair-report{padding:8px;background:var(--az-card);border:1px solid var(--az-edge);border-radius:8px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.ut-repair-report p{margin:3px 0}.ut-repair-report strong{color:var(--az-ink)}
+.ut-repair-panel .ut-import-check{display:flex;align-items:center;gap:7px;min-height:44px}
+.ut-repair-panel input[type=checkbox]{width:18px;height:18px;flex:none}
