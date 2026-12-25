@@ -130,3 +130,5 @@
 #texture-region-tools{display:grid;gap:8px}#texture-region-tools[hidden],#mesh-texture-face-tools[hidden]{display:none}#texture-region-tools label{display:grid;gap:4px;font-size:.82rem}#texture-region-tools select,#texture-region-tools input{min-width:0;width:100%}#mesh-texture-face-tools{flex-wrap:wrap;margin:6px 0}
 
 #material-region-tools{display:grid;gap:8px}#material-region-tools[hidden]{display:none}#material-region-tools label{display:grid;gap:4px;font-size:.82rem}#material-panel .ut-control-group{flex-wrap:wrap}#material-panel input[type=file]{max-width:100%;width:100%;min-width:0}#material-map-preview-wrap[hidden]{display:none}
+
+.ut-quick-align{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 10px;border:1px solid var(--ut-border,#b6c4d4);border-radius:10px}.ut-quick-align[hidden]{display:none}.ut-quick-align strong{font-size:.85rem;white-space:nowrap}.ut-quick-align .ut-control-group{flex-wrap:wrap;gap:6px}.ut-quick-align button{font-size:.82rem}
