@@ -9,6 +9,12 @@ const setStatus=s=>{status.textContent=s;},fail=s=>{error.textContent=s;error.hi
 if(!window.L){fail('Map library could not load. Please refresh when you have a connection.');return;}
 const map=L.map('tf-map',{preferCanvas:true,zoomControl:true,scrollWheelZoom:true,worldCopyJump:true}).setView([28,-82],4);
 const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const aerial=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Map services and data available from U.S. Geological Survey, National Geospatial Program.'});
+const globalImagery=L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',{maxZoom:19,maxNativeZoom:8,attribution:'NASA GIBS / ESDIS, Blue Marble Next Generation · historical composite'});
+let baseLayer=tiles;
+$('tf-basemap').addEventListener('change',()=>{const v=$('tf-basemap').value;map.removeLayer(baseLayer);baseLayer=v==='imagery'?aerial:v==='global'?globalImagery:tiles;baseLayer.addTo(map);$('tf-map-hint').textContent=v==='imagery'?'USGS aerial imagery covers the United States and its territories.':v==='global'?'Global satellite overview (historical composite, low resolution).':'Drag to explore · pinch or use + / − to zoom';});
+for(const l of [aerial,globalImagery])l.on('tileerror',()=>{if(baseLayer===l)$('tf-map-hint').textContent='Some imagery tiles are unavailable. Switch to Street map if needed.';});
+map.attributionControl.addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (paths)');
 let tileWarn=false;tiles.on('tileerror',()=>{if(!tileWarn){tileWarn=true;$('tf-map-hint').textContent='Some map tiles could not load. You can still search and use the result list.';}});
 L.control.scale({imperial:true,metric:true}).addTo(map);
 const resultsLayer=L.layerGroup().addTo(map),centerLayer=L.layerGroup().addTo(map);
@@ -89,8 +95,16 @@ async function overpass(q,signal){const now=Date.now(),cached=cache.get(q);if(ca
  let last;for(const endpoint of API){if(signal?.aborted)throw new DOMException('Aborted','AbortError');try{const result=await fetchJSON(endpoint+'?'+new URLSearchParams({data:q}),signal);if(!Array.isArray(result.elements)||result.remark&&/runtime error|timed out|out of memory/i.test(result.remark))throw Error(result.remark||'No map data');cache.set(q,{time:now,data:result});if(cache.size>8)cache.delete(cache.keys().next().value);return result;}catch(e){if(signal?.aborted)throw e;last=e;}}
  throw last||Error('No map data');
 }
-function clearLocal(){localController?.abort();if(localLayer){map.removeLayer(localLayer);localLayer=null;}$('tf-local').textContent='Show local paths';}
-function updateLocalButton(){const b=map.getBounds(),w=distance([b.getCenter().lat,b.getWest()],[b.getCenter().lat,b.getEast()]),h=distance([b.getSouth(),b.getCenter().lng],[b.getNorth(),b.getCenter().lng]);const button=$('tf-local'),tooWide=map.getZoom()<13||w>14000||h>14000;button.disabled=!localLayer&&tooWide;button.title=tooWide&&!localLayer?'Zoom in to show smaller mapped paths':'Show or hide mapped local paths';if(!localLayer&&!localController)button.textContent=tooWide?'Zoom in for local paths':'Show local paths';}
+let localEnabled=true,localBounds=null,localTimer=null,localFailedBounds=null;
+function clearLocal(){clearTimeout(localTimer);localController?.abort();localController=null;if(localLayer){map.removeLayer(localLayer);localLayer=null;}localBounds=null;localFailedBounds=null;updateLocalButton();}
+function updateLocalButton(){
+ clearTimeout(localTimer);const b=map.getBounds(),w=distance([b.getCenter().lat,b.getWest()],[b.getCenter().lat,b.getEast()]),h=distance([b.getSouth(),b.getCenter().lng],[b.getNorth(),b.getCenter().lng]),button=$('tf-local'),label=$('tf-local-status'),tooWide=map.getZoom()<13||w>14000||h>14000||b.getWest()<-180||b.getEast()>180;
+ button.setAttribute('aria-pressed',String(localEnabled));button.textContent='Local paths: '+(localEnabled?'On':'Off');button.title='Toggle mapped local paths';
+ if(!localEnabled||tooWide){if(localController){localController.abort();localController=null;}if(localLayer){map.removeLayer(localLayer);localLayer=null;}localBounds=null;localFailedBounds=null;label.textContent=localEnabled?'Zoom in to see local paths.':'Local paths hidden.';return;}
+ if(localBounds?.contains(b)||localController)return;
+ if(localFailedBounds?.contains(b)){label.textContent='Paths unavailable; toggle to retry.';return;}
+ label.textContent='Loading local paths…';localTimer=setTimeout(()=>loadLocalPaths(),850);
+}
 map.on('zoomend moveend',updateLocalButton);updateLocalButton();
 function updateRadius(fit=false){centerLayer.clearLayers();if(!center)return;radiusCircle=L.circle(center,{radius:radius(),color:'#087c86',weight:2,dashArray:'6 6',fillColor:'#36a9b0',fillOpacity:.045,interactive:false}).addTo(centerLayer);if(centerName!=='Your location'){originMarker=L.circleMarker(center,{radius:8,color:'#fff',weight:3,fillColor:'#087c86',fillOpacity:1}).addTo(centerLayer);const tip=document.createElement('span');tip.textContent=centerName;originMarker.bindTooltip(tip);}if(fit)map.fitBounds(radiusCircle.getBounds(),{padding:[25,25],maxZoom:15});}
 function setCenter(p,name,near=false){if(!validPoint(p))return;center=p;centerName=name;originLabel.textContent='Search from: '+name;$('tf-find').disabled=false;$('tf-fit').disabled=false;updateRadius(!near);if(near)map.setView(p,14,{animate:false});runSearch();}
@@ -104,7 +118,7 @@ async function runSearch(){
 }
 const fitsActivity=p=>{const a=$('tf-activity').value;return a==='all'||(a==='parks'?p.park:a==='trails'?!p.park:p.park||(a==='bike'?p.bike:p.run));};
 function matchesFilter(p){return p.name.toLowerCase().includes($('tf-filter').value.trim().toLowerCase())&&fitsTrailFilters(p);}
-function markerColor(p){return p.park?'#21804d':p.kind==='bike'?'#1778b2':'#c75e17';}
+function markerColor(p){return p.park?'#21804d':p.run?'#16ce4b':'#1778b2';}
 function popupContent(p){const box=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('div'),button=document.createElement('button');title.textContent=p.name;meta.textContent=p.label+' · '+fmtDist(p.d)+' away';button.type='button';button.textContent='Details & directions';button.addEventListener('click',()=>{if(expanded)toggleExpanded(false);selectPlace(p,true);});const dirs=document.createElement('div');dirs.className='tf-directions tf-popup-directions';for(const [label,mode] of [['Walk','walking'],['Cycle','bicycling'],['Drive','driving']])dirs.append(makeLink(label,directionURL(p.point,mode)));box.append(title,meta,dirs,button);return box;}
 function drawResults(){
  const active=trailFiltersActive();$('tf-active-filters').textContent=active?active+' active':'';resultsLayer.clearLayers();layers.clear();
@@ -205,7 +219,17 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&locationStarted&&userPosi
 startLocation('initial');
 
 $('tf-place-form').addEventListener('submit',async e=>{e.preventDefault();const q=$('tf-place').value.trim();if(!q)return;fail('');const resultBox=$('tf-place-results'),button=$('tf-geocode');resultBox.hidden=true;resultBox.replaceChildren();button.disabled=true;button.textContent='Finding…';geoController?.abort();geoController=new AbortController();try{let data=geoCache.get(q.toLowerCase());if(!data){if(Date.now()-geoLast<1200)await new Promise(r=>setTimeout(r,1200-(Date.now()-geoLast)));geoLast=Date.now();data=await fetchJSON(GEO+'?'+new URLSearchParams({q,format:'jsonv2',limit:'5',addressdetails:'1'}),geoController.signal,15000);if(!Array.isArray(data))throw Error('Invalid location results');geoCache.set(q.toLowerCase(),data);}if(!data.length){fail('No matching place. Try adding a state or country, or select a point on the map.');return;}for(const item of data){const p=coord({lat:item.lat,lon:item.lon});if(!p)continue;const b=document.createElement('button');b.type='button';b.textContent=item.display_name;b.addEventListener('click',()=>{resultBox.hidden=true;$('tf-place').value=item.display_name;setCenter(p,item.display_name);});resultBox.append(b);}resultBox.hidden=false;}catch(e){fail('Place search is temporarily unavailable. You can still choose a map point or use your location.');}finally{button.disabled=false;button.textContent='Find place';}});
-$('tf-local').addEventListener('click',async()=>{if(localLayer){clearLocal();updateLocalButton();return;}const b=map.getBounds(),bounds=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()];if(bounds[1]<-180||bounds[3]>180){fail('Move the map away from the date line to show local paths.');return;}const button=$('tf-local');button.disabled=true;button.textContent='Loading paths…';fail('');localController?.abort();const ctrl=new AbortController();localController=ctrl;try{const data=await overpass(localQuery(bounds),ctrl.signal);if(ctrl.signal.aborted)return;localLayer=L.layerGroup().addTo(map);for(const e of data.elements){const t=e.tags||{};if(!isPublic(t))continue;const p=classify(t,false);if(!p.run&&!p.bike||$('tf-activity').value==='parks')continue;if($('tf-activity').value==='bike'&&!p.bike||$('tf-activity').value==='run'&&!p.run)continue;for(const line of geom(e)){const nearest=nearestPoint(line,center||[map.getCenter().lat,map.getCenter().lng]);if(!nearest.point)continue;const obj={key:e.type+'/'+e.id,name:chooseName(t)||'Unnamed '+(p.bike?'cycle / shared path':'walking path'),t,...p,park:false,point:nearest.point,d:nearest.d,length:line.slice(1).reduce((n,x,i)=>n+distance(line[i],x),0),lines:[line],metaTags:[t]};if(!fitsTrailFilters(obj))continue;const l=L.polyline(line,{color:p.bike?'#1778b2':'#78898a',weight:3,opacity:.8,dashArray:'4 4',bubblingMouseEvents:false}).addTo(localLayer);l.on('click',ev=>{if(pick){finishPick(ev.latlng);return;}selectPlace(obj,false);});l.bindPopup(()=>popupContent(obj));l.bringToBack();}}button.textContent='Hide local paths';setStatus(data.elements.length?'Local mapped paths shown':'No local paths mapped in this view');}catch(e){if(!ctrl.signal.aborted)fail('Local paths could not load. Zoom in or try again.');}finally{if(localController===ctrl){localController=null;if(!localLayer)button.textContent='Show local paths';updateLocalButton();}}});
+async function loadLocalPaths(){
+ if(!localEnabled||localController)return;const b=map.getBounds().pad(.12),bounds=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()];if(bounds[1]<-180||bounds[3]>180)return;
+ const label=$('tf-local-status'),ctrl=new AbortController();localController=ctrl;
+ try{const data=await overpass(localQuery(bounds),ctrl.signal);if(ctrl.signal.aborted||!localEnabled)return;const next=L.layerGroup();for(const e of data.elements){const t=e.tags||{};if(!isPublic(t))continue;const p=classify(t,false);if(!p.run&&!p.bike||$('tf-activity').value==='parks')continue;if($('tf-activity').value==='bike'&&!p.bike||$('tf-activity').value==='run'&&!p.run)continue;
+ for(const line of geom(e)){const nearest=nearestPoint(line,center||[map.getCenter().lat,map.getCenter().lng]);if(!nearest.point)continue;const obj={key:e.type+'/'+e.id,name:chooseName(t)||'Unnamed '+(p.bike?'cycle / shared path':'walking path'),t,...p,park:false,point:nearest.point,d:nearest.d,length:line.slice(1).reduce((n,x,i)=>n+distance(line[i],x),0),lines:[line],metaTags:[t]};if(!fitsTrailFilters(obj))continue;
+ const l=L.polyline(line,{color:p.bike&&!p.run?'#1778b2':p.run?'#16ce4b':'#1778b2',weight:4,opacity:.95,bubblingMouseEvents:false}).addTo(next);l.on('click',ev=>{if(pick){finishPick(ev.latlng);return;}selectPlace(obj,false);});l.bindPopup(()=>popupContent(obj));}}
+ if(localLayer)map.removeLayer(localLayer);localLayer=next.addTo(map);localLayer.eachLayer(l=>l.bringToBack());localBounds=b;localFailedBounds=null;label.textContent=data.elements.length>=3000?'Path limit reached; zoom in.':next.getLayers().length?'Local paths shown.':'No matching local paths.';
+ }catch(e){if(!ctrl.signal.aborted){localFailedBounds=b;label.textContent='Paths unavailable; toggle to retry.';}}
+ finally{if(localController===ctrl){localController=null;updateLocalButton();}}
+}
+$('tf-local').addEventListener('click',()=>{localEnabled=!localEnabled;clearLocal();});
 $('tf-activity').addEventListener('change',()=>{clearLocal();updateLocalButton();if(selected)selectPlace(selected,false);});
 for(const id of ['tf-length','tf-surface','tf-difficulty'])$(id).addEventListener('change',()=>{drawResults();clearLocal();updateLocalButton();});
 $('tf-clear-filters').addEventListener('click',()=>{for(const id of ['tf-length','tf-surface','tf-difficulty'])$(id).value='';drawResults();clearLocal();updateLocalButton();});
@@ -236,26 +260,29 @@ function routeDirections(t,mode){
  if(mode==='bike'&&ow==null&&t.junction==='roundabout')ow='yes';
  return ow==='-1'?[false,true]:/^(yes|1|true)$/.test(ow||'')?[true,false]:[true,true];
 }
-function routeGraph(elements,origin,r,mode,shape){
+function roadBusy(t){const h=t.highway,s=String(t.maxspeed||'').toLowerCase(),v=parseFloat(s),speed=Number.isFinite(v)?v*(s.includes('mph')?1.609344:1):0;return /^(secondary|tertiary|primary|trunk|motorway)/.test(h)||speed>56||Number(t.lanes)>=4||t.motorroad==='yes';}
+function surfaceKind(t){return pavedValues.has(t.surface)?'paved':unpavedValues.has(t.surface)?'unpaved':'unknown';}
+function routeGraph(elements,origin,r,mode,shape,prefs={surface:'any',avoid:true}){
  if(elements.length>20000)throw Error('Too many mapped paths in this area. Try a shorter distance.');
  const nodes=[],adj=[],rev=[],ids=new Map(),segments=[];
  const node=(id,p)=>{if(ids.has(id))return ids.get(id);const i=nodes.length;ids.set(id,i);nodes.push(p);adj.push([]);rev.push([]);return i;};
- function add(u,v,id,weight,both){const len=distance(nodes[u],nodes[v]);if(len<.02)return;const e={u,v,id,len,cost:len*weight,both};adj[u].push(e);rev[v].push(e);}
+ function add(u,v,id,weight,both,surface,busy){const len=distance(nodes[u],nodes[v]);if(len<.02)return;const e={u,v,id,len,cost:len*weight,both,surface,busy};adj[u].push(e);rev[v].push(e);}
  let snap=null;
  for(const w of elements){const t=w.tags||{};if(w.type!=='way'||!routeAccess(t,mode)||!w.nodes||!w.geometry)continue;
-  const dirs=routeDirections(t,mode),both=dirs[0]&&dirs[1],weight=/^(footway|cycleway|path|pedestrian|track)$/.test(t.highway)?1:/^(living_street|residential)$/.test(t.highway)?1.12:1.23;
+  const busy=roadBusy(t),surface=surfaceKind(t);if(prefs.avoid&&busy)continue;
+  const dirs=routeDirections(t,mode),both=dirs[0]&&dirs[1],base=/^(footway|cycleway|path|pedestrian|track)$/.test(t.highway)?1:/^(living_street|residential)$/.test(t.highway)?1.12:1.23,weight=base*(busy?1.55:1)*(prefs.surface==='any'||surface===prefs.surface?1:surface==='unknown'?1.45:2.8);
   for(let i=1;i<w.nodes.length;i++){const a=coord(w.geometry[i-1]),b=coord(w.geometry[i]);if(!a||!b||distance(a,origin)>r+250&&distance(b,origin)>r+250||distance(a,b)<.02)continue;
-   const u=node(w.nodes[i-1],a),v=node(w.nodes[i],b);if(u===v)continue;const id=segments.length,seg={u,v,id,dirs,both,weight};segments.push(seg);
-   if(dirs[0])add(u,v,id,weight,both);if(dirs[1])add(v,u,id,weight,both);
+   const u=node(w.nodes[i-1],a),v=node(w.nodes[i],b);if(u===v)continue;const id=segments.length,seg={u,v,id,dirs,both,weight,surface,busy};segments.push(seg);
+   if(dirs[0])add(u,v,id,weight,both,surface,busy);if(dirs[1])add(v,u,id,weight,both,surface,busy);
    const near=nearestPoint([a,b],origin);if((shape!=='outback'||both)&&(!snap||near.d<snap.d))snap={...near,seg};
   }
  }
  if(!snap||snap.d>250)throw Error('No eligible mapped route within 250 m of the starting point. Choose a nearby path or another start.');
- const {u,v,id,dirs,both,weight}=snap.seg;
+ const {u,v,id,dirs,both,weight,surface,busy}=snap.seg;
  let start=distance(nodes[u],snap.point)<.5?u:distance(nodes[v],snap.point)<.5?v:node('start',snap.point);
  if(start!==u&&start!==v){
   for(const a of [u,v]){adj[a]=adj[a].filter(e=>e.id!==id);rev[a]=rev[a].filter(e=>e.id!==id);}
-  const i=segments.length; if(dirs[0]){add(u,start,i,weight,both);add(start,v,i+1,weight,both);}if(dirs[1]){add(v,start,i+1,weight,both);add(start,u,i,weight,both);}
+  const i=segments.length; if(dirs[0]){add(u,start,i,weight,both,surface,busy);add(start,v,i+1,weight,both,surface,busy);}if(dirs[1]){add(v,start,i+1,weight,both,surface,busy);add(start,u,i,weight,both,surface,busy);}
  }
  return {nodes,adj,rev,start,offset:distance(origin,nodes[start])};
 }
@@ -273,56 +300,71 @@ function routeTree(g,{reverse=false,both=false,max=Infinity}={}){
 function routePath(tree,start,end,reverse=false){const path=[];let u=reverse?start:end,finish=reverse?end:start;while(u!==finish){const e=tree.prev[u];if(!e)return null;path.push(e);u=reverse?e.v:e.u;}return reverse?path:path.reverse();}
 function routePoints(g,edges){return [g.nodes[g.start],...edges.map(e=>g.nodes[e.v])];}
 function routeLength(points){let d=0;for(let i=1;i<points.length;i++)d+=distance(points[i-1],points[i]);return d;}
+function routeStats(edges,multiplier=1){const totals={paved:0,unpaved:0,unknown:0,busy:0},used=new Map();let length=0,weighted=0;for(const e of edges){const d=e.len*multiplier;length+=d;weighted+=e.cost*multiplier;totals[e.surface||'unknown']+=d;if(e.busy)totals.busy+=d;used.set(e.id,(used.get(e.id)||0)+d);}return {totals,used,length,weighted};}
+function alternativeRoutes(candidates,limit=3){candidates.sort((a,b)=>a.rank-b.rank);const picked=[];for(const c of candidates){if(picked.every(p=>{let shared=0;for(const [id,d] of c.used)shared+=Math.min(d,p.used.get(id)||0);return shared/Math.max(1,Math.min(c.length,p.length))<.77;})){picked.push(c);if(picked.length>=limit)break;}}return picked;}
 function routeOutAndBack(g,target){
- const half=target/2,t=routeTree(g,{both:true,max:target*2+1000});let best=null;
- for(let u=0;u<g.nodes.length;u++)if(u!==g.start&&Number.isFinite(t.len[u])){const length=t.len[u],diff=Math.abs(length-half),exact=length>=half,quality=t.score[u]/length;const rank=(exact?0:diff)+quality*half*.018+(exact?diff*.003:0);if(!best||rank<best.rank)best={u,rank};}
- if(!best)return null;const edges=routePath(t,g.start,best.u);if(!edges?.length)return null;
- const pts=[g.nodes[g.start]];let d=0;for(const e of edges){const a=g.nodes[e.u],b=g.nodes[e.v];if(d+e.len>=half){const f=Math.max(0,Math.min(1,(half-d)/e.len));pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);break;}pts.push(b);d+=e.len;}
- if(routeLength(pts)<25)return null;
- return {points:[...pts,...pts.slice(0,-1).reverse()],turn:pts[pts.length-1],overlap:null};
+ const half=target/2,t=routeTree(g,{both:true,max:target*3.5+1500}),candidates=[],bins=Array.from({length:12},()=>[]),start=g.nodes[g.start];
+ for(let u=0;u<g.nodes.length;u++)if(u!==g.start&&Number.isFinite(t.len[u])){const length=t.len[u],diff=Math.abs(length-half),quality=t.score[u]/length,rank=(length>=half?0:diff*2)+(quality-1)*half*.35+Math.max(0,length-half)*.025;const p=g.nodes[u],angle=Math.atan2(p[0]-start[0],(p[1]-start[1])*Math.cos(start[0]*Math.PI/180)),bin=Math.min(11,Math.floor((angle+Math.PI)/(Math.PI*2)*12));bins[bin].push({u,rank});}
+ for(const bin of bins){bin.sort((a,b)=>a.rank-b.rank);for(const {u} of bin.slice(0,45)){const edges=routePath(t,g.start,u);if(!edges?.length)continue;const pts=[start],used=[];let d=0;
+  for(const e of edges){const a=g.nodes[e.u],b=g.nodes[e.v];if(d+e.len>=half){const len=Math.max(0,half-d),f=Math.min(1,len/e.len);if(len>0){pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);used.push({...e,len,cost:e.cost*f});}break;}pts.push(b);used.push(e);d+=e.len;}
+  const stats=routeStats(used,2);if(stats.length<50)continue;const diff=Math.abs(stats.length-target),rank=diff+Math.max(0,diff-target*.12)*2+(stats.weighted-stats.length)*.2;candidates.push({points:[...pts,...pts.slice(0,-1).reverse()],turn:pts.at(-1),overlap:null,rank,...stats});
+ }}return alternativeRoutes(candidates);
 }
 function routeLoop(g,target){
- const max=target*1.7+1500,f=routeTree(g,{max}),b=routeTree(g,{reverse:true,max}),candidates=[];
+ const max=target*3.0+1500,f=routeTree(g,{max}),b=routeTree(g,{reverse:true,max}),candidates=[];
  for(let u=0;u<g.nodes.length;u++)if(Number.isFinite(f.len[u]))for(const e of g.adj[u]){
   if(!Number.isFinite(b.len[e.v])||f.prev[u]?.id===e.id||b.prev[e.v]?.id===e.id)continue;
   const len=f.len[u]+e.len+b.len[e.v];if(len<Math.max(80,target*.25)||len>target*2.5)continue;
-  candidates.push({e,len,diff:Math.abs(len-target)});
+  const weighted=f.score[u]+e.cost+b.score[e.v];candidates.push({e,len,diff:Math.abs(len-target)+(weighted-len)*.2});
  }
- candidates.sort((a,b)=>a.diff-b.diff);
- // Sample across distance rankings so a short shared stem does not crowd out genuine loops.
- const shortlist=candidates.slice(0,350);if(candidates.length>350){const step=Math.max(1,Math.floor((candidates.length-350)/550));for(let i=350;i<candidates.length&&shortlist.length<900;i+=step)shortlist.push(candidates[i]);}
- let best=null;
- for(const c of shortlist){const p=routePath(f,g.start,c.e.u),q=routePath(b,c.e.v,g.start,true);if(!p||!q)continue;const edges=[...p,c.e,...q],seen=new Set();let repeated=0,total=0,weighted=0;
-  for(const e of edges){if(seen.has(e.id))repeated+=e.len;seen.add(e.id);total+=e.len;weighted+=e.cost;}
-  const overlap=repeated/total;if(overlap>.2||seen.size<3)continue;
-  const rank=Math.abs(total-target)+overlap*target*.7+(weighted-total)*.06;
-  if(!best||rank<best.rank)best={points:routePoints(g,edges),overlap:overlap*2,rank};
- }return best;
+ candidates.sort((a,b)=>a.diff-b.diff);const shortlist=candidates.slice(0,500);if(candidates.length>500){const step=Math.max(1,Math.floor((candidates.length-500)/700));for(let i=500;i<candidates.length&&shortlist.length<1200;i+=step)shortlist.push(candidates[i]);}
+ const valid=[];for(const c of shortlist){const p=routePath(f,g.start,c.e.u),q=routePath(b,c.e.v,g.start,true);if(!p||!q)continue;const edges=[...p,c.e,...q],seen=new Set();let repeated=0;
+  for(const e of edges){if(seen.has(e.id))repeated+=e.len;seen.add(e.id);}const stats=routeStats(edges),overlap=repeated/stats.length;if(overlap>.2||seen.size<3)continue;
+  const diff=Math.abs(stats.length-target),rank=diff+Math.max(0,diff-target*.12)*2+overlap*target*.7+(stats.weighted-stats.length)*.2;valid.push({points:routePoints(g,edges),overlap:overlap*2,rank,...stats});
+ }return alternativeRoutes(valid);
 }
 function gpxText(route){const name='Zirzow Lab '+(route.mode==='bike'?'cycling':'running')+' '+(route.shape==='loop'?'loop':'out and back')+' '+(route.length/MI).toFixed(2)+' mi';return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Zirzow Lab Trail Finder" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+name+'</name><desc>Suggested route on OpenStreetMap; verify local access and conditions.</desc></metadata>\n<trk><name>'+name+'</name><trkseg>\n'+route.points.map(p=>'<trkpt lat="'+p[0].toFixed(7)+'" lon="'+p[1].toFixed(7)+'"/>').join('\n')+'\n</trkseg></trk>\n</gpx>';}
-function resetRoute(){routeLayer.clearLayers();plannedRoute=null;$('tf-route-export').disabled=true;$('tf-route-clear').disabled=true;$('tf-route-summary').hidden=true;}
-function showRoute(route){
- resetRoute();plannedRoute=route;const line=L.polyline(route.points,{color:'#782bd1',weight:6,opacity:.95,lineJoin:'round',interactive:false}).addTo(routeLayer);
+let alternatives=[],routeElevationController=null;
+function resetRoute(){document.querySelector('.tf-route-elevation-credit')?.remove();routeElevationController?.abort();routeElevationController=null;alternatives=[];routeLayer.clearLayers();plannedRoute=null;$('tf-route-export').disabled=true;$('tf-route-clear').disabled=true;$('tf-route-summary').hidden=true;$('tf-route-alternatives').replaceChildren();$('tf-route-alternatives').hidden=true;}
+function surfaceText(route){const t=route.totals,total=Math.max(1,t.paved+t.unpaved+t.unknown),pct=x=>Math.round(x/total*100)+'%';return 'Surface: '+pct(t.paved)+' paved · '+pct(t.unpaved)+' unpaved · '+pct(t.unknown)+' unknown';}
+function showRoute(route,scroll=false){
+ routeLayer.clearLayers();plannedRoute=route;const line=L.polyline(route.points,{color:'#782bd1',weight:6,opacity:.95,lineJoin:'round',interactive:false}).addTo(routeLayer);
  L.circleMarker(route.points[0],{radius:8,color:'#fff',weight:3,fillColor:'#782bd1',fillOpacity:1}).addTo(routeLayer).bindTooltip('Route start / finish');
  if(route.turn)L.circleMarker(route.turn,{radius:7,color:'#fff',weight:3,fillColor:'#a34615',fillOpacity:1}).addTo(routeLayer).bindTooltip('Turnaround point');
  if(route.offset>10)L.polyline([route.origin,route.points[0]],{color:'#782bd1',weight:2,dashArray:'4 7',opacity:.65,interactive:false}).addTo(routeLayer);
  const miles=route.length/MI,delta=(route.length-route.target)/MI;
- $('tf-route-actual').textContent=miles.toFixed(2)+' mi';
+ $('tf-route-actual').textContent='Route '+(route.index+1)+' · '+miles.toFixed(2)+' mi';
  $('tf-route-difference').textContent=Math.abs(delta)<.01?'On target':(delta>0?'+':'−')+Math.abs(delta).toFixed(2)+' mi vs target';
  $('tf-route-start-note').textContent=(route.offset>10?'Starts '+Math.round(route.offset)+' m from your selected position, on the nearest eligible mapped path. The dotted connector is not part of your GPX. ':'Starts on the nearest eligible mapped path. ')+(route.shape==='loop'&&route.overlap>.03?'Includes '+Math.round(route.overlap*100)+'% shared out-and-back segments. ':'')+'Check local access, crossings and conditions before your activity.';
  $('tf-route-summary').hidden=false;$('tf-route-export').disabled=false;$('tf-route-clear').disabled=false;
- routeMessage(Math.abs(delta)>.2?'Closest route found — actual distance differs from the target.':'Route ready.');map.fitBounds(line.getBounds(),{padding:[24,24],maxZoom:17});line.bringToFront();
- if(innerWidth<=950&&!expanded)$('tf-map').scrollIntoView({behavior:'smooth',block:'nearest'});
+ for(const card of $('tf-route-alternatives').children){const active=Number(card.dataset.index)===route.index;card.classList.toggle('is-selected',active);const button=card.querySelector('button');button.setAttribute('aria-pressed',String(active));button.textContent=active?'Selected · view on map':'Select & view on map';}
+ routeMessage(alternatives.length+' distinct route'+(alternatives.length===1?'':'s')+' found. Export the selected route.');map.fitBounds(line.getBounds(),{padding:[24,24],maxZoom:17});line.bringToFront();
+ if(scroll&&innerWidth<=950&&!expanded)$('tf-map').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function routeElevationChart(route,card,samples,values){const {up,down}=gainLoss(values),min=Math.min(...values),max=Math.max(...values);card.querySelector('.tf-route-gain').textContent='Est. gain '+feet(up)+' · descent '+feet(down);const canvas=card.querySelector('canvas');canvas.hidden=false;canvas.setAttribute('aria-label','Estimated terrain profile: '+feet(min)+' to '+feet(max)+', gain '+feet(up)+', descent '+feet(down));const ctx=canvas.getContext('2d');if(!ctx)return;const x0=52,x1=390,y0=10,y1=100,pad=Math.max(2,(max-min)*.1),lo=min-pad,hi=max+pad,xx=i=>x0+(x1-x0)*samples[i].d/route.length,yy=v=>y1-(y1-y0)*(v-lo)/(hi-lo);ctx.clearRect(0,0,400,130);ctx.font='12px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=getComputedStyle(card).color;
+ for(let i=0;i<3;i++){const v=lo+(hi-lo)*i/2,y=yy(v);ctx.fillText(Math.round(v*3.28084)+' ft',x0-5,y);ctx.strokeStyle='#9a9a9a55';ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();}
+ ctx.beginPath();ctx.moveTo(x0,y1);values.forEach((v,i)=>ctx.lineTo(xx(i),yy(v)));ctx.lineTo(x1,y1);ctx.closePath();ctx.fillStyle='#782bd133';ctx.fill();ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(xx(i),yy(v)):ctx.moveTo(xx(i),yy(v)));ctx.strokeStyle='#782bd1';ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle=getComputedStyle(card).color;ctx.textAlign='left';ctx.fillText('0 mi',x0,118);ctx.textAlign='right';ctx.fillText((route.length/MI).toFixed(2)+' mi',x1,118);
+}
+async function loadRouteElevations(routes){routeElevationController?.abort();const ctrl=new AbortController();routeElevationController=ctrl;
+ for(const route of routes){if(ctrl.signal.aborted)return;const card=$('tf-route-alternatives').querySelector('[data-index="'+route.index+'"]');if(!card)continue;const label=card.querySelector('.tf-route-gain');try{const samples=sampleProfile(route.points,route.length),params=new URLSearchParams({latitude:samples.map(x=>x.p[0].toFixed(5)).join(','),longitude:samples.map(x=>x.p[1].toFixed(5)).join(',')}),key='route|'+params.toString();let values=elevationCache.get(key)?.values;
+ if(!values){const delay=Math.max(0,1100-(Date.now()-elevationLast));if(delay)await new Promise(r=>setTimeout(r,delay));if(ctrl.signal.aborted)return;elevationLast=Date.now();const data=await fetchJSON(ELEVATION_API+'?'+params,ctrl.signal,16000);values=data.elevation;if(!Array.isArray(values)||values.length!==samples.length||values.some(v=>!Number.isFinite(v)))throw Error('Incomplete terrain data');elevationCache.set(key,{values});if(elevationCache.size>40)elevationCache.delete(elevationCache.keys().next().value);}
+ if(!ctrl.signal.aborted&&card.isConnected)routeElevationChart(route,card,samples,values);
+ }catch(e){if(!ctrl.signal.aborted&&card.isConnected)label.textContent='Elevation currently unavailable.';}}
+ if(routeElevationController===ctrl)routeElevationController=null;
+}
+function showAlternatives(routes){alternatives=routes;const list=$('tf-route-alternatives');list.replaceChildren();list.hidden=false;
+ for(const r of routes){const card=document.createElement('article');card.className='tf-route-option';card.dataset.index=r.index;const h=document.createElement('h3');h.textContent='Route '+(r.index+1);const miles=document.createElement('strong');miles.textContent=(r.length/MI).toFixed(2)+' mi';const delta=document.createElement('p');delta.textContent=Math.abs(r.length-r.target)/MI<.01?'On target':Math.abs(r.length-r.target)/MI<.1?'Near target':(r.length>r.target?'+':'−')+(Math.abs(r.length-r.target)/MI).toFixed(2)+' mi vs target';const surface=document.createElement('p');surface.className='tf-route-surface-info';surface.textContent=surfaceText(r);const road=document.createElement('p');road.className='tf-route-surface-info';road.textContent=r.totals.busy>0?'Potentially busy roads: '+(r.totals.busy/MI).toFixed(2)+' mi':'No flagged busy road segments';const gain=document.createElement('p');gain.className='tf-route-gain';gain.textContent='Loading elevation…';const chart=document.createElement('canvas');chart.width=400;chart.height=130;chart.hidden=true;chart.setAttribute('role','img');const button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed','false');button.textContent='Select & view on map';button.addEventListener('click',()=>showRoute(r,true));card.append(h,miles,delta,surface,road,gain,chart,button);list.append(card);}
+ const note=document.createElement('p');note.className='tf-route-pref-note';note.textContent='Elevation is estimated from terrain (~90 m resolution) using ';note.append(makeLink('Open-Meteo / Copernicus DEM','https://open-meteo.com/en/docs/elevation-api'),document.createTextNode('. Small hills and bridges may not be captured.'));list.after(note);note.classList.add('tf-route-elevation-credit');showRoute(routes[0]);loadRouteElevations(routes);
 }
 $('tf-route-form').addEventListener('submit',async e=>{
  e.preventDefault();const miles=Number($('tf-route-miles').value);if(!Number.isFinite(miles)||miles<.5||miles>50){routeMessage('Enter a distance from 0.5 to 50 miles.');return;}
- const mode=$('tf-route-mode').value,shape=$('tf-route-shape').value,source=$('tf-route-start').value,p=source==='gps'?userPosition:center;
+ const mode=$('tf-route-mode').value,shape=$('tf-route-shape').value,source=$('tf-route-start').value,p=source==='gps'?userPosition:center,prefs={surface:$('tf-route-surface').value,avoid:$('tf-route-avoid').checked};
  if(!p){routeMessage(source==='gps'?'Waiting for your location. Allow location access, or select Search location as the start.':'Search a city or choose a point on the map first.');if(source==='gps')startLocation('recenter');return;}
  routeController?.abort();const ctrl=new AbortController();routeController=ctrl;resetRoute();$('tf-route-plan').disabled=true;$('tf-route-clear').disabled=false;routeMessage('Loading connected paths and planning your route…');
  const target=miles*MI,r=Math.min(12*MI,Math.max(MI,target*(shape==='loop'?.29:.51)+500));
- try{const data=await overpass(routeQuery(p,r),ctrl.signal);if(ctrl.signal.aborted)return;const g=routeGraph(data.elements,p,r,mode,shape);const result=shape==='loop'?routeLoop(g,target):routeOutAndBack(g,target);
-  if(!result)throw Error(shape==='loop'?'No connected loop found at this start. Try a different distance or an out-and-back route.':'No suitable two-way path found. Choose a different start or activity.');
-  showRoute({...result,mode,shape,target,origin:p,offset:g.offset,length:routeLength(result.points)});
+ try{const data=await overpass(routeQuery(p,r),ctrl.signal);if(ctrl.signal.aborted)return;const g=routeGraph(data.elements,p,r,mode,shape,prefs);const result=shape==='loop'?routeLoop(g,target):routeOutAndBack(g,target);
+  if(!result.length)throw Error(shape==='loop'?'No connected loop found at this start. Try a different distance or an out-and-back route.':'No suitable two-way path found. Choose a different start or activity.');
+  showAlternatives(result.map((item,index)=>({...item,index,mode,shape,target,origin:p,offset:g.offset,length:routeLength(item.points)})));
  }catch(err){if(!ctrl.signal.aborted){routeMessage(err.message&&/^(Too many|No eligible|No connected|No suitable)/.test(err.message)?err.message:'Route data is temporarily unavailable. Try a shorter distance or try again later.');$('tf-route-clear').disabled=true;}}
  finally{if(routeController===ctrl){routeController=null;$('tf-route-plan').disabled=false;}}
 });
