@@ -299,3 +299,15 @@
  #builder-workspace[data-panel]:not([data-panel="none"]) .ut-build-grid{grid-template-rows:minmax(0,1fr) min(25dvh,220px)}
  #builder-workspace[data-panel]:not([data-panel="none"])[data-drawer-expanded="true"] .ut-build-grid{grid-template-rows:minmax(0,1fr) min(43dvh,360px)}
 }
+
+/* A visual palette: previews are rendered from the actual default geometry. */
+#builder-workspace .ut-shape-popup{width:min(385px,calc(100vw - 30px));max-height:min(68dvh,535px)}
+#builder-workspace .ut-shape-popup .ut-shapes{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#builder-workspace .ut-shape-popup .ut-shapes .ut-shape-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:96px;padding:6px 3px;gap:3px;text-align:center;border-radius:9px;background:var(--az-card);color:var(--az-ink)}
+#builder-workspace .ut-shape-tile:hover,#builder-workspace .ut-shape-tile:focus-visible{border-color:var(--az-accent);background:var(--az-soft)}
+#builder-workspace .ut-shape-visual{display:flex;justify-content:center;align-items:center;width:100%;height:66px;pointer-events:none}
+#builder-workspace .ut-shape-preview{display:block;width:100%;height:100%;max-width:100px;object-fit:contain;filter:drop-shadow(0 3px 3px #142d4528);pointer-events:none}
+#builder-workspace .ut-shape-name{font-size:12px;font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+#builder-workspace .ut-shape-visual[hidden]{display:none!important}
+@media(max-width:350px){#builder-workspace .ut-shape-popup .ut-shapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:500px) and (orientation:landscape){#builder-workspace .ut-shape-popup{max-height:calc(100dvh - 100px)}}
