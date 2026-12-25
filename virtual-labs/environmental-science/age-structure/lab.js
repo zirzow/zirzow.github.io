@@ -1,6 +1,8 @@
 'use strict';
 const A=window.AgeLab,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pct=n=>n.toFixed(1)+'%',esc=A.escapeCSV;
-let datasets=[...A.cities],vitals=A.rates(A.demoRateCSV),ageDone=false,rateDone=false;
+let datasets=[...A.cities],vitals=A.rates(A.demoRateCSV),ageDone=false,rateDone=false,currentReport=null;
+const readableDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
+function figureNumber(){return Math.max(1,Math.min(999,Math.trunc(Number($('figure-number').value)||1)))}
 const palette={ink:'#153c43',muted:'#526c70',male:'#197d89',female:'#c8793a',grid:'#d4e4e3',birth:'#187d89',death:'#be6b39'};
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function choose(id,items,previous,fallback){const s=$(id);s.replaceChildren();items.forEach(([v,t])=>{let o=el('option',t);o.value=v;s.append(o)});s.value=items.some(x=>x[0]===previous)?previous:fallback??items[0]?.[0]??''}
@@ -16,10 +18,12 @@ function table(target,headers,rows){let tb=el('table'),head=el('thead'),tr=el('t
 function renderPyramid(){
  if($('city-b').value===$('city-a').value)$('city-b').value='';
  const ds=selectedCities(),isPct=$('unit').value==='percent', [c,x]=ctx('pyramid'), value=(d,n)=>isPct?100*n/d.total:n;
- const max=tickMax(Math.max(...ds.flatMap(d=>[...d.m,...d.f].map(n=>value(d,n))))),pw=c.width/ds.length,top=160,bottom=910,row=(bottom-top)/18;
- t(x,'Population age structure',c.width/2,43,36,palette.ink,'center',true);t(x,(isPct?(ds.length===1?'Percent of total population':'Percent of total population in each city'):'Residents')+(ds.length===2?' · shared scale':''),c.width/2,90,22,palette.muted,'center');
+ const report=A.figureReport(ds,isPct,figureNumber(),new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),readableDate($('data-access-date').value));
+ const max=tickMax(Math.max(...ds.flatMap(d=>[...d.m,...d.f].map(n=>value(d,n))))),pw=c.width/ds.length,top=178,bottom=910,row=(bottom-top)/18;
+ t(x,'Figure '+figureNumber()+'. Population age structure'+(ds.length===2?' comparison':''),c.width/2,43,36,palette.ink,'center',true);t(x,(isPct?(ds.length===1?'Percent of total population':'Percent of total population in each city'):'Residents')+(ds.length===2?' · shared scale':''),c.width/2,90,22,palette.muted,'center');
  ds.forEach((d,j)=>{let mid=pw*(j+.5),gap=43,half=pw/2-100,maxW=half-gap;
- wrapped(x,d.name,mid,126,pw-40,24,palette.ink,'center');
+ const panel=(ds.length===2?'('+String.fromCharCode(65+j)+') ':'')+d.name;let nameSize=24;x.font='700 '+nameSize+'px system-ui';while(x.measureText(panel).width>pw-40&&nameSize>14){nameSize--;x.font='700 '+nameSize+'px system-ui'}t(x,panel,mid,127,nameSize,palette.ink,'center',true);
+ t(x,'Age (years)',mid,top-14,14,palette.muted,'center');
  t(x,'Male',mid-gap-maxW/2,top-8,20,palette.male,'center',true);t(x,'Female',mid+gap+maxW/2,top-8,20,palette.female,'center',true);
  for(let k=0;k<=4;k++){let v=max*k/4,dx=maxW*k/4;for(let sign of [-1,1]){let xx=mid+sign*(gap+dx);line(x,xx,top,xx,bottom,palette.grid);t(x,isPct?v.toFixed(1)+'%':fmt(Math.round(v)),xx,bottom+24,15,palette.muted,'center')}}
  for(let i=0;i<18;i++){let y=top+(17-i)*row;let mw=maxW*value(d,d.m[i])/max,fw=maxW*value(d,d.f[i])/max;x.fillStyle=palette.male;x.fillRect(mid-gap-mw,y+5,mw,row-10);x.fillStyle=palette.female;x.fillRect(mid+gap,y+5,fw,row-10);t(x,A.ages[i],mid,y+row/2,17,palette.ink,'center',true)}
@@ -27,13 +31,44 @@ function renderPyramid(){
  wrapped(x,d.source,mid,bottom+100,pw-40,16,palette.muted,'center')});
  t(x,'ZirzowLab · Age structure data lab · estimates; uncertainty not shown',c.width/2,c.height-27,17,palette.muted,'center');
  c.setAttribute('aria-label',ds.length===1?'Population pyramid for '+ds[0].name:'Population pyramids comparing '+ds.map(d=>d.name).join(' and ')+' on a shared horizontal scale');
- $('age-figure-caption').textContent='Age on the vertical axis; each half shows one Census sex category. '+(ds.length===2?'Same horizontal scale for both cities. ':'')+'See source and numeric table below. Confidence intervals are not plotted.'+(ds.length===2?' Differences may reflect sampling uncertainty.':'');
+ renderFigureReport(report);
  $('age-observation-prompt').textContent=ds.length===1?'Record your observation: Describe the shape of this population. What share is aged 65+, and what might the age structure mean for future services?':'Record your observation: Which population has a higher share aged 65+? What might that mean for future services?';
  $('age-metrics').style.gridTemplateColumns=ds.length===1?'minmax(0, 1fr)':'';
  $('age-status').textContent=ds.map(d=>d.name+' — '+d.period+' · '+d.source).join(' | ')+(ds.length===2&&ds[0].period!==ds[1].period?' · Different survey periods: interpret carefully.':'');
  $('age-metrics').replaceChildren(...ds.map(d=>{let m=A.metrics(d),a=el('article');a.append(el('h3',d.name),el('p','Population: '+fmt(d.total)),el('p','Ages 0–14: '+pct(m.y)+' · Ages 15–64: '+pct(m.w)+' · Ages 65+: '+pct(m.o)),el('p','Age dependency ratio: '+(m.dep===null?'undefined':m.dep.toFixed(1)+' per 100 working-age residents')));return a}));
  table('age-table',['Geography','Period','Age','Male count','Female count','Male % total','Female % total'],ds.flatMap(d=>A.ages.map((a,i)=>[d.name,d.period,a,fmt(d.m[i]),fmt(d.f[i]),pct(value(d,d.m[i])* (isPct?1:100/d.total)),pct(value(d,d.f[i])*(isPct?1:100/d.total))])));
 }
+
+function renderFigureReport(r){
+ currentReport=r;
+ $('age-figure-title').textContent=r.title;
+ $('age-figure-caption').textContent=r.caption;
+ $('age-interpretations').style.gridTemplateColumns=r.observations.length===1?'minmax(0, 1fr)':'';
+ $('age-interpretations').replaceChildren(...r.observations.map(o=>{
+  let a=el('article');a.append(el('h4',(o.panel?'('+o.panel+') ':'')+o.d.name+' — '+o.type),el('p',o.evidence),el('p',o.explanation),el('p','Ages 65+ account for '+o.m.o.toFixed(1)+'%; ages 15–64 account for '+o.m.w.toFixed(1)+'%. This figure alone does not establish population growth or decline.'));return a;
+ }));
+ $('age-comparison-note').hidden=!r.comparison;$('age-comparison-note').textContent=r.comparison;
+ $('age-shape-method').textContent=r.method;
+ let refs=el('ol');
+ r.refs.forEach(ref=>{let li=el('li',ref.text);if(ref.url){let a=el('a',' Open data table ↗');a.href=ref.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a)}refs.append(li)});
+ const tool=el('li',r.toolRef);refs.append(tool);
+ $('age-references').replaceChildren(refs);
+}
+function reportText(r){
+ return [r.title,r.caption,'INTERPRETATION',...r.observations.map(o=>(o.panel?'('+o.panel+') ':'')+o.d.name+' — '+o.type+'\n'+o.evidence+'\n'+o.explanation),r.comparison,'METHOD AND LIMITATIONS',r.method,'REFERENCES',...r.refs.map(ref=>ref.text),r.toolRef].filter(Boolean).join('\n\n');
+}
+function saveAnnotatedPyramid(){
+ if(!currentReport)return;
+ let original=$('pyramid'),r=currentReport,out=el('canvas'),width=original.width,padding=70,size=21,lineHeight=30,max=width-padding*2;
+ let x=out.getContext('2d');x.font=size+'px system-ui';
+ const chunks=[{text:r.title,bold:true},{text:r.caption},{text:'Interpretation',bold:true},...r.observations.map(o=>({text:(o.panel?'('+o.panel+') ':'')+o.d.name+' — '+o.type+'. '+o.evidence+' '+o.explanation})),...(r.comparison?[{text:r.comparison}]:[]),{text:'Method and limitations',bold:true},{text:r.method},{text:'References',bold:true},...r.refs.map(ref=>({text:ref.text})),{text:r.toolRef}];
+ // Wrap long words and URLs as well as ordinary prose; no truncation.
+ const lines=chunks.map(chunk=>{x.font=(chunk.bold?'700 ':'')+size+'px system-ui';let result=[],line='';for(let word of chunk.text.split(/\s+/)){let test=line?line+' '+word:word;if(x.measureText(test).width>max&&line){result.push(line);line=''}if(x.measureText(word).width>max){let part='';for(let char of word){if(x.measureText(part+char).width>max&&part){result.push(part);part=''}part+=char}line=part}else line=line?line+' '+word:word}if(line)result.push(line);return {bold:chunk.bold,lines:result}});
+ out.width=width;out.height=original.height+padding*2+lines.reduce((sum,l)=>sum+l.lines.length*lineHeight+16,0);x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);x.drawImage(original,0,0);line(x,padding,original.height,width-padding,original.height,palette.grid,2);
+ let y=original.height+padding;for(let para of lines){for(let s of para.lines){t(x,s,padding,y,size,palette.ink,'left',para.bold);y+=lineHeight}y+=16}
+ out.toBlob(b=>{if(b)download(b,'ZirzowLab-figure-'+figureNumber()+'-with-caption.png');else alert('Could not save the annotated figure.')},'image/png');
+}
+
 function graph(id,panels,stage=false){let [c,x]=ctx(id),pw=c.width/panels.length,top=112,bot=c.height-160,max=tickMax(Math.max(1,...panels.flatMap(p=>p.rows.flatMap(r=>[r.cbr,r.cdr]))));t(x,stage?'Demographic transition model':'Crude birth and death rates',c.width/2,35,32,palette.ink,'center',true);t(x,'Events per 1,000 residents per year · shared scale',c.width/2,75,20,palette.muted,'center');
  const years=panels.flatMap(p=>p.rows.map(r=>r.year)),xmin=Math.min(...years),xmax=Math.max(...years),span=xmax-xmin||1;
  panels.forEach((p,j)=>{let l=pw*j+77,r=pw*(j+1)-34,xx=y=>xmin===xmax?(l+r)/2:l+(y-xmin)/span*(r-l),yy=v=>bot-v/max*(bot-top);wrapped(x,p.name,(l+r)/2,top-11,r-l,21,palette.ink,'center');
@@ -56,8 +91,8 @@ $('period').addEventListener('input',()=>{$('period').dataset.auto='false';if($(
 $('age-source').addEventListener('input',()=>{$('age-source').dataset.auto='false'});
 $('import-age').onclick=async()=>{try{let data=A.parseAge(await inputCSV('age-file','age-paste'),$('period').value.trim(),$('age-source').value.trim());if(!data.length||data.length>100)throw Error('Import 1–100 geographies per file.');let first=datasets.length;datasets.push(...data);fillCities();$('city-a').value=String(first);$('city-b').value=data.length>1?String(first+1):'';renderPyramid();let message='Imported '+data.length+' dataset'+(data.length===1?'':'s')+'. '+(data.length===1?'Your single-city population pyramid is ready.':'Your population pyramids are ready.');$('age-import-status').textContent=message;$('age-result-message').textContent=message;$('age-result-message').hidden=false;$('age-import-panel').open=false;$('age-results').focus({preventScroll:true});$('age-results').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(e){$('age-import-status').textContent='Import failed: '+e.message}}
 $('import-rates').onclick=async()=>{try{let data=A.rates(await inputCSV('rate-file','rate-paste'),$('rate-source').value.trim());if(data.length>3000)throw Error('Import at most 3,000 annual records.');let lookup=new Map(vitals.map(r=>[JSON.stringify([r.name,r.year]),r]));data.forEach(r=>lookup.set(JSON.stringify([r.name,r.year]),r));vitals=[...lookup.values()];fillRates();$('rate-a').value=data[0].name;$('rate-b').value=[...new Set(data.map(r=>r.name))][1]||'';renderRates();$('rate-import-status').textContent='Imported '+data.length+' annual records.'}catch(e){$('rate-import-status').textContent='Import failed: '+e.message}}
-for(let id of ['city-a','city-b','unit'])$(id).addEventListener('change',renderPyramid);for(let id of ['rate-a','rate-b'])$(id).addEventListener('change',renderRates);
-$('save-pyramid').onclick=()=>png('pyramid','ZirzowLab-population-pyramids.png');$('save-rates').onclick=()=>png('rates-chart','ZirzowLab-birth-death-rates.png');
+for(let id of ['city-a','city-b','unit','figure-number','data-access-date'])$(id).addEventListener('change',renderPyramid);for(let id of ['rate-a','rate-b'])$(id).addEventListener('change',renderRates);
+$('save-pyramid').onclick=()=>png('pyramid','ZirzowLab-figure-'+figureNumber()+'-population-pyramid.png');$('save-annotated-pyramid').onclick=saveAnnotatedPyramid;$('save-figure-report').onclick=()=>{if(currentReport)download(new Blob([reportText(currentReport)],{type:'text/plain;charset=utf-8'}),'ZirzowLab-figure-'+figureNumber()+'-report.txt')};$('copy-figure-report').onclick=async()=>{if(!currentReport)return;try{await navigator.clipboard.writeText(reportText(currentReport));$('figure-report-status').textContent='Copied caption, interpretation and references.'}catch(e){$('figure-report-status').textContent='Clipboard unavailable. Use Download figure report to save the text.'}};$('save-rates').onclick=()=>png('rates-chart','ZirzowLab-birth-death-rates.png');
 $('save-age-csv').onclick=()=>csvDownload(A.ageCSV(selectedCities()),'ZirzowLab-age-structure.csv');$('age-template').onclick=()=>csvDownload(A.ageCSV(A.cities),'ZirzowLab-age-structure-template.csv');$('rate-template').onclick=()=>csvDownload(A.demoRateCSV,'ZirzowLab-vital-statistics-example.csv');
 $('save-rate-csv').onclick=()=>csvDownload('geography,year,births,deaths,population,source,cbr_per_1000,cdr_per_1000,natural_increase_pct\n'+selectedRates().flatMap(p=>p.rows.map(r=>[r.name,r.year,r.b,r.d,r.p,r.source,r.cbr.toFixed(4),r.cdr.toFixed(4),r.ni.toFixed(4)].map(esc).join(','))).join('\n'),'ZirzowLab-vital-rates.csv');
 $('record-age').onclick=()=>{if(selectedCities().length<1||$('age-observation').value.trim().length<8){$('age-record-status').textContent='Choose at least one dataset and write an observation first.';return}ageDone=true;$('age-record-status').textContent='Age investigation recorded.';progress()};

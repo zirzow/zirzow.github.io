@@ -106,9 +106,51 @@ function parseAge(s,period,src){
  return [...map.values()].map(d=>{if(d.m.includes(null)||d.f.includes(null))throw Error('All 18 age groups required for '+d.name);return dataset(d.name,d.p,d.m,d.f,src||d.source||'Imported age counts (student-supplied)')})
 }
 function metrics(d){const a=d.m.map((v,i)=>v+d.f[i]),y=sum(a.slice(0,3)),w=sum(a.slice(3,13)),o=sum(a.slice(13));return {y:100*y/d.total,w:100*w/d.total,o:100*o/d.total,dep:w?100*(y+o)/w:null}}
+
+function shapeAnalysis(d){
+ const bands=d.m.map((v,i)=>v+d.f[i]),p=bands.map(v=>100*v/d.total),m=metrics(d);
+ const base=sum(p.slice(0,3)),middle=sum(p.slice(6,9)),ratio=middle>0?base/middle:null;
+ const olderBand=sum(p.slice(13,16)),next=(p[1]+p[2])/2,youngRatio=next>0?p[0]/next:null;
+ const peak=Math.max(...bands),peaks=ages.filter((a,i)=>bands[i]===peak),peakLabel=peaks.join(', ');
+ const olderBulge=base>0&&olderBand/base>1.15;
+ const type=ratio===null?'Mixed or irregular structure':ratio>1.15?(olderBulge?'Mixed (broad base and older-age bulge)':'Expansive-like (broad base)'):ratio<0.85?'Constrictive-like (narrow base)':olderBulge?'Mixed (near-column base, older-age bulge)':'Stationary-like (near-column base)';
+ const explanation=ratio===null?'The selected middle-age comparison band is empty, so a base-to-middle ratio cannot be interpreted. The population could have unusual age composition or incomplete coverage.':ratio>1.15?'A relatively large younger population can create demand for schools, childcare and family services. As younger cohorts enter adulthood, population momentum may contribute to future growth if fertility, survival and migration patterns permit.':ratio<0.85?'A smaller younger cohort than the middle-aged population can be consistent with lower recent fertility, movement of young families out of the area, or a concentration of middle-aged adults. If this pattern persists, the community may experience population ageing and changing demand for healthcare, accessible housing and services.': 'The younger and middle-aged cohorts have relatively similar shares. This can be consistent with a more even age distribution, slower natural increase, or offsetting migration effects. It does not establish that population size is stationary or that fertility is at replacement.';
+ const evidence='Ages 0–14 account for '+base.toFixed(1)+'% and ages 30–44 account for '+middle.toFixed(1)+'% of the population'+(ratio===null?'.':'; the base-to-middle ratio is '+ratio.toFixed(2)+'.')+' The largest age band'+(peaks.length===1?' is ':'s are ')+peakLabel+' ('+(100*peak/d.total).toFixed(1)+'% of the total'+(peaks.length>1?' each':'')+').';
+ const youngest=youngRatio===null?'':youngRatio<0.85?' The 0–4 cohort is smaller than the mean of the 5–9 and 10–14 cohorts, which may signal a recent change in births or family migration.':youngRatio>1.15?' The 0–4 cohort is larger than the mean of the 5–9 and 10–14 cohorts, which may reflect a recent increase in births or family migration.':' The 0–4 cohort is similar in size to the mean of the 5–9 and 10–14 cohorts.';
+ return {type,explanation:explanation+(olderBulge?' The relatively large 65–79 cohort also suggests a need to consider older-adult services, regardless of the shape of the younger cohorts.':''),evidence:evidence+youngest+' Ages 65–79 (another 15-year span) account for '+olderBand.toFixed(1)+'%.'+(olderBulge?' That share is more than 15% larger than the 0–14 share.':''),ratio,base,middle,m,peakLabel};
+}
+function figureReport(ds,isPct,number=1,toolDate='',dataDate=''){
+ const multi=ds.length>1,periods=[...new Set(ds.map(d=>d.period))],geos=ds.map(d=>d.name+(periods.length>1?' ('+d.period+')':''));
+ const title='Figure '+number+'. Population age structure of '+geos.join(' and ')+(periods.length===1?' ('+periods[0]+')':'')+'.';
+ const acs=d=>/\bB01001\b/i.test(d.source)&&/census|ACS/i.test(d.source);
+ const observations=ds.map((d,i)=>{const s=shapeAnalysis(d);return {d,panel:multi?String.fromCharCode(65+i):'',...s}});
+ const dataText=observations.map(o=>(o.panel?'('+o.panel+') ':'')+o.d.name+', '+o.d.period+' (total '+(acs(o.d)?'estimated ':'')+'population = '+o.d.total.toLocaleString('en-US')+')').join('; ')+'.';
+ const sources=observations.map(o=>(o.panel?'('+o.panel+') ':'')+o.d.source).join('; ');
+ const caption='Population counts by reported sex and 18 age classes for '+dataText+' Male values appear to the left and female values to the right; bar lengths are nonnegative. Age groups are five-year bands from 0–4 through 80–84, with an open-ended 85+ category. '+(isPct?'Bar values are the percentage of the entire population of the corresponding geography and period (both sex categories combined), not percentages within each sex.':'Bar values are reported resident counts, not percentages.')+(multi?' The panels use identical horizontal scales.':'')+' '+(ds.every(acs)?'Data are ACS B01001 survey estimates; narrower B01001 age categories were summed into five-year bands where needed. ACS sex categories are those reported by the source. Margins of error are not shown; apparent differences are not tests of statistical significance.':'Data are supplied for the selected geography and period; use the original source to confirm definitions, coverage and uncertainty. Uncertainty is not plotted.')+' Source: '+sources+'. Visualization generated with ZirzowLab.';
+ const refs=ds.map(d=>{
+  const p=String(d.period).trim().match(/^(\d{4})(?:\s*[-–—]\s*(\d{4}))?$/);
+  const end=p?Number(p[2]||p[1]):null,span=p?(p[2]?Number(p[2])-Number(p[1])+1:1):null;
+  let text,url='';
+  if(acs(d)&&[1,5].includes(span)){
+   url='https://data.census.gov/table/ACSDT'+span+'Y'+end+'.B01001';
+   text='U.S. Census Bureau. “Sex by Age.” American Community Survey '+span+'-Year Estimates Detailed Tables, Table B01001, '+end+' vintage ('+d.period+'), '+d.name+'. '+url+'. Accessed '+(dataDate||'[enter original data access date]')+'.';
+   if(/Census Reporter/i.test(d.source))text+=' Retrieved through Census Reporter (https://censusreporter.org/).';
+  }else if(acs(d)){
+   url='https://data.census.gov/';
+   text='U.S. Census Bureau. “Sex by Age,” ACS detailed table B01001, '+d.period+', '+d.name+'. '+url+'. Confirm vintage and product type against the source file; accessed '+(dataDate||'[enter original data access date]')+'.';
+  }else text=d.source+'. '+d.name+', '+d.period+' [Population age and sex data]. Complete reference with the original author, title, dataset or table identifier, publication year, URL and access date.';
+  return {text,url};
+ });
+ const toolRef='ZirzowLab. “Age Structure & Population Data Virtual Lab” [Interactive visualization tool]. https://zirzowlab.org/virtual-labs/environmental-science/age-structure/.'+(toolDate?' Accessed '+toolDate+'.':'');
+ const method='Educational shape heuristic: ratio = share aged 0–14 / share aged 30–44 (equal 15-year spans). >1.15 suggests an expansive-like base; <0.85 suggests a constrictive-like base; 0.85–1.15 suggests a stationary-like base. If ages 65–79 have a share more than 15% larger than ages 0–14, an older-age bulge is noted; a broad or near-column base with such a bulge is called mixed. These are descriptive classroom thresholds, not an official classification or a population forecast. An open-ended 85+ group should not be compared as if it were a five-year interval. A single snapshot cannot establish growth, fertility, mortality, migration, demographic transition stage or statistical significance; verify with time series and independent vital statistics.';
+ let comparison='';
+ if(multi){const a=observations[0],b=observations[1],diff=a.m.o-b.m.o;comparison=Math.abs(diff)<0.05?'The selected populations have similar estimated 65+ shares to one decimal place.':(diff>0?a.d.name:b.d.name)+' has a '+Math.abs(diff).toFixed(1)+' percentage-point higher observed share aged 65+ than '+(diff>0?b.d.name:a.d.name)+'. '+(periods.length>1?'The survey periods differ; compare cautiously. ':'')+'This is descriptive, not a test of statistical significance.'}
+ return {title,caption,observations,refs,toolRef,method,comparison};
+}
+
 function rates(s,src){const [h,...rows]=csv(s),ix=k=>h.findIndex(v=>v.toLowerCase()===k),get=(r,k)=>r[ix(k)];if(['geography','year','births','deaths','population'].some(k=>ix(k)<0))throw Error('Expected geography,year,births,deaths,population.');const seen=new Set;return rows.map(r=>{let name=get(r,'geography'),year=num(get(r,'year'),'Year'),b=num(get(r,'births'),'Births'),d=num(get(r,'deaths'),'Deaths'),p=num(get(r,'population'),'Midyear population',true);if(!name||year<1800||year>2100)throw Error('Enter a geography and a year between 1800 and 2100.');let key=JSON.stringify([name,year]);if(seen.has(key))throw Error('Duplicate geography/year: '+name+' '+year);seen.add(key);return {name,year,b,d,p,cbr:1000*b/p,cdr:1000*d/p,ni:100*(b-d)/p,source:get(r,'source')||src||'Student-supplied vital statistics'}})}
 const demoRateCSV='geography,year,births,deaths,population,source\nHarbor (illustrative),2020,1450,900,100000,Synthetic example\nHarbor (illustrative),2021,1410,930,101000,Synthetic example\nHarbor (illustrative),2022,1350,970,102000,Synthetic example\nHarbor (illustrative),2023,1270,990,103000,Synthetic example\nHarbor (illustrative),2024,1200,1010,104000,Synthetic example\nBay (illustrative),2020,950,1150,100000,Synthetic example\nBay (illustrative),2021,920,1180,100000,Synthetic example\nBay (illustrative),2022,900,1190,99500,Synthetic example\nBay (illustrative),2023,880,1200,99000,Synthetic example\nBay (illustrative),2024,860,1220,98500,Synthetic example';
 const escapeCSV=s=>'"'+String(s).replace(/"/g,'""')+'"';
 function ageCSV(ds){return 'geography,period,age,male,female,source\n'+ds.flatMap(d=>ages.map((a,i)=>[d.name,d.period,a,d.m[i],d.f[i],d.source].map(escapeCSV).join(','))).join('\n')}
-root.AgeLab={ages,cities,csv,parseAge,metrics,rates,demoRateCSV,ageCSV,escapeCSV};
+root.AgeLab={ages,cities,csv,parseAge,metrics,shapeAnalysis,figureReport,rates,demoRateCSV,ageCSV,escapeCSV};
 })(typeof window==='undefined'?globalThis:window);
