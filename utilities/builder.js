@@ -42,6 +42,73 @@ const defaults={
  tube:{name:'Tube',options:{radius:0.1},profile:'-0.7, 0, 0\n-0.3, 0.4, 0.1\n0.2, 0.2, 0.3\n0.7, 0, 0'},
  helix:{name:'Helix',options:{radius:0.45,tube:0.08,turns:3,height:1.5}},icosahedron:{name:'Icosahedron',options:{subdivision:0}}
 };
+
+/* Reusable, closed mesh templates. Profiles are expressed in model units.
+   Open containers have interior walls and a solid bottom; holes are real mesh holes. */
+const shapeLibrary = (() => {
+ const items={};
+ const point=(x,y)=>new THREE.Vector2(x,y);
+ const polygon=(points,Path=THREE.Shape)=>{const p=new Path();p.moveTo(...points[0]);for(const v of points.slice(1))p.lineTo(...v);p.closePath();return p;};
+ const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+ const hole=(s,pts)=>s.holes.push(polygon(pts,THREE.Path));
+ const circle=(r,x=0,y=0,n=48)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n)]);
+ const round=(w,h,r)=>{const x=-w/2,y=-h/2,s=new THREE.Shape();s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);s.closePath();return s;};
+ const arch=(w,h)=>{const r=w/2,s=new THREE.Shape();s.moveTo(-r,-h/2);s.lineTo(r,-h/2);s.lineTo(r,h/2-r);s.absarc(0,h/2-r,r,0,Math.PI,false);s.lineTo(-r,-h/2);s.closePath();return s;};
+ const extr=(s,d=.16,bevel=0)=>{const g=new THREE.ExtrudeGeometry(s,{depth:d,steps:1,curveSegments:24,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:2});g.center();return g;};
+ const lathe=(p,n=48)=>{const g=new THREE.LatheGeometry(p.map(v=>point(...v)),n);g.center();return g;};
+ const rings=(outer,inner,h)=>lathe([[inner,-h/2],[outer,-h/2],[outer,h/2],[inner,h/2],[inner,-h/2]]);
+ const star=(n,r,r2)=>Array.from({length:n*2},(_,i)=>{const a=Math.PI/2+i*Math.PI/n,rr=i%2?r2:r;return [rr*Math.cos(a),rr*Math.sin(a)];});
+ const flat=(g)=>{g.rotateX(-Math.PI/2);return g;};
+ const add=(id,name,fn)=>items[id]={name,fn};
+ add('hemisphere','Hemisphere',()=>lathe([[0,-.25],[.5,-.25],...Array.from({length:17},(_,i)=>[.5*Math.cos(i*Math.PI/32),-.25+.5*Math.sin(i*Math.PI/32)]).slice(1,-1),[0,.25]]));
+ add('capsule','Capsule',()=>new THREE.CapsuleGeometry(.35,.65,12,32));
+ add('wedge','Wedge',()=>extr(polygon([[-.6,-.35],[.6,-.35],[-.6,.35]]),.85));
+ add('pyramid','Pyramid',()=>new THREE.ConeGeometry(.72,1,4));
+ add('hex-prism','Hexagonal prism',()=>new THREE.CylinderGeometry(.58,.58,.65,6));
+ add('rounded-box','Rounded block',()=>extr(round(1.05,.8,.16),.56,.035));
+ add('door','Door',()=>{const s=round(.82,1.75,.025);hole(s,circle(.045,.29,-.05,24));return extr(s,.12,.009);});
+ add('door-frame','Door frame',()=>extr(polygon([[-.56,-.96],[-.40,-.96],[-.40,.78],[.40,.78],[.40,-.96],[.56,-.96],[.56,.96],[-.56,.96]]),.22));
+ add('glass-door','Glazed door',()=>{const s=round(.88,1.78,.025);for(const x of [-.30,.035])for(const y of [.10,.48])hole(s,rect(x+(y>.2?.002:0),y+(x>0?.002:0),.265,.32));hole(s,circle(.035,.33,-.18,24));return extr(s,.13,.007);});
+ add('window','Four-pane window',()=>{const s=round(1.2,1.17,.035);for(const x of [-.48,.045])for(const y of [-.46,.045])hole(s,rect(x+(y>0?.002:0),y+(x>0?.002:0),.435,.415));return extr(s,.18,.006);});
+ add('arch-window','Arched window',()=>{const s=arch(1.1,1.5),h=arch(.83,1.23);s.holes.push(new THREE.Path(h.getPoints(30)));return extr(s,.20);});
+ add('archway','Archway',()=>{const s=new THREE.Shape();s.moveTo(-.75,-.85);s.lineTo(.75*-1+.19,-.85);s.lineTo(-.56,.35);s.absarc(0,.35,.56,Math.PI,0,true);s.lineTo(.56,-.85);s.lineTo(.75,-.85);s.lineTo(.75,.35);s.absarc(0,.35,.75,0,Math.PI,false);s.closePath();return extr(s,.4);});
+ add('column','Column',()=>lathe([[0,-.9],[.42,-.9],[.42,-.77],[.32,-.77],[.32,-.67],[.24,-.62],[.24,.62],[.32,.67],[.32,.77],[.42,.77],[.42,.9],[0,.9]]));
+ add('roof','Gable roof',()=>extr(polygon([[-.72,-.35],[0,.42],[.72,-.35]]),1.2));
+ add('stairs','Stairs',()=>extr(polygon([[-.65,-.55],[.65,-.55],[.65,.55],[.325,.55],[.325,.275],[0,.275],[0,0],[-.325,0],[-.325,-.275],[-.65,-.275]]),.85));
+ add('brick','Brick',()=>extr(round(1.25,.48,.025),.55,.02));
+ add('washer','Washer',()=>rings(.62,.28,.10));
+ add('hex-nut','Hex nut',()=>{const s=polygon(circle(.61,0,0,6));hole(s,circle(.29));return flat(extr(s,.29,.01));});
+ add('bolt','Bolt blank',()=>lathe([[0,-.8],[.22,-.8],[.22,.40],[.42,.40],[.42,.70],[0,.70]]));
+ add('spacer','Spacer',()=>rings(.40,.21,.82));
+ add('pipe','Pipe',()=>rings(.46,.36,1.30));
+ add('flange','Pipe flange',()=>{const s=polygon(circle(.7));hole(s,circle(.30));for(let i=0;i<6;i++){const a=i*Math.PI/3;hole(s,circle(.06,.52*Math.cos(a),.52*Math.sin(a),20));}return flat(extr(s,.18));});
+ add('gear','Gear blank',()=>{const pts=[];for(let i=0;i<14;i++)for(const [f,r] of [[0,.49],[.18,.63],[.58,.63],[.76,.49]]){const a=(i+f)*Math.PI*2/14;pts.push([r*Math.cos(a),r*Math.sin(a)]);}const s=polygon(pts);hole(s,circle(.17));return flat(extr(s,.20));});
+ add('bracket','L bracket',()=>extr(polygon([[-.55,-.5],[.55,-.5],[.55,-.32],[-.35,-.32],[-.35,.5],[-.55,.5]]),.55));
+ add('hinge','Hinge plate',()=>{const s=round(1.0,.77,.07);for(const x of [-.32,.32])for(const y of [-.22,.22])hole(s,circle(.07,x,y,24));return extr(s,.12);});
+ add('knob','Knob',()=>lathe([[0,-.35],[.29,-.35],[.29,-.22],[.18,-.22],[.18,-.12],[.50,.02],[.52,.19],[.40,.34],[0,.38]]));
+ add('ornament-topper','Ornament topper',()=>lathe([[.29,-.25],[.39,-.25],[.39,-.17],[.34,-.13],[.34,.14],[.29,.22],[.085,.22],[.085,.13],[.245,.13],[.26,.09],[.26,-.17],[.29,-.17],[.29,-.25]]));
+ add('ornament','Ball ornament',()=>{const p=[[0,-.6]];for(let i=1;i<=27;i++){const a=-Math.PI/2+i*Math.PI/32;p.push([.6*Math.cos(a),.6*Math.sin(a)]);}p.push([.20,.60],[.20,.72],[.25,.72],[.25,.80],[.08,.80],[.08,.65],[0,.65]);return lathe(p);});
+ add('star','Star',()=>extr(polygon(star(5,.68,.30)),.19,.014));
+ add('heart','Heart',()=>{const s=new THREE.Shape();s.moveTo(0,-.65);s.bezierCurveTo(-.20,-.35,-.70,-.15,-.70,.28);s.bezierCurveTo(-.70,.70,-.22,.77,0,.41);s.bezierCurveTo(.22,.77,.70,.70,.70,.28);s.bezierCurveTo(.70,-.15,.20,-.35,0,-.65);s.closePath();return extr(s,.2,.015);});
+ add('teardrop','Teardrop',()=>{const s=new THREE.Shape();s.moveTo(0,.73);s.bezierCurveTo(.15,.43,.53,.06,.53,-.25);s.bezierCurveTo(.53,-.95,-.53,-.95,-.53,-.25);s.bezierCurveTo(-.53,.06,-.15,.43,0,.73);s.closePath();return extr(s,.19,.02);});
+ add('tag','Gift tag',()=>{const s=polygon([[-.44,-.69],[.44,-.69],[.44,.34],[.20,.69],[-.20,.69],[-.44,.34]]);hole(s,circle(.085,0,.43));return extr(s,.13,.012);});
+ add('pendant','Ring pendant',()=>{const s=polygon(circle(.58));hole(s,circle(.32));return extr(s,.15,.012);});
+ add('vase','Vase',()=>lathe([[0,-.8],[.30,-.8],[.44,-.68],[.53,-.39],[.48,-.08],[.27,.28],[.26,.61],[.36,.75],[.30,.75],[.20,.63],[.20,.28],[.42,-.08],[.46,-.39],[.38,-.61],[.26,-.72],[0,-.72]]));
+ add('planter','Planter',()=>lathe([[0,-.55],[.38,-.55],[.62,.42],[.65,.42],[.65,.55],[.54,.55],[.54,.44],[.32,-.45],[0,-.45]]));
+ add('bowl','Bowl',()=>lathe([[0,-.38],[.32,-.38],[.43,-.30],[.57,-.13],[.68,.14],[.72,.29],[.65,.29],[.61,.13],[.50,-.08],[.37,-.24],[.29,-.29],[0,-.29]]));
+ add('tray','Tray',()=>lathe([[0,-.09],[.72,-.09],[.72,.09],[.65,.09],[.63,-.02],[0,-.02]]));
+ add('test-tube','Test tube',()=>{const p=[[0,-.80],...Array.from({length:12},(_,i)=>[.26*Math.cos(-Math.PI/2+(i+1)*Math.PI/24),-.54+.26*Math.sin(-Math.PI/2+(i+1)*Math.PI/24)]),[.26,.70],[.30,.70],[.30,.78],[.20,.78],[.20,-.54],...Array.from({length:11},(_,i)=>[.20*Math.cos(-(i+1)*Math.PI/24),-.54+.20*Math.sin(-(i+1)*Math.PI/24)]),[0,-.74]];return lathe(p);});
+ add('beaker','Beaker',()=>{const p=[[0,-.65],[.47,-.65],[.49,.53],[.53,.53],[.53,.63],[.42,.63],[.42,.52],[.40,-.55],[0,-.55]];return lathe(p);});
+ add('funnel','Funnel',()=>lathe([[.12,-.7],[.19,-.7],[.19,-.15],[.65,.66],[.58,.66],[.12,-.13],[.12,-.7]]));
+ add('bottle','Bottle',()=>lathe([[0,-.75],[.40,-.75],[.44,-.65],[.44,.28],[.20,.53],[.20,.76],[.16,.76],[.16,.53],[.39,.25],[.39,-.64],[.34,-.69],[0,-.69]]));
+ add('dish','Petri dish',()=>lathe([[0,-.10],[.65,-.10],[.65,.12],[.59,.12],[.59,-.04],[0,-.04]]));
+ add('spool','Spool',()=>lathe([[.14,-.55],[.59,-.55],[.59,-.41],[.28,-.41],[.28,.41],[.59,.41],[.59,.55],[.14,.55],[.14,-.55]]));
+ add('stand','Display stand',()=>lathe([[0,-.35],[.63,-.35],[.63,-.20],[.24,-.20],[.18,.16],[.43,.16],[.43,.30],[0,.30]]));
+ add('tile','Tile',()=>flat(extr(round(1.15,1.15,.055),.12,.012)));
+ return items;
+})();
+function libraryGeometry(type){const g=shapeLibrary[type].fn();g.computeBoundingBox();g.computeBoundingSphere();return g;}
+
 const optionLabels={top:'Top radius',bottom:'Bottom radius',height:'Height',radius:'Radius',tube:'Tube radius',depth:'Depth',bevel:'Bevel size',turns:'Turns',subdivision:'Subdivision (0–4)'};
 const colors=['#2f9eb3','#e3a34d','#91b86a','#8c84c7','#df7b76','#5298cb'];
 const clone=obj=>JSON.parse(JSON.stringify(obj));
@@ -182,7 +249,7 @@ function syncInspector(full=false){if(!selected)return;refreshPrecisionSelection
  if($('import-mesh-info')){const info=$('import-mesh-info'),source=m.userData.importSource;info.hidden=!source;if(source)info.textContent=source.format.toUpperCase()+' import · '+source.file+' · '+(source.topology==='closed'?'Closed mesh: Boolean operations available.':'Mesh may be open or non-manifold: repair before solid Boolean operations.');}
  profile.hidden=!['lathe','extrude','tube'].includes(t);$('profile').value=m.userData.profile||'';$('profile-label').textContent=t==='lathe'?'Radius, height':t==='tube'?'X, Y, Z curve points':'X, Y polygon points';$('profile-hint').textContent=t==='lathe'?'One radius and height per line; radius cannot be negative.':t==='tube'?'One X, Y, Z point per line.':'At least three X, Y points in boundary order.';const options=$('shape-options');options.replaceChildren();for(const [k,v] of Object.entries(m.userData.options)){const label=document.createElement('label'),input=document.createElement('input');label.textContent=optionLabels[k]||k;input.type='number';input.step=k==='subdivision'?'1':'0.01';input.min=['top','bottom','bevel','subdivision'].includes(k)?'0':'0.001';input.max=k==='turns'?'20':k==='subdivision'?'4':'100';input.value=v;input.addEventListener('change',()=>{if(!selected)return;const d=dataOf(selected);d.options[k]=number(input.value,Number(input.min),Number(input.max),v);if(k==='subdivision')d.options[k]=Math.round(d.options[k]);replaceGeometry(d);});label.append(input);options.append(label);}}
 function replaceGeometry(d){try{const g=geometry(d);checkpoint();selected.geometry.dispose();selected.geometry=g;resetMaterialRegions(selected);selected.userData.detail=d.detail;selected.userData.options=clone(d.options);selected.userData.profile=d.profile;syncInspector(true);updateStats();setStatus('Geometry updated.');}catch(e){setStatus(e.message);}}
-function add(t,offset=[0,.5,0]){if(models.children.length>=150){setStatus('Maximum 150 objects.');return;}const def=defaults[t],i=serial++;const d={type:t,name:def.name+' '+(i+1),color:colors[i%colors.length],detail:32,options:clone(def.options),profile:def.profile||'',position:offset,rotation:[0,0,0],scale:[1,1,1]};try{const mesh=makeMesh(d);checkpoint();models.add(mesh);select(mesh);updateStats();setStatus('Added '+mesh.name+'.');}catch(e){setStatus(e.message);}}
+function add(t,offset=[0,.5,0]){if(models.children.length>=150){setStatus('Maximum 150 objects.');return;}const template=shapeLibrary[t],def=template||defaults[t],i=serial++;const d={type:template?'mesh':t,name:def.name+' '+(i+1),color:colors[i%colors.length],detail:32,options:clone(def.options||{}),profile:def.profile||'',position:[...offset],rotation:[0,0,0],scale:[1,1,1]};try{if(template){const g=libraryGeometry(t);try{d.mesh=encodeMesh(g);d.position[1]=-g.boundingBox.min.y;}finally{g.dispose();}}const mesh=makeMesh(d);checkpoint();models.add(mesh);select(mesh);updateStats();setStatus('Added '+mesh.name+'.');}catch(e){setStatus(e.message);}}
 for(const b of document.querySelectorAll('[data-shape]'))b.addEventListener('click',()=>{const off=models.children.length?[(models.children.length%5)*.3,.5,0]:[0,.5,0];add(b.dataset.shape,off);$('shape-menu').open=false;$('shape-menu').querySelector('summary')?.focus({preventScroll:true});if(models.children.length===1)fit();});
 for(const [key,step] of [['position','.05'],['rotation','1'],['scale','.05']])for(const a of axes){const label=document.createElement('label'),input=document.createElement('input');label.textContent=a.toUpperCase();input.type='number';input.id=key+'-'+a;input.step=step;input.min=key==='scale'?'0.001':'-10000';input.max='10000';label.append(input);$(key+'-fields').append(label);input.addEventListener('change',()=>{if(!selected)return;const v=Number(input.value);if(!Number.isFinite(v)||input.value.trim()===''){syncInspector(true);return;}checkpoint();selected[key][a]=key==='rotation'?THREE.MathUtils.degToRad(number(v,-36000,36000,0)):number(v,key==='scale'?.001:-10000,10000,1);syncInspector();});}
 $('object-name').addEventListener('change',()=>{if(!selected)return;checkpoint();selected.name=$('object-name').value.trim()||'Object';if($('selected-label'))$('selected-label').textContent='Selected: '+selected.name;refreshList();syncInspector();});
@@ -1407,32 +1474,67 @@ function showWorkspacePanel(target='none',focus=false){
 
 /* Render the same default meshes used by Add Shape into a tiny offscreen
    target. No extra WebGL context, network assets, or changes to the model. */
+
+/* Rasterize the real model into a small 2D image. No GPU readback, no second
+   WebGL context, and no risk of modifying the visible renderer on mobile. */
+function makeShapeThumbnail(g,color){
+ const w=176,h=136,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas preview unavailable.');
+ const p=g.attributes.position,n=g.attributes.normal,ind=g.index;
+ const view=new THREE.Vector3(2.2,1.4,3.5).normalize(),right=new THREE.Vector3(0,1,0).cross(view).normalize(),up=view.clone().cross(right).normalize();
+ const light=new THREE.Vector3(-.3,.9,1.1).normalize(),fill=new THREE.Vector3(1,.3,-.6).normalize();
+ const projected=new Float32Array(p.count*4);let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=x*right.x+y*right.y+z*right.z,b=x*up.x+y*up.y+z*up.z,k=i*4;projected[k]=a;projected[k+1]=b;projected[k+2]=x*view.x+y*view.y+z*view.z;minX=Math.min(minX,a);maxX=Math.max(maxX,a);minY=Math.min(minY,b);maxY=Math.max(maxY,b);
+  const nx=n.getX(i),ny=n.getY(i),nz=n.getZ(i),d=Math.max(0,nx*light.x+ny*light.y+nz*light.z),f=Math.max(0,nx*fill.x+ny*fill.y+nz*fill.z);projected[k+3]=.48+.66*d+.19*f;
+ }
+ const scale=Math.min((w-24)/Math.max(.001,maxX-minX),(h-20)/Math.max(.001,maxY-minY));
+ for(let i=0;i<p.count;i++){const k=i*4;projected[k]=(projected[k]-(maxX+minX)/2)*scale+w/2;projected[k+1]=h/2-(projected[k+1]-(maxY+minY)/2)*scale;}
+ const depth=new Float32Array(w*h).fill(-Infinity),image=ctx.createImageData(w,h),rgba=image.data;
+ const rgb=color.match(/[a-f0-9]{2}/gi).map(x=>parseInt(x,16)),count=ind?ind.count:p.count;
+ for(let i=0;i+2<count;i+=3){const a=(ind?ind.getX(i):i)*4,b=(ind?ind.getX(i+1):i+1)*4,c=(ind?ind.getX(i+2):i+2)*4;
+  const ax=projected[a],ay=projected[a+1],bx=projected[b],by=projected[b+1],cx=projected[c],cy=projected[c+1],det=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);
+  if(Math.abs(det)<1e-8)continue;
+  const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const u=((by-cy)*(x+.5-cx)+(cx-bx)*(y+.5-cy))/det,v=((cy-ay)*(x+.5-cx)+(ax-cx)*(y+.5-cy))/det,t=1-u-v;if(u<-.0001||v<-.0001||t<-.0001)continue;const z=u*projected[a+2]+v*projected[b+2]+t*projected[c+2],idx=y*w+x;if(z<=depth[idx])continue;depth[idx]=z;const shade=u*projected[a+3]+v*projected[b+3]+t*projected[c+3],k=4*idx;for(let j=0;j<3;j++)rgba[k+j]=Math.min(255,rgb[j]*shade+Math.max(0,shade-1)*45);rgba[k+3]=255;}
+ }
+ ctx.putImageData(image,0,0);return canvas.toDataURL('image/png');
+}
+let previewFrame=0;
 function renderShapePreviews(){
- const tiles=[...document.querySelectorAll('#shape-buttons [data-shape]')].filter(b=>!b.querySelector('img')?.getAttribute('src'));
- if(!tiles.length||busy)return;
- const width=176,height=136,thumbScene=new THREE.Scene(),thumbCamera=new THREE.OrthographicCamera(-1,1,1,-1,.01,100),target=new THREE.WebGLRenderTarget(width,height,{depthBuffer:true,stencilBuffer:false}),previousTarget=renderer.getRenderTarget(),previousColor=renderer.getClearColor(new THREE.Color()).clone(),previousAlpha=renderer.getClearAlpha(),pixels=new Uint8Array(width*height*4),canvas=document.createElement('canvas');
- target.texture.colorSpace=THREE.SRGBColorSpace;canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx){target.dispose();return;}
- const image=ctx.createImageData(width,height);
- thumbScene.add(new THREE.HemisphereLight(0xf2f8ff,0x667786,2.1));
- for(const [x,y,z,power] of [[3,5,4,2.6],[-4,1,-2,1.3]]){const light=new THREE.DirectionalLight(0xffffff,power);light.position.set(x,y,z);thumbScene.add(light);}
- try{
-  renderer.setClearColor(0x000000,0);renderer.setRenderTarget(target);
-  tiles.forEach((button,i)=>{let g,mat,mesh;const visual=button.querySelector('.ut-shape-visual'),img=button.querySelector('img'),type=button.dataset.shape;
-   try{const d=defaults[type];if(!d||!img)return;g=geometry({type,detail:32,options:d.options,profile:d.profile||''});g.computeBoundingSphere();const center=g.boundingSphere.center,radius=Math.max(.01,g.boundingSphere.radius);
-    mat=new THREE.MeshStandardMaterial({color:colors[i%colors.length],roughness:.57,metalness:.07,side:THREE.DoubleSide});mesh=new THREE.Mesh(g,mat);thumbScene.add(mesh);
-    const view=new THREE.Vector3(2.4,1.65,2.7).normalize(),half=radius*1.15,aspect=width/height;thumbCamera.left=-half*aspect;thumbCamera.right=half*aspect;thumbCamera.top=half;thumbCamera.bottom=-half;thumbCamera.position.copy(center).addScaledVector(view,radius*4+2);thumbCamera.lookAt(center);thumbCamera.updateProjectionMatrix();
-    renderer.clear();renderer.render(thumbScene,thumbCamera);renderer.readRenderTargetPixels(target,0,0,width,height,pixels);
-    for(let y=0;y<height;y++)image.data.set(pixels.subarray((height-1-y)*width*4,(height-y)*width*4),y*width*4);ctx.putImageData(image,0,0);img.src=canvas.toDataURL('image/png');img.hidden=false;visual.hidden=false;
-   }catch(e){if(visual)visual.hidden=true;console.warn('Shape preview unavailable:',type,e.message);}finally{if(mesh)thumbScene.remove(mesh);g?.dispose();mat?.dispose();}
-  });
- }finally{renderer.setRenderTarget(previousTarget);renderer.setClearColor(previousColor,previousAlpha);target.dispose();}
+ if(previewFrame)return;
+ const menu=$('shape-menu');
+ function batch(){previewFrame=0;if(!menu.open)return;
+  const tiles=[...menu.querySelectorAll('[data-shape]:not([data-preview])')].filter(b=>!b.hidden&&!b.closest('.ut-shape-category').hidden);
+  if(!tiles.length)return;
+  const body=$('shape-buttons'),bounds=body.getBoundingClientRect();
+  tiles.sort((a,b)=>{const dist=e=>Math.abs(e.getBoundingClientRect().top-bounds.top);return dist(a)-dist(b);});
+  const start=performance.now();
+  for(const b of tiles){let g;const type=b.dataset.shape,img=b.querySelector('img'),wait=b.querySelector('.ut-preview-wait');
+   try{const d=defaults[type];g=shapeLibrary[type]?libraryGeometry(type):geometry({type,detail:24,options:d.options,profile:d.profile||''});img.src=makeShapeThumbnail(g,colors[[...menu.querySelectorAll('[data-shape]')].indexOf(b)%colors.length]);img.hidden=false;wait.hidden=true;b.dataset.preview='ready';}
+   catch(e){b.dataset.preview='error';wait.textContent='Preview unavailable';console.warn('Shape preview unavailable:',type,e.message);}
+   finally{g?.dispose();}
+   if(performance.now()-start>10)break;
+  }
+  previewFrame=requestAnimationFrame(batch);
+ }
+ previewFrame=requestAnimationFrame(batch);
+}
+function setupShapeLibrary(menu){
+ const search=$('shape-search'),filter=$('shape-category'),scroll=$('shape-buttons'),popup=menu.querySelector('.ut-shape-popup');
+ function apply(){const q=search.value.trim().toLowerCase();let count=0;for(const section of scroll.querySelectorAll('[data-category]')){let visible=0;for(const b of section.querySelectorAll('[data-shape]')){const match=(!filter.value||section.dataset.category===filter.value)&&(!q||b.querySelector('.ut-shape-name').textContent.toLowerCase().includes(q)||b.dataset.shape.includes(q));b.hidden=!match;if(match)visible++;}section.hidden=!visible;count+=visible;}$('shape-count').textContent=count+' shape'+(count===1?'':'s');$('shape-empty').hidden=!!count;scroll.scrollTop=0;renderShapePreviews();}
+ function size(){if(!menu.open)return;const vv=window.visualViewport;popup.style.setProperty('--ut-library-vh',Math.round(vv?.height||innerHeight)+'px');popup.style.setProperty('--ut-library-top',Math.round(vv?.offsetTop||0)+'px');}
+ search.addEventListener('input',apply);filter.addEventListener('change',apply);
+ menu.addEventListener('toggle',()=>{if(menu.open){size();renderShapePreviews();}else if(previewFrame){cancelAnimationFrame(previewFrame);previewFrame=0;}});
+ const close=()=>{menu.open=false;menu.querySelector('summary')?.focus({preventScroll:true});};
+ $('shape-close').addEventListener('click',close);menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}else if(e.target===search)e.stopPropagation();});
+ window.visualViewport?.addEventListener('resize',size);window.visualViewport?.addEventListener('scroll',size);window.addEventListener('resize',size);
 }
 
 function setupWorkspaceLayout(){
  const workspace=$('builder-workspace'),toggle=$('fullscreen'),label=$('fullscreen-label');
  if(!workspace||!toggle||!label)return;
  const project=$('project-actions'),shapeMenu=$('shape-menu');
- if(project)project.open=true;shapeMenu.addEventListener('toggle',()=>{if(shapeMenu.open)requestAnimationFrame(renderShapePreviews);});
+ if(project)project.open=true;setupShapeLibrary(shapeMenu);
  workspace.dataset.enhanced='true';showWorkspacePanel('none');
  for(const button of workspace.querySelectorAll('[data-panel-target]')){
   button.addEventListener('click',()=>{shapeMenu.open=false;const target=button.dataset.panelTarget;showWorkspacePanel(workspace.dataset.panel===target?'none':target);});
