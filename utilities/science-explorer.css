@@ -12,3 +12,19 @@
 #sx-trip-status{font-size:.82rem;color:var(--az-muted);margin:5px 0}#sx-favorites,#sx-day-plan{scroll-margin-top:90px}
 @media(max-width:950px){.sx-trip-layout{grid-template-columns:1fr}.sx-favorite-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:350px}}
 @media(max-width:540px){.sx-favorite-list{grid-template-columns:1fr}.sx-plan-picker{grid-template-columns:1fr 1fr}.sx-plan-picker label{grid-column:1/-1}.sx-plan-fields{gap:6px}.sx-plan-fields label,.sx-stop-fields label{font-size:.76rem}.sx-plan-fields input,.sx-plan-fields select,.sx-stop-fields input{font-size:14px;padding:6px}.sx-plan-tools button{flex:1 1 40%}.sx-stop-actions button,.sx-stop-actions a,.sx-favorite-actions button,.sx-detail-actions button{min-height:44px}.sx-plan-summary strong{font-size:.84rem}.sx-plan-summary small{font-size:.64rem}}
+
+/* Smart itinerary scheduling */
+.sx-smart-box{border:1px solid var(--az-edge,#b9c7ca);border-radius:10px;padding:10px;margin:10px 0;background:var(--az-soft,#e7f5f5)}
+.sx-smart-toggle{display:flex;align-items:center;gap:9px;cursor:pointer;margin-bottom:8px}
+.sx-smart-toggle input{min-height:0;width:22px;height:22px;accent-color:var(--az-accent,#087c86);flex-shrink:0}
+.sx-smart-toggle strong,.sx-smart-toggle small{display:block}.sx-smart-toggle small{font-size:.78rem;color:var(--az-muted);line-height:1.35}
+.sx-smart-box button{min-height:44px;width:100%}.sx-smart-box .sx-trip-help{margin-bottom:0}
+.sx-plan-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sx-stop.sx-unscheduled{border-color:#bf8a56;background:rgba(191,138,86,.07)}
+.sx-stop .sx-hours-state{font-weight:650;color:#16854a}.sx-stop .sx-hours-state.sx-hours-uncertain{color:#ad6920}.sx-stop .sx-hours-state.sx-hours-closed{color:#bc4229}
+.sx-hours-override{display:flex;flex-direction:column;gap:3px;font-size:.78rem;font-weight:650;margin:7px 0}
+.sx-hours-override input{width:100%;font-size:.88rem;min-height:42px}.sx-stop .sx-wait-note{font-weight:650;color:#ad6920}
+.sx-stop .sx-travel-note{font-size:.77rem;line-height:1.4}
+.sx-stop .sx-reset-leg{font-size:.75rem;min-height:38px;padding:5px 8px}
+.sx-unscheduled-heading{font-size:1rem;margin:16px 0 3px}
+@media(max-width:540px){.sx-smart-box{padding:8px}.sx-hours-override input{font-size:16px}.sx-stop .sx-reset-leg{min-height:44px}}
