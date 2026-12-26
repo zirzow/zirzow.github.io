@@ -10,6 +10,37 @@ function ballotUrl(poll,phone){return pollPage+'#'+encodeURIComponent(JSON.strin
 function readBallot(hash){try{if(hash.length>8000)return null;const x=JSON.parse(decodeURIComponent(hash.slice(1)));if(x.v!==1||!/^[A-F0-9]{8}$/.test(x.id)||!Array.isArray(x.choices)||x.choices.length<2||x.choices.length>3||!x.choices.every(n=>typeof n==='string'&&n.trim()&&n.length<=150)||typeof x.phone!=='string'||x.phone&&!phoneNumber(x.phone))return null;return x;}catch{return null;}}
 function voteText(poll,i){return 'Science Traveler poll '+poll.id+': '+pollLetters[i]+' — '+poll.choices[i];}
 async function copyPollText(text){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return true;}catch{}}const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}t.remove();return ok;}
+const pollApi='https://glgskrgereqnmxxytvdr.supabase.co/rest/v1',pollKey='sb_publishable_dJZJON3zCCTdJlB5JBslQQ_ff0tn8LE';
+const validPollId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||'');
+async function pollRequest(path,body){
+ const response=await fetch(pollApi+path,{method:body===undefined?'GET':'POST',headers:{apikey:pollKey,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
+ if(!response.ok){const e=new Error('Poll service returned '+response.status);e.status=response.status;throw e;}
+ if(response.status===204||response.status===201)return null;
+ return response.json();
+}
+async function getOnlinePoll(id){const rows=await pollRequest('/science_traveler_polls?id=eq.'+id+'&select=id,choices,created_at');return rows[0]||null;}
+async function getCounts(id,n){const rows=await pollRequest('/rpc/science_traveler_tally',{p_poll_id:id});const counts=Array(n).fill(0);for(const r of rows||[])if(r.choice>=0&&r.choice<n)counts[r.choice]=Number(r.votes)||0;return counts;}
+function onlineLink(id){return pollPage+'#'+id;}
+async function renderOnlineBallot(id){
+ const root=$('sx-ballot'),options=$('sx-ballot-options'),status=$('sx-ballot-status'),send=$('sx-ballot-send'),help=$('sx-ballot-help');
+ send.textContent='Submit vote';help.textContent='Loading your poll…';$('sx-ballot-id').textContent='Science Traveler · Online poll';
+ let p;try{p=await getOnlinePoll(id);}catch{help.textContent='Could not load this poll. Check your connection and refresh the page.';return;}
+ if(!p){help.textContent='This poll does not exist. Ask the organizer for a new link.';return;}
+ const expired=Date.now()-Date.parse(p.created_at)>=7*86400000;
+ const voterKey='zirzow.scienceTraveler.voter.'+id,doneKey=voterKey+'.done';
+ let voter=crypto.randomUUID(),done=false;
+ try{voter=localStorage.getItem(voterKey)||voter;localStorage.setItem(voterKey,voter);done=localStorage.getItem(doneKey)==='1';}catch{}
+ let selected=-1;
+ help.textContent=expired?'This poll has closed.':done?'Your vote has already been recorded.':'Choose your favorite attraction, then submit your vote.';
+ const radios=[];
+ p.choices.forEach((name,i)=>{const label=el('label',null,'sx-ballot-choice'),radio=el('input');radio.type='radio';radio.name='sx-vote';radio.value=String(i);radio.disabled=done||expired;radio.addEventListener('change',()=>{selected=i;send.disabled=false;});radios.push(radio);label.append(radio,el('strong',pollLetters[i]+'. '+name));options.append(label);});
+ const results=el('div',null,'sx-poll-options');root.append(results);
+ async function refresh(){try{const counts=await getCounts(id,p.choices.length),total=counts.reduce((a,b)=>a+b,0);results.replaceChildren(el('strong',total+' total vote'+(total===1?'':'s')));p.choices.forEach((name,i)=>{const row=el('div',null,'sx-poll-row'),heading=el('div',null,'sx-vote-heading'),pct=total?Math.round(100*counts[i]/total):0,track=el('div',null,'sx-vote-track'),fill=el('div',null,'sx-vote-fill');heading.append(el('strong',name),el('span',counts[i]+' votes · '+pct+'%','sx-vote-value'));fill.style.width=pct+'%';fill.dataset.option=pollLetters[i];track.append(fill);row.append(heading,track);results.append(row);});}catch{results.textContent='Results temporarily unavailable.';}}
+ send.hidden=done||expired;
+ send.addEventListener('click',async()=>{if(selected<0||done||expired)return;send.disabled=true;status.textContent='Submitting…';try{await pollRequest('/science_traveler_votes',{poll_id:id,voter_id:voter,choice:selected});}catch(e){if(e.status!==409){status.textContent='Could not submit your vote. Please try again.';send.disabled=false;return;}}
+ done=true;try{localStorage.setItem(doneKey,'1');}catch{}radios.forEach(r=>r.disabled=true);send.hidden=true;help.textContent='Your vote has been recorded.';status.textContent='Thank you for voting!';refresh();});
+ refresh();if(!expired)setInterval(()=>{if(!document.hidden)refresh();},12000);
+}
 function renderBallot(){
  const root=$('sx-ballot'),poll=readBallot(location.hash);if(!poll){root.textContent='This voting link is missing or invalid. Ask the organizer to send a new poll.';return;}
  const options=$('sx-ballot-options'),status=$('sx-ballot-status'),confirmButton=$('sx-ballot-send');let selected=-1;
@@ -19,7 +50,7 @@ function renderBallot(){
  for(let i=0;i<poll.choices.length;i++){const label=el('label',null,'sx-ballot-choice'),radio=el('input');radio.type='radio';radio.name='sx-vote';radio.value=String(i);label.append(radio,el('strong',pollLetters[i]+'. '+poll.choices[i]));radio.addEventListener('change',()=>{selected=i;confirmButton.disabled=false;status.textContent=poll.phone?'Selected '+pollLetters[i]+'. '+poll.choices[i]:'Reply to the original text with '+pollLetters[i]+'.';});options.append(label);}
  confirmButton.addEventListener('click',()=>{if(selected<0||!poll.phone)return;status.textContent='Tap Send in your messaging app to submit your vote.';location.href=smsLink(poll.phone,voteText(poll,selected));});
 }
-if($('sx-ballot')){renderBallot();return;}
+if($('sx-ballot')){const id=location.hash.slice(1);if(validPollId(id))renderOnlineBallot(id);else renderBallot();return;}
 
 const categories={
  science:{label:'Science & discovery',color:'#1469b4',icon:'🔬'},nature:{label:'Natural history & geology',color:'#9b5824',icon:'🦴'},space:{label:'Space & astronomy',color:'#8856c6',icon:'🪐'},aquarium:{label:'Aquariums & marine life',color:'#078a9c',icon:'🐠'},wildlife:{label:'Zoos & wildlife',color:'#bc7620',icon:'🐾'},garden:{label:'Botanical gardens',color:'#16854a',icon:'🌿'},tech:{label:'Technology & aviation',color:'#5268a9',icon:'⚙️'},outdoors:{label:'Nature & education',color:'#5c8728',icon:'🦉'},other:{label:'Other museums · verify exhibits',color:'#747e89',icon:'🏛️'}
@@ -211,29 +242,26 @@ $('sx-plan-use-origin').addEventListener('click',()=>{if(!center)return;activePl
 $('sx-plan-map').addEventListener('click',()=>{planVisible=!planVisible;planMap(planVisible);if(planVisible){$('sx-map').scrollIntoView({behavior:'smooth',block:'center'});}else $('sx-map-hint').textContent='Tap a marker for venue info, website and Add to day.';});$('sx-plan-reorder').addEventListener('click',reorderPlan);$('sx-plan-download').addEventListener('click',downloadPlan);
 window.addEventListener('storage',e=>{if(e.key===tripKey){tripStatus('Saved plans changed in another tab. Reload this page before editing to see those changes.');}});
 
-/* Independent text-message tie-breaker; no phone numbers or votes are sent to a server. */
-const pollStorage='zirzow.scienceTraveler.poll.v1';
-let tiePoll={id:pollCode(),choices:[],counts:[]};
-try{const saved=JSON.parse(localStorage.getItem(pollStorage)||'null');if(saved&&/^[A-F0-9]{8}$/.test(saved.id)&&Array.isArray(saved.choices)&&saved.choices.length<=3&&saved.choices.every(p=>p&&typeof p.key==='string'&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=150)&&Array.isArray(saved.counts)&&saved.counts.length===saved.choices.length&&saved.counts.every(n=>Number.isInteger(n)&&n>=0&&n<=9999))tiePoll=saved;}catch{}
+/* Online tie-breaker poll: anonymous browser voting, server-backed counts. */
+const pollStorage='zirzow.scienceTraveler.poll.v2';
+let tiePoll={id:crypto.randomUUID(),choices:[],counts:[],published:false};
+let publishing=false,refreshing=false;
+try{const saved=JSON.parse(localStorage.getItem(pollStorage)||'null');if(saved&&validPollId(saved.id)&&Array.isArray(saved.choices)&&saved.choices.length<=3&&saved.choices.every(p=>p&&typeof p.key==='string'&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=150)){tiePoll={id:saved.id,choices:saved.choices,counts:saved.choices.map(()=>0),published:saved.published===true};}else{const old=JSON.parse(localStorage.getItem('zirzow.scienceTraveler.poll.v1')||'null');if(old&&Array.isArray(old.choices))tiePoll.choices=old.choices.filter(p=>p&&typeof p.key==='string'&&typeof p.name==='string'&&p.name.trim()).slice(0,3).map(p=>({key:p.key,name:p.name.slice(0,150)}));tiePoll.counts=tiePoll.choices.map(()=>0);}}catch{}
 function savePoll(){try{localStorage.setItem(pollStorage,JSON.stringify(tiePoll));}catch{}}
 function pollStatus(s){$('sx-poll-status').textContent=s;}
 function pollIndex(p){return tiePoll.choices.findIndex(x=>x.key===p.key);}
 function refreshPollButton(b){const i=tiePoll.choices.findIndex(p=>p.key===b.dataset.pollKey);b.setAttribute('aria-pressed',String(i>=0));b.textContent=i>=0?'✓ Poll '+pollLetters[i]:'+ Poll';b.title=i>=0?'Remove from tie-breaker':'Select for tie-breaker';}
 function syncPollButtons(){for(const b of document.querySelectorAll('[data-poll-key]'))refreshPollButton(b);}
 function pollButton(p){const b=action('+ Poll',()=>togglePoll(p));b.className='sx-poll-pick';b.dataset.pollKey=p.key;b.setAttribute('aria-label','Toggle '+p.name+' in tie-breaker poll');refreshPollButton(b);return b;}
-function togglePoll(p){const i=pollIndex(p);if(i<0&&tiePoll.choices.length===3){pollStatus('Three attractions selected. Remove one before adding another.');if(expanded)expand(false);$('sx-poll').scrollIntoView({behavior:'smooth',block:'nearest'});return;}if(tiePoll.counts.some(n=>n>0)&&!confirm('Changing the choices creates a new poll and resets recorded votes. Continue?'))return;if(i>=0)tiePoll.choices.splice(i,1);else tiePoll.choices.push({key:p.key,name:p.name.slice(0,150)});tiePoll.id=pollCode();tiePoll.counts=tiePoll.choices.map(()=>0);savePoll();renderPoll();pollStatus(i>=0?'Removed from poll.':p.name+' selected. '+tiePoll.choices.length+' of 3 options.');}
-function pollMessage(){
- const number=$('sx-poll-phone').value,phone=phoneNumber(number);if(number.trim()&&!phone)return null;
- const link=phone?ballotUrl(tiePoll,phone):'';
- const letters=tiePoll.choices.length===3?'A, B, or C':'A or B';
- return {link,text:['Help us choose our next science adventure! (Poll '+tiePoll.id+')',...tiePoll.choices.map((p,i)=>pollLetters[i]+'. '+p.name),'Reply directly to this text with '+letters+'.',...(link?['Or tap to open a prefilled text vote:',link]:[])].join('\n')};
-}
+
+function togglePoll(p){if(publishing)return;const i=pollIndex(p);if(i<0&&tiePoll.choices.length===3){pollStatus('Three attractions selected. Remove one before adding another.');if(expanded)expand(false);$('sx-poll').scrollIntoView({behavior:'smooth',block:'nearest'});return;}if(tiePoll.published&&!confirm('Changing choices starts a new poll. The original shared link remains open for 7 days. Continue?'))return;if(i>=0)tiePoll.choices.splice(i,1);else tiePoll.choices.push({key:p.key,name:p.name.slice(0,150)});tiePoll.id=crypto.randomUUID();tiePoll.published=false;tiePoll.counts=tiePoll.choices.map(()=>0);savePoll();renderPoll();pollStatus(i>=0?'Removed from poll.':p.name+' selected. '+tiePoll.choices.length+' of 3 options.');}
+function pollMessage(){const link=onlineLink(tiePoll.id);return {link,text:['Help us choose our next science adventure!',...tiePoll.choices.map((p,i)=>pollLetters[i]+'. '+p.name),'Tap to vote (no account needed):',link].join('\n')};}
 function renderPollPreview(){
  const valid=tiePoll.choices.length>=2,message=valid?pollMessage():null;
  $('sx-poll-share-fields').hidden=!valid;$('sx-poll-preview').value=message?.text||'';
- for(const id of ['sx-poll-text','sx-poll-copy'])$(id).disabled=!message;
- $('sx-poll-link').hidden=!message?.link;$('sx-poll-link').disabled=!message?.link;
- $('sx-poll-phone').setAttribute('aria-invalid',String(valid&&!message));
+ $('sx-poll-publish').hidden=tiePoll.published;$('sx-poll-publish').disabled=publishing;
+ for(const id of ['sx-poll-text','sx-poll-copy','sx-poll-link'])$(id).disabled=!valid||!tiePoll.published||publishing;
+ $('sx-poll-refresh').hidden=!tiePoll.published;
 }
 function renderPoll(){
  const list=$('sx-poll-options'),n=tiePoll.choices.length,total=tiePoll.counts.reduce((a,b)=>a+b,0),max=Math.max(0,...tiePoll.counts);
@@ -246,18 +274,22 @@ function renderPoll(){
    const percent=total?Math.round(count/total*100):0,leader=total>0&&count===max;
    heading.append(el('span',count+' vote'+(count===1?'':'s')+' · '+percent+'%','sx-vote-value'));
    const track=el('div',null,'sx-vote-track'),fill=el('div',null,'sx-vote-fill');track.setAttribute('role','meter');track.setAttribute('aria-label',p.name+' share of recorded votes');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(percent));fill.style.width=(total?count/total*100:0)+'%';fill.dataset.option=pollLetters[i];track.append(fill);row.append(heading,track);if(leader)row.classList.add('sx-vote-leading');
-   const minus=action('−',()=>changeVote(i,-1)),plus=action('+',()=>changeVote(i,1));minus.disabled=count===0;plus.disabled=count>=9999;minus.setAttribute('aria-label','Remove one recorded vote for '+p.name);plus.setAttribute('aria-label','Record one vote for '+p.name);controls.append(minus,el('span','Record votes'),plus);
   }else row.append(heading);
   controls.append(action('Remove',()=>togglePoll(p)));row.append(controls);list.append(row);
  }
- const leaders=tiePoll.choices.filter((p,i)=>tiePoll.counts[i]===max);$('sx-poll-result').textContent=!total?'No votes recorded yet.':leaders.length===1?'Leading: '+leaders[0].name+' · '+max+' of '+total+' votes':'Tied: '+leaders.map(p=>p.name).join(' / ')+' · '+max+' votes each';renderPollPreview();syncPollButtons();
+ const leaders=tiePoll.choices.filter((p,i)=>tiePoll.counts[i]===max);$('sx-poll-result').textContent=!total?(tiePoll.published?'Waiting for votes…':'Publish your poll to start collecting votes.'):leaders.length===1?'Leading: '+leaders[0].name+' · '+max+' of '+total+' votes':'Tied: '+leaders.map(p=>p.name).join(' / ')+' · '+max+' votes each';renderPollPreview();syncPollButtons();
 }
-function changeVote(i,delta){tiePoll.counts[i]=Math.min(9999,Math.max(0,tiePoll.counts[i]+delta));savePoll();renderPoll();}
-$('sx-poll-phone').addEventListener('input',()=>{renderPollPreview();pollStatus($('sx-poll-phone').getAttribute('aria-invalid')==='true'?'Enter a valid mobile number or leave it blank for direct text replies.':'');});
-$('sx-poll-clear').addEventListener('click',()=>{if(tiePoll.choices.length&&!confirm('Clear poll choices and recorded votes?'))return;tiePoll={id:pollCode(),choices:[],counts:[]};$('sx-poll-phone').value='';savePoll();renderPoll();pollStatus('Poll cleared.');});
-$('sx-poll-text').addEventListener('click',()=>{const m=pollMessage();if(!m||tiePoll.choices.length<2)return;pollStatus('Choose recipients in your messaging app, then tap Send.');location.href=smsLink('',m.text);});
-for(const [id,key] of [['sx-poll-copy','text'],['sx-poll-link','link']])$(id).addEventListener('click',async()=>{const m=pollMessage();if(!m||!m[key]||tiePoll.choices.length<2)return;pollStatus(await copyPollText(m[key])?'Copied. Paste into your message.':'Copy the message from the preview instead.');});
-renderPoll();
+
+async function refreshOnlinePoll(){
+ if(!tiePoll.published||refreshing)return;refreshing=true;const id=tiePoll.id;
+ try{const counts=await getCounts(id,tiePoll.choices.length);if(tiePoll.id!==id)return;tiePoll.counts=counts;renderPoll();pollStatus('Results updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · auto-refreshes while this page is open.');}catch{if(tiePoll.id===id)pollStatus('Could not refresh results. Check your connection; will retry automatically.');}finally{refreshing=false;}
+}
+$('sx-poll-publish').addEventListener('click',async()=>{if(publishing||tiePoll.published||tiePoll.choices.length<2)return;publishing=true;savePoll();renderPollPreview();pollStatus('Creating your online poll…');try{try{await pollRequest('/science_traveler_polls',{id:tiePoll.id,choices:tiePoll.choices.map(p=>p.name)});}catch(e){if(e.status!==409)throw e;const p=await getOnlinePoll(tiePoll.id);if(!p||JSON.stringify(p.choices)!==JSON.stringify(tiePoll.choices.map(p=>p.name)))throw e;}tiePoll.published=true;savePoll();pollStatus('Poll ready! Text the link or copy it to share.');}catch{pollStatus('Could not create the online poll. Please check your connection and try again.');}finally{publishing=false;renderPoll();}});
+$('sx-poll-clear').addEventListener('click',()=>{if(publishing)return;if(tiePoll.choices.length&&!confirm('Clear this poll from your planner? Any shared link will remain open for 7 days.'))return;tiePoll={id:crypto.randomUUID(),choices:[],counts:[],published:false};savePoll();renderPoll();pollStatus('Poll cleared from your planner.');});
+$('sx-poll-text').addEventListener('click',()=>{if(!tiePoll.published)return;pollStatus('Choose recipients in your messaging app, then tap Send.');location.href=smsLink('',pollMessage().text);});
+for(const [id,key] of [['sx-poll-copy','text'],['sx-poll-link','link']])$(id).addEventListener('click',async()=>{if(!tiePoll.published)return;const m=pollMessage();pollStatus(await copyPollText(m[key])?'Copied. Ready to share.':'Copy from the message preview instead.');});
+$('sx-poll-refresh').addEventListener('click',refreshOnlinePoll);
+renderPoll();refreshOnlinePoll();setInterval(()=>{if(!document.hidden)refreshOnlinePoll();},12000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOnlinePoll();});
 
 renderFavorites();renderPlan();if(storageProblem)tripStatus('Saved plans could not be read; check browser storage settings.');
 
