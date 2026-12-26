@@ -10,11 +10,14 @@ function ballotUrl(poll,phone){return pollPage+'#'+encodeURIComponent(JSON.strin
 function readBallot(hash){try{if(hash.length>8000)return null;const x=JSON.parse(decodeURIComponent(hash.slice(1)));if(x.v!==1||!/^[A-F0-9]{8}$/.test(x.id)||!Array.isArray(x.choices)||x.choices.length<2||x.choices.length>3||!x.choices.every(n=>typeof n==='string'&&n.trim()&&n.length<=150)||typeof x.phone!=='string'||x.phone&&!phoneNumber(x.phone))return null;return x;}catch{return null;}}
 function voteText(poll,i){return 'Science Traveler poll '+poll.id+': '+pollLetters[i]+' — '+poll.choices[i];}
 async function copyPollText(text){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return true;}catch{}}const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}t.remove();return ok;}
-function renderBallot(){const root=$('sx-ballot'),poll=readBallot(location.hash);if(!poll){root.textContent='This voting link is missing or invalid. Ask the organizer to send a new poll.';return;}const options=$('sx-ballot-options'),status=$('sx-ballot-status'),confirmButton=$('sx-ballot-send'),copy=$('sx-ballot-copy');let selected=-1;for(let i=0;i<poll.choices.length;i++){const label=el('label',null,'sx-ballot-choice'),radio=el('input');radio.type='radio';radio.name='sx-vote';radio.value=String(i);label.append(radio,el('strong',pollLetters[i]+'. '+poll.choices[i]));radio.addEventListener('change',()=>{selected=i;confirmButton.disabled=false;copy.disabled=false;status.textContent='Selected '+pollLetters[i]+'. '+poll.choices[i];});options.append(label);}
-$('sx-ballot-id').textContent='Poll '+poll.id;confirmButton.textContent=poll.phone?'Send my vote by text':'Copy vote to reply';
-confirmButton.addEventListener('click',async()=>{if(selected<0)return;const body=voteText(poll,selected);if(poll.phone){status.textContent='Your messaging app will open. Tap Send there to submit your vote.';location.href=smsLink(poll.phone,body);}else{const ok=await copyPollText(body);status.textContent=ok?'Vote copied. Return to the original text message, paste it and send your reply.':'Reply to the original text with: '+body;}});
-copy.addEventListener('click',async()=>{if(selected<0)return;const body=voteText(poll,selected);status.textContent=await copyPollText(body)?'Vote copied. Paste it into your reply to the organizer.':'Reply with: '+body;});
-if(!poll.phone){copy.hidden=true;$('sx-ballot-help').textContent='Choose your favorite, copy your vote, then paste it into a reply to the original message.';}
+function renderBallot(){
+ const root=$('sx-ballot'),poll=readBallot(location.hash);if(!poll){root.textContent='This voting link is missing or invalid. Ask the organizer to send a new poll.';return;}
+ const options=$('sx-ballot-options'),status=$('sx-ballot-status'),confirmButton=$('sx-ballot-send');let selected=-1;
+ $('sx-ballot-id').textContent='Poll '+poll.id;
+ confirmButton.hidden=!poll.phone;
+ $('sx-ballot-help').textContent=poll.phone?'Pick your favorite, then tap Text my vote. Your messaging app will open with the recipient and vote filled in.':'This older poll has no reply number. Reply directly to the original text with the letter of your favorite attraction.';
+ for(let i=0;i<poll.choices.length;i++){const label=el('label',null,'sx-ballot-choice'),radio=el('input');radio.type='radio';radio.name='sx-vote';radio.value=String(i);label.append(radio,el('strong',pollLetters[i]+'. '+poll.choices[i]));radio.addEventListener('change',()=>{selected=i;confirmButton.disabled=false;status.textContent=poll.phone?'Selected '+pollLetters[i]+'. '+poll.choices[i]:'Reply to the original text with '+pollLetters[i]+'.';});options.append(label);}
+ confirmButton.addEventListener('click',()=>{if(selected<0||!poll.phone)return;status.textContent='Tap Send in your messaging app to submit your vote.';location.href=smsLink(poll.phone,voteText(poll,selected));});
 }
 if($('sx-ballot')){renderBallot();return;}
 
@@ -219,16 +222,41 @@ function refreshPollButton(b){const i=tiePoll.choices.findIndex(p=>p.key===b.dat
 function syncPollButtons(){for(const b of document.querySelectorAll('[data-poll-key]'))refreshPollButton(b);}
 function pollButton(p){const b=action('+ Poll',()=>togglePoll(p));b.className='sx-poll-pick';b.dataset.pollKey=p.key;b.setAttribute('aria-label','Toggle '+p.name+' in tie-breaker poll');refreshPollButton(b);return b;}
 function togglePoll(p){const i=pollIndex(p);if(i<0&&tiePoll.choices.length===3){pollStatus('Three attractions selected. Remove one before adding another.');if(expanded)expand(false);$('sx-poll').scrollIntoView({behavior:'smooth',block:'nearest'});return;}if(tiePoll.counts.some(n=>n>0)&&!confirm('Changing the choices creates a new poll and resets recorded votes. Continue?'))return;if(i>=0)tiePoll.choices.splice(i,1);else tiePoll.choices.push({key:p.key,name:p.name.slice(0,150)});tiePoll.id=pollCode();tiePoll.counts=tiePoll.choices.map(()=>0);savePoll();renderPoll();pollStatus(i>=0?'Removed from poll.':p.name+' selected. '+tiePoll.choices.length+' of 3 options.');}
-function pollMessage(){const number=$('sx-poll-phone').value,phone=phoneNumber(number);if(number.trim()&&!phone)return null;const link=ballotUrl(tiePoll,phone);return {link,text:['Help us choose our next science adventure! (Poll '+tiePoll.id+')',...tiePoll.choices.map((p,i)=>pollLetters[i]+'. '+p.name),'Vote by replying A, B'+(tiePoll.choices.length===3?' or C':'')+' or open the ballot:',link].join('\n')};}
-function renderPollPreview(){const valid=tiePoll.choices.length>=2, message=valid?pollMessage():null;$('sx-poll-share-fields').hidden=!valid;$('sx-poll-preview').value=message?.text||'';for(const id of ['sx-poll-text','sx-poll-copy','sx-poll-link'])$(id).disabled=!message;$('sx-poll-phone').setAttribute('aria-invalid',String(valid&&!message));}
-function renderPoll(){const list=$('sx-poll-options'),n=tiePoll.choices.length,total=tiePoll.counts.reduce((a,b)=>a+b,0);$('sx-poll-count').textContent=n+'/3';$('sx-poll-summary').textContent=n+' of 3 selected';$('sx-poll-clear').disabled=!n;list.replaceChildren();if(!n)list.append(el('p','Choose attractions from results, map markers, favorites or your itinerary.','sx-empty'));
-for(let i=0;i<n;i++){const p=tiePoll.choices[i],row=el('div',null,'sx-poll-row'),title=el('strong',pollLetters[i]+'. '+p.name),controls=el('div',null,'sx-poll-controls');if(n>=2){const minus=action('−',()=>changeVote(i,-1)),plus=action('+',()=>changeVote(i,1));minus.disabled=tiePoll.counts[i]===0;plus.disabled=tiePoll.counts[i]>=9999;minus.setAttribute('aria-label','Remove one recorded vote for '+p.name);plus.setAttribute('aria-label','Record one vote for '+p.name);controls.append(minus,el('span',tiePoll.counts[i]+' vote'+(tiePoll.counts[i]===1?'':'s')),plus);}controls.append(action('Remove',()=>togglePoll(p)));row.append(title,controls);list.append(row);}
-const max=Math.max(0,...tiePoll.counts),leaders=tiePoll.choices.filter((p,i)=>tiePoll.counts[i]===max);$('sx-poll-result').textContent=!total?'No replies recorded yet.':leaders.length===1?'Leading: '+leaders[0].name+' · '+max+' of '+total+' votes':'Tied: '+leaders.map(p=>p.name).join(' / ')+' · '+max+' votes each';renderPollPreview();syncPollButtons();}
+function pollMessage(){
+ const number=$('sx-poll-phone').value,phone=phoneNumber(number);if(number.trim()&&!phone)return null;
+ const link=phone?ballotUrl(tiePoll,phone):'';
+ const letters=tiePoll.choices.length===3?'A, B, or C':'A or B';
+ return {link,text:['Help us choose our next science adventure! (Poll '+tiePoll.id+')',...tiePoll.choices.map((p,i)=>pollLetters[i]+'. '+p.name),'Reply directly to this text with '+letters+'.',...(link?['Or tap to open a prefilled text vote:',link]:[])].join('\n')};
+}
+function renderPollPreview(){
+ const valid=tiePoll.choices.length>=2,message=valid?pollMessage():null;
+ $('sx-poll-share-fields').hidden=!valid;$('sx-poll-preview').value=message?.text||'';
+ for(const id of ['sx-poll-text','sx-poll-copy'])$(id).disabled=!message;
+ $('sx-poll-link').hidden=!message?.link;$('sx-poll-link').disabled=!message?.link;
+ $('sx-poll-phone').setAttribute('aria-invalid',String(valid&&!message));
+}
+function renderPoll(){
+ const list=$('sx-poll-options'),n=tiePoll.choices.length,total=tiePoll.counts.reduce((a,b)=>a+b,0),max=Math.max(0,...tiePoll.counts);
+ $('sx-poll-count').textContent=n+'/3';$('sx-poll-summary').textContent=n+' of 3 selected';$('sx-poll-total').hidden=n<2;$('sx-poll-total').textContent=total+' total vote'+(total===1?'':'s')+' recorded';
+ $('sx-poll-clear').disabled=!n;list.replaceChildren();if(!n)list.append(el('p','Choose attractions from results, map markers, favorites or your itinerary.','sx-empty'));
+ for(let i=0;i<n;i++){
+  const p=tiePoll.choices[i],count=tiePoll.counts[i],row=el('div',null,'sx-poll-row'),title=el('strong',pollLetters[i]+'. '+p.name),controls=el('div',null,'sx-poll-controls');
+  const heading=el('div',null,'sx-vote-heading');heading.append(title);
+  if(n>=2){
+   const percent=total?Math.round(count/total*100):0,leader=total>0&&count===max;
+   heading.append(el('span',count+' vote'+(count===1?'':'s')+' · '+percent+'%','sx-vote-value'));
+   const track=el('div',null,'sx-vote-track'),fill=el('div',null,'sx-vote-fill');track.setAttribute('role','meter');track.setAttribute('aria-label',p.name+' share of recorded votes');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(percent));fill.style.width=(total?count/total*100:0)+'%';fill.dataset.option=pollLetters[i];track.append(fill);row.append(heading,track);if(leader)row.classList.add('sx-vote-leading');
+   const minus=action('−',()=>changeVote(i,-1)),plus=action('+',()=>changeVote(i,1));minus.disabled=count===0;plus.disabled=count>=9999;minus.setAttribute('aria-label','Remove one recorded vote for '+p.name);plus.setAttribute('aria-label','Record one vote for '+p.name);controls.append(minus,el('span','Record votes'),plus);
+  }else row.append(heading);
+  controls.append(action('Remove',()=>togglePoll(p)));row.append(controls);list.append(row);
+ }
+ const leaders=tiePoll.choices.filter((p,i)=>tiePoll.counts[i]===max);$('sx-poll-result').textContent=!total?'No votes recorded yet.':leaders.length===1?'Leading: '+leaders[0].name+' · '+max+' of '+total+' votes':'Tied: '+leaders.map(p=>p.name).join(' / ')+' · '+max+' votes each';renderPollPreview();syncPollButtons();
+}
 function changeVote(i,delta){tiePoll.counts[i]=Math.min(9999,Math.max(0,tiePoll.counts[i]+delta));savePoll();renderPoll();}
-$('sx-poll-phone').addEventListener('input',()=>{renderPollPreview();pollStatus($('sx-poll-phone').getAttribute('aria-invalid')==='true'?'Enter a valid mobile number or leave it blank.':'');});
+$('sx-poll-phone').addEventListener('input',()=>{renderPollPreview();pollStatus($('sx-poll-phone').getAttribute('aria-invalid')==='true'?'Enter a valid mobile number or leave it blank for direct text replies.':'');});
 $('sx-poll-clear').addEventListener('click',()=>{if(tiePoll.choices.length&&!confirm('Clear poll choices and recorded votes?'))return;tiePoll={id:pollCode(),choices:[],counts:[]};$('sx-poll-phone').value='';savePoll();renderPoll();pollStatus('Poll cleared.');});
 $('sx-poll-text').addEventListener('click',()=>{const m=pollMessage();if(!m||tiePoll.choices.length<2)return;pollStatus('Choose recipients in your messaging app, then tap Send.');location.href=smsLink('',m.text);});
-for(const [id,key] of [['sx-poll-copy','text'],['sx-poll-link','link']])$(id).addEventListener('click',async()=>{const m=pollMessage();if(!m||tiePoll.choices.length<2)return;pollStatus(await copyPollText(m[key])?'Copied. Paste into your message.':'Copy the message from the preview instead.');});
+for(const [id,key] of [['sx-poll-copy','text'],['sx-poll-link','link']])$(id).addEventListener('click',async()=>{const m=pollMessage();if(!m||!m[key]||tiePoll.choices.length<2)return;pollStatus(await copyPollText(m[key])?'Copied. Paste into your message.':'Copy the message from the preview instead.');});
 renderPoll();
 
 renderFavorites();renderPlan();if(storageProblem)tripStatus('Saved plans could not be read; check browser storage settings.');
