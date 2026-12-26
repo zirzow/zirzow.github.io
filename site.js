@@ -280,7 +280,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Scientific Calculator', '/utilities/scientific-calculator.html'],
     ['3D Model Builder', '/utilities/3d-builder.html'],
     ['Trail Finder', '/utilities/trail-finder.html'],
-    ['Science Explorer', '/utilities/science-explorer.html']
+    ['Science Traveler', '/utilities/science-traveler.html']
   ];
   const links = [
     ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
