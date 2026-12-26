@@ -1,3 +1,4 @@
+import {axisMask,scaledByFactor,scaleFromHandle,scaleFromValue} from './builder-scale.js?v=1';
 
 import * as THREE from 'three';
 import {mergeAtlases,remapUV,paintTriangle,projectTextureTriangle,transformTextureUV} from './mesh-texture.js?v=2';
@@ -24,6 +25,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(any-pointer: co
 try{const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.04).texture;room.dispose();pmrem.dispose();scene.environmentIntensity=.65;}catch{}
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,0,0);orbit.update();
 const transform=new TransformControls(camera,renderer.domElement);if(matchMedia('(any-pointer: coarse)').matches)transform.setSize(1.3);
+let scaleConstraintMode='free',scaleConstraintAxes=[true,true,false],activeTransformMode='translate',scaleDrag=null;
 const gizmo=transform.getHelper();scene.add(gizmo);
 const selectionOutlines=new THREE.Group();scene.add(selectionOutlines);
 const repairGuide=new THREE.Group();repairGuide.matrixAutoUpdate=false;scene.add(repairGuide);
@@ -210,7 +212,7 @@ function refreshSelection(){
  if($('selected-label'))$('selected-label').textContent=selection.length>1?selection.length+' selected · Base: '+selection[0].name:selected?'Selected: '+selected.name:'No object selected';
  $('no-selection').hidden=!!selected;if(!selected)$('no-selection').textContent=selection.length>1?'Multiple objects selected. Select a single object to edit its properties, or use Combine & cut.':'Select or add a shape to edit it.';
  $('object-fields').disabled=!selected;$('duplicate').disabled=!selected;$('delete').disabled=!selected;if($('settle-platform'))$('settle-platform').disabled=!selected;
- updateBooleanControls();resetRepairInspector();refreshList();syncInspector(true);refreshPrecisionSelection();refreshTouchUI();
+ updateBooleanControls();resetRepairInspector();refreshList();syncInspector(true);refreshPrecisionSelection();refreshTouchUI();refreshScaleControls();
 }
 function select(m,additive=false){
  if(additive){if(!m)return;const i=selection.indexOf(m);if(i>=0)selection.splice(i,1);else selection.push(m);}
@@ -251,7 +253,7 @@ function syncInspector(full=false){if(!selected)return;refreshPrecisionSelection
 function replaceGeometry(d){try{const g=geometry(d);checkpoint();selected.geometry.dispose();selected.geometry=g;resetMaterialRegions(selected);selected.userData.detail=d.detail;selected.userData.options=clone(d.options);selected.userData.profile=d.profile;syncInspector(true);updateStats();setStatus('Geometry updated.');}catch(e){setStatus(e.message);}}
 function add(t,offset=[0,.5,0]){if(models.children.length>=150){setStatus('Maximum 150 objects.');return;}const template=shapeLibrary[t],def=template||defaults[t],i=serial++;const d={type:template?'mesh':t,name:def.name+' '+(i+1),color:colors[i%colors.length],detail:32,options:clone(def.options||{}),profile:def.profile||'',position:[...offset],rotation:[0,0,0],scale:[1,1,1]};try{if(template){const g=libraryGeometry(t);try{d.mesh=encodeMesh(g);d.position[1]=-g.boundingBox.min.y;}finally{g.dispose();}}const mesh=makeMesh(d);checkpoint();models.add(mesh);select(mesh);updateStats();setStatus('Added '+mesh.name+'.');}catch(e){setStatus(e.message);}}
 for(const b of document.querySelectorAll('[data-shape]'))b.addEventListener('click',()=>{const off=models.children.length?[(models.children.length%5)*.3,.5,0]:[0,.5,0];add(b.dataset.shape,off);$('shape-menu').open=false;$('shape-menu').querySelector('summary')?.focus({preventScroll:true});if(models.children.length===1)fit();});
-for(const [key,step] of [['position','.05'],['rotation','1'],['scale','.05']])for(const a of axes){const label=document.createElement('label'),input=document.createElement('input');label.textContent=a.toUpperCase();input.type='number';input.id=key+'-'+a;input.step=step;input.min=key==='scale'?'0.001':'-10000';input.max='10000';label.append(input);$(key+'-fields').append(label);input.addEventListener('change',()=>{if(!selected)return;const v=Number(input.value);if(!Number.isFinite(v)||input.value.trim()===''){syncInspector(true);return;}checkpoint();selected[key][a]=key==='rotation'?THREE.MathUtils.degToRad(number(v,-36000,36000,0)):number(v,key==='scale'?.001:-10000,10000,1);syncInspector();});}
+for(const [key,step] of [['position','.05'],['rotation','1'],['scale','.05']])for(const a of axes){const label=document.createElement('label'),input=document.createElement('input');label.textContent=a.toUpperCase();input.type='number';input.id=key+'-'+a;input.step=step;input.min=key==='scale'?'0.001':'-10000';input.max='10000';label.append(input);$(key+'-fields').append(label);input.addEventListener('change',()=>{if(!selected)return;const v=Number(input.value);if(key==='scale'){if(input.value.trim()!=='')setAbsoluteScale(selected,a,v);input.value=Number(selected.scale[a].toFixed(6));return;}if(!Number.isFinite(v)||input.value.trim()===''){syncInspector(true);return;}checkpoint();selected[key][a]=key==='rotation'?THREE.MathUtils.degToRad(number(v,-36000,36000,0)):number(v,key==='scale'?.001:-10000,10000,1);syncInspector();});}
 $('object-name').addEventListener('change',()=>{if(!selected)return;checkpoint();selected.name=$('object-name').value.trim()||'Object';if($('selected-label'))$('selected-label').textContent='Selected: '+selected.name;refreshList();syncInspector();});
 $('object-color').addEventListener('change',()=>{if(!selected)return;checkpoint();baseMat(selected).color.set($('object-color').value);refreshList();});
 $('detail').addEventListener('change',()=>{if(!selected||selected.userData.type==='mesh')return;const d=dataOf(selected);d.detail=segments($('detail').value);replaceGeometry(d);});
@@ -770,7 +772,7 @@ function touchPointerEnd(e){
 const touchCanvas=renderer.domElement;touchCanvas.addEventListener('pointerdown',touchPointerDown,{capture:true,passive:false});touchCanvas.addEventListener('pointermove',touchPointerMove,{capture:true,passive:false});touchCanvas.addEventListener('pointerup',touchPointerEnd,{capture:true,passive:false});touchCanvas.addEventListener('pointercancel',touchPointerEnd,{capture:true,passive:false});
 function setTouchCameraOnly(on){touchCameraOnly=!!on;if(on&&meshEdit?.stroke)cancelEditStroke();if(on&&measurePress){const id=measurePress.id;measurePress=null;releaseTouchPointer(id);drawMeasurement();}transform.enabled=!touchCameraOnly;gizmo.visible=!touchCameraOnly&&!!selected&&!meshEdit&&!measureMode;orbit.enabled=true;refreshTouchUI();}
 function refreshTouchUI(){
- const b=$('touch-orbit');if(!b)return;if(touchCameraOnly)gizmo.visible=false;b.setAttribute('aria-pressed',String(touchCameraOnly));b.textContent=touchCameraOnly?'Orbit on':'Orbit';$('touch-edit-controls').hidden=!meshEdit;$('touch-start-edit').hidden=!!meshEdit||!!measureMode;$('touch-start-edit').disabled=!selected||repairBusy||booleanBusy;
+ const b=$('touch-orbit');if(!b)return;refreshScaleControls();if(touchCameraOnly)gizmo.visible=false;b.setAttribute('aria-pressed',String(touchCameraOnly));b.textContent=touchCameraOnly?'Orbit on':'Orbit';$('touch-edit-controls').hidden=!meshEdit;$('touch-start-edit').hidden=!!meshEdit||!!measureMode;$('touch-start-edit').disabled=!selected||repairBusy||booleanBusy;
  for(const button of document.querySelectorAll('[data-touch-edit-mode]'))button.setAttribute('aria-pressed',String(!!meshEdit&&meshEdit.mode===button.dataset.touchEditMode&&!touchCameraOnly));
  $('touch-add-pick').setAttribute('aria-pressed',String($('mesh-edit-multi').checked));
 }
@@ -1055,10 +1057,68 @@ async function runBoolean(kind){
 $('boolean-union')?.addEventListener('click',()=>runBoolean('union'));
 $('boolean-subtract')?.addEventListener('click',()=>runBoolean('subtract'));
 
-function setMode(m){if(measureMode)stopMeasure();if(meshEdit)leaveMeshEdit();transform.setMode(m);for(const [id,mode] of [['move','translate'],['rotate','rotate'],['scale','scale']])$(id).setAttribute('aria-pressed',String(mode===m));}
+function refreshScaleControls(){
+ const inScale=activeTransformMode==='scale',locked=scaleConstraintMode==='linked',mask=axisMask(scaleConstraintMode,scaleConstraintAxes);
+ $('scale-strip').hidden=!inScale;$('scale-axis-options').hidden=!locked;
+ for(const [i,a] of axes.entries()){
+  transform['show'+a.toUpperCase()]=!inScale||!locked||mask[i];
+  const field=$('scale-'+a);if(field)field.disabled=locked&&!mask[i];
+  $('scale-link-'+a).disabled=!!transform.dragging;
+ }
+ $('scale-mode').disabled=!!transform.dragging;
+ $('scale-apply').disabled=$('scale-factor').disabled=!selection.length||!!meshEdit||!!measureMode||repairBusy||booleanBusy||!!transform.dragging;
+ $('scale-help').textContent=scaleConstraintMode==='uniform'?'All axes resize proportionally. Factor 2 doubles; 0.5 halves.':locked?'Checked axes resize together; unchecked axes stay unchanged.':'Drag individual axes or apply a factor to all axes (2 = double, 0.5 = half).';
+}
+function scaleEditAllowed(){if(!selection.length||meshEdit||measureMode||repairBusy||booleanBusy||transform.dragging){setStatus('Select objects and finish any active editing operation before scaling.');return false;}return true;}
+function setAbsoluteScale(m,a,value){
+ if(!scaleEditAllowed())return;
+ try{
+  const before=m.scale.toArray(),next=scaleFromValue(before,axes.indexOf(a),value,scaleConstraintMode,scaleConstraintAxes);
+  if(next.every((v,i)=>v===before[i]))return;
+  checkpoint();m.scale.fromArray(next);m.updateWorldMatrix(true,false);syncInspector();updateStats();setStatus('Scale updated.');
+ }catch(e){setStatus('Scale not applied: '+e.message);}
+}
+function applyScaleFactor(){
+ if(!scaleEditAllowed())return;
+ const field=$('scale-factor'),factor=field.value.trim()===''?NaN:Number(field.value),mask=axisMask(scaleConstraintMode,scaleConstraintAxes);
+ try{
+  const changes=selection.map(m=>({m,before:m.scale.toArray(),next:scaledByFactor(m.scale.toArray(),mask,factor)}));
+  if(changes.every(({before,next})=>next.every((v,i)=>v===before[i]))){setStatus('Scale is unchanged.');return;}
+  checkpoint();for(const {m,next} of changes){m.scale.fromArray(next);m.updateWorldMatrix(true,false);}
+  refreshSelection();updateStats();setStatus('Applied ×'+factor+' to '+changes.length+' object(s) on '+axes.filter((a,i)=>mask[i]).join('/').toUpperCase()+'.');
+ }catch(e){setStatus('Scale not applied: '+e.message);}
+}
+$('scale-mode').addEventListener('change',()=>{scaleConstraintMode=$('scale-mode').value;refreshScaleControls();});
+for(const [i,a] of axes.entries())$('scale-link-'+a).addEventListener('change',e=>{
+ const next=scaleConstraintAxes.slice();next[i]=e.target.checked;
+ if(!next.some(Boolean)){e.target.checked=true;setStatus('Keep at least one scale axis selected.');return;}
+ scaleConstraintAxes=next;refreshScaleControls();
+});
+$('scale-apply').addEventListener('click',applyScaleFactor);
+$('scale-factor').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyScaleFactor();}});
+function setMode(m){if(measureMode)stopMeasure();if(meshEdit)leaveMeshEdit();activeTransformMode=m;transform.setMode(m);refreshScaleControls();for(const [id,mode] of [['move','translate'],['rotate','rotate'],['scale','scale']])$(id).setAttribute('aria-pressed',String(mode===m));}
 for(const [id,m] of [['move','translate'],['rotate','rotate'],['scale','scale']])$(id).addEventListener('click',()=>setMode(m));$('snap').addEventListener('change',()=>{$('precision-snap').checked=$('snap').checked;updateSnapSettings();});
 $('show-grid').addEventListener('change',()=>grid.visible=$('show-grid').checked);$('wireframe').addEventListener('change',()=>{for(const m of models.children){baseMat(m).wireframe=$('wireframe').checked;syncMaterialCommon(m);}});
-let dragStart=null;transform.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(e.value)dragStart=snapshot();else if(dragStart){if(JSON.stringify(dragStart)!==JSON.stringify(snapshot())){undoStack.push(dragStart);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();}dragStart=null;syncInspector();}});transform.addEventListener('objectChange',()=>syncInspector());
+let dragStart=null;
+transform.addEventListener('dragging-changed',e=>{
+ orbit.enabled=!e.value;
+ if(e.value){
+  dragStart=snapshot();
+  scaleDrag=activeTransformMode==='scale'&&selected?{object:selected,start:selected.scale.toArray(),mode:scaleConstraintMode,checked:scaleConstraintAxes.slice()}:null;
+ }else{
+  scaleDrag=null;
+  if(dragStart){if(JSON.stringify(dragStart)!==JSON.stringify(snapshot())){undoStack.push(dragStart);if(undoStack.length>40)undoStack.shift();redoStack=[];checkHistory();}dragStart=null;syncInspector();}
+ }
+ refreshScaleControls();
+});
+transform.addEventListener('objectChange',()=>{
+ if(scaleDrag&&selected===scaleDrag.object){
+  try{selected.scale.fromArray(scaleFromHandle(scaleDrag.start,selected.scale.toArray(),scaleDrag.mode,scaleDrag.checked,transform.axis));}
+  catch(e){selected.scale.fromArray(scaleDrag.start);setStatus(e.message);}
+  selected.updateWorldMatrix(true,false);
+ }
+ syncInspector();
+});
 /* Local base-color appearance, painting and physical calibration. */
 /* Preserve images and UV islands; assign new, paintable UV space only to
    surfaces that did not exist on the input mesh. */
@@ -1456,6 +1516,7 @@ function touchNudge(direction){
  const mode=$('touch-nudge-mode').value,axis=$('touch-nudge-axis').value,step=Number($('touch-nudge-step').value);if(!['position','rotation','scale'].includes(mode)||!axes.includes(axis)||!Number.isFinite(step)||step<=0||step>10000){setStatus('Enter a positive nudge step.');return;}
  const m=selected,current=m[mode][axis],delta=mode==='rotation'?THREE.MathUtils.degToRad(step):step,next=current+direction*delta;
  if(!Number.isFinite(next)||Math.abs(next)>10000||mode==='scale'&&next<.001){setStatus('Nudge is outside the allowed range.');return;}
+ if(mode==='scale'){setAbsoluteScale(m,axis,next);return;}
  checkpoint();m[mode][axis]=next;m.updateWorldMatrix(true,false);syncInspector(true);updateStats();setStatus('Nudged '+mode+' '+axis.toUpperCase()+' by '+(direction*step)+(mode==='rotation'?'°':mode==='position'?' model units':'')+'.');
 }
 $('touch-nudge-mode').addEventListener('change',()=>{$('touch-nudge-step').value=$('touch-nudge-mode').value==='rotation'?5:.1;});$('touch-nudge-minus').addEventListener('click',()=>touchNudge(-1));$('touch-nudge-plus').addEventListener('click',()=>touchNudge(1));

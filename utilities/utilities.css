@@ -345,3 +345,17 @@
  #builder-workspace .ut-shape-heading{grid-column:1/-1}
  #builder-workspace .ut-shape-popup .ut-shapes{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+/* Scale controls stay next to the canvas and use the same local axes as the gizmo. */
+#builder-workspace .ut-scale-strip{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 9px;border:1px solid var(--az-edge);border-radius:9px;background:var(--az-card,transparent);font-size:13px}
+#builder-workspace .ut-scale-strip[hidden],#builder-workspace .ut-scale-strip [hidden]{display:none!important}
+#builder-workspace .ut-scale-strip label{display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap;font-weight:600}
+#builder-workspace .ut-scale-strip select,#builder-workspace .ut-scale-strip input[type=number],#builder-workspace .ut-scale-strip button{min-height:38px;width:auto;margin:0}
+#builder-workspace .ut-scale-strip input[type=number]{width:88px;max-width:100%; padding-inline:8px}
+#builder-workspace .ut-scale-axes,#builder-workspace .ut-scale-numeric{display:flex;align-items:center;gap:6px}
+#builder-workspace .ut-scale-axis{min-height:38px;padding:4px 9px;border:1px solid var(--az-edge);border-radius:7px}
+#builder-workspace .ut-scale-axis input{width:16px;height:16px;margin:0}
+#builder-workspace .ut-scale-x input{accent-color:#d63838}#builder-workspace .ut-scale-y input{accent-color:#32954c}#builder-workspace .ut-scale-z input{accent-color:#3075d7}
+#builder-workspace .ut-scale-help{flex:1 1 230px;font-size:12px;line-height:1.35;opacity:.85}
+@media(max-width:700px){#builder-workspace .ut-scale-strip{gap:5px;padding:5px}#builder-workspace .ut-scale-strip select,#builder-workspace .ut-scale-strip input[type=number],#builder-workspace .ut-scale-strip button,#builder-workspace .ut-scale-axis{min-height:44px}#builder-workspace .ut-scale-help{flex-basis:100%}}
+@media(max-height:500px) and (orientation:landscape){#builder-workspace .ut-scale-help{display:none}#builder-workspace .ut-scale-strip{padding:3px;gap:4px}}
