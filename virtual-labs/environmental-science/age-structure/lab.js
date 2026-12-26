@@ -112,7 +112,7 @@ $('record-age').onclick=()=>{if(selectedCities().length<1||$('age-observation').
 $('record-rates').onclick=()=>{if($('rate-observation').value.trim().length<8){$('rate-record-status').textContent='Write your observation first.';return}rateDone=true;$('rate-record-status').textContent='Vital statistics investigation recorded.';progress()};
 const qs=[
 ['Which historical theory warns that unchecked human population growth could outpace available food and other resources?',['Cornucopian theory','Malthusian theory','Demographic transition theory','Stationary population theory'],1,'Malthusian theory is associated with Thomas Malthus (1798), who argued that population could grow faster than its resource base. Technology, resource distribution and changes in fertility complicate this prediction.'],
-['According to the UN World Population Prospects 2024 medium projection, approximately how many people live on Earth at mid-2026?',['0.8 billion','5 billion','7 billion','8.3 billion','15 billion'],3,'The UN projected approximately 8.30 billion at mid-2026. This dated projection is an estimate, not an exact live count.'],
+['According to the UN World Population Prospects 2024 medium projection, approximately how many billion people live on Earth at mid-2026? Round to the nearest tenth (enter only the number).',null,8.3,'The UN projected approximately 8.30 billion at mid-2026, or 8.3 billion to the nearest tenth. This dated projection is an estimate, not an exact live count.'],
 ['Which measure estimates the number of children born per woman over her reproductive lifetime under current age-specific fertility rates?',['Crude birth rate','Population growth rate','Total fertility rate','Life expectancy','Replacement-level fertility'],2,'Total fertility rate (TFR) is measured in births per woman. Replacement-level fertility is the TFR needed to replace a generation under given survival conditions in the absence of migration.'],
 ['A population grows by 2% each year. What does the Rule of 70 estimate, and what is the result?',['Crude birth rate; 35 per 1,000','Doubling time; approximately 35 years','Annual death rate; 0.35%','Doubling time; approximately 140 years'],1,'Divide 70 by the positive annual percentage growth rate: 70 ÷ 2 = 35 years. The rule assumes constant proportional growth and is an approximation.'],
 ['Which pyramid shape is often associated with ageing, low-fertility populations such as Italy and Germany?',['A broad triangular base with progressively narrower cohorts','A narrow base and broader adult cohorts (constrictive, urn- or diamond-like)','A perfectly rectangular distribution at every age','An upside-down triangle with a continuously widening top'],1,'Low fertility can produce smaller young cohorts and a broader adult middle. The oldest age bands usually taper because of mortality; migration and historical births also affect the shape.'],
@@ -124,9 +124,54 @@ const qs=[
 ['CBR is 12 and CDR is 9 per 1,000. What is natural increase?',['0.3%','3%','−0.3%'],0,'(12 − 9) ÷ 10 = 0.3% per year, before migration.'],
 ['In the demographic transition, which pattern is typical of stage 2?',['Both rates suddenly become zero','Birth rate falls first','Death rate falls while birth rate remains high'],2,'The gap between births and deaths widens, increasing natural growth.'],
 ['Can a city’s age pyramid alone tell you its exact annual births, deaths or TFR?',['Yes, from the base','No; use separate fertility and vital statistics data','Yes, if it has 18 age bands'],1,'A pyramid is a snapshot. Rates require separate event data and denominators.']
+,
+["Using UNFPA's 2024 categories, what percentage of people lived in less developed regions? Round to a whole number (no percent sign).",null,84,"UNFPA reported 6.842 billion of 8.119 billion people in less developed regions: 6.842 ÷ 8.119 × 100 ≈ 84.3%, which rounds to 84. The figure depends on the year and definition."],
+["Which country was traditionally used as a youthful, broad-based age-structure example relative to Italy, Germany, Russia and Japan?",["India","Italy","Germany","Russia","Japan"],0,"India historically had a younger age structure. Its pyramid has changed as fertility declined, so current age data must be examined rather than assuming a fixed shape."],
+["A roughly column-shaped age structure under low mortality and little migration is commonly associated with TFR near which value?",["1.5 births per woman","2.1 births per woman","3.4 births per woman","5.0 births per woman"],1,"Around 2.1 births per woman is approximate replacement-level fertility in a low-mortality population. A column shape alone does not establish actual TFR."],
+["What primarily determines environmental carrying capacity?",["Birth rate alone","Death rate alone","Availability of limiting resources and ecosystem conditions","Infant mortality alone","Replacement-level fertility alone"],2,"Carrying capacity depends on limiting resources and environmental conditions. Human capacity also varies with consumption, technology and resource distribution."],
+["A village starts with 500 residents. There are 50 births, 40 deaths, 40 immigrants and no emigrants. What is its annual percentage change? Enter a whole number without the percent sign.",null,10,"Net change = 50 − 40 + 40 − 0 = 50 people. Divide by the starting population and multiply by 100: 50 ÷ 500 × 100 = 10%."],
+["A village grows at a constant rate of 7% per year. Using the Rule of 70, how many years will it take to double? Enter a whole number.",null,10,"Approximate doubling time = 70 ÷ 7 = 10 years, assuming a constant positive growth rate."],
+["In a classroom example, CBR = 21 and CDR = 11 per 1,000 people per year. With zero net migration, what is annual population growth as a whole percent? Enter only the number.",null,1,"Natural increase is (21 − 11) ÷ 10 = 1% per year. With zero net migration, that is also the total growth rate."],
+["What is a likely tendency of a broad-based expansive age pyramid if fertility and survival patterns remain favorable to growth?",["No population growth","Potential for rapid population increase","Guaranteed permanent stability","Guaranteed immediate decline"],1,"Large young cohorts can produce population momentum as they reach reproductive ages. Rapid growth is possible, but future fertility, mortality and migration also matter."],
+["All else equal, which type of consumption tends to produce a higher per-person environmental footprint?",["Higher material and energy consumption","Lower material and energy consumption","Country income never matters","All people have identical environmental impacts"],0,"Higher consumption usually increases impact when technology and other factors are held constant. High-consumption residents often have higher footprints, but averages do not describe every individual."],
+["The number of live births per 1,000 residents per year is called the:",["Total fertility rate","Natural increase rate","Infant mortality rate","Crude birth rate","Total population growth rate"],3,"CBR expresses annual live births divided by midyear population × 1,000. TFR is births per woman, while natural increase incorporates both births and deaths."],
+["Which TWO characteristics are often associated with the later, low-rate stage of demographic transition?",["High birth rates and very short doubling time","Ageing population","Actual fertility near or below replacement","Guaranteed high unemployment","Always high age-specific mortality"],[1,2],"Later-stage populations commonly have ageing age structures and actual TFR near or below replacement. Birth and death rates are typically low, but age structure can affect crude death rates."],
+["Which THREE input factors appear in the IPAT equation?",["Population","Pollution","Technology (impact intensity)","Affluence (consumption per person)","Infant mortality","Political power"],[0,2,3],"I = P × A × T: environmental impact equals population × affluence × technology (impact per unit of consumption). Pollution may be an impact indicator, not an independent input in IPAT."],
+["According to the UN World Population Prospects 2024 medium projection, which range contains the projected global population in 2100?",["5–8 billion","8–11 billion","11–14 billion","14–17 billion","17–20 billion"],1,"The UN medium projection is about 10.2 billion in 2100 after a projected peak of around 10.3 billion in the mid-2080s. This is a projection, not a certainty."],
+["Fill in one word: Holding population and environmental impact intensity constant, increased consumption per person generally produces a(n) ______ in environmental impact.",null,"increase","Under IPAT, if P and T stay fixed, increasing affluence A increases I. Actual total degradation may behave differently when cleaner technology or policy changes."]
 ];const mastered=new Set;
 function progress(){let n=mastered.size;$('mastery').textContent=n+' of '+qs.length+' concepts mastered.';let ready=ageDone&&rateDone&&n===qs.length&&$('student-name').value.trim();$('cert-btn').disabled=!ready;$('cert-print').disabled=!ready;$('cert-status').textContent=ready?'Ready to generate your certificate.':'Complete both recorded investigations, all '+qs.length+' questions, and enter your name.'}
-function setupQuiz(){qs.forEach(([q,options,correct,feedback],i)=>{let a=el('article',undefined,'age-question'),field=el('fieldset'),legend=el('legend',(i+1)+'. '+q);field.append(legend);options.forEach((op,j)=>{let l=el('label'),input=el('input');input.type='radio';input.name='q'+i;input.value=j;l.append(input,document.createTextNode(op));field.append(l)});let b=el('button','Check answer','age-btn'),f=el('p',undefined,'age-feedback');f.setAttribute('role','status');b.onclick=()=>{let checked=field.querySelector('input:checked');if(!checked){f.textContent='Select an answer.';return}let good=Number(checked.value)===correct;f.textContent=(good?'Correct! ':'Try again. ')+feedback;f.className='age-feedback '+(good?'good':'bad');if(good){mastered.add(i);field.disabled=true;b.disabled=true}progress()};a.append(field,b,f);$('questions').append(a)})}
+function assessQuizAnswer(correct,answer){
+ if(Array.isArray(correct))return Array.isArray(answer)&&answer.length===correct.length&&correct.every(v=>answer.includes(v));
+ if(typeof correct==='number')return typeof answer==='number'&&Number.isFinite(answer)&&Math.abs(answer-correct)<1e-8;
+ return String(answer).trim().toLowerCase()===String(correct).trim().toLowerCase();
+}
+function setupQuiz(){
+ $('quiz-question-count').textContent=qs.length;$('cert-question-count').textContent=qs.length;
+ qs.forEach(([q,options,correct,feedback],i)=>{
+  let a=el('article',undefined,'age-question'),field=el('fieldset'),legend=el('legend',(i+1)+'. '+q);
+  field.append(legend);let response;
+  if(options){
+   const multiple=Array.isArray(correct);
+   if(multiple)field.append(el('p','Choose '+correct.length+' answers.','age-small'));
+   options.forEach((op,j)=>{let l=el('label'),input=el('input');input.type=multiple?'checkbox':'radio';input.name='q'+i;input.value=j;l.append(input,document.createTextNode(op));field.append(l)})
+  }else{
+   let l=el('label','Your answer'),input=el('input');input.type=typeof correct==='number'?'number':'text';input.id='answer-'+i;input.name='q'+i;
+   if(typeof correct==='number'){input.step=Number.isInteger(correct)?'1':'0.1';input.inputMode=Number.isInteger(correct)?'numeric':'decimal';input.placeholder=Number.isInteger(correct)?'Whole number':'Number to the nearest tenth'}else{input.autocomplete='off';input.placeholder='One word'}
+   l.htmlFor=input.id;l.append(input);field.append(l);response=input;
+  }
+  let b=el('button','Check answer','age-btn'),f=el('p',undefined,'age-feedback');b.type='button';f.setAttribute('role','status');
+  b.onclick=()=>{
+   let answer;
+   if(response){let raw=response.value.trim();if(!raw){f.textContent='Enter an answer first.';return}answer=typeof correct==='number'?Number(raw):raw}
+   else{let checked=[...field.querySelectorAll('input:checked')].map(x=>Number(x.value));if(!checked.length){f.textContent='Select an answer.';return}if(Array.isArray(correct)&&checked.length!==correct.length){f.textContent='Choose exactly '+correct.length+' answers.';return}answer=Array.isArray(correct)?checked:checked[0]}
+   let good=assessQuizAnswer(correct,answer);f.textContent=(good?'Correct! ':'Try again. ')+feedback;f.className='age-feedback '+(good?'good':'bad');
+   if(good){mastered.add(i);field.disabled=true;b.disabled=true}progress()
+  };
+  if(response)response.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();b.click()}});
+  a.append(field,b,f);$('questions').append(a)
+ });
+}
 function certificate(){let c=$('certificate-canvas');c.hidden=false;let x=c.getContext('2d');x.fillStyle='#f6fbfa';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#1b6a71';x.lineWidth=12;x.strokeRect(33,33,c.width-66,c.height-66);x.strokeStyle='#c6a569';x.lineWidth=3;x.strokeRect(55,55,c.width-110,c.height-110);t(x,'ZIRZOWLAB.',750,135,44,palette.ink,'center',true);t(x,'CERTIFICATE OF COMPLETION',750,245,40,palette.ink,'center',true);t(x,'Presented to',750,345,29,palette.muted,'center');let name=$('student-name').value.trim(),size=65;while(size>26){x.font='700 '+size+'px system-ui';if(x.measureText(name).width<1320)break;size--}t(x,name,750,438,size,palette.ink,'center',true);line(x,220,498,1280,498,'#c6a569',3);t(x,'for completing the virtual laboratory',750,556,29,palette.muted,'center');t(x,'Age Structure & Population Data',750,640,47,palette.ink,'center',true);t(x,'Two investigations · '+qs.length+' concepts mastered',750,718,26,palette.muted,'center');t(x,new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),750,815,25,palette.ink,'center');t(x,'Introduction to Environmental Science · Self-directed educational activity',750,900,19,palette.muted,'center')}
 $('student-name').addEventListener('input',progress);$('cert-btn').onclick=()=>{certificate();png('certificate-canvas','ZirzowLab-age-structure-certificate.png')};$('cert-print').onclick=()=>{certificate();window.print()};
 
@@ -145,5 +190,17 @@ function updateGrowth(){
  c.setAttribute('aria-label','Hypothetical population at '+r.toFixed(1)+' percent annual growth: 100,000 initially, '+fmt(Math.round(final))+' after 40 years.');
 }
 $('growth-rate').addEventListener('input',updateGrowth);updateGrowth();
+
+
+function updateIPAT(){
+ let p=Number($('ipat-p').value),a=Number($('ipat-a').value),t=Number($('ipat-t').value),impact=p*a*t,baseline=20000,ratio=100*impact/baseline;
+ $('ipat-p-value').textContent=fmt(p);$('ipat-a-value').textContent=fmt(a);$('ipat-t-value').textContent=t.toFixed(1);
+ $('ipat-calculation').textContent=fmt(p)+' × '+a+' × '+t.toFixed(1)+' = '+fmt(Math.round(impact))+' kg CO₂e/year';
+ $('ipat-comparison').textContent=Math.abs(ratio-100)<0.01?'Matches the '+fmt(baseline)+' kg baseline.':(ratio>100?'Above':'Below')+' baseline by '+Math.abs(ratio-100).toFixed(1)+'%.';
+ $('ipat-ratio').textContent=ratio.toFixed(1)+'% of baseline';
+ const scale=Math.max(100,ratio);$('ipat-bar').style.width=100*ratio/scale+'%';$('ipat-baseline-bar').style.width=10000/scale+'%';
+}
+for(const id of ['ipat-p','ipat-a','ipat-t'])$(id).addEventListener('input',updateIPAT);
+$('ipat-reset').onclick=()=>{$('ipat-p').value='1000';$('ipat-a').value='10';$('ipat-t').value='2';updateIPAT()};updateIPAT();
 
 shapes();graph('transition-chart',[{name:'Conceptual model',rows:[{year:1,cbr:35,cdr:34},{year:2,cbr:35,cdr:12},{year:3,cbr:20,cdr:9},{year:4,cbr:10,cdr:10}]}],true);fillCities();renderPyramid();fillRates();renderRates();setupQuiz();progress();
