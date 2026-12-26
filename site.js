@@ -277,6 +277,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Screenshot Survival Guide', '/learn/screenshots/']
   ];
   const utilityPages = [
+    ['Scientific Data Studio', '/utilities/scientific-data-studio.html'],
     ['Scientific Calculator', '/utilities/scientific-calculator.html'],
     ['3D Model Builder', '/utilities/3d-builder.html'],
     ['Trail Finder', '/utilities/trail-finder.html'],
@@ -406,3 +407,4 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
  section.append(iframe);main.append(section);
  }catch(e){console.warn('Community comments unavailable',e)}
 })();
+
