@@ -129,3 +129,19 @@
 .tf-map-card.tf-expanded.tf-following .tf-follow-controls button{width:100%;min-height:40px;padding:4px 6px;font-size:12px;line-height:1.15;white-space:normal}
 .tf-map-card.tf-expanded.tf-following .tf-follow-controls label{grid-column:1/-1;min-height:24px;font-size:.75rem;line-height:1.15}
 @media(max-height:420px) and (orientation:landscape){.tf-map-card.tf-expanded.tf-following .tf-follow-panel{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;align-items:center}.tf-map-card.tf-expanded.tf-following .tf-follow-heading,.tf-map-card.tf-expanded.tf-following .tf-follow-metrics{grid-column:1}.tf-map-card.tf-expanded.tf-following .tf-follow-panel progress,.tf-map-card.tf-expanded.tf-following #tf-follow-status,.tf-map-card.tf-expanded.tf-following .tf-follow-controls{grid-column:2}.tf-map-card.tf-expanded.tf-following .tf-follow-panel progress{grid-row:1}.tf-map-card.tf-expanded.tf-following #tf-follow-status{grid-row:2}.tf-map-card.tf-expanded.tf-following .tf-follow-controls{grid-row:3}.tf-map-card.tf-expanded.tf-following .tf-follow-metrics{grid-row:2/4}.tf-map-card.tf-expanded.tf-following .tf-follow-controls label{display:none}}
+
+/* Compact spoken navigation and reroute controls */
+.tf-next-maneuver{font-size:.85rem;font-weight:750;line-height:1.25;padding:6px 8px;margin:4px 0;background:rgba(120,43,209,.08);border-radius:6px;min-height:28px}
+.tf-voice-controls{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0}
+.tf-voice-controls button{min-height:40px;font-size:.78rem;padding:5px 8px;line-height:1.2}
+.tf-voice-controls button[aria-pressed="true"]{border-color:#782bd1;background:rgba(120,43,209,.1)}
+.tf-audio-status{font-size:.74rem;color:var(--az-muted);margin:3px 0;line-height:1.3}
+.tf-audio-status:empty{display:none}
+.tf-map-card.tf-expanded.tf-following .tf-voice-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:3px 0}
+.tf-map-card.tf-expanded.tf-following .tf-voice-controls button{min-height:38px;padding:4px;font-size:11px;line-height:1.15;white-space:normal}
+.tf-map-card.tf-expanded.tf-following #tf-reroute-now{grid-column:1/-1;min-height:32px}
+.tf-map-card.tf-expanded.tf-following .tf-next-maneuver{margin:2px 0;padding:4px 6px;min-height:0;font-size:.77rem}
+.tf-map-card.tf-expanded.tf-following .tf-follow-metrics div{padding:3px}
+.tf-map-card.tf-expanded.tf-following .tf-audio-status{margin:2px 0;font-size:.66rem}
+@media(max-width:540px){.tf-voice-controls button{flex:1;min-height:44px}.tf-voice-controls #tf-reroute-now{flex-basis:100%}.tf-map-card.tf-expanded.tf-following .tf-follow-controls{grid-template-columns:1fr 1fr;gap:3px}.tf-map-card.tf-expanded.tf-following .tf-follow-controls button{min-height:36px}.tf-map-card.tf-expanded.tf-following .tf-follow-heading span{font-size:.68rem}.tf-map-card.tf-expanded.tf-following .tf-follow-heading strong{font-size:.78rem}}
+@media(max-height:420px) and (orientation:landscape){.tf-map-card.tf-expanded.tf-following .tf-voice-controls{grid-column:1;grid-row:4}.tf-map-card.tf-expanded.tf-following .tf-next-maneuver{grid-column:2;grid-row:4}.tf-map-card.tf-expanded.tf-following .tf-audio-status{grid-column:1/-1}}
