@@ -28,3 +28,14 @@
 .sx-stop .sx-reset-leg{font-size:.75rem;min-height:38px;padding:5px 8px}
 .sx-unscheduled-heading{font-size:1rem;margin:16px 0 3px}
 @media(max-width:540px){.sx-smart-box{padding:8px}.sx-hours-override input{font-size:16px}.sx-stop .sx-reset-leg{min-height:44px}}
+
+/* Always-visible active itinerary map pins and result badges. */
+.sx-map-plan-status{font-size:.8rem;font-weight:700;color:var(--az-ink);background:var(--az-soft,#e7f5f5);border:1px solid var(--az-edge,#b9c7ca);border-radius:8px;padding:7px 9px;margin-bottom:8px;overflow-wrap:anywhere}
+.sx-itinerary-pin{width:34px!important;height:34px!important;background:#6236a5;border:3px solid white;box-shadow:0 0 0 1px #452176,0 2px 6px #0007;font-size:17px;line-height:1;cursor:pointer}
+.sx-itinerary-pin.sx-unscheduled-pin{background:#a34e0d;box-shadow:0 0 0 1px #783e15,0 2px 6px #0007}
+.sx-plan-pin-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:9px;font-size:.8rem;font-weight:650}
+.sx-plan-pin-legend span{display:flex;align-items:center;gap:5px}.sx-legend-number{display:grid;place-items:center;flex-shrink:0;width:21px;height:21px;border-radius:50%;color:#fff;background:#6236a5;font-style:normal;font-weight:800}.sx-legend-unscheduled{background:#a34e0d}
+.sx-item .sx-result-plan-badge{margin-left:auto;flex:0 0 auto;white-space:nowrap;font-size:.72rem;font-weight:750;padding:4px 6px;border-radius:6px;background:#6236a5;color:white;align-self:center}
+.sx-item .sx-badge-unscheduled{background:#a34e0d}.sx-item.sx-in-day{background:var(--az-soft,#e7f5f5)}
+.sx-workspace button[data-trip-action=plan][aria-pressed=true]{opacity:1;color:#fff;background:#6236a5;border-color:#6236a5;cursor:default}
+.sx-popup .sx-popup-plan-label{color:#6236a5;font-weight:750}
