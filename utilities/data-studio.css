@@ -57,3 +57,15 @@
  .ds-page .ds-tabs button{font-size:13px}
  .ds-guide-grid article{padding:13px}
 }
+
+.ds-page .ds-site-menu{display:none}
+@media(max-width:600px){
+ .ds-page .az-nav.ds-nav-ready{display:flex;gap:4px 10px;padding:9px 12px}
+ .ds-page .az-nav.ds-nav-ready .az-brand{flex:1 1 calc(100% - 100px);font-size:23px}
+ .ds-page .az-nav.ds-nav-ready .ds-site-menu{display:inline-flex;min-height:36px;padding:5px 10px;font-size:13px;margin-left:auto}
+ .ds-page .az-nav.ds-nav-ready .az-theme{margin-left:0}
+ .ds-page .az-nav.ds-nav-ready .az-theme,.ds-page .az-nav.ds-nav-ready .az-motion,.ds-page .az-nav.ds-nav-ready .az-page-language>button{min-height:38px}
+ .ds-page .az-nav.ds-nav-ready:not(.ds-nav-open) nav{display:none}
+ .ds-page .az-nav.ds-nav-ready.ds-nav-open nav{display:flex;flex:1 1 100%}
+ .ds-page .zirzow-reader .zirzow-reader-start{min-height:36px;font-size:12px;padding:6px 9px}
+}
