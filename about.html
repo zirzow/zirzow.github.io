@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About Zirzow Lab | Amanda C. Zirzow</title><meta name="description" content="Discover Zirzow Lab’s mission to make science accessible through interactive education, scientific research, environmental outreach and art."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><link rel="stylesheet" href="/athletics.css?v=community-card-tops"><link rel="stylesheet" href="/about-scenes.css?v=angled-laptop"><script defer src="site.js?v=20261125-motion"></script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About Zirzow Lab | Science Belongs to Everyone</title><meta name="description" content="Zirzow Lab is an independent science education project. Explore free virtual labs, research tools and field stories, and help keep science accessible to everyone."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css?v=20261126-navhover"><link rel="stylesheet" href="/athletics.css?v=community-card-tops"><link rel="stylesheet" href="/about-scenes.css?v=angled-laptop"><script defer src="site.js?v=20261125-motion"></script><style>
 .about-jumps { display:flex; flex-wrap:wrap; gap:.6rem 1.1rem; }
 .about-work { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
 .about-work .az-card { display:flex; flex-direction:column; }
@@ -70,7 +70,50 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
-</style><link rel="canonical" href="https://zirzowlab.org/about.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta property="og:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:url" content="https://zirzowlab.org/about.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amanda C. Zirzow | Biologist, Professor &amp; Artist"><meta name="twitter:description" content="Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator."><meta property="og:image" content="https://zirzowlab.org/amanda-portrait.webp"><meta name="twitter:image" content="https://zirzowlab.org/amanda-portrait.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://zirzowlab.org/about.html#webpage","url":"https://zirzowlab.org/about.html","name":"Amanda C. Zirzow | Biologist, Professor & Artist","description":"Meet Amanda C. Zirzow, a biological sciences professor, researcher, artist and Southwest Florida environmental educator.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">My story</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
+
+/* Mission-led About page; retain the original animated field-research banner. */
+.about-intro .cause-hero-copy h1{font-size:clamp(2.5rem,6vw,5.5rem);max-width:61%;line-height:1.02}
+.about-intro .cause-hero-copy .cause-hero-description{max-width:min(57%,49ch);font-size:clamp(1rem,1.7vw,1.2rem)}
+.about-hero-actions{margin-top:1.25rem}
+.about-mission-section{padding-bottom:0}
+.about-mission{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;border:1px solid var(--az-edge);border-radius:20px}
+.about-mission h2{margin:0 0 1rem}
+.about-mission-note{border-radius:15px;padding:clamp(1rem,2.8vw,1.7rem);background:var(--az-soft);color:var(--az-ink)}
+.about-mission-note h3{margin:0 0 .6rem}
+.about-section-intro{max-width:75ch;margin:0 0 1.4rem;color:var(--az-muted)}
+.about-impact-card.az-card{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.about-impact-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:0}
+.about-impact-card>div{display:flex;flex-direction:column;flex:1;padding:clamp(1rem,2.4vw,1.6rem)}
+.about-impact-card h3{margin:0 0 .6rem}
+.about-impact-card p{margin:0 0 1rem}
+.about-impact-card p:last-child{margin-top:auto;margin-bottom:0}
+.about-support-wrap{padding-top:0}
+.about-support-panel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3rem);align-items:center;padding:clamp(1.35rem,4vw,3rem);background:linear-gradient(145deg,#0c3140,#15545c);color:#f4fbff;border-radius:20px}
+.about-support-panel h2{color:#fff;font-size:clamp(1.75rem,4vw,3rem);margin:0 0 1rem}
+.about-support-panel p{color:#e0f4f5}
+.about-support-panel .az-button{background:#d3f4e7;color:#103b36!important}
+.about-support-panel .az-button.secondary{background:transparent;border-color:#dbefef;color:#fff!important}
+.about-support-panel a:focus-visible{outline-color:white}
+.about-support-small{font-size:.86rem;line-height:1.5}
+.about-support-actions{display:flex;flex-wrap:wrap;gap:4px}
+.about-goal{border:1px solid #8dc1c0;border-radius:15px;padding:clamp(1rem,3vw,1.75rem);background:#102f3b}
+.about-goal h3{margin:0;color:#fff;font-size:1.02rem}
+.about-goal .about-goal-number{font-size:clamp(2.7rem,5vw,4.25rem);font-weight:850;line-height:1.08;margin:.8rem 0;color:#d3f4e7;letter-spacing:-.045em}
+.about-goal-number span{font-size:1.1rem;font-weight:600;letter-spacing:0;white-space:nowrap}
+.about-goal-example{border-block:1px solid #517779;padding:1rem 0;display:grid;gap:.2rem}
+.about-goal-example strong{font-size:1.5rem;color:#fff}
+.about-goal-example span{color:#e0f4f5;font-size:.9rem}
+.about-founder{padding-top:0}
+.about-founder-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:center;border-top:1px solid var(--az-edge);padding-top:2rem}
+.about-founder-inner img{width:clamp(76px,11vw,130px);height:auto;border-radius:50%}
+.about-founder h2{font-size:clamp(1.25rem,2.5vw,1.6rem);margin:0 0 .7rem}
+.about-founder p{margin:.5rem 0;color:var(--az-muted)}
+.about-thanks{text-align:center;padding-top:0}
+.about-thanks h2{margin:0 auto .7rem;max-width:26ch}
+.about-thanks p{max-width:62ch;margin:.5rem auto 1.3rem}
+@media(max-width:760px){.about-mission,.about-support-panel{grid-template-columns:minmax(0,1fr)}.about-founder-inner{align-items:start}.about-intro .cause-hero-copy h1{max-width:none;font-size:clamp(2.2rem,8vw,3.3rem)}.about-intro .cause-hero-copy .cause-hero-description{max-width:none}}
+@media(max-width:400px){.about-founder-inner{grid-template-columns:minmax(0,1fr)}.about-founder-inner img{width:86px}}
+</style><link rel="canonical" href="https://zirzowlab.org/about.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Zirzow Lab | Science Belongs to Everyone"><meta property="og:description" content="Discover free science learning experiences, research tools and environmental outreach. Help sustain independent science education."><meta property="og:url" content="https://zirzowlab.org/about.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zirzow Lab | Science Belongs to Everyone"><meta name="twitter:description" content="Discover free science learning experiences, research tools and environmental outreach. Help sustain independent science education."><meta property="og:image" content="https://zirzowlab.org/images/home-tidal-flat.webp"><meta name="twitter:image" content="https://zirzowlab.org/images/home-tidal-flat.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://zirzowlab.org/about.html#webpage","url":"https://zirzowlab.org/about.html","name":"Zirzow Lab | Science Belongs to Everyone","description":"Discover free science learning experiences, research tools and environmental outreach. Help sustain independent science education.","isPartOf":{"@id":"https://zirzowlab.org/#website"}}</script></head><body class="az-site" id="top"><a class="az-skip" href="#main-content">Skip to content</a><header class="az-header"><div class="az-nav"><a class="az-brand" href="index.html">ZIRZOW<span>.</span></a><button class="az-theme" type="button" aria-label="Switch color theme">Color theme</button><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="science.html">Science</a><a href="art.html">Art</a><a href="nature.html">Nature</a><a href="cycling.html">Cycling & racing</a><a href="diving.html">Diving</a><a href="water-map.html">Water map</a><a href="games.html">Games</a><a href="support.html">Support</a></nav></div></header><main id="main-content">
   <section class="cause-hero-banner about-intro" aria-labelledby="about-title">
     <div class="cause-hero-image" aria-hidden="true">
       <div class="about-scene about-scene--perched"></div>
@@ -97,10 +140,10 @@
     </div>
     <div class="cause-hero-overlay">
       <div class="az-wrap cause-hero-copy">
-        <p class="az-kicker">Biology professor · Researcher · Artist</p>
-        <h1 id="about-title">Amanda C. Zirzow</h1>
-        <p class="cause-hero-description">I teach biology and build ways for people to explore it. Zirzow Lab is my independent project making science accessible through education, research, and art.</p>
-        <nav class="about-jumps cause-hero-actions" aria-label="On this page"><a href="#mission">Our mission</a><a href="#work">Explore my work</a><a href="/about/credentials/">Professional credentials</a><a href="#copyright">Copyright and permissions</a></nav>
+        <p class="az-kicker">About Zirzow Lab</p>
+        <h1 id="about-title">Science belongs<br>to everyone.</h1>
+        <p class="cause-hero-description">Curiosity shouldn’t depend on what you can afford. Zirzow Lab brings science to life through free interactive learning, research tools, and stories from the natural world.</p>
+        <nav class="cause-hero-actions about-hero-actions" aria-label="Discover and support Zirzow Lab"><a class="az-button" href="#support">Help keep science accessible</a><a class="az-button secondary" href="#mission">Explore our mission</a></nav>
       </div>
       <div class="about-scene-controls" role="group" aria-label="Banner views" hidden>
         <button type="button" aria-label="Perched egret and painting" aria-pressed="true"></button>
@@ -151,46 +194,85 @@
   scheduleRotation();
 })();
   </script>
-  <section class="az-wrap" id="mission" aria-labelledby="mission-title">
-    <article class="az-card about-mission">
-      <h2 id="mission-title">Our mission</h2>
-      <p class="az-lead">Zirzow Lab’s mission is to make science accessible, engaging, and meaningful for everyone through interactive education, scientific discovery, and creative exploration of the natural world.</p>
-      <p>By sharing free learning resources, research tools, and evidence-based science outreach, Zirzow Lab aims to strengthen scientific literacy, inspire lifelong curiosity, and empower students, educators, and communities to understand and protect our environment.</p>
-    </article>
+  <section class="az-wrap about-mission-section" id="mission" aria-labelledby="mission-title">
+    <div class="about-mission">
+      <div>
+        <h2 id="mission-title">A world of science, within reach.</h2>
+        <p class="az-lead">Zirzow Lab exists to make science accessible, engaging and meaningful for everyone.</p>
+        <p>Imagine a student exploring a virtual laboratory from home, a teacher bringing an interactive experiment into the classroom, or a community member making sense of the water quality in their neighborhood. Science is powerful when people can experience it, ask questions, and find evidence for themselves.</p>
+        <p>Built as an independent educational project, Zirzow Lab connects scientific literacy with real-world discovery, from the smallest living cell to the ecosystems we all depend on.</p>
+      </div>
+      <aside class="about-mission-note" aria-label="Our commitment">
+        <h3>Open to curious minds</h3>
+        <p>Core learning activities are intended to remain free and accessible, whether you are studying for class, teaching others, or learning simply because you love science.</p>
+        <a href="/learn.html">Find something to learn today</a>
+      </aside>
+    </div>
   </section>
-  <section class="az-wrap" aria-labelledby="credentials-title"><article class="az-card"><h2 id="credentials-title">Professional Credentials, Certifications &amp; Training</h2><p>Explore my academic appointments, research experience, conservation credentials and specialized training.</p><p><a class="az-button secondary" href="/about/credentials/">View professional credentials</a></p></article></section>
   <section class="az-wrap" id="work" aria-labelledby="about-work-title">
-    <h2 id="about-work-title">What I do</h2>
-    <div class="about-work">
-      <article class="az-card">
-        <h3>Teach biology</h3>
-        <p>I teach general biology and microbiology at Florida SouthWestern State College. I build games and study tools that let students work through a process, like following the life cycle of a mushroom or making predictions about inheritance.</p>
-        <p><a href="/learn.html">Explore learning resources</a> · <a href="https://external-www.fsw.edu/directory/people/azirzow" target="_blank" rel="noopener">FSW faculty profile</a></p>
+    <h2 id="about-work-title">What your support helps make possible</h2>
+    <p class="about-section-intro">These are resources you can explore right now. Every contribution helps sustain the work behind them.</p>
+    <div class="about-work about-impact-grid">
+      <article class="az-card about-impact-card">
+        <img src="/images/learn/biology-lab-banner.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <div><h3>Hands-on science for everyone</h3>
+        <p>Virtual labs, interactive simulations, practice quizzes, and courses bring biology, microbiology and environmental science to life. Experiment, make mistakes, and learn at your own pace.</p>
+        <p><a href="/virtual-labs/">Try a virtual lab</a> · <a href="/learn/courses/">Explore courses</a></p></div>
       </article>
-      <article class="az-card">
-        <h3>Study local waterways and marine life</h3>
-        <p>Through Calusa Waterkeeper, I help with volunteer bacteria monitoring. On Zirzow Lab, I build maps that let readers explore water-quality results and tools for comparing shell shapes in 3D. As a Shell Ambassador, I also help connect beach finds with the biology of the animals that made them.</p>
-        <p><a href="/research.html">Explore the research projects</a> · <a href="/shells.html">Explore the Shell Ambassador work</a></p>
+      <article class="az-card about-impact-card">
+        <img src="/images/water/journal/cape-coral-canalwatch.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <div><h3>Science that helps communities</h3>
+        <p>Explore water-quality data, shell biology and research tools that connect classroom concepts to the natural world. Make observations, ask better questions and understand your environment.</p>
+        <p><a href="/research.html">Explore research</a> · <a href="/water-map.html">See the water-quality maps</a></p></div>
       </article>
-      <article class="az-card">
-        <h3>Make art</h3>
-        <p>My paintings often begin with an animal, landscape, or detail I want to spend more time with. In Studio Notes, I share the work alongside the natural history or observations that informed it.</p>
-        <p><a href="/art.html">View the artwork</a> · <a href="/studio-notes/">Read Studio Notes</a></p>
+      <article class="az-card about-impact-card">
+        <img src="/assets/bunche-beach/paddle-0766.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <div><h3>Inspire wonder beyond the classroom</h3>
+        <p>Evidence-based science articles, field observations, nature-inspired art and stories from Southwest Florida help readers see the extraordinary science in everyday life.</p>
+        <p><a href="/blog.html">Read the journal</a> · <a href="/art.html">Explore art</a> · <a href="/cycling.html">Explore endurance</a></p></div>
       </article>
     </div>
   </section>
-  <section class="az-wrap about-field" aria-labelledby="about-outside-title">
-    <img src="/images/athletics/running-in-sunshine.webp" alt="Amanda running on a sunny outdoor course" width="720" height="450" loading="lazy" decoding="async">
-    <div>
-      <h2 id="about-outside-title">Outside the lab and studio</h2>
-      <p>I run, cycle, dive, and train for triathlons. I write about what I notice along the way, from the experience of an open-water swim at Fort Myers Beach to the life beneath a seagrass bed.</p>
-      <p><a href="/cycling.html">Visit Endurance</a> · <a href="/blog.html">Read the Field Journal</a> · <a href="/nature.html">Explore wildlife</a> · <a href="/diving.html">Explore diving</a></p>
+  <section class="az-wrap about-support-wrap" id="support" aria-labelledby="about-support-title">
+    <article class="about-support-panel">
+      <div class="about-support-main">
+        <h2 id="about-support-title">Help keep the next discovery free.</h2>
+        <p>Behind every virtual lab, interactive figure, and science story are hours of research, design, and testing. Contributions help cover website operations, development tools, scientific illustrations, and the creation of new educational resources.</p>
+        <p>By supporting Zirzow Lab, you’re helping create opportunities for students, educators, and anyone who wants to understand our world a little better.</p>
+        <div class="about-support-actions"><a class="az-button" href="https://ko-fi.com/zirzow" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a><a class="az-button secondary" href="/support.html">See how support helps</a></div>
+        <p class="about-support-small">One-time or recurring support, at any amount. Contributions are voluntary; existing free learning activities remain available without payment.</p>
+      </div>
+      <div class="about-goal">
+        <h3>Our first sustainability goal</h3>
+        <p class="about-goal-number">$200 <span>/ month</span></p>
+        <p>A monthly target to help sustain independent science education and keep building useful resources.</p>
+        <div class="about-goal-example"><strong>40 × $5</strong><span>Even small contributions, together, can help reach this goal.</span></div>
+        <p class="about-support-small">This is a funding target, not a live fundraising total.</p>
+      </div>
+    </article>
+  </section>
+  <section class="az-wrap about-community" aria-labelledby="about-community-title">
+    <h2 id="about-community-title">There are many ways to make a difference.</h2>
+    <p class="about-section-intro">Support doesn't have to be financial. Every time you share a resource, use a lab, or encourage someone to explore, you help science reach further.</p>
+    <div class="about-work">
+      <article class="az-card"><h3>Share a discovery</h3><p>Send your favorite virtual lab or science article to a friend, student, or educator.</p><p><a href="/learn.html">Find something to share</a></p></article>
+      <article class="az-card"><h3>Bring science into the classroom</h3><p>Use interactive activities as a starting point for experiments, discussions, and hands-on learning.</p><p><a href="/learn/toolbox/">Explore educator tools</a></p></article>
+      <article class="az-card"><h3>Stay curious</h3><p>Follow the journal and discover new activities and stories as the project grows.</p><p><a href="/subscribe.html">Subscribe to Zirzow Lab</a></p></article>
+    </div>
+  </section>
+  <section class="az-wrap about-founder" aria-labelledby="credentials-title">
+    <div class="about-founder-inner">
+      <img src="/amanda-portrait.webp" alt="Illustrated portrait of Amanda C. Zirzow" width="160" height="160" loading="lazy" decoding="async">
+      <div><h2 id="credentials-title">The educator behind Zirzow Lab</h2>
+      <p>Founded by Amanda C. Zirzow, a professor of biological sciences at Florida SouthWestern State College, researcher, environmental educator and artist, Zirzow Lab brings together a love of science, teaching and the natural world.</p>
+      <p><a href="/about/credentials/">Professional credentials &amp; research background</a> · <a href="https://external-www.fsw.edu/directory/people/azirzow" target="_blank" rel="noopener noreferrer">Faculty profile</a></p>
+      <p class="about-support-small">Zirzow Lab is an independent project. Contributions support Zirzow Lab, not Florida SouthWestern State College or Calusa Waterkeeper.</p></div>
     </div>
   </section>
   <section class="az-wrap" id="copyright" aria-labelledby="about-rights-title">
     <div class="about-rights">
       <h2 id="about-rights-title">Copyright, credit, and reuse</h2>
-      <p>The site’s copyright notice applies to original material I own, including my writing, paintings, and photographs. When a page or file provides a license or credits another creator, dataset, map layer, or software project, follow the terms that apply to that material.</p>
+      <p>The site’s copyright notice applies to original material owned by the credited creator, including writing, paintings, and photographs. When a page or file provides a license or credits another creator, dataset, map layer, or software project, follow the terms that apply to that material.</p>
       <dl>
         <dt>Share a page or cite it</dt>
         <dd>Share the direct link in a syllabus, Canvas module, or social post. To cite a page, include the credited author, page title, date if listed, Zirzow Lab, and the direct URL.</dd>
@@ -199,12 +281,13 @@
         <dt>Cite data, maps, and charts</dt>
         <dd>For a chart or map you use in a report, keep the original data source, units, date range, and any figure credit. If the page provides a suggested citation, use it and include the date you accessed the visualization. Check the underlying source’s terms before redistributing its data.</dd>
         <dt>Ask about a specific use</dt>
-        <dd>Include the page or file link, what you’d like to use, where it would appear, and whether you plan to edit or distribute it. <a href="https://external-www.fsw.edu/directory/people/azirzow" target="_blank" rel="noopener">Find my public contact information</a>.</dd>
+        <dd>Include the page or file link, what you’d like to use, where it would appear, and whether you plan to edit or distribute it. <a href="https://external-www.fsw.edu/directory/people/azirzow" target="_blank" rel="noopener">Find the founder’s public contact information</a>.</dd>
       </dl>
     </div>
   </section>
-  <section class="az-wrap" aria-labelledby="about-support-title">
-    <h2 id="about-support-title">Stay in touch</h2>
-    <p><a href="/subscribe.html">Subscribe to Zirzow Lab</a> · <a href="/support.html">Support the projects</a> · <a href="/support.html#wish-lists">Browse my optional wish lists</a></p>
+  <section class="az-wrap about-thanks" aria-labelledby="about-thanks-title">
+    <h2 id="about-thanks-title">Thank you for believing in accessible science.</h2>
+    <p>Whether you’re here to learn, teach, explore, or contribute, you’re part of what makes this project worthwhile.</p>
+    <a class="az-button" href="https://ko-fi.com/zirzow" target="_blank" rel="noopener noreferrer">Help science grow</a> <a class="az-button secondary" href="/learn.html">Keep exploring</a>
   </section>
-</main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support my work</a></p></div></footer></div></body></html>
+</main><div data-shared-footer><footer class="az-footer"><div class="az-wrap"><p>© <span data-current-year>2026</span> Amanda Zirzow · <a href="index.html">Home</a> · <a href="support.html">Support Zirzow Lab</a></p></div></footer></div></body></html>
