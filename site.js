@@ -274,7 +274,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
     ['Educator Tools', '/learn.html#educator-tools', /^\/learn\/grade-analysis\//],
     ['Open-Access Article Search', '/learn/article-search/'],
-    ['Screenshot Survival Guide', '/learn/screenshots/']
+    ['Tutorials', '/learn/tutorials/', /^\/learn\/(?:tutorials|screenshots)\//]
   ];
   const utilityPages = [
     ['Scientific Data Studio', '/utilities/scientific-data-studio.html'],
@@ -409,5 +409,6 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
  section.append(iframe);main.append(section);
  }catch(e){console.warn('Community comments unavailable',e)}
 })();
+
 
 
