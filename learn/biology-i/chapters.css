@@ -64,3 +64,25 @@
 .bio-content .bio-next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0}
 @media(max-width:850px){.bio-chapter-page .bio-chapter-hero .az-wrap{padding-block:120px 28px}.bio-chapter-page .bio-chapter-hero{min-height:350px}.bio-content .bio-reading,.bio-content .bio-model{padding:16px}}
 @media(max-width:480px){.bio-controls{grid-template-columns:1fr}.bio-controls .bio-button{width:100%}.bio-side{min-height:130px;padding:8px}.bio-content th,.bio-content td{padding:6px;font-size:.81rem}.bio-flow span{flex:1 1 80px}.bio-content .bio-next .az-button{width:100%;justify-content:center;margin:4px 0}.bio-tabs button,.bio-organelles button{flex:1 1 auto}.bio-scale{font-size:.68rem}}
+
+/* Shared interaction styles for the remaining course models */
+.bio-button:disabled,.bio-tabs button:disabled{opacity:.52;cursor:not-allowed}
+.bio-pathway{padding:14px;border:1px solid var(--az-edge);background:var(--az-bg);border-radius:12px}
+.bio-pathway-row{display:flex;gap:10px;align-items:stretch;margin:.7rem 0;flex-wrap:wrap}
+.bio-pathway-node{flex:1 1 135px;min-width:0;text-align:center;padding:13px 10px;background:var(--az-soft);border:1px solid var(--az-edge);border-radius:10px;font-weight:700;display:grid;place-items:center;overflow-wrap:anywhere}
+.bio-pathway-arrow{align-self:center;color:var(--az-accent);font-weight:900;font-size:1.4rem}
+.bio-punnett{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:460px;margin:20px auto;border:1px solid var(--az-edge);padding:8px;border-radius:14px;background:var(--az-bg)}
+.bio-punnett>div{display:grid;place-items:center;min-height:70px;border-radius:8px;font-weight:800;font-size:1.4rem}
+.bio-punnett-header{font-size:.9rem!important;color:var(--az-muted);background:var(--az-soft)}
+.bio-punnett-cell{color:#153447;background:#e3efe9;border:1px solid #b3cfc1}
+.bio-punnett-cell.genotype-AA{background:#9cccaf}.bio-punnett-cell.genotype-Aa{background:#c1d9ee}.bio-punnett-cell.genotype-aa{background:#f1d1b5}
+.bio-seq-label{display:grid;gap:8px;font-weight:750}
+.bio-seq-label textarea{font:700 1rem/1.55 ui-monospace,monospace;resize:vertical;color:var(--az-ink);background:var(--az-bg);border:1px solid var(--az-edge);border-radius:10px;padding:12px;max-width:100%;width:100%}
+.bio-seq-output{border:1px solid var(--az-edge);border-radius:12px;background:var(--az-bg);padding:14px;display:grid;gap:6px}
+.bio-seq-output>span{font-size:.8rem;font-weight:750;color:var(--az-muted);margin-top:8px}
+.bio-codons{display:flex;flex-wrap:wrap;gap:5px;min-height:36px}
+.bio-codon{font:700 .93rem/1.35 ui-monospace,monospace;color:var(--az-ink);min-width:42px;text-align:center;border:1px solid var(--az-edge);padding:6px 7px;border-radius:6px;background:var(--az-card)}
+.bio-start-codon{background:#b8e0c9;color:#16432c;border-color:#62a57b}
+.bio-stop-codon{background:#f5cec5;color:#682a28;border-color:#d89082}
+.bio-muted-codon{opacity:.6}
+@media(max-width:480px){.bio-pathway-row{flex-direction:column;gap:5px}.bio-pathway-node{flex:0 0 auto;min-height:45px}.bio-pathway-arrow{transform:rotate(90deg)}.bio-punnett>div{min-height:58px}.bio-codon{min-width:36px;font-size:.82rem;padding:5px}.bio-seq-output{padding:10px}}

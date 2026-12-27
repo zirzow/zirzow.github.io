@@ -74,9 +74,118 @@ function osmosis(){
  slider.addEventListener('input',update);types.addEventListener('click',e=>{let b=e.target.closest('[data-osm]');if(b){type=b.dataset.osm;update();}});
  for(const [id,value] of [['osm-hypo',150],['osm-iso',300],['osm-hyper',500]])$(id).addEventListener('click',()=>{slider.value=value;update();});update();
 }
-if(model){const handlers={experiment,chemistry,cell,osmosis};try{handlers[model.dataset.model]?.();}catch(error){console.error('Biology model:',error);}}
+function kinetics(){
+ const canvas=$('kin-canvas'),buttons=$('kin-inhibitors');let inhibitor='none';
+ function update(){
+  const s=Number($('kin-s').value),e=Number($('kin-e').value),base=10*e,km=inhibitor==='competitive'?9:3,vmax=inhibitor==='noncompetitive'?base*.5:base,rate=vmax*s/(km+s);
+  press(buttons,'inhibitor',inhibitor);text('kin-s-val',s.toFixed(1)+' mM');text('kin-e-val',e.toFixed(1)+'×');text('kin-rate',rate.toFixed(2)+' a.u.');text('kin-km',km+' mM');text('kin-vmax',vmax.toFixed(1)+' a.u.');
+  const c=clear(canvas),x0=78,y0=340,w=590,h=270,maxY=20,X=x=>x0+x/20*w,Y=y=>y0-y/maxY*h;
+  label(c,25,30,'Reaction rate vs. substrate concentration','#153447',20);
+  for(let y=0;y<=20;y+=5){line(c,x0,Y(y),x0+w,Y(y),'#c7dadd',1);label(c,x0-12,Y(y)+5,String(y),'#355567',15,'right');}
+  for(let x=0;x<=20;x+=5){line(c,X(x),y0,X(x),y0+6,'#355567',2);label(c,X(x),y0+25,String(x),'#355567',15,'center');}
+  line(c,x0,y0,x0+w,y0,'#264d64',2);line(c,x0,y0,x0,y0-h,'#264d64',2);label(c,370,399,'Substrate concentration (mM)','#153447',17,'center');
+  c.save();c.translate(22,205);c.rotate(-Math.PI/2);label(c,0,0,'Rate (a.u.)','#153447',16,'center');c.restore();
+  const curve=(vm,k,color,dashed)=>{c.strokeStyle=color;c.lineWidth=3;c.setLineDash(dashed?[8,6]:[]);c.beginPath();for(let i=0;i<=160;i++){const x=20*i/160,y=vm*x/(k+x);i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y));}c.stroke();c.setLineDash([]);};
+  curve(base,3,'#6b8795',true);curve(vmax,km,'#087d8a',false);ellipse(c,X(s),Y(rate),6,6,'#edb450','#784b10',2);label(c,444,55,'Dashed: no inhibitor','#466777',14);label(c,444,76,'Solid: selected model','#087d8a',14);
+  const info=inhibitor==='competitive'?'Competitive inhibition raises apparent Kₘ; the curve approaches the same Vₘₐₓ at very high substrate concentration.':inhibitor==='noncompetitive'?'Pure noncompetitive inhibition lowers Vₘₐₓ while Kₘ stays unchanged in this idealized model.':'As substrate increases, enzyme active sites approach saturation and the reaction rate approaches Vₘₐₓ.';
+  text('kin-info',info);canvas.setAttribute('aria-label','Rate '+rate.toFixed(2)+' arbitrary units at '+s+' mM substrate; '+info);
+ }
+ buttons.addEventListener('click',e=>{let b=e.target.closest('[data-inhibitor]');if(b){inhibitor=b.dataset.inhibitor;update();}});$('kin-s').addEventListener('input',update);$('kin-e').addEventListener('input',update);update();
+}
+function energy(){
+ const pathways={
+ respiration:[
+ {name:'Glycolysis',location:'Cytosol',steps:['Glucose · 6 C','Two pyruvate · 3 C each'],metrics:[['Net ATP','2'],['NADH','2'],['CO₂ released','0']],info:'Glycolysis splits glucose into two pyruvate. Two ATP are invested and four produced. NAD⁺ accepts electrons, yielding two NADH.'},
+ {name:'Pyruvate oxidation',location:'Mitochondrial matrix (eukaryotes)',steps:['2 pyruvate · 6 C total','2 acetyl-CoA · 4 C total','2 CO₂'],metrics:[['ATP directly','0'],['NADH','2'],['CO₂ released','2']],info:'Two pyruvates are oxidized, releasing CO₂ and reducing NAD⁺. The remaining two-carbon acetyl groups join coenzyme A.'},
+ {name:'Citric acid cycle',location:'Mitochondrial matrix',steps:['2 acetyl-CoA','Cycle intermediates regenerate','4 CO₂'],metrics:[['ATP equivalents','2'],['NADH / FADH₂','6 / 2'],['CO₂ released','4']],info:'Two cycles oxidize acetyl groups. NADH and FADH₂ carry electrons to oxidative phosphorylation; the four carbons entering as acetyl groups are not necessarily the same carbon atoms released in the first turns.'},
+ {name:'Oxidative phosphorylation',location:'Inner mitochondrial membrane',steps:['NADH + FADH₂ + O₂','Electron transport → H⁺ gradient','ATP synthase → ATP + H₂O'],metrics:[['ATP estimate','~26–28'],['Final acceptor','O₂'],['CO₂ released','0']],info:'Electron transport generates a proton electrochemical gradient, and ATP synthase uses it. Total glucose oxidation typically yields roughly 30–32 ATP in eukaryotic cells, depending on conditions.'},
+ {name:'Fermentation',location:'Cytosol',steps:['Glycolysis → pyruvate + NADH','Organic acceptor reduced','NAD⁺ regenerated'],metrics:[['Additional ATP','0'],['Net from glycolysis','2 ATP'],['NAD⁺','Recycled']],info:'Fermentation regenerates NAD⁺ so glycolysis can continue. The organic end products vary: lactate, or ethanol and CO₂, for example.'}
+ ],
+ photosynthesis:[
+ {name:'Light reactions',location:'Thylakoid membrane',steps:['Photons + H₂O','PSII → electron transfer → PSI','ATP + NADPH + O₂'],metrics:[['Electron source','H₂O'],['Products','ATP, NADPH'],['O₂','From water']],info:'Light drives water oxidation, electron flow, NADPH production and proton-gradient formation. ATP synthase couples proton flow back to the stroma with ATP formation.'},
+ {name:'Calvin cycle',location:'Chloroplast stroma',steps:['3 CO₂ + RuBP','Carbon fixation and reduction','1 net G3P + regenerated RuBP'],metrics:[['CO₂ fixed','3'],['ATP used','9'],['NADPH used','6']],info:'Rubisco catalyzes carbon fixation. ATP and NADPH help reduce intermediates and regenerate RuBP. The net product, G3P, can contribute to carbohydrate synthesis.'}
+ ]};
+ let type='respiration',i=0; const types=$('energy-types'),stages=$('energy-stages');
+ function render(){const p=pathways[type][i];press(types,'energy',type);stages.replaceChildren();pathways[type].forEach((stage,j)=>{const b=document.createElement('button');b.type='button';b.dataset.stage=String(j);b.textContent=stage.name;b.setAttribute('aria-pressed',String(j===i));stages.append(b);});
+  const flow=$('energy-flow');flow.replaceChildren();const location=document.createElement('p');location.className='bio-note';location.textContent=p.location;flow.append(location);const row=document.createElement('div');row.className='bio-pathway-row';p.steps.forEach((value,j)=>{if(j){const arr=document.createElement('span');arr.className='bio-pathway-arrow';arr.textContent='→';arr.setAttribute('aria-hidden','true');row.append(arr);}const box=document.createElement('div');box.className='bio-pathway-node';box.textContent=value;row.append(box);});flow.append(row);metrics('energy-metrics',p.metrics);text('energy-info',p.info);}
+ function metrics(id,pairs){const container=$(id);container.replaceChildren();pairs.forEach(([a,b])=>{let box=document.createElement('div'),l=document.createElement('span'),v=document.createElement('strong');l.textContent=a;v.textContent=b;box.append(l,v);container.append(box);});}
+ types.addEventListener('click',e=>{const b=e.target.closest('[data-energy]');if(b){type=b.dataset.energy;i=0;render();}});stages.addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(b){i=Number(b.dataset.stage);render();}});render();
+ const cv=$('photo-canvas'),rate=(light,co2)=>Math.min(light/(light+25),co2/(co2+30))*100;
+ function photo(){const l=Number($('photo-light').value),co=Number($('photo-co2').value),r=rate(l,co),a=l/(l+25),b=co/(co+30);text('photo-light-val',l+'%');text('photo-co2-val',co+'%');text('photo-rate',r.toFixed(0)+'% of model maximum');text('photo-limit',Math.abs(a-b)<.025?'Similar limitation':a<b?'Light':'CO₂');const c=clear(cv),X=x=>73+x/100*594,Y=y=>265-y/100*200;
+  label(c,24,28,'Conceptual light-response curve','#153447',20);for(let v=0;v<=100;v+=25){line(c,X(0),Y(v),X(100),Y(v),'#cbdde0',1);label(c,62,Y(v)+5,String(v),'#355567',14,'right');label(c,X(v),290,String(v),'#355567',14,'center');}
+  c.beginPath();for(let x=0;x<=100;x++){if(x===0)c.moveTo(X(x),Y(rate(x,co)));else c.lineTo(X(x),Y(rate(x,co)));}c.strokeStyle='#21815d';c.lineWidth=4;c.stroke();line(c,X(0),Y(0),X(100),Y(0),'#264d64',2);line(c,X(0),Y(0),X(0),Y(100),'#264d64',2);ellipse(c,X(l),Y(r),6,6,'#eab259','#8e6017');label(c,370,318,'Relative light intensity (%)','#153447',16,'center');c.save();c.translate(18,170);c.rotate(-Math.PI/2);label(c,0,0,'Relative rate (%)','#153447',15,'center');c.restore();cv.setAttribute('aria-label','Model relative photosynthetic rate '+r.toFixed(0)+' percent at '+l+' percent light and '+co+' percent carbon dioxide availability.');}
+ $('photo-light').addEventListener('input',photo);$('photo-co2').addEventListener('input',photo);photo();
+}
+function division(){
+ const cv=$('division-canvas'),types=$('division-types'),slider=$('division-step');let type='mitosis',step=0;
+ const m=[
+ ['G₁',1,4,4,'Four unreplicated chromosomes: two long homologs and two short homologs. DNA content is 2C.'],
+ ['After S phase / G₂',1,4,8,'Each chromosome has replicated into two sister chromatids. DNA content is 4C, but chromosome count remains four.'],
+ ['Metaphase',1,4,8,'Replicated chromosomes have condensed and align at the metaphase plate. Spindle attachment is monitored before separation.'],
+ ['Anaphase',1,8,8,'Sister chromatids separate and become independent chromosomes. There are eight chromosomes in the undivided cell, four heading toward each pole.'],
+ ['Telophase / cytokinesis',2,4,4,'Two daughter cells form. Each has four unreplicated chromosomes and the same diploid chromosome set.']
+ ];
+ const me=[
+ ['G₁',1,4,4,'The parent diploid cell contains two homologous pairs.'],
+ ['After S phase',1,4,8,'Each chromosome consists of two sister chromatids following replication.'],
+ ['Prophase I / metaphase I',1,4,8,'Homologous chromosomes pair. Exchange between nonsister chromatids can produce recombinants; homolog pairs align.'],
+ ['Anaphase I',1,4,8,'Homologs separate, but sister chromatids stay attached. Each pole receives two replicated chromosomes (four DNA molecules).'],
+ ['After meiosis I',2,2,4,'Each haploid cell has two replicated chromosomes. No second DNA replication occurs.'],
+ ['Metaphase II',2,2,4,'Replicated chromosomes align independently in each haploid cell.'],
+ ['Anaphase II',2,4,4,'Sister chromatids separate: four chromosomes in each undivided cell, two at each future pole.'],
+ ['After meiosis II',4,2,2,'Four haploid products each contain two unreplicated chromosomes. Recombinant chromatids and assortment contribute variation.']
+ ];
+ const palette=['#347db8','#d66b58','#347db8','#d66b58'];
+ const chrom=(c,x,y,k,rep,scale=1,recomb=false)=>{const length=(k<2?39:23)*scale,thick=7*scale,col=palette[k];c.lineCap='round';if(rep){line(c,x-10*scale,y-length,x+10*scale,y+length,col,thick);line(c,x+10*scale,y-length,x-10*scale,y+length,col,thick);if(recomb){const other=palette[k%2===0?k+1:k-1];line(c,x+4*scale,y+length*.4,x+10*scale,y+length,other,thick);}ellipse(c,x,y,4*scale,4*scale,'#fef5dc','#824c39',1);}else{line(c,x,y-length,x,y+length,col,thick);if(recomb){line(c,x,y+length*.45,x,y+length,palette[k%2===0?k+1:k-1],thick);}ellipse(c,x,y,3*scale,3*scale,'#fef5dc','#824c39',1);}c.lineCap='butt';};
+ const region=(c,x,y,rx,ry)=>ellipse(c,x,y,rx,ry,'#d7ecea','#3d8791',3);
+ function draw(){const stages=type==='mitosis'?m:me,st=stages[step],c=clear(cv);press(types,'division',type);slider.max=String(stages.length-1);slider.value=String(step);text('division-stage',st[0]);text('division-cells',st[1]);text('division-chr',st[2]);text('division-dna',st[3]);text('division-info',st[4]);$('division-prev').disabled=step===0;$('division-next').disabled=step===stages.length-1;label(c,25,30,st[0],'#153447',20);
+  if(type==='mitosis'){
+   if(step<=2){region(c,360,230,260,166);for(let k=0;k<4;k++){const x=step===2?360:180+k*120,y=step===2?110+k*76:200+(k%2)*60;chrom(c,x,y,k,step>0,step===2?.68:1);}if(step===2){c.setLineDash([7,7]);line(c,360,70,360,390,'#9ab8b7',1);c.setLineDash([]);}}
+   else if(step===3){region(c,360,230,270,165);for(let p=0;p<2;p++)for(let k=0;k<4;k++){chrom(c,p?490+(k%2)*45:185+(k%2)*45,170+Math.floor(k/2)*115,k,false,.95);}arrow(c,325,230,260,230,'#7d9ca8');arrow(c,395,230,460,230,'#7d9ca8');}
+   else {for(let p=0;p<2;p++){let x=190+p*340;region(c,x,230,145,145);for(let k=0;k<4;k++)chrom(c,x-43+(k%2)*86,175+Math.floor(k/2)*110,k,false,.85);}}
+  }else{
+   if(step<=1){region(c,360,230,260,166);for(let k=0;k<4;k++)chrom(c,180+k*120,200+(k%2)*60,k,step===1,1);}
+   else if(step===2){region(c,360,230,265,166);chrom(c,326,156,0,true,.95,true);chrom(c,394,156,1,true,.95,true);chrom(c,326,286,2,true,1,false);chrom(c,394,286,3,true,1,false);label(c,360,96,'Long homologs','#153447',15,'center');label(c,360,346,'Short homologs','#153447',15,'center');}
+   else if(step===3){region(c,360,230,270,165);for(let p=0;p<2;p++){let x=p?505:215;chrom(c,x,165,p,true,1,true);chrom(c,x,290,p+2,true,1,false);}arrow(c,340,230,270,230,'#769eab');arrow(c,380,230,450,230,'#769eab');}
+   else if(step===4||step===5){for(let p=0;p<2;p++){let x=190+p*340;region(c,x,230,143,145);chrom(c,x-46,230,p,true,1,true);chrom(c,x+46,230,p+2,true,1,false);}}
+   else if(step===6){for(let p=0;p<2;p++){let x=190+p*340;region(c,x,230,143,145);for(let side=0;side<2;side++){chrom(c,x-67+side*134,170,p,false,.8,side===1);chrom(c,x-67+side*134,285,p+2,false,.8,false);}}}
+   else {for(let p=0;p<4;p++){const x=105+(p%2)*510,y=132+Math.floor(p/2)*185,k=p%2;region(c,x+(p%2?-105:105),y,146,82);chrom(c,x+(p%2?-143:67),y,k,false,.82,p>1);chrom(c,x+(p%2?-67:143),y,k+2,false,.82,false);}}
+  }cv.setAttribute('aria-label',st[0]+': '+st[1]+' cell(s), '+st[2]+' chromosomes and '+st[3]+' DNA molecules per cell. '+st[4]);}
+ types.addEventListener('click',e=>{const b=e.target.closest('[data-division]');if(b){type=b.dataset.division;step=0;draw();}});slider.addEventListener('input',()=>{step=Number(slider.value);draw();});$('division-prev').addEventListener('click',()=>{if(step>0){step--;draw();}});$('division-next').addEventListener('click',()=>{if(step<(type==='mitosis'?m:me).length-1){step++;draw();}});draw();
+}
+function inheritance(){
+ const p1=$('inherit-p1'),p2=$('inherit-p2'),mode=$('inherit-mode'),keys=['AA','Aa','aa'];let outcomes=[];
+ const genotype=(a,b)=>[a,b].sort().join(''),phenotype=g=>mode.value==='complete'?(g==='aa'?'Recessive':'Dominant'):mode.value==='incomplete'?(g==='AA'?'A phenotype':g==='aa'?'a phenotype':'Intermediate'):(g==='AA'?'A phenotype':g==='aa'?'a phenotype':'Both expressed');
+ function metrics(id,items){let box=$(id);box.replaceChildren();items.forEach(([a,b])=>{let v=document.createElement('div'),label=document.createElement('span'),strong=document.createElement('strong');label.textContent=a;strong.textContent=b;v.append(label,strong);box.append(v);});}
+ function render(){outcomes=[];const square=$('inherit-square');square.replaceChildren();const a=[...p1.value],b=[...p2.value];
+ const cell=(v,cls)=>{let el=document.createElement('div');el.className=cls;el.textContent=v;square.append(el);};
+ cell('Gametes','bio-punnett-header');b.forEach(x=>cell(x,'bio-punnett-header'));a.forEach(x=>{cell(x,'bio-punnett-header');b.forEach(y=>{let g=genotype(x,y);outcomes.push(g);cell(g,'bio-punnett-cell genotype-'+g);});});
+ const counts=Object.fromEntries(keys.map(k=>[k,outcomes.filter(x=>x===k).length]));metrics('inherit-ratios',keys.map(k=>[k+' genotype',(counts[k]*25)+'%']));
+ const phen={};outcomes.forEach(g=>{let p=phenotype(g);phen[p]=(phen[p]||0)+25;});text('inherit-info','Expected phenotypes: '+Object.entries(phen).map(([k,v])=>k+' '+v+'%').join(' · ')+'. Each box represents one equally likely gamete combination.');
+ $('inherit-sample').replaceChildren();}
+ [p1,p2,mode,$('inherit-n')].forEach(e=>e.addEventListener('change',render));
+ $('inherit-run').addEventListener('click',()=>{let n=Number($('inherit-n').value),count={AA:0,Aa:0,aa:0};for(let i=0;i<n;i++)count[outcomes[Math.floor(Math.random()*4)]]++;metrics('inherit-sample',keys.map(k=>[k+' simulated',count[k]+' / '+n+' ('+(100*count[k]/n).toFixed(1)+'%)']));});render();
+}
+function gene(){
+ const input=$('gene-seq'),frame=$('gene-frame'),presets=$('gene-presets'),baseOrder=['U','C','A','G'],aaRows=['FFLL','SSSS','YY**','CC*W','LLLL','PPPP','HHQQ','RRRR','IIIM','TTTT','NNKK','SSRR','VVVV','AAAA','DDEE','GGGG'],shortNames={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr','*':'Stop',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly'},code={};
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)code[baseOrder[a]+baseOrder[b]+baseOrder[c]]=aaRows[a*4+b][c];
+ const comp={A:'T',T:'A',C:'G',G:'C'};
+ function drawRow(id,groups){const el=$(id);el.replaceChildren();groups.forEach(g=>{const span=document.createElement('span');span.className='bio-codon'+(g.status?' '+g.status:'');span.textContent=g.text;el.append(span);});}
+ function update(){let raw=input.value.toUpperCase().replace(/\s+/g,''),offset=Number(frame.value)-1;text('gene-frame-val',String(offset+1));if(!raw||/[^ATGC]/.test(raw)){['gene-coding','gene-template','gene-rna','gene-protein'].forEach(id=>$(id).replaceChildren());text('gene-info','Enter a DNA sequence containing only A, T, G and C (spaces are allowed).');return;}
+ const coding=[],template=[],rna=[],protein=[];let started=false,stopped=false,count=0,stopAt=0,startAt=0,partial=0;
+ if(offset&&raw.length){let prefix=raw.slice(0,offset);coding.push({text:prefix,status:'bio-muted-codon'});template.push({text:[...prefix].map(x=>comp[x]).join(''),status:'bio-muted-codon'});rna.push({text:prefix.replace(/T/g,'U'),status:'bio-muted-codon'});protein.push({text:'—',status:'bio-muted-codon'});}
+ for(let i=offset;i<raw.length;i+=3){let cod=raw.slice(i,i+3),rc=cod.replace(/T/g,'U'),amino='—',status='';if(cod.length<3){status='bio-muted-codon';partial=cod.length;}else if(stopped){status='bio-muted-codon';}else if(!started&&rc!=='AUG'){status='bio-muted-codon';}else{if(!started){started=true;startAt=i+1;status='bio-start-codon';}let aa=code[rc];amino=shortNames[aa];if(aa==='*'){stopped=true;stopAt=i+1;status='bio-stop-codon';}else count++;}
+ coding.push({text:cod,status});template.push({text:[...cod].map(x=>comp[x]).join(''),status});rna.push({text:rc,status});protein.push({text:amino,status});}
+ drawRow('gene-coding',coding);drawRow('gene-template',template);drawRow('gene-rna',rna);drawRow('gene-protein',protein);
+ const summary=!started?'No AUG start codon appears in the chosen reading frame; no polypeptide is shown.':'Started at coding DNA base '+startAt+'; '+count+' amino acid'+(count===1?'':'s')+' represented'+(stopped?'; stop at base '+stopAt+'.':'; no in-frame stop is present in the provided fragment.');
+ text('gene-info',summary+(partial?' The last '+partial+' base(s) do not form a complete codon.':''));
+ }
+ input.addEventListener('input',update);frame.addEventListener('input',update);presets.addEventListener('click',e=>{const b=e.target.closest('[data-seq]');if(b){input.value=b.dataset.seq;frame.value='1';update();}});update();
+}
+if(model){const handlers={experiment,chemistry,cell,osmosis,kinetics,energy,division,inheritance,gene};try{handlers[model.dataset.model]?.();}catch(error){console.error('Biology model:',error);}}
 document.querySelectorAll('.bio-quiz').forEach(form=>{
  form.addEventListener('submit',e=>{e.preventDefault();let score=0;const questions=[...form.querySelectorAll('.bio-question')];questions.forEach(q=>{const answer=q.querySelector('input:checked'),correct=answer?.value===q.dataset.correct;if(correct)score++;q.dataset.result=correct?'correct':'incorrect';const feedback=q.querySelector('.bio-feedback');feedback.hidden=false;feedback.textContent=(correct?'Correct. ':'Review: ')+q.dataset.explain;});form.querySelector('.bio-score').textContent=score+' / '+questions.length+' correct. '+(score===questions.length?'Excellent work!':'Read the feedback and try again.');});
  form.addEventListener('reset',()=>{form.querySelectorAll('.bio-question').forEach(q=>{delete q.dataset.result;q.querySelector('.bio-feedback').hidden=true;});form.querySelector('.bio-score').textContent='Answer all four questions to check your understanding.';});
 });
 })();
+
