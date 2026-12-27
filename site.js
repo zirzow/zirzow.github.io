@@ -278,6 +278,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   ];
   const utilityPages = [
     ['Scientific Data Studio', '/utilities/scientific-data-studio.html'],
+    ['Scientific Image Studio', '/utilities/image-studio.html'],
     ['Laboratory Assistant', '/utilities/laboratory-assistant.html'],
     ['Scientific Calculator', '/utilities/scientific-calculator.html'],
     ['3D Model Builder', '/utilities/3d-builder.html'],
