@@ -1,0 +1,66 @@
+/* Interactive General Biology I chapters */
+.bio-chapter-page .bio-chapter-hero{min-height:clamp(18rem,31vw,29rem);background-position:center}
+.bio-chapter-page .bio-chapter-hero h1{font-size:clamp(2.3rem,5vw,4.8rem);max-width:19ch;line-height:1.04}
+.bio-chapter-page .bio-chapter-hero .az-wrap{padding-block:clamp(2rem,5vw,4rem)}
+.bio-content{min-width:0}
+.bio-content .bio-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;font-size:.86rem}
+.bio-content .bio-crumb span{color:var(--az-muted)}
+.bio-content .bio-reading,.bio-content .bio-model{background:var(--az-card);border:1px solid var(--az-edge);border-radius:16px;padding:clamp(16px,3vw,30px);margin:0 0 20px;min-width:0}
+.bio-content .bio-reading h2,.bio-content .bio-model h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2}
+.bio-content .bio-sec{color:var(--az-accent);font-size:.85em;white-space:nowrap;letter-spacing:0}
+.bio-content p{line-height:1.72;margin:.55rem 0 1rem}
+.bio-content p:last-child{margin-bottom:0}
+.bio-content .bio-example{border-left:4px solid var(--az-accent);padding:14px 16px;background:var(--az-soft);border-radius:0 10px 10px 0;margin:18px 0}
+.bio-toc{border-top:1px solid var(--az-edge);margin-top:1rem;padding-top:.8rem;font-size:.94rem}
+.bio-toc summary{font-weight:750;cursor:pointer;min-height:44px;display:list-item;padding:.45rem 0}
+.bio-toc ol{padding-left:1.4rem;margin:.5rem 0 0}
+.bio-toc li a{display:inline-block;padding:.3rem 0}
+.bio-flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+.bio-flow span{flex:1 1 90px;text-align:center;background:var(--az-soft);border:1px solid var(--az-edge);border-radius:8px;padding:10px 6px;font-weight:650;font-size:.84rem}
+.bio-flow small{font-weight:400}
+.bio-content table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.91rem;table-layout:fixed;overflow-wrap:anywhere}
+.bio-content th,.bio-content td{text-align:left;vertical-align:top;border:1px solid var(--az-edge);padding:.65rem}
+.bio-content thead th{background:var(--az-soft)}
+.bio-controls{display:grid;grid-template-columns:1fr 1.4fr;align-items:end;gap:12px;margin:1rem 0}
+.bio-controls label,.bio-slider-label{display:grid;gap:.35rem;font-weight:700;font-size:.95rem}
+.bio-controls select{font:inherit;max-width:100%;min-width:0;background:var(--az-bg);color:var(--az-ink);border:1px solid var(--az-edge);border-radius:8px;padding:10px;min-height:44px}
+.bio-controls .bio-button{grid-column:1/-1;justify-self:start}
+.bio-button,.bio-tabs button,.bio-organelles button{font:inherit;font-weight:700;border-radius:8px;min-height:44px;padding:9px 13px;cursor:pointer;border:1px solid var(--az-accent);color:var(--az-accent);background:var(--az-card)}
+.bio-button,.bio-tabs button[aria-pressed="true"],.bio-organelles button[aria-pressed="true"]{background:var(--az-accent);color:var(--az-on)}
+.bio-button.bio-secondary{background:var(--az-card);color:var(--az-accent)}
+.bio-chamber{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:4px solid var(--az-edge);border-radius:15px;overflow:hidden;margin:18px 0 12px}
+.bio-side{min-height:160px;padding:12px;display:flex;align-items:center;flex-direction:column;color:#f7fbff;font-size:.88rem;position:relative}
+.bio-side.dark{background:#152a3a}.bio-side.light{background:#e5d7a9;color:#352c18}
+.bio-side b{font-size:2rem}
+.bio-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;align-content:flex-start}
+.bio-dot{height:8px;width:5px;display:block;border-radius:48%;background:#c59f59;border:1px solid #443423;transform:rotate(-20deg)}
+.bio-side.light .bio-dot{background:#54442a}
+.bio-bar{height:22px;background:#e5d7a9;border-radius:6px;overflow:hidden;position:relative;border:1px solid var(--az-edge)}
+.bio-bar>div{height:100%;background:#164465;transition:width .2s;max-width:100%}
+.bio-mid{position:absolute;height:100%;left:50%;width:2px;background:#dd6630;top:0}
+.bio-content .bio-caption,.bio-content .bio-note{font-size:.84rem;color:var(--az-muted);margin:.6rem 0}
+.bio-content .bio-result{background:var(--az-soft);border-radius:10px;border-left:4px solid var(--az-accent);padding:14px 16px;margin:16px 0;line-height:1.55}
+.bio-slider-label{margin:18px 0 8px;grid-template-columns:1fr auto;align-items:center}
+.bio-slider-label output{font-size:1.1rem;color:var(--az-accent);font-variant-numeric:tabular-nums}
+.bio-slider-label input{width:100%;grid-column:1/-1;accent-color:var(--az-accent);min-height:44px}
+.bio-ph{height:25px;position:relative;background:linear-gradient(90deg,#d63e4c,#e88136,#efc447,#46ad60,#39a7aa,#446bbf,#743ea5);border-radius:7px;margin:12px 7px 4px}
+#ph-marker{position:absolute;top:-6px;bottom:-6px;width:5px;background:#fff;border:1px solid #172e42;box-shadow:0 0 0 1px #fff;border-radius:2px;transform:translateX(-50%)}
+.bio-scale{display:flex;justify-content:space-between;font-size:.76rem;color:var(--az-muted);gap:6px}
+.bio-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:16px 0}
+.bio-metrics>div{border:1px solid var(--az-edge);border-radius:10px;padding:10px 12px;background:var(--az-bg)}
+.bio-metrics span{display:block;color:var(--az-muted);font-size:.81rem}
+.bio-metrics strong{font-size:clamp(1rem,2vw,1.4rem);display:block;line-height:1.35;word-break:break-word}
+.bio-tabs,.bio-organelles,.bio-quiz-actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.bio-tabs button,.bio-organelles button{font-size:.86rem}
+.bio-model canvas{display:block;max-width:100%;width:100%;height:auto;border-radius:12px;background:#eaf4f5;border:1px solid var(--az-edge);margin:14px 0;touch-action:pan-y}
+.bio-organelles button{padding:8px 10px}
+.bio-question{border:1px solid var(--az-edge);border-radius:12px;min-width:0;margin:1.2rem 0;padding:12px}
+.bio-question legend{font-weight:750;max-width:100%;padding:0 .35rem}
+.bio-question label{display:flex;align-items:flex-start;gap:9px;padding:9px 7px;min-height:44px;border-radius:7px;margin:3px 0;cursor:pointer}
+.bio-question label:hover{background:var(--az-soft)}
+.bio-question input{flex:none;margin-top:.45rem;accent-color:var(--az-accent)}
+.bio-question[data-result="correct"]{border-color:#31916b}.bio-question[data-result="incorrect"]{border-color:#b75e48}
+.bio-content .bio-feedback{font-size:.9rem;background:var(--az-soft);padding:10px;border-radius:8px;margin:8px 0 0}
+.bio-content .bio-next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0}
+@media(max-width:850px){.bio-chapter-page .bio-chapter-hero .az-wrap{padding-block:120px 28px}.bio-chapter-page .bio-chapter-hero{min-height:350px}.bio-content .bio-reading,.bio-content .bio-model{padding:16px}}
+@media(max-width:480px){.bio-controls{grid-template-columns:1fr}.bio-controls .bio-button{width:100%}.bio-side{min-height:130px;padding:8px}.bio-content th,.bio-content td{padding:6px;font-size:.81rem}.bio-flow span{flex:1 1 80px}.bio-content .bio-next .az-button{width:100%;justify-content:center;margin:4px 0}.bio-tabs button,.bio-organelles button{flex:1 1 auto}.bio-scale{font-size:.68rem}}
