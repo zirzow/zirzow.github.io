@@ -245,7 +245,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 })();
 
 /* Load newsletter after shared footer insertion, including nested posts. */
-(()=>{let pending;function setup(){document.querySelectorAll('[data-newsletter]:not([data-loaded])').forEach(async host=>{host.dataset.loaded='true';try{if(!document.querySelector('link[href="/blog.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/blog.css';document.head.append(css)}pending ||= Promise.all([fetch('/newsletter.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.text()}),fetch('/newsletter-config.json',{cache:'no-cache'}).then(r=>r.json())]);const [html,config]=await pending;host.innerHTML=html;const form=host.querySelector('form');form.elements.source.value=location.pathname;const jerseyRequested=location.pathname.endsWith('/subscribe.html')&&new URLSearchParams(location.search).get('interest')==='jersey'&&host.id==='signup';if(jerseyRequested){const pref=form.querySelector('input[name="interests"][value="Caloosa Riders jersey updates"]');if(pref)pref.checked=true;const heading=host.querySelector('h2');if(heading)heading.textContent='Be part of the jersey reveal.';const intro=host.querySelector('.journal-signup > p:not(.az-kicker)');if(intro)intro.textContent='Register your interest in the upcoming Caloosa Riders jersey. Your preference will be saved with your regular signup; you can change it before submitting.';form.elements.source.value=location.pathname+'?interest=jersey';}const endpoint=config.endpoint;if(typeof endpoint==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){form.action=endpoint;form.querySelector('button').disabled=false;form.querySelector('[data-newsletter-status]').textContent='Your details will be saved privately. No automatic emails are sent.'}}catch(e){console.warn('Newsletter unavailable',e)}})}setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});})();
+(()=>{let pending;function setup(){document.querySelectorAll('[data-newsletter]:not([data-loaded])').forEach(async host=>{host.dataset.loaded='true';try{if(!document.querySelector('link[href="/blog.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/blog.css';document.head.append(css)}pending ||= Promise.all([fetch('/newsletter.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.text()}),fetch('/newsletter-config.json',{cache:'no-cache'}).then(r=>r.json())]);const [html,config]=await pending;host.innerHTML=html;const form=host.querySelector('form');form.elements.source.value=location.pathname;const jerseyRequested=location.pathname.endsWith('/subscribe.html')&&new URLSearchParams(location.search).get('interest')==='jersey'&&host.id==='signup';if(jerseyRequested){const pref=form.querySelector('input[name="interests"][value="Caloosa Riders jersey updates"]');if(pref)pref.checked=true;const heading=host.querySelector('h2');if(heading)heading.textContent='Be part of the jersey reveal.';const intro=host.querySelector('.journal-signup > p:not(.az-kicker)');if(intro)intro.textContent='Register your interest in the upcoming Caloosa Riders jersey. Your preference will be saved with your regular signup; you can change it before submitting.';form.elements.source.value=location.pathname+'?interest=jersey';}const friendParams=new URLSearchParams(location.search);if(location.pathname.endsWith('/subscribe.html')&&friendParams.get('interest')==='friends'&&host.id==='signup'){const topic=friendParams.get('topic');const topics={'virtual-labs':'Virtual labs','scientific-tools':'Scientific utilities','courses':'Course chapters','educator-resources':'Educator resources','multilingual-learning':'Multilingual learning'};const heading=host.querySelector('h2');if(heading)heading.textContent='Become a Friend of Zirzow Lab';const intro=host.querySelector('.journal-signup > p:not(.az-kicker)');if(intro)intro.textContent='Join for free and hear about new resources and project updates when available.';const pref=form.querySelector('input[value="Friends of Zirzow Lab"]');if(pref)pref.checked=true;form.elements.source.value=location.pathname+'?interest=friends';if(Object.hasOwn(topics,topic)){form.elements.source.value+='&topic='+encodeURIComponent(topic);const note=document.createElement('p');note.className='notice';note.textContent='Your roadmap preference: '+topics[topic]+'. It will be submitted with your signup.';form.prepend(note);}}const endpoint=config.endpoint;if(typeof endpoint==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){form.action=endpoint;form.querySelector('button').disabled=false;form.querySelector('[data-newsletter-status]').textContent='Your details will be saved privately. No automatic emails are sent.'}}catch(e){console.warn('Newsletter unavailable',e)}})}setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});})();
 
 /* Shared primary navigation. */
 (() => {
@@ -290,7 +290,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Art', '/art.html'],
     ['Gifts', 'https://gift.zirzowlab.org/'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
-    ['About', '/about.html']
+    ['About', '/about.html'],
+    ['Support', '/support.html']
   ];
   const path = location.pathname;
   function makeLink([label, href, related]) {
@@ -388,9 +389,9 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   for (const [index, nav] of [...document.querySelectorAll('.az-header .az-nav nav')].entries()) {
     const learn = makeDisclosure('Learn', '/learn.html', learnPages, index);
     const research = makeDisclosure('Research', '/research.html', researchPages, index);
-    const [endurance, art, gifts, journal, about] = links.map(makeLink);
+    const [endurance, art, gifts, journal, about, support] = links.map(makeLink);
     const utilities = makeDisclosure('Utilities', '/utilities/', utilityPages, index);
-    nav.replaceChildren(learn, research, utilities, journal, art, endurance, about, gifts);
+    nav.replaceChildren(learn, research, utilities, journal, art, endurance, about, gifts, support);
   }
 })();
 
@@ -412,3 +413,6 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 
 
 
+
+/* Community impact: only lightweight, inline support elements. */
+(()=>{const p=location.pathname;if(!document.querySelector('[data-zl-count]')&&p!=='/support.html'&&!/^\/(?:games|virtual-labs|utilities|journal|posts|field-notes|studio-notes|blog)\/.+/.test(p))return;if(!document.querySelector('link[href^="/community-support.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/community-support.css?v=1';document.head.append(css)}const script=document.createElement('script');script.src='/community-support.js?v=1';document.head.append(script)})();
