@@ -1,0 +1,16 @@
+{
+  "goalUSD": 200,
+  "monthly": {
+    "month": "2026-12",
+    "verifiedUSD": null,
+    "verifiedAt": null,
+    "source": null
+  },
+  "recognition": [],
+  "updates": [
+    {
+      "date": "2026-12-27",
+      "text": "Course hubs, scientific utilities and expanded virtual labs are available; the new community support and impact page is launching."
+    }
+  ]
+}
