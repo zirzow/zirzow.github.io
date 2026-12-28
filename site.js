@@ -429,3 +429,25 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 
 /* Optional student learning tracker (does not grant educator privileges). */
 (()=>{const p=location.pathname.replace(/index\.html$/,'');if(!/^\/(?:games\/[^/]+(?:\/[^/]+)?\/|virtual-labs\/environmental-science\/[^/]+\/|learn\/(?:biology-i\/(?:chapter-\d+|review-quiz)\/|environmental-science\/.+\/))$/.test(p)||/\/(?:biology-i|biology-ii|microbiology|environmental-science)\/$/.test(p)||/\/(?:nix-command|tidebreak)\//.test(p))return;const q=window.ZLStudentQueue=window.ZLStudentQueue||[];window.ZLStudentComplete=d=>q.push(d||{});const script=document.createElement('script');script.src='/student-learning.js?v=4';document.head.append(script);})();
+
+/* Free Cloudflare Web Analytics: aggregate public-page usage only.
+   No custom visitor ID, account data, activity scores or form contents. */
+(() => {
+  const locationPath = location.pathname.toLowerCase();
+  if (!['zirzowlab.org','www.zirzowlab.org'].includes(location.hostname)) return;
+  if (location.search || (location.hash && !/^#[a-zA-Z][a-zA-Z0-9_-]{0,50}$/.test(location.hash))) return;
+  if (/(?:^|\/)(?:auth|account|accounts|login|signup|sign-in|admin|private|students|educators|student-research|profile|reset-password|certificate|certificates)(?:\/|\.html|$)/.test(locationPath)) return;
+  if (/(?:^|\/)(?:privacy|learning-privacy|newsletter-privacy|subscribe|search|science-traveler|trail-finder)(?:\/|\.html|$)/.test(locationPath)) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || window.doNotTrack === '1') return;
+  try { if (localStorage.getItem('zl-analytics-opt-out') === '1') return; } catch (_) { return; }
+  if (document.querySelector('script[src*="static.cloudflareinsights.com/beacon.min.js"]')) return;
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', JSON.stringify({token:'791c8320e31c465ebff30143df48f877'}));
+  beacon.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.head.append(beacon);
+})();
+
+/* Founding campaign sharing; no marketing pixels or third-party widgets. */
+(()=>{const b=document.getElementById('zl-share-campaign'),status=document.getElementById('zl-campaign-status');if(!b||!status)return;b.addEventListener('click',async()=>{const url='https://zirzowlab.org/support.html#founding-supporters';if(navigator.share){try{await navigator.share({title:'Founding Supporters of Zirzow Lab',text:'Help keep science education free and accessible.',url});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(url);status.textContent='Campaign link copied.'}catch(_){status.textContent='Share this link: '+url}})})();
