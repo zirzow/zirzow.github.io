@@ -54,6 +54,7 @@
   header.innerHTML = `<div class="az-nav">
     <a class="az-brand" href="/">ZIRZOWLAB<span>.</span></a>
     <button class="az-theme" type="button">Color theme</button>
+    <form class="az-header-search" role="search" action="/search.html" aria-label="Search Zirzow Lab"><label class="az-search-label" for="az-header-query">Search Zirzow Lab</label><input id="az-header-query" type="search" name="q" placeholder="Search Zirzow Lab" autocomplete="off" maxlength="160"><button type="submit" aria-label="Search the site">⌕</button></form>
     <nav aria-label="Main navigation"></nav>
   </div>`;
   if (mount) mount.replaceWith(header);
@@ -85,6 +86,12 @@ headerControlsStyle.textContent = `
 .az-header.az-shared-header { display:block; position:relative; z-index:40; width:100%;
   margin:0; padding:0; max-width:none; text-align:start; }
 .az-shared-header .az-nav { justify-content:flex-start; }
+.az-header-search{display:flex;flex:1 1 230px;max-width:320px;min-width:0;margin:0;align-items:center;border:1px solid var(--az-edge);border-radius:999px;background:var(--az-soft);overflow:hidden;}
+.az-header-search:focus-within{outline:2px solid var(--az-accent);outline-offset:3px;}
+.az-header-search .az-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.az-header-search input{min-width:0;flex:1;width:100%;min-height:44px;background:transparent;border:0;padding:0 8px 0 14px;color:var(--az-ink);font:500 14px system-ui,sans-serif;outline:none!important;}
+.az-header-search button{min-height:44px;min-width:44px;border:0;background:transparent;color:var(--az-accent);font:700 24px system-ui,sans-serif;cursor:pointer;}
+@media(max-width:650px){.az-header-search{flex:1 1 100%;max-width:none;order:1}.az-shared-header .az-nav nav{order:2}}
 .az-page-language { position:relative; font:600 14px/1.3 system-ui,sans-serif; }
 .az-header .az-page-language > button { display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
   border:0; border-radius:0; padding:.3rem .2rem;
@@ -417,3 +424,4 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 
 /* Community impact: only lightweight, inline support elements. */
 (()=>{const p=location.pathname;if(!document.querySelector('[data-zl-count]')&&p!=='/support.html'&&!/^\/(?:games|virtual-labs|utilities|journal|posts|field-notes|studio-notes|blog)\/.+/.test(p))return;if(!document.querySelector('link[href^="/community-support.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/community-support.css?v=1';document.head.append(css)}const script=document.createElement('script');script.src='/community-support.js?v=1';document.head.append(script)})();
+
