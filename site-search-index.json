@@ -742,5 +742,11 @@
     "title": "Scientific utilities",
     "description": "Scientific calculator, research tools, image and data analysis, science traveler.",
     "category": "Utilities"
+  },
+  {
+    "url": "/learn/educators/resource-studio/",
+    "title": "Teaching Resource Studio",
+    "description": "Download lab worksheets, instructor answer keys, assessment bank, quiz builder, course planning templates, rubric, student assignment, printable PDF, editable schedule.",
+    "category": "Learn"
   }
 ]
