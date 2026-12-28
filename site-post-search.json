@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign listed = false %}{% for post in site.posts %}{% unless post.noindex %}{% if listed %},{% endif %}{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"description":{{ post.excerpt | strip_html | strip_newlines | truncate: 220 | jsonify }},"category":"Journal"}{% assign listed = true %}{% endunless %}{% endfor %}]
