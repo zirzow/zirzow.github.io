@@ -1,6 +1,6 @@
-# AmandaZirzow.com
+# Zirzow Lab
 
-Personal website hosted on GitHub Pages: https://amandazirzow.com/
+Free science education, research tools, art and endurance resources: https://zirzowlab.org/ (GitHub Pages).
 
 ## Quick maintenance
 
@@ -45,3 +45,12 @@ The water-map documentation is maintained separately from general website instru
 
 ## Animation preferences
 The single Pause animations control next to the light/dark toggle manages the homepage hero, seasonal insert and gift-guide decorations. The preference persists across editorial pages; system reduced motion is respected. Games retain their own gameplay controls.
+
+## Release quality checklist
+
+- Verify the public URL and all new local links; update the sitemap and search catalog when adding a page.
+- Check keyboard navigation, light/dark mode, reduced motion, and narrow mobile layout.
+- Recheck scientific references, units, calculations, and certificate requirements. Certificates are practice records, not independently verified grades.
+- Test guest access, signed-in user access, protected educator access, and sign-out separately. Never expose service credentials or protected teaching material in this public repository.
+- Keep public learning resources free and never add paid infrastructure without owner approval.
+- See [learning privacy](learning-privacy.html) for the public data-handling explanation.
