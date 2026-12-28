@@ -1,0 +1,1420 @@
+{
+  "labs": [
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Scientific inquiry",
+      "title": "Beetle behavior",
+      "url": "/games/biology-i/beetle-behavior/",
+      "minutes": 25,
+      "objective": "Design a controlled investigation and interpret preference data.",
+      "task": "Predict beetle habitat preference; compare trials and record choices.",
+      "assessment": "Explain why randomization and replication matter.",
+      "id": "lab-1",
+      "cols": [
+        "Trial / condition",
+        "Beetles choosing A",
+        "Beetles choosing B",
+        "No choice"
+      ],
+      "rows": [
+        "Trial 1",
+        "Trial 2",
+        "Trial 3"
+      ],
+      "scenario": "In a hypothetical 20-beetle trial, 12 choose the dark side, 6 choose the light side and 2 make no choice.",
+      "q": [
+        [
+          "Identify one independent variable and one dependent variable in your investigation.",
+          "The condition offered (such as light) is the independent variable; the number or proportion choosing each condition is the dependent variable."
+        ],
+        [
+          "Using the example, calculate the percentage choosing the dark side among beetles that made a choice.",
+          "12 ÷ 18 × 100 = 66.7%. State the denominator; if all beetles are included, 60% chose dark."
+        ],
+        [
+          "Why should side positions be randomized and trials repeated?",
+          "Randomization reduces side bias; replication helps assess variation. One trial cannot establish a general preference."
+        ]
+      ],
+      "mc": [
+        [
+          "Which is a dependent variable?",
+          [
+            "Light intensity selected by the researcher",
+            "Number choosing each side",
+            "Side assignment"
+          ],
+          1,
+          "The measured response is dependent."
+        ],
+        [
+          "Why repeat trials?",
+          [
+            "To remove all uncertainty",
+            "To make a hypothesis true",
+            "To estimate consistency and variation"
+          ],
+          2,
+          "Replication helps characterize variation."
+        ]
+      ]
+    },
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Biochemistry",
+      "title": "Biomolecules",
+      "url": "/games/biology-i/biomolecules/",
+      "minutes": 35,
+      "objective": "Identify biomolecule classes using experimental evidence.",
+      "task": "Compare positive and negative controls; identify unknowns.",
+      "assessment": "Justify identification using specific color changes and controls.",
+      "id": "lab-2",
+      "cols": [
+        "Sample / test",
+        "Initial appearance",
+        "Final appearance",
+        "Interpretation"
+      ],
+      "rows": [
+        "Positive control",
+        "Negative control",
+        "Unknown sample"
+      ],
+      "scenario": "In a hypothetical test for reducing sugars, the known positive changes color and the negative does not; the unknown changes color similarly.",
+      "q": [
+        [
+          "Describe the evidence from positive and negative controls.",
+          "A positive control verifies the assay can produce the expected result; a negative control establishes a baseline."
+        ],
+        [
+          "Interpret the unknown in the example, including one limitation.",
+          "The unknown is consistent with containing reducing sugar under these conditions; matching color alone does not identify a specific sugar or quantify it."
+        ],
+        [
+          "Why should the same test conditions be used for all samples?",
+          "Consistent conditions isolate differences associated with sample composition and support fair comparison."
+        ]
+      ],
+      "mc": [
+        [
+          "What is the primary purpose of a negative control?",
+          [
+            "Establish a baseline",
+            "Prove all unknowns are positive",
+            "Increase color intensity"
+          ],
+          0,
+          "A negative control establishes expected behavior without target."
+        ],
+        [
+          "A positive assay establishes:",
+          [
+            "Exact concentration in every case",
+            "Evidence consistent with the target",
+            "All biomolecule classes are present"
+          ],
+          1,
+          "Assay response supports inference, not complete composition."
+        ]
+      ]
+    },
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Microscopy",
+      "title": "MicroQuest",
+      "url": "/games/biology-i/microscopy/",
+      "minutes": 30,
+      "objective": "Distinguish cell types and interpret microscope magnification.",
+      "task": "Explore specimen views; sketch a cell and label visible features.",
+      "assessment": "Explain the distinction between magnification and resolution.",
+      "id": "lab-3",
+      "cols": [
+        "Specimen",
+        "Magnification (×)",
+        "Structures observed",
+        "Evidence / sketch"
+      ],
+      "rows": [
+        "Specimen A",
+        "Specimen B",
+        "Specimen C"
+      ],
+      "scenario": "A microscope has a 10× ocular and a 40× objective.",
+      "q": [
+        [
+          "Calculate total magnification for the example.",
+          "10 × 40 = 400×."
+        ],
+        [
+          "Compare two specimens using visible characteristics rather than presumed identity.",
+          "Responses vary; compare cell boundaries, shape, visible nuclei or other features; absence of a visible structure may reflect limits of resolution."
+        ],
+        [
+          "Explain why magnification and resolution are different.",
+          "Magnification enlarges an image; resolution distinguishes adjacent details. Enlarging an unresolved image does not reveal new detail."
+        ]
+      ],
+      "mc": [
+        [
+          "A 10× ocular and 4× objective produce:",
+          [
+            "14×",
+            "40×",
+            "400×"
+          ],
+          1,
+          "Multiply ocular by objective."
+        ],
+        [
+          "Resolution refers to:",
+          [
+            "Image brightness only",
+            "Size of the eyepiece",
+            "Ability to distinguish nearby details"
+          ],
+          2,
+          "Resolution describes separation of fine details."
+        ]
+      ]
+    },
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Membrane transport",
+      "title": "Osmosis Odyssey",
+      "url": "/games/biology-i/osmosis/",
+      "minutes": 35,
+      "objective": "Predict water movement under different extracellular solute conditions.",
+      "task": "Compare potato and Elodea responses; record directional changes.",
+      "assessment": "Explain how tonicity affects cell volume and why plant cells differ.",
+      "id": "lab-4",
+      "cols": [
+        "Solution / treatment",
+        "Initial mass or appearance",
+        "Final mass or appearance",
+        "Direction of water movement"
+      ],
+      "rows": [
+        "Lower solute",
+        "Intermediate solute",
+        "Higher solute"
+      ],
+      "scenario": "A potato sample changes from 5.0 g to 5.5 g after exposure to a solution.",
+      "q": [
+        [
+          "Calculate the example percentage mass change.",
+          "(5.5 − 5.0) ÷ 5.0 × 100 = +10%."
+        ],
+        [
+          "Explain the relationship between external solute conditions and observed water movement.",
+          "Water tends to move across a selectively permeable membrane toward lower water potential. The direction depends on the effective solutes and conditions."
+        ],
+        [
+          "Explain how a plant cell's cell wall changes its response to water entry.",
+          "The wall resists expansion, enabling turgor pressure and limiting swelling compared with a typical animal cell."
+        ]
+      ],
+      "mc": [
+        [
+          "A potato sample gaining mass in water most likely experienced:",
+          [
+            "Net water entry",
+            "Net DNA loss",
+            "Total solute removal"
+          ],
+          0,
+          "Water entry can increase mass."
+        ],
+        [
+          "Tonicity depends especially on:",
+          [
+            "Solution color",
+            "Effective nonpenetrating solutes",
+            "Sample name"
+          ],
+          1,
+          "Effective solutes determine sustained volume effects."
+        ]
+      ]
+    },
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Genetics",
+      "title": "Strawberry DNA extraction",
+      "url": "/games/biology-i/strawberry-dna/",
+      "minutes": 30,
+      "objective": "Explain what each extraction step accomplishes.",
+      "task": "Sequence the extraction workflow and record the role of each reagent.",
+      "assessment": "Explain why the precipitate is DNA-rich rather than pure DNA.",
+      "id": "lab-5",
+      "cols": [
+        "Extraction stage",
+        "Observation",
+        "Purpose",
+        "Possible source of error"
+      ],
+      "rows": [
+        "Disruption",
+        "Filtration / treatment",
+        "Precipitation"
+      ],
+      "scenario": "Two simulated samples are treated similarly, but one shows much less visible precipitate.",
+      "q": [
+        [
+          "Explain the purpose of disruption and membrane lysis.",
+          "Mechanical disruption breaks up tissue; lysis releases cellular contents including DNA."
+        ],
+        [
+          "Explain why visible precipitate is not evidence of pure DNA.",
+          "Other biomolecules and contaminants can co-precipitate; visual observation alone cannot establish purity or sequence."
+        ],
+        [
+          "Propose one possible explanation for unequal observed precipitate and a way to test it.",
+          "Responses vary: differing tissue amount, mixing or recovery; control one variable and compare replicates."
+        ]
+      ],
+      "mc": [
+        [
+          "What is the purpose of membrane disruption?",
+          [
+            "Release cellular contents",
+            "Identify the nucleotide sequence",
+            "Create new DNA"
+          ],
+          0,
+          "Lysis releases contents."
+        ],
+        [
+          "A visible DNA-rich precipitate is:",
+          [
+            "Always chemically pure DNA",
+            "Evidence consistent with recovered nucleic acids and possible contaminants",
+            "A confirmed species identification"
+          ],
+          1,
+          "Visible material may contain other components."
+        ]
+      ]
+    },
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Cell division",
+      "title": "Cell Cycle Quest",
+      "url": "/games/cell-cycle-quest/",
+      "minutes": 30,
+      "objective": "Distinguish stages of mitosis and interpret chromosome behavior.",
+      "task": "Classify stages using visible chromosome arrangement.",
+      "assessment": "Explain how checkpoints and chromosome segregation preserve continuity.",
+      "id": "lab-6",
+      "cols": [
+        "Cell or image",
+        "Assigned stage",
+        "Diagnostic feature",
+        "Uncertainty"
+      ],
+      "rows": [
+        "Observation 1",
+        "Observation 2",
+        "Observation 3"
+      ],
+      "scenario": "In a hypothetical set of 50 cells, 35 are in interphase and 15 are visibly in mitosis.",
+      "q": [
+        [
+          "Calculate the mitotic index in the example.",
+          "15 ÷ 50 × 100 = 30%."
+        ],
+        [
+          "Describe features that distinguish metaphase from anaphase.",
+          "Metaphase chromosomes align at the metaphase plate; anaphase sister chromatids move toward opposite poles."
+        ],
+        [
+          "Why does a single snapshot not give the exact duration of each stage?",
+          "The sample proportions depend on representative sampling and cell-cycle dynamics; snapshot counts alone do not establish absolute durations."
+        ]
+      ],
+      "mc": [
+        [
+          "Sister chromatids separate during:",
+          [
+            "Interphase",
+            "Metaphase",
+            "Anaphase"
+          ],
+          2,
+          "Anaphase separates chromatids."
+        ],
+        [
+          "Mitotic index is the proportion of:",
+          [
+            "Cells visibly in mitosis",
+            "Cells containing DNA",
+            "All cells in metaphase only"
+          ],
+          0,
+          "Mitotic index counts cells in mitosis."
+        ]
+      ]
+    },
+    {
+      "course": "bio1",
+      "courseName": "General Biology I",
+      "topic": "Inheritance",
+      "title": "Blood Signals",
+      "url": "/games/biology-i/blood-signals/",
+      "minutes": 30,
+      "objective": "Relate agglutination patterns to ABO/Rh phenotype and inheritance.",
+      "task": "Interpret simulated tests and predict offspring outcomes.",
+      "assessment": "Explain how evidence distinguishes phenotype from genotype.",
+      "id": "lab-7",
+      "cols": [
+        "Simulated sample",
+        "Anti-A reaction",
+        "Anti-B reaction",
+        "Anti-D reaction / interpretation"
+      ],
+      "rows": [
+        "Sample 1",
+        "Sample 2",
+        "Sample 3"
+      ],
+      "scenario": "A hypothetical sample agglutinates with anti-A and anti-D, but not anti-B.",
+      "q": [
+        [
+          "Determine the example ABO and RhD phenotype.",
+          "A positive (A antigen and RhD antigen detected under model assumptions)."
+        ],
+        [
+          "Explain why a type A phenotype does not determine a unique ABO genotype.",
+          "The A phenotype can correspond to IAIA or IAi in the simplified ABO model."
+        ],
+        [
+          "Why must a clinical blood transfusion use additional compatibility testing?",
+          "ABO/RhD are not the only clinically relevant antigens; screening and crossmatching help identify additional incompatibilities. This simulation is not clinical guidance."
+        ]
+      ],
+      "mc": [
+        [
+          "A sample that reacts with anti-A only in the ABO portion is:",
+          [
+            "Type O",
+            "Type A",
+            "Type AB"
+          ],
+          1,
+          "Anti-A agglutination indicates A antigen."
+        ],
+        [
+          "Which genotype may produce type A?",
+          [
+            "ii",
+            "IBi",
+            "IAi"
+          ],
+          2,
+          "IA is dominant over i."
+        ]
+      ]
+    },
+    {
+      "course": "bio2",
+      "courseName": "General Biology II",
+      "topic": "Evolution",
+      "title": "Hardy–Weinberg principle",
+      "url": "/games/biology-ii/hardy-weinberg/",
+      "minutes": 35,
+      "objective": "Use allele frequencies to predict genotype frequencies under model assumptions.",
+      "task": "Calculate expected frequencies and compare with observations.",
+      "assessment": "Identify at least one assumption that a real population may violate.",
+      "id": "lab-8",
+      "cols": [
+        "Population / trial",
+        "Frequency p",
+        "Frequency q",
+        "Expected AA / Aa / aa"
+      ],
+      "rows": [
+        "Initial population",
+        "Scenario 1",
+        "Scenario 2"
+      ],
+      "scenario": "Assume a two-allele Hardy–Weinberg model with p = 0.7 and q = 0.3.",
+      "q": [
+        [
+          "Calculate the three expected genotype frequencies.",
+          "AA = 0.49; Aa = 0.42; aa = 0.09; sum = 1."
+        ],
+        [
+          "Identify two Hardy–Weinberg assumptions.",
+          "Any two: random mating, no selection, no mutation, no migration, very large population."
+        ],
+        [
+          "Why does a departure from expectations not prove natural selection?",
+          "Nonrandom mating, population structure, drift, sampling error and other processes can contribute; additional evidence is needed."
+        ]
+      ],
+      "mc": [
+        [
+          "When p = 0.8 and q = 0.2, 2pq equals:",
+          [
+            "0.32",
+            "0.16",
+            "0.64"
+          ],
+          0,
+          "2 × 0.8 × 0.2 = 0.32."
+        ],
+        [
+          "Hardy–Weinberg is best understood as:",
+          [
+            "A rule that all populations must follow",
+            "A baseline under defined assumptions",
+            "An exact forecast of evolution"
+          ],
+          1,
+          "It is a null model."
+        ]
+      ]
+    },
+    {
+      "course": "bio2",
+      "courseName": "General Biology II",
+      "topic": "Biodiversity",
+      "title": "Fungal diversity",
+      "url": "/games/biology-ii/mycology/",
+      "minutes": 30,
+      "objective": "Compare fungal structures and ecological roles.",
+      "task": "Observe representative taxa and classify features.",
+      "assessment": "Relate morphology to nutrition or reproduction.",
+      "id": "lab-9",
+      "cols": [
+        "Specimen",
+        "Observed structure",
+        "Reproductive / nutritional role",
+        "Evidence"
+      ],
+      "rows": [
+        "Fungus 1",
+        "Fungus 2",
+        "Fungus 3"
+      ],
+      "scenario": "One specimen shows branching filaments; another shows a unicellular form.",
+      "q": [
+        [
+          "Compare the two observed forms using appropriate biological terminology.",
+          "Branching filaments may be hyphae forming a mycelium; the unicellular form may be yeast-like. Exact identification requires additional evidence."
+        ],
+        [
+          "Explain how fungi obtain nutrients.",
+          "They generally secrete enzymes and absorb products of extracellular digestion."
+        ],
+        [
+          "Distinguish a fungal ecological role from a taxonomic identification.",
+          "A role describes ecological function, such as decomposition or mutualism; taxonomy classifies evolutionary relationships using evidence."
+        ]
+      ],
+      "mc": [
+        [
+          "A mass of hyphae is called:",
+          [
+            "A mycelium",
+            "A chloroplast",
+            "A sporophyte embryo"
+          ],
+          0,
+          "Mycelium is a network of hyphae."
+        ],
+        [
+          "Most fungi obtain nutrients by:",
+          [
+            "Photosynthesis",
+            "Absorption following extracellular digestion",
+            "Ingesting whole prey like animals"
+          ],
+          1,
+          "Fungi are absorptive heterotrophs."
+        ]
+      ]
+    },
+    {
+      "course": "bio2",
+      "courseName": "General Biology II",
+      "topic": "Zoology",
+      "title": "Animalia III",
+      "url": "/games/biology-ii/animalia-iii/",
+      "minutes": 40,
+      "objective": "Compare representative animal body plans and adaptations.",
+      "task": "Inspect specimens from several views; annotate diagnostic characters.",
+      "assessment": "Use evidence to support a classification.",
+      "id": "lab-10",
+      "cols": [
+        "Specimen",
+        "Visible diagnostic feature",
+        "Body plan / adaptation",
+        "Evidence"
+      ],
+      "rows": [
+        "Specimen A",
+        "Specimen B",
+        "Specimen C"
+      ],
+      "scenario": "Two specimens appear similar in shape but differ in structural organization.",
+      "q": [
+        [
+          "Identify and compare two observed structures.",
+          "Responses vary; provide specific visible features and note comparability."
+        ],
+        [
+          "Explain why similar shape does not necessarily prove close ancestry.",
+          "Convergent evolution can produce similar traits independently; homologous characters and molecular evidence can strengthen inference."
+        ],
+        [
+          "State one adaptation hypothesis and evidence you would need to evaluate it.",
+          "Hypothesis must connect a feature to function and be testable; compare function, environment or related specimens."
+        ]
+      ],
+      "mc": [
+        [
+          "Analogous similarities can result from:",
+          [
+            "Convergent evolution",
+            "Identical ancestry in every case",
+            "Lack of selection"
+          ],
+          0,
+          "Convergence can produce similar functions independently."
+        ],
+        [
+          "A classification should be supported by:",
+          [
+            "Color alone",
+            "Multiple relevant characters",
+            "The specimen's assigned number"
+          ],
+          1,
+          "Multiple evidence sources strengthen classification."
+        ]
+      ]
+    },
+    {
+      "course": "bio2",
+      "courseName": "General Biology II",
+      "topic": "Botany",
+      "title": "Seedless plants",
+      "url": "/games/biology-ii/botany-i/",
+      "minutes": 35,
+      "objective": "Distinguish major seedless plant traits and life-cycle stages.",
+      "task": "Compare specimens and identify structures.",
+      "assessment": "Relate reproductive strategies to life on land.",
+      "id": "lab-11",
+      "cols": [
+        "Specimen",
+        "Visible structure",
+        "Life-cycle stage",
+        "Reproductive evidence"
+      ],
+      "rows": [
+        "Specimen 1",
+        "Specimen 2",
+        "Specimen 3"
+      ],
+      "scenario": "A fern specimen has sori on the underside of a frond.",
+      "q": [
+        [
+          "What do sori typically contain?",
+          "Clusters of sporangia in many ferns; sporangia produce spores via meiosis."
+        ],
+        [
+          "Distinguish the sporophyte and gametophyte in alternation of generations.",
+          "The diploid sporophyte produces haploid spores; the haploid gametophyte produces gametes by mitosis."
+        ],
+        [
+          "Explain one reproductive constraint shared by many seedless land plants.",
+          "Motile sperm in many bryophytes and ferns require water for fertilization; water availability may constrain reproduction."
+        ]
+      ],
+      "mc": [
+        [
+          "Spores are produced by meiosis in the:",
+          [
+            "Gametophyte only",
+            "Sporophyte",
+            "Pollen tube"
+          ],
+          1,
+          "Diploid sporophytes generate haploid spores."
+        ],
+        [
+          "A fern sorus contains clusters of:",
+          [
+            "Sporangia",
+            "Seeds",
+            "Flowers"
+          ],
+          0,
+          "Sori contain sporangia."
+        ]
+      ]
+    },
+    {
+      "course": "micro",
+      "courseName": "Microbiology",
+      "topic": "Staining",
+      "title": "Smear preparation",
+      "url": "/games/microbiology/smear-prep/",
+      "minutes": 25,
+      "objective": "Explain how preparation affects microscopic observations.",
+      "task": "Sequence preparation steps and identify common errors.",
+      "assessment": "Predict how preparation errors affect interpretation.",
+      "id": "lab-12",
+      "cols": [
+        "Preparation stage",
+        "Observation",
+        "Potential preparation error",
+        "Interpretation"
+      ],
+      "rows": [
+        "Slide setup",
+        "Simulated smear",
+        "Final microscopic view"
+      ],
+      "scenario": "A teaching image shows a thick cluster of overlapping cells, preventing individual shape classification.",
+      "q": [
+        [
+          "Explain why a clear, thin preparation aids microscopy.",
+          "It reduces overlap and allows individual morphology and arrangement to be resolved."
+        ],
+        [
+          "What limitation affects the example image?",
+          "Overlapping cells obscure individual shape and arrangement; do not confidently identify morphology from the obscured image."
+        ],
+        [
+          "Why should students document preparation quality before interpreting results?",
+          "Preparation artifacts may create misleading observations; documentation supports reliable interpretation and reproducibility."
+        ]
+      ],
+      "mc": [
+        [
+          "A thick, overlapping smear can:",
+          [
+            "Guarantee accurate morphology",
+            "Obscure individual cell shape",
+            "Identify species automatically"
+          ],
+          1,
+          "Overlap limits interpretation."
+        ],
+        [
+          "Preparation quality matters because:",
+          [
+            "Artifacts can affect observations",
+            "All specimens behave identically",
+            "Microscopes cancel artifacts"
+          ],
+          0,
+          "Artifacts may bias interpretation."
+        ]
+      ]
+    },
+    {
+      "course": "micro",
+      "courseName": "Microbiology",
+      "topic": "Staining",
+      "title": "Gram Quest",
+      "url": "/games/microbiology/gram-stain/",
+      "minutes": 35,
+      "objective": "Interpret Gram-stain color and cell morphology.",
+      "task": "Compare differential stains and record observations.",
+      "assessment": "Explain why staining results alone do not establish species identity.",
+      "id": "lab-13",
+      "cols": [
+        "Simulated field",
+        "Observed color",
+        "Cell morphology / arrangement",
+        "Interpretation"
+      ],
+      "rows": [
+        "Field 1",
+        "Field 2",
+        "Field 3"
+      ],
+      "scenario": "A hypothetical differential-stain image shows purple cocci in one field and pink rods in another.",
+      "q": [
+        [
+          "Interpret the example at the level of stain reaction and morphology.",
+          "Purple cocci are consistent with Gram-positive cocci; pink rods are consistent with Gram-negative rods under appropriate staining conditions."
+        ],
+        [
+          "Explain why the observation alone cannot identify a species.",
+          "Many species share stain reactions and morphology; additional validated tests are required."
+        ],
+        [
+          "Name one quality concern that could affect interpretation.",
+          "Examples: preparation quality, decolorization variation, specimen condition, or mixed cells."
+        ]
+      ],
+      "mc": [
+        [
+          "Purple cocci in an appropriate Gram stain are consistent with:",
+          [
+            "Gram-negative rods",
+            "Gram-positive cocci",
+            "Confirmed species identity"
+          ],
+          1,
+          "Purple reaction and coccal form describe observed characteristics."
+        ],
+        [
+          "Stain color alone establishes:",
+          [
+            "Species identity",
+            "Antibiotic susceptibility",
+            "A differential staining reaction, with limitations"
+          ],
+          2,
+          "Staining is one piece of evidence."
+        ]
+      ]
+    },
+    {
+      "course": "env",
+      "courseName": "Environmental Science",
+      "topic": "Climate",
+      "title": "Greenhouse effect",
+      "url": "/virtual-labs/environmental-science/greenhouse-effect/",
+      "minutes": 30,
+      "objective": "Explain how greenhouse gases affect Earth's energy balance.",
+      "task": "Change one variable at a time and compare model outcomes.",
+      "assessment": "Distinguish greenhouse effect from ozone depletion.",
+      "id": "lab-14",
+      "cols": [
+        "Model trial",
+        "Variable adjusted",
+        "Model outcome / units",
+        "Observation"
+      ],
+      "rows": [
+        "Baseline",
+        "Scenario 1",
+        "Scenario 2"
+      ],
+      "scenario": "In an illustrative model, an increase in greenhouse-gas concentration produces a higher equilibrium temperature while other inputs are fixed.",
+      "q": [
+        [
+          "Identify independent and dependent variables.",
+          "The adjusted greenhouse gas concentration is independent; modeled equilibrium temperature is dependent."
+        ],
+        [
+          "Explain the physical relationship shown.",
+          "Greenhouse gases absorb and emit infrared radiation, altering outgoing energy balance; the system can equilibrate at a higher surface temperature."
+        ],
+        [
+          "Discuss one limitation of a simplified model.",
+          "It may omit clouds, feedbacks, spatial heterogeneity, ocean heat uptake, or other processes; it is not a precise forecast."
+        ]
+      ],
+      "mc": [
+        [
+          "Greenhouse gases directly interact strongly with:",
+          [
+            "Outgoing infrared radiation",
+            "Only visible blue light",
+            "Earth's magnetic field"
+          ],
+          0,
+          "Infrared absorption and emission affect energy balance."
+        ],
+        [
+          "A controlled model comparison changes:",
+          [
+            "Every variable at once",
+            "One selected variable while holding others fixed",
+            "Only the result label"
+          ],
+          1,
+          "Controls aid causal interpretation."
+        ]
+      ]
+    },
+    {
+      "course": "env",
+      "courseName": "Environmental Science",
+      "topic": "Water quality",
+      "title": "Eutrophication and hypoxia",
+      "url": "/virtual-labs/environmental-science/eutrophication/",
+      "minutes": 35,
+      "objective": "Describe relationships among nutrients, production and dissolved oxygen.",
+      "task": "Compare nutrient scenarios and interpret oxygen trends.",
+      "assessment": "Explain why decomposition can reduce dissolved oxygen.",
+      "id": "lab-15",
+      "cols": [
+        "Scenario",
+        "Nutrient input / condition",
+        "Oxygen outcome / units",
+        "Evidence"
+      ],
+      "rows": [
+        "Baseline",
+        "Increased nutrient input",
+        "Recovery scenario"
+      ],
+      "scenario": "A hypothetical water body shows dissolved oxygen decreasing from 7 to 3 mg/L after a large bloom decays.",
+      "q": [
+        [
+          "Calculate the absolute decrease in the example.",
+          "7 − 3 = 4 mg/L."
+        ],
+        [
+          "Explain why bloom decay can reduce dissolved oxygen.",
+          "Microbial decomposition consumes oxygen; if consumption exceeds replenishment, oxygen declines."
+        ],
+        [
+          "Why should multiple sampling times and sites be compared?",
+          "Oxygen varies with time, temperature, depth and location; repeated sampling supports a more representative interpretation."
+        ]
+      ],
+      "mc": [
+        [
+          "Which process often consumes oxygen after a bloom?",
+          [
+            "Microbial decomposition",
+            "Photosynthesis only",
+            "Evaporation alone"
+          ],
+          0,
+          "Decomposition can consume dissolved oxygen."
+        ],
+        [
+          "A single oxygen measurement:",
+          [
+            "Proves long-term conditions",
+            "Is a snapshot of the sampled conditions",
+            "Identifies all pollutant sources"
+          ],
+          1,
+          "It represents specific conditions at sampling."
+        ]
+      ]
+    },
+    {
+      "course": "env",
+      "courseName": "Environmental Science",
+      "topic": "Ocean chemistry",
+      "title": "Ocean acidification",
+      "url": "/virtual-labs/environmental-science/ocean-acidification/",
+      "minutes": 30,
+      "objective": "Connect dissolved carbon dioxide to carbonate chemistry.",
+      "task": "Explore changes in pH and carbonate availability.",
+      "assessment": "Explain why acidification does not imply seawater becomes acidic.",
+      "id": "lab-16",
+      "cols": [
+        "Scenario",
+        "CO₂ condition",
+        "Modeled pH",
+        "Carbonate / observation"
+      ],
+      "rows": [
+        "Baseline",
+        "Higher CO₂",
+        "Comparison"
+      ],
+      "scenario": "A hypothetical seawater sample changes from pH 8.2 to 8.0.",
+      "q": [
+        [
+          "Has the sample become acidic in the usual pH sense? Explain.",
+          "No; both values exceed 7 under the conventional scale. It has acidified, meaning pH decreased."
+        ],
+        [
+          "Estimate the ratio of hydrogen ion activities after versus before the change.",
+          "10^(8.2 − 8.0) = 10^0.2 ≈ 1.58; pH is logarithmic."
+        ],
+        [
+          "Explain how added CO₂ affects carbonate availability.",
+          "Dissolved CO₂ alters carbonate equilibria, increasing hydrogen ion activity and shifting carbonate toward bicarbonate, generally reducing carbonate availability."
+        ]
+      ],
+      "mc": [
+        [
+          "A fall from pH 8.2 to 8.0 is:",
+          [
+            "Acidification",
+            "No change",
+            "A rise in pH"
+          ],
+          0,
+          "Acidification is decreasing pH."
+        ],
+        [
+          "The pH scale is:",
+          [
+            "Linear",
+            "Logarithmic",
+            "A measure of salinity only"
+          ],
+          1,
+          "pH represents a negative base-10 logarithm."
+        ]
+      ]
+    },
+    {
+      "course": "env",
+      "courseName": "Environmental Science",
+      "topic": "Soil",
+      "title": "Soil and water",
+      "url": "/virtual-labs/environmental-science/soil-water-lab/",
+      "minutes": 35,
+      "objective": "Compare how soil properties influence infiltration and runoff.",
+      "task": "Run comparative rainfall trials and record water movement.",
+      "assessment": "Explain a tradeoff between infiltration and runoff.",
+      "id": "lab-17",
+      "cols": [
+        "Soil condition",
+        "Rain input / units",
+        "Infiltration / units",
+        "Runoff / units"
+      ],
+      "rows": [
+        "Condition A",
+        "Condition B",
+        "Condition C"
+      ],
+      "scenario": "In a hypothetical trial with 50 mL applied, 30 mL infiltrates and 15 mL runs off; the remaining 5 mL is retained or unaccounted for.",
+      "q": [
+        [
+          "Calculate the runoff fraction as a percentage.",
+          "15 ÷ 50 × 100 = 30%."
+        ],
+        [
+          "Identify a plausible source for the unaccounted 5 mL.",
+          "Water retained in soil or apparatus, evaporation or measurement uncertainty; record as unaccounted without inventing a cause."
+        ],
+        [
+          "Explain why soil structure and cover affect runoff and infiltration.",
+          "Pore structure, compaction and cover influence water movement, storage and surface flow. Compare controlled conditions."
+        ]
+      ],
+      "mc": [
+        [
+          "If 20 mL runs off from 80 mL applied, runoff is:",
+          [
+            "25%",
+            "40%",
+            "80%"
+          ],
+          0,
+          "20 ÷ 80 = 0.25."
+        ],
+        [
+          "A fair soil comparison should hold constant:",
+          [
+            "All observed outcomes",
+            "Rainfall input and collection procedure",
+            "Soil type when it is the tested variable"
+          ],
+          1,
+          "Hold control variables constant."
+        ]
+      ]
+    },
+    {
+      "course": "env",
+      "courseName": "Environmental Science",
+      "topic": "Population",
+      "title": "Age structure and population data",
+      "url": "/virtual-labs/environmental-science/age-structure/",
+      "minutes": 30,
+      "objective": "Interpret age structure and discuss demographic implications.",
+      "task": "Compare population pyramids using age-group proportions.",
+      "assessment": "Explain why age structure suggests rather than guarantees future growth.",
+      "id": "lab-18",
+      "cols": [
+        "Population / region",
+        "Younger age group (%)",
+        "Working-age group (%)",
+        "Older age group (%)"
+      ],
+      "rows": [
+        "Population A",
+        "Population B",
+        "Population C"
+      ],
+      "scenario": "An illustrative population consists of 30% ages 0–14, 60% ages 15–64 and 10% ages 65+.",
+      "q": [
+        [
+          "Calculate an illustrative total age dependency ratio: (0–14 + 65+) ÷ (15–64) × 100.",
+          "(30 + 10) ÷ 60 × 100 ≈ 66.7 per 100 working-age people. This is age-based, not a measure of actual employment."
+        ],
+        [
+          "Compare two populations using observed age proportions.",
+          "Responses vary: cite specific group proportions and discuss possible demographic implications without assuming future outcomes."
+        ],
+        [
+          "Name additional evidence needed to forecast population change.",
+          "Fertility, mortality, migration and age-specific trends; age structure alone does not establish future growth."
+        ]
+      ],
+      "mc": [
+        [
+          "Which additional variable helps forecast population change?",
+          [
+            "Migration",
+            "Chart color",
+            "Page title"
+          ],
+          0,
+          "Migration contributes to population change."
+        ],
+        [
+          "Age structure alone:",
+          [
+            "Guarantees growth",
+            "Provides useful evidence but not a certain forecast",
+            "Measures every person's employment"
+          ],
+          1,
+          "Forecasts also need demographic rates."
+        ]
+      ]
+    }
+  ],
+  "templates": {
+    "bio1": [
+      {
+        "topic": "Scientific inquiry",
+        "outcome": "Design a controlled investigation and interpret evidence",
+        "url": "/learn/biology-i/chapter-01/"
+      },
+      {
+        "topic": "Chemistry of life",
+        "outcome": "Relate chemical interactions to molecular properties",
+        "url": "/learn/biology-i/chapter-02/"
+      },
+      {
+        "topic": "Cell structure and function",
+        "outcome": "Compare major cell types and organelles",
+        "url": "/learn/biology-i/chapter-03/"
+      },
+      {
+        "topic": "Membranes and transport",
+        "outcome": "Predict movement of water and solutes",
+        "url": "/learn/biology-i/chapter-04/"
+      },
+      {
+        "topic": "Metabolism and enzymes",
+        "outcome": "Explain energy coupling and enzyme activity",
+        "url": "/learn/biology-i/chapter-05/"
+      },
+      {
+        "topic": "Cellular respiration",
+        "outcome": "Trace energy transfer through respiratory pathways",
+        "url": "/learn/biology-i/chapter-06/"
+      },
+      {
+        "topic": "Photosynthesis",
+        "outcome": "Compare light reactions and carbon fixation",
+        "url": "/learn/biology-i/chapter-06/"
+      },
+      {
+        "topic": "Integrative review",
+        "outcome": "Connect molecular and cellular mechanisms",
+        "url": "/learn/biology-i/"
+      },
+      {
+        "topic": "Cell communication and mitosis",
+        "outcome": "Explain signals checkpoints and chromosome segregation",
+        "url": "/learn/biology-i/chapter-07/"
+      },
+      {
+        "topic": "Meiosis and inheritance",
+        "outcome": "Predict chromosome and allele distributions",
+        "url": "/learn/biology-i/chapter-07/"
+      },
+      {
+        "topic": "Genetics and probability",
+        "outcome": "Solve inheritance problems and interpret pedigrees",
+        "url": "/learn/biology-i/chapter-08/"
+      },
+      {
+        "topic": "DNA and replication",
+        "outcome": "Explain molecular structure and replication",
+        "url": "/learn/biology-i/chapter-09/"
+      },
+      {
+        "topic": "Gene expression",
+        "outcome": "Compare transcription translation and regulation",
+        "url": "/learn/biology-i/chapter-09/"
+      },
+      {
+        "topic": "Biotechnology and genomics",
+        "outcome": "Interpret amplification separation and sequencing evidence",
+        "url": "/learn/biology-i/chapter-10/"
+      },
+      {
+        "topic": "Evolution and population genetics",
+        "outcome": "Evaluate mechanisms of population change",
+        "url": "/learn/biology-i/chapter-11/"
+      },
+      {
+        "topic": "Synthesis and review",
+        "outcome": "Use evidence to connect core biological concepts",
+        "url": "/learn/biology-i/"
+      }
+    ],
+    "bio2": [
+      {
+        "topic": "Evolution and scientific evidence",
+        "outcome": "Compare mechanisms and lines of evidence",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Population genetics",
+        "outcome": "Use allele and genotype frequencies",
+        "url": "/games/biology-ii/hardy-weinberg/"
+      },
+      {
+        "topic": "Phylogeny and classification",
+        "outcome": "Interpret evolutionary relationships",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Microbial and protist diversity",
+        "outcome": "Compare structures and ecological roles",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Fungal diversity",
+        "outcome": "Relate fungal structure to nutrition and reproduction",
+        "url": "/games/biology-ii/mycology/"
+      },
+      {
+        "topic": "Seedless plants",
+        "outcome": "Compare life-cycle stages and structures",
+        "url": "/games/biology-ii/botany-i/"
+      },
+      {
+        "topic": "Seed plants",
+        "outcome": "Relate reproductive adaptations to life on land",
+        "url": "/games/biology-ii/botany-ii/"
+      },
+      {
+        "topic": "Comparative review",
+        "outcome": "Synthesize major biodiversity patterns",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Animal diversity I",
+        "outcome": "Compare representative invertebrate body plans",
+        "url": "/games/biology-ii/invertebrates/"
+      },
+      {
+        "topic": "Animal diversity II",
+        "outcome": "Compare adaptations and diagnostic structures",
+        "url": "/games/biology-ii/invertebrates-ii/"
+      },
+      {
+        "topic": "Animal diversity III",
+        "outcome": "Interpret comparative specimen evidence",
+        "url": "/games/biology-ii/animalia-iii/"
+      },
+      {
+        "topic": "Behavior and foraging",
+        "outcome": "Evaluate behavioral tradeoffs",
+        "url": "/games/biology-ii/foraging/"
+      },
+      {
+        "topic": "Population ecology",
+        "outcome": "Interpret population evidence",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Community ecology",
+        "outcome": "Explain species interactions",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Ecosystem processes",
+        "outcome": "Connect biodiversity to ecosystem function",
+        "url": "/learn/biology-ii/"
+      },
+      {
+        "topic": "Synthesis and review",
+        "outcome": "Compare organisms using multiple lines of evidence",
+        "url": "/learn/biology-ii/"
+      }
+    ],
+    "micro": [
+      {
+        "topic": "Introduction to microbiology",
+        "outcome": "Distinguish microbial groups and study methods",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Microscopy and measurement",
+        "outcome": "Interpret microscopic evidence",
+        "url": "/games/biology-i/microscopy/"
+      },
+      {
+        "topic": "Cell structure",
+        "outcome": "Compare microbial cellular structures",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Smear preparation",
+        "outcome": "Explain preparation effects on observation",
+        "url": "/games/microbiology/smear-prep/"
+      },
+      {
+        "topic": "Differential staining",
+        "outcome": "Interpret color morphology and limitations",
+        "url": "/games/microbiology/gram-stain/"
+      },
+      {
+        "topic": "Microbial metabolism",
+        "outcome": "Compare microbial energy strategies",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Growth and survival",
+        "outcome": "Interpret factors affecting populations",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Integrative review",
+        "outcome": "Connect structure and function",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Microbial genetics",
+        "outcome": "Explore inheritance and genetic variation",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Control of microbial growth",
+        "outcome": "Explain principles and limitations of control",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Viruses and acellular agents",
+        "outcome": "Contrast cellular and acellular systems",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Host–microbe interactions",
+        "outcome": "Compare beneficial and harmful interactions",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Innate and adaptive immunity",
+        "outcome": "Distinguish defense mechanisms",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Epidemiology and evidence",
+        "outcome": "Interpret patterns and evidence",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Environmental and applied microbiology",
+        "outcome": "Connect microbes to ecosystem processes",
+        "url": "/learn/microbiology/"
+      },
+      {
+        "topic": "Synthesis and review",
+        "outcome": "Integrate microbial structure function and ecology",
+        "url": "/learn/microbiology/"
+      }
+    ],
+    "env": [
+      {
+        "topic": "Environmental science foundations",
+        "outcome": "Distinguish evidence systems and sustainability",
+        "url": "/learn/environmental-science/"
+      },
+      {
+        "topic": "Water cycle",
+        "outcome": "Trace water movement in Earth systems",
+        "url": "/virtual-labs/environmental-science/water/"
+      },
+      {
+        "topic": "Carbon cycle",
+        "outcome": "Connect carbon reservoirs and fluxes",
+        "url": "/virtual-labs/environmental-science/carbon/"
+      },
+      {
+        "topic": "Nitrogen and phosphorus",
+        "outcome": "Compare nutrient transformations",
+        "url": "/virtual-labs/environmental-science/nitrogen/"
+      },
+      {
+        "topic": "Sulfur and oxygen",
+        "outcome": "Connect chemical cycles and ecosystems",
+        "url": "/virtual-labs/environmental-science/sulfur/"
+      },
+      {
+        "topic": "Climate and greenhouse effect",
+        "outcome": "Explain energy balance and greenhouse gases",
+        "url": "/virtual-labs/environmental-science/greenhouse-effect/"
+      },
+      {
+        "topic": "Ocean acidification",
+        "outcome": "Interpret carbonate chemistry change",
+        "url": "/virtual-labs/environmental-science/ocean-acidification/"
+      },
+      {
+        "topic": "Review of Earth systems",
+        "outcome": "Connect feedbacks and cycles",
+        "url": "/learn/environmental-science/"
+      },
+      {
+        "topic": "Population foundations",
+        "outcome": "Interpret demographic data",
+        "url": "/virtual-labs/environmental-science/age-structure/"
+      },
+      {
+        "topic": "Population futures",
+        "outcome": "Compare demographic scenarios",
+        "url": "/virtual-labs/environmental-science/demographic-futures-lab/"
+      },
+      {
+        "topic": "Food systems",
+        "outcome": "Evaluate sustainability tradeoffs",
+        "url": "/virtual-labs/environmental-science/sustainable-farm-lab/"
+      },
+      {
+        "topic": "Soil and water",
+        "outcome": "Relate soil properties to runoff and infiltration",
+        "url": "/virtual-labs/environmental-science/soil-water-lab/"
+      },
+      {
+        "topic": "Eutrophication and hypoxia",
+        "outcome": "Interpret nutrient and oxygen relationships",
+        "url": "/virtual-labs/environmental-science/eutrophication/"
+      },
+      {
+        "topic": "Harmful algal blooms",
+        "outcome": "Compare blooms and evidence",
+        "url": "/virtual-labs/environmental-science/harmful-algal-blooms/"
+      },
+      {
+        "topic": "Sustainability and solutions",
+        "outcome": "Evaluate evidence and environmental tradeoffs",
+        "url": "/learn/environmental-science/"
+      },
+      {
+        "topic": "Synthesis and review",
+        "outcome": "Apply systems reasoning to environmental problems",
+        "url": "/learn/environmental-science/"
+      }
+    ]
+  },
+  "courseNames": {
+    "bio1": "General Biology I",
+    "bio2": "General Biology II",
+    "micro": "Microbiology",
+    "env": "Environmental Science"
+  }
+}
