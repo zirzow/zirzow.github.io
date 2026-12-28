@@ -1,0 +1,746 @@
+[
+  {
+    "url": "/",
+    "title": "Zirzow Lab",
+    "description": "Science education, research, scientific tools and outreach.",
+    "category": "Site"
+  },
+  {
+    "url": "/about.html",
+    "title": "About",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/art.html",
+    "title": "Art",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/artist-cv.html",
+    "title": "Artist Cv",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/science.html",
+    "title": "Science",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/blog.html",
+    "title": "Blog",
+    "description": "",
+    "category": "Journal"
+  },
+  {
+    "url": "/studio-notes/",
+    "title": "Studio Notes",
+    "description": "",
+    "category": "Journal"
+  },
+  {
+    "url": "/journal/water-quality-explained/",
+    "title": "Water Quality Explained",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/water-map.html",
+    "title": "Water Map",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/water-glossary.html",
+    "title": "Water Glossary",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/water-research.html",
+    "title": "Water Research",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/calusa-waterkeeper-water-map.html",
+    "title": "Calusa Waterkeeper Water Map",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/water-current-conditions.html",
+    "title": "Water Current Conditions",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/shells.html",
+    "title": "Shells",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/shell-research.html",
+    "title": "Shell Research",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/shell-morphometrics.html",
+    "title": "Shell Morphometrics",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/shell-dendrograms.html",
+    "title": "Shell Dendrograms",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/shell-phylogenetics.html",
+    "title": "Shell Phylogenetics",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/models.html",
+    "title": "Models",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/research.html",
+    "title": "Research",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/learn.html",
+    "title": "Learn",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/toolbox/",
+    "title": "Toolbox",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/article-search/",
+    "title": "Open-access article search",
+    "description": "Find scholarly resources for evidence-based assignments.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games.html",
+    "title": "Games",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-i/blood-signals/",
+    "title": "Blood Signals",
+    "description": "General Biology I · Inheritance · Relate agglutination patterns to ABO/Rh phenotype and inheritance.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-i/strawberry-dna/",
+    "title": "Strawberry DNA extraction",
+    "description": "General Biology I · Genetics · Explain what each extraction step accomplishes.",
+    "category": "Learn"
+  },
+  {
+    "url": "/biology-i-vocab.html",
+    "title": "Biology I Vocab",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/biology-ii-vocab.html",
+    "title": "Biology Ii Vocab",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/microbiology-vocab.html",
+    "title": "Microbiology Vocab",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/caloosa-riders.html",
+    "title": "Caloosa Riders",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/calusa-waterkeeper.html",
+    "title": "Calusa Waterkeeper",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/cwk-ranger-field-notes.html",
+    "title": "Cwk Ranger Field Notes",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/cycling.html",
+    "title": "Cycling",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/diving.html",
+    "title": "Diving",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/nature.html",
+    "title": "Nature",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/seagrass.html",
+    "title": "Seagrass",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/support.html",
+    "title": "Support Zirzow Lab",
+    "description": "Friends of Zirzow Lab, project impact and ways to help keep science accessible.",
+    "category": "Site"
+  },
+  {
+    "url": "/newsletter-privacy.html",
+    "title": "Newsletter Privacy",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/subscribe.html",
+    "title": "Subscribe",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/games/biology-ii/basidiomycete-life-cycle/",
+    "title": "Basidiomycete Life Cycle",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/cell-cycle-quest/",
+    "title": "Cell Cycle Quest",
+    "description": "General Biology I · Cell division · Distinguish stages of mitosis and interpret chromosome behavior.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/genetics-quest-2/",
+    "title": "Genetics Quest 2",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/genetics-quest/",
+    "title": "Genetics Quest",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/nix-command/",
+    "title": "Nix Command",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/tidebreak/",
+    "title": "Tidebreak",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/screenshots/",
+    "title": "Screenshots",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-i/biomolecules/",
+    "title": "Biomolecules",
+    "description": "General Biology I · Biochemistry · Identify biomolecule classes using experimental evidence.",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/",
+    "title": "Virtual Labs",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/biology-i/",
+    "title": "Biology I",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/biology-ii/",
+    "title": "Biology Ii",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/microbiology/",
+    "title": "Microbiology",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/courses/",
+    "title": "Course chapters",
+    "description": "Assign a self-paced chapter with interactive models.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/",
+    "title": "Biology I",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-ii/",
+    "title": "Biology Ii",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/microbiology/",
+    "title": "Microbiology",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/",
+    "title": "Environmental Science",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/global-cycles-quiz/",
+    "title": "Global Cycles Quiz",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/global-change/",
+    "title": "Global Change",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/greenhouse-effect/",
+    "title": "Greenhouse effect",
+    "description": "Environmental Science · Climate · Explain how greenhouse gases affect Earth's energy balance.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/population-food-soil/",
+    "title": "Population Food Soil",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/population-food-soil/population-foundations/",
+    "title": "Population Foundations",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/population-food-soil/population-dynamics/",
+    "title": "Population Dynamics",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/population-food-soil/food-and-farming/",
+    "title": "Food And Farming",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/population-food-soil/soil-systems/",
+    "title": "Soil Systems",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/population-resource-lab/",
+    "title": "Population Resource Lab",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/demographic-futures-lab/",
+    "title": "Demographic Futures Lab",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/sustainable-farm-lab/",
+    "title": "Sustainable Farm Lab",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/soil-water-lab/",
+    "title": "Soil and water",
+    "description": "Environmental Science · Soil · Compare how soil properties influence infiltration and runoff.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/environmental-science/population-dynamics-quiz/",
+    "title": "Population Dynamics Quiz",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/age-structure/",
+    "title": "Age structure and population data",
+    "description": "Environmental Science · Population · Interpret age structure and discuss demographic implications.",
+    "category": "Learn"
+  },
+  {
+    "url": "/utilities/trail-finder.html",
+    "title": "Trail Finder",
+    "description": "",
+    "category": "Utilities"
+  },
+  {
+    "url": "/index.html",
+    "title": "Zirzow Lab",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/learn/tutorials/science-presentations/",
+    "title": "Science presentations",
+    "description": "Teach clear, evidence-centered scientific slides.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/tutorials/research-posters/",
+    "title": "Research posters",
+    "description": "Guide students through scientific poster design.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/tutorials/",
+    "title": "Tutorials",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/grade-analysis/",
+    "title": "Grade distribution analyzer",
+    "description": "Compare score distributions and export statistics.",
+    "category": "Learn"
+  },
+  {
+    "url": "/journal/water-quality-explained/cape-coral-canalwatch/",
+    "title": "Cape Coral Canalwatch",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/journal/water-quality-explained/what-are-pfas/",
+    "title": "What Are Pfas",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/journal/water-quality-explained/what-is-a-tmdl/",
+    "title": "What Is A Tmdl",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/journal/science-outreach/measles-mmr-and-community-immunity/",
+    "title": "Measles Mmr And Community Immunity",
+    "description": "",
+    "category": "Journal"
+  },
+  {
+    "url": "/utilities/scientific-data-studio.html",
+    "title": "Scientific Data Studio",
+    "description": "Analyze data and create figures.",
+    "category": "Utilities"
+  },
+  {
+    "url": "/utilities/image-studio.html",
+    "title": "Scientific Image Studio",
+    "description": "Measure specimens and count colonies.",
+    "category": "Utilities"
+  },
+  {
+    "url": "/utilities/laboratory-assistant.html",
+    "title": "Laboratory Assistant",
+    "description": "Prepare calculations and unit conversions.",
+    "category": "Utilities"
+  },
+  {
+    "url": "/utilities/scientific-calculator.html",
+    "title": "Scientific Calculator",
+    "description": "",
+    "category": "Utilities"
+  },
+  {
+    "url": "/utilities/3d-builder.html",
+    "title": "3d Builder",
+    "description": "",
+    "category": "Utilities"
+  },
+  {
+    "url": "/utilities/science-traveler.html",
+    "title": "Science Traveler",
+    "description": "",
+    "category": "Utilities"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/",
+    "title": "Environmental Science",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-i/beetle-behavior/",
+    "title": "Beetle behavior",
+    "description": "General Biology I · Scientific inquiry · Design a controlled investigation and interpret preference data.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-i/microscopy/",
+    "title": "MicroQuest",
+    "description": "General Biology I · Microscopy · Distinguish cell types and interpret microscope magnification.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-i/osmosis/",
+    "title": "Osmosis Odyssey",
+    "description": "General Biology I · Membrane transport · Predict water movement under different extracellular solute conditions.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/mycology/",
+    "title": "Fungal diversity",
+    "description": "General Biology II · Biodiversity · Compare fungal structures and ecological roles.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/invertebrates/",
+    "title": "Invertebrates",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/invertebrates-ii/",
+    "title": "Invertebrates Ii",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/animalia-iii/",
+    "title": "Animalia III",
+    "description": "General Biology II · Zoology · Compare representative animal body plans and adaptations.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/botany-i/",
+    "title": "Seedless plants",
+    "description": "General Biology II · Botany · Distinguish major seedless plant traits and life-cycle stages.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/botany-ii/",
+    "title": "Botany Ii",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/foraging/",
+    "title": "Foraging",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/biology-ii/hardy-weinberg/",
+    "title": "Hardy–Weinberg principle",
+    "description": "General Biology II · Evolution · Use allele frequencies to predict genotype frequencies under model assumptions.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/microbiology/smear-prep/",
+    "title": "Smear preparation",
+    "description": "Microbiology · Staining · Explain how preparation affects microscopic observations.",
+    "category": "Learn"
+  },
+  {
+    "url": "/games/microbiology/gram-stain/",
+    "title": "Gram Quest",
+    "description": "Microbiology · Staining · Interpret Gram-stain color and cell morphology.",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/water/",
+    "title": "Water",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/carbon/",
+    "title": "Carbon",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/nitrogen/",
+    "title": "Nitrogen",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/phosphorus/",
+    "title": "Phosphorus",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/sulfur/",
+    "title": "Sulfur",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/oxygen/",
+    "title": "Oxygen",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/ocean-acidification/",
+    "title": "Ocean acidification",
+    "description": "Environmental Science · Ocean chemistry · Connect dissolved carbon dioxide to carbonate chemistry.",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/eutrophication/",
+    "title": "Eutrophication and hypoxia",
+    "description": "Environmental Science · Water quality · Describe relationships among nutrients, production and dissolved oxygen.",
+    "category": "Learn"
+  },
+  {
+    "url": "/virtual-labs/environmental-science/harmful-algal-blooms/",
+    "title": "Harmful Algal Blooms",
+    "description": "",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-01/",
+    "title": "Chapter 1: The Science of Biology",
+    "description": "From curiosity to evidence: investigate how biologists ask questions, test explanations and interpret data.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-02/",
+    "title": "Chapter 2: Chemistry of Life",
+    "description": "Discover how atomic interactions, water, pH and carbon-based molecules make biological systems possible.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-03/",
+    "title": "Chapter 3: Cell Structure and Function",
+    "description": "Compare prokaryotic, animal and plant cells, and connect cellular architecture to the work of life.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-04/",
+    "title": "Chapter 4: Membranes and Transport",
+    "description": "Investigate the fluid mosaic model, selective permeability, diffusion, osmosis and energy-dependent transport.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-05/",
+    "title": "Chapter 5: Metabolism and Enzymes",
+    "description": "Explore the energy transformations that power cells, and investigate how enzymes control the rates of biochemical reactions.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-06/",
+    "title": "Chapter 6: Cellular Respiration and Photosynthesis",
+    "description": "Follow electrons, carbon and energy through cellular respiration and photosynthesis, from glycolysis to the Calvin cycle.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-07/",
+    "title": "Chapter 7: Cell Communication and Division",
+    "description": "Investigate how cellular signals are received and transmitted, and how mitosis and meiosis distribute chromosomes.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-08/",
+    "title": "Chapter 8: Genetics and Inheritance",
+    "description": "Predict inheritance using Mendelian principles, probability, pedigrees and extensions of simple dominant–recessive models.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-09/",
+    "title": "Chapter 9: DNA and Gene Expression",
+    "description": "Trace genetic information from DNA structure and replication through transcription, translation, mutation and regulation.",
+    "category": "Learn"
+  },
+  {
+    "url": "/research/mollusk-observations/",
+    "title": "Mollusk Observations",
+    "description": "",
+    "category": "Research"
+  },
+  {
+    "url": "/about/credentials/",
+    "title": "Credentials",
+    "description": "",
+    "category": "Site"
+  },
+  {
+    "url": "/learn/educators/",
+    "title": "Educator Resource Center",
+    "description": "Lesson plans, teaching activities, classroom resources, assignment builder, rubrics and instructor tools.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-10/",
+    "title": "Chapter 10: Biotechnology and Genomics",
+    "description": "PCR, gel electrophoresis, sequencing, gene editing and interpreting evidence.",
+    "category": "Learn"
+  },
+  {
+    "url": "/learn/biology-i/chapter-11/",
+    "title": "Chapter 11: Evolution and Population Genetics",
+    "description": "Natural selection, genetic drift, gene flow, Hardy–Weinberg, adaptation and evolution.",
+    "category": "Learn"
+  },
+  {
+    "url": "/utilities/",
+    "title": "Scientific utilities",
+    "description": "Scientific calculator, research tools, image and data analysis, science traveler.",
+    "category": "Utilities"
+  }
+]
