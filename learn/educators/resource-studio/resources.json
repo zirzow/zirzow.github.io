@@ -629,6 +629,77 @@
           "Why use percentages rather than raw counts to compare differently sized populations?"
         ]
       ]
+    },
+    {
+      "course": "env",
+      "courseName": "Environmental Science",
+      "topic": "Food Systems & Agriculture",
+      "title": "The pesticide treadmill",
+      "url": "/virtual-labs/environmental-science/pesticide-treadmill/",
+      "minutes": 50,
+      "objective": "Investigate how repeated selection, natural-enemy loss and integrated pest management affect pest populations and crop condition.",
+      "task": "Compare four plots over 24 generations. Initial A/B resistance 2%; calendar interval 2 generations; broad-treatment enemy loss 80%; fitness cost 5%; IPM threshold 100 pests. Repeat with enemy loss 0% while retaining other settings.",
+      "assessment": "Explain natural selection, pest resurgence and tradeoffs using simulated data and primary literature.",
+      "id": "lab-19",
+      "points": 50,
+      "worksheetPdf": "/virtual-labs/environmental-science/pesticide-treadmill/Pesticide-Treadmill-Student-Worksheet.pdf",
+      "cols": [
+        "Generation / plot",
+        "Pests",
+        "A resistance (%)",
+        "Natural enemies",
+        "Crop (%)",
+        "Applications"
+      ],
+      "rows": [
+        "0 / Control",
+        "0 / Calendar A",
+        "0 / A/B rotation",
+        "0 / IPM + flowers",
+        "2 / Control",
+        "2 / Calendar A",
+        "2 / A/B rotation",
+        "2 / IPM + flowers",
+        "8 / Control",
+        "8 / Calendar A",
+        "8 / A/B rotation",
+        "8 / IPM + flowers",
+        "16 / Control",
+        "16 / Calendar A",
+        "16 / A/B rotation",
+        "16 / IPM + flowers",
+        "24 / Control",
+        "24 / Calendar A",
+        "24 / A/B rotation",
+        "24 / IPM + flowers"
+      ],
+      "scenario": "Plot pests versus generation for all four strategies and compare Calendar A in the two runs. The standard PDF includes a graph grid, follow-up data table and point rubric.",
+      "q": [
+        [
+          "Predict which plot will have the fewest pests and which will retain the most natural enemies at generation 24. Justify with a biological mechanism."
+        ],
+        [
+          "Distinguish pesticide resistance from pest resurgence. Why is an initial drop in pests insufficient evidence of long-term control?"
+        ],
+        [
+          "Identify the independent variable, two dependent variables, two controlled conditions, and the untreated control."
+        ],
+        [
+          "Compare Calendar A pest abundance and resistance at generations 2 and 24. Use values and explain how selection changes the population."
+        ],
+        [
+          "Compare crop condition, applications and natural enemies at generation 24. Which management strategy provides the best tradeoff in Run 1? Why is rotation not necessarily a permanent solution?"
+        ],
+        [
+          "Repeat with broad-treatment enemy loss set to 0%. Compare Calendar A at generation 24 with Run 1, using pests, enemies and A resistance. Separate selection from enemy loss."
+        ],
+        [
+          "Use one quantitative finding from the linked primary studies to support or qualify your interpretation. Identify the study, year, result and a limitation of applying it to this simulation."
+        ],
+        [
+          "Identify one model limitation and propose a controlled follow-up experiment that addresses it."
+        ]
+      ]
     }
   ],
   "templates": {
