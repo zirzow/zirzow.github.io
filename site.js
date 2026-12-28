@@ -294,8 +294,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Science Traveler', '/utilities/science-traveler.html']
   ];
   const links = [
-    ['Endurance', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
-    ['Art', '/art.html'],
+    ['Endurance Lab', '/cycling.html', /^\/(?:cycling|running|racing|caloosa-riders)\.html$/],
+    ['Art Studio', '/art.html'],
     ['Gifts', 'https://gift.zirzowlab.org/'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
     ['About', '/about.html'],
