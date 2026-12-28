@@ -272,7 +272,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
     ['Biology Games', '/games.html', /^\/games\//],
     ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
-    ['Educator Tools', '/learn.html#educator-tools', /^\/learn\/grade-analysis\//],
+    ['Educator Resource Center', '/learn/educators/', /^\/learn\/(?:educators|grade-analysis)\//],
     ['Open-Access Article Search', '/learn/article-search/'],
     ['Tutorials', '/learn/tutorials/', /^\/learn\/(?:tutorials|screenshots)\//]
   ];
@@ -291,7 +291,8 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Gifts', 'https://gift.zirzowlab.org/'],
     ['Journal', '/blog.html', /^\/(?:blog|posts|field-notes|studio-notes|journal)\//],
     ['About', '/about.html'],
-    ['Support', '/support.html']
+    ['Support', '/support.html'],
+    ['Search', '/search.html']
   ];
   const path = location.pathname;
   function makeLink([label, href, related]) {
@@ -389,9 +390,9 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
   for (const [index, nav] of [...document.querySelectorAll('.az-header .az-nav nav')].entries()) {
     const learn = makeDisclosure('Learn', '/learn.html', learnPages, index);
     const research = makeDisclosure('Research', '/research.html', researchPages, index);
-    const [endurance, art, gifts, journal, about, support] = links.map(makeLink);
+    const [endurance, art, gifts, journal, about, support, search] = links.map(makeLink);
     const utilities = makeDisclosure('Utilities', '/utilities/', utilityPages, index);
-    nav.replaceChildren(learn, research, utilities, journal, art, endurance, about, gifts, support);
+    nav.replaceChildren(learn, research, utilities, journal, art, endurance, about, gifts, support, search);
   }
 })();
 
