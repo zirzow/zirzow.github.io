@@ -79,3 +79,18 @@
 @media(max-width:840px){.zl-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.zl-hero-grid{grid-template-columns:1fr}.zl-hero-grid figure img{max-height:340px}.zl-hero-copy h1{max-width:none}.zl-action-grid img{height:130px}}
 @media(max-width:620px){.zl-hub .az-wrap{padding-inline:16px}.zl-action-grid,.zl-two,.zl-tool-panel{grid-template-columns:minmax(0,1fr)}.zl-action-grid img{height:190px}.zl-gallery{gap:11px}.zl-gallery-card>div{padding:12px}.zl-gallery-card h3{font-size:18px}.zl-gallery-card p{font-size:14px}.zl-gallery-card a{font-size:14px}.zl-art-open{padding:6px}.zl-hub-nav .az-wrap{gap:2px 16px}.zl-wall{min-height:250px}.zl-hero-grid{gap:20px}.zl-hero-grid figure img{border-radius:12px}}
 @media(max-width:350px){.zl-gallery,.zl-form{grid-template-columns:1fr}}
+
+/* Account-backed studios: preserve large targets and avoid mobile input zoom. */
+.zl-account-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.25rem;background:var(--az-soft);border:1px solid var(--az-edge);padding:16px;border-radius:16px;margin-bottom:16px}
+.zl-account-strip>div{min-width:0}
+.zl-account-strip strong{display:block;color:var(--az-ink);font-size:1.05rem}
+.zl-account-strip p{font-size:15px;color:var(--az-muted);margin:4px 0;overflow-wrap:anywhere}
+.zl-account-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.zl-account-actions .az-button{margin:0;font:700 15px/1.4 system-ui,sans-serif;cursor:pointer}
+.zl-tool-panel textarea,.zl-tool-panel select,.zl-tool-panel input,.zl-tool input,.zl-tool select{font-size:16px}
+.zl-tool-panel textarea{overflow-wrap:anywhere}
+.zl-log-entry>div{min-width:0;overflow-wrap:anywhere}
+.zl-log-entry button{flex-shrink:0}
+.zl-gallery-dialog .az-button,.zl-account-actions .az-button{max-width:100%;white-space:normal}
+@media(max-width:620px){.zl-account-actions{width:100%}.zl-account-actions .az-button{justify-content:center;flex:1 1 100%}.zl-account-strip{padding:12px}.zl-hub .zl-tool-panel,.zl-hub .zl-two,.zl-hub .zl-action-grid{min-width:0}.zl-hub .zl-tool-panel textarea{min-height:132px}.zl-hub .zl-log-list{max-height:unset}.zl-gallery-dialog{max-height:85dvh;width:calc(100% - 24px)}}
+@media(max-width:380px){.zl-form{grid-template-columns:1fr}.zl-gallery{grid-template-columns:1fr}.zl-hero-grid figure img{max-height:280px}}
