@@ -32,7 +32,7 @@
   };
   $('gc-year').addEventListener('input',yearUpdate);yearUpdate();
   const questions=Array.from(document.querySelectorAll('.gc-question')),correct=new Set();
-  const updateProgress=()=>{ $('gc-progress').value=correct.size; $('gc-quiz-score').textContent=correct.size+' of '+questions.length+' correct'+(correct.size===questions.length?' — Excellent work!':''); };
+  const updateProgress=()=>{if(correct.size===questions.length)window.ZLStudentComplete?.({certificate:false,score:100}); $('gc-progress').value=correct.size; $('gc-quiz-score').textContent=correct.size+' of '+questions.length+' correct'+(correct.size===questions.length?' — Excellent work!':''); };
   questions.forEach((q,i)=>{
     const feedback=q.querySelector('.gc-answer'), original=feedback.textContent;
     q.querySelector('.gc-check').addEventListener('click',()=>{

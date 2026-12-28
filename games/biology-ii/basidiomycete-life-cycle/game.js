@@ -1198,7 +1198,7 @@ function dispersal() {
     cleanup = () => clearInterval(id);
   }
 }
-function certificate() {
+function certificate() {window.ZLStudentComplete?.({certificate:true,score:Math.min(100,Math.round(score/10))});
   showActiveChapterReferences();
   delete G.dataset.scene;
   document.body.classList.add("completed");

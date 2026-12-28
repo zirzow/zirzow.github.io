@@ -429,7 +429,7 @@
     byId('printed-name').textContent = byId('certificate-name').value.trim() || 'Student';
   }
 
-  function finishShift() {
+  function finishShift() {window.ZLStudentComplete?.({certificate:true});
     dispatchNext.hidden = true;
     finish.hidden = false;
     const score = points.toLocaleString('en-US') + ' points';

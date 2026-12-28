@@ -103,7 +103,7 @@ function finish(){
  document.getElementById('retry')?.addEventListener('click',()=>start(missed,'review'));
  area.querySelectorAll('[data-retry-index]').forEach(b=>b.addEventListener('click',()=>start([Number(b.dataset.retryIndex)],'review')));
  document.getElementById('restart').addEventListener('click',()=>start(questions.map((_,i)=>i),'practice'));
- if(allMastered())setupCertificate();
+ if(allMastered()){window.ZLStudentComplete?.({certificate:true,score:100});setupCertificate();}
  document.getElementById('result-title').focus();
 }
 render();

@@ -175,5 +175,5 @@ function undo(k){D['p'+k].pop();paint($('#pad'+k),D['p'+k]);if(missing(i).length
 function finish(){
  let errors=missing(i)
  if(errors.length){$('#message').className='warn';$('#message').textContent=errors.join(' ');return}
- D.done=true;delete D.skip;if(score()===100)data.date??=new Date().toLocaleDateString();go(score()===100?6:i+1);celebrate()
+ D.done=true;delete D.skip;if(score()===100){data.date??=new Date().toLocaleDateString();window.ZLStudentComplete?.({certificate:true,score:100});}go(score()===100?6:i+1);celebrate()
 }

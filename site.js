@@ -275,6 +275,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['Introduction to Environmental Science', '/learn/environmental-science/', /^\/learn\/environmental-science\//]
   ];
   const learnPages = [
+    ['My learning (Student Portal)', '/learn/students/', /^\/learn\/students\//],
     ['Courses', '/learn/courses/', /^\/learn\/(?:courses|biology-i|biology-ii|microbiology|environmental-science)\//],
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
     ['Biology Games', '/games.html', /^\/games\//],
@@ -425,3 +426,6 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 /* Community impact: only lightweight, inline support elements. */
 (()=>{const p=location.pathname;if(!document.querySelector('[data-zl-count]')&&p!=='/support.html'&&!/^\/(?:games|virtual-labs|utilities|journal|posts|field-notes|studio-notes|blog)\/.+/.test(p))return;if(!document.querySelector('link[href^="/community-support.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/community-support.css?v=1';document.head.append(css)}const script=document.createElement('script');script.src='/community-support.js?v=1';document.head.append(script)})();
 
+
+/* Optional student learning tracker (does not grant educator privileges). */
+(()=>{const p=location.pathname.replace(/index\.html$/,'');if(!/^\/(?:games\/[^/]+(?:\/[^/]+)?\/|virtual-labs\/environmental-science\/[^/]+\/|learn\/(?:biology-i\/chapter-\d+\/|environmental-science\/.+\/))$/.test(p)||/\/(?:biology-i|biology-ii|microbiology|environmental-science)\/$/.test(p)||/\/(?:nix-command|tidebreak)\//.test(p))return;const q=window.ZLStudentQueue=window.ZLStudentQueue||[];window.ZLStudentComplete=d=>q.push(d||{});const script=document.createElement('script');script.src='/student-learning.js?v=1';document.head.append(script);})();

@@ -328,7 +328,7 @@ function finishPractice(){
   burstConfetti(42);
   $('continueScan').focus();
 }
-function finishInvestigation(){
+function finishInvestigation(){window.ZLStudentComplete?.({certificate:false});
   state='results'; session.finished=new Date().toISOString(); $('game').hidden=true; $('results').hidden=false; $('resultHeading').focus(); updateStats();
   $('sessionInfo').textContent=(session.student?session.student+' · ':'')+'Cell Cycle Quest · Session '+session.id+' · Completed '+new Date(session.finished).toLocaleString()+' ('+session.timezone+')';
   $('practiceSummary').textContent=`Practice summary: ${practiceBank.length} diagram cells completed · ${formatPct(practiceFirstCorrect,practiceAsked)}% first-try accuracy · best streak ${bestStreak} · total Lab XP ${score}.`;

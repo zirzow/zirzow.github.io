@@ -393,7 +393,7 @@ function finish(){if(check()){
 let group=chi(end(1))>3.841,cls=chi(end(1)+s.peers[1].reduce((a,b)=>a+b),100)>3.841
 if(v.sample.startsWith('70 per chamber'))return error('Seven photos show the same ten beetles. Count each animal just once.')
 if(matches.includes(v.compare)&&v.compare!==matches[group?(cls?0:2):(cls?3:1)])return error('Compare the last column of the two experimental rows.')
-if(v.redesign==='Keep the lure on the left every time')return error('Move the lure to find out if the crowd follows the scent or stays on the left.');s.date??=new Date().toLocaleDateString('en-US',{dateStyle:'long'});go(7)}}
+if(v.redesign==='Keep the lure on the left every time')return error('Move the lure to find out if the crowd follows the scent or stays on the left.');s.date??=new Date().toLocaleDateString('en-US',{dateStyle:'long'});window.ZLStudentComplete?.({certificate:true});go(7)}}
 function answers(keys){return keys.split(' ').map(k=>'<b>'+questions[k]+'</b><p class=answer>'+esc(v[k])+'</p>').join('')}
 function personalize(){return '<div class="note no"><label>Name or initials for both downloads (optional)<input autocomplete="off" maxlength="70" value="'+esc(printLabel)+'" oninput="updateLabel(this.value)"></label><small>Leave blank to use only your run code. This label clears when you reload the page.</small></div>'}
 function updateLabel(value){printLabel=value;let label=$('printLabel');label.textContent=value.trim();label.hidden=!value.trim()}

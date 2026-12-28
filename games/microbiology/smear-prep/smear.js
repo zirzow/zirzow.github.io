@@ -694,7 +694,7 @@ function finish() {enableJump(false);trackOptional();
   busy = false;
   $('sp-cases').hidden=$('br-game').hidden=true;
   $('sp-finish-link').onclick=null;
-  const earnedCertificate = completed===7;
+  const earnedCertificate = completed===7;if(earnedCertificate){window.ZLStudentComplete?.({certificate:true});}
   $('sp-play').hidden = true;
   $('sp-review').hidden = true;
   $('sp-finish').hidden = false;

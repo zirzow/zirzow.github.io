@@ -333,7 +333,7 @@ function resetPart(){
 
 function report(){
  const ready=points()===100&&lab.name.trim()&&questions.every((list,i)=>list.every((q,j)=>lab.notes[i+'-'+j]?.trim()));
- const certificate=ready?`<section class="cert" id="certificate"><img src="${artwork}" alt="Two peppered moths"><p>ZIRZOWLAB · GENERAL BIOLOGY II</p><h2>Certificate of completion</h2><h3>${escapeText(lab.name)}</h3><p>Population Genetics · Hardy-Weinberg Principle</p><b>100 / 100 simulation points</b><p>${new Date().toLocaleDateString()}</p></section>`:'';
+ if(ready){window.ZLStudentComplete?.({certificate:true,score:100});}const certificate=ready?`<section class="cert" id="certificate"><img src="${artwork}" alt="Two peppered moths"><p>ZIRZOWLAB · GENERAL BIOLOGY II</p><h2>Certificate of completion</h2><h3>${escapeText(lab.name)}</h3><p>Population Genetics · Hardy-Weinberg Principle</p><b>100 / 100 simulation points</b><p>${new Date().toLocaleDateString()}</p></section>`:'';
  const parts=tabs.slice(1,5).map((label,j)=>[label,complete(j+1)?'Complete':lab.skip[j+1]?'Skipped or unfinished':'Incomplete',complete(j+1)?25:0]);
  return `<section><h2>Population genetics field report</h2><p>${escapeText(lab.name)||'Name missing'} · ${new Date().toLocaleDateString()} · ${points()} / 100 simulation points</p>
  ${table(['Simulation','Status','Points'],parts)}

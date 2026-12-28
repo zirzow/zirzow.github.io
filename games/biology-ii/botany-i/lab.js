@@ -90,7 +90,7 @@ $('#work').oninput=e=>{
 }
 function finish(){
  if(!ready(i)){$('#msg').textContent='Check your identifications and fill every response. '+['Open the capsule diagram.','Draw both organs.','Run both dips.','Open the sori diagram.','Fill all table cells.'][i];return}
- d[i+'done']=true;if(count()===5)d.date=new Date().toLocaleDateString();go(i+1);burst()
+ d[i+'done']=true;if(count()===5){d.date=new Date().toLocaleDateString();window.ZLStudentComplete?.({certificate:true,score:100});}go(i+1);burst()
 }
 function body(){
  return '<h1>Botany I · Bryophytes &amp; Ferns</h1><p>'+esc(d.name||'Unnamed student')+' · '+esc(d.date||new Date().toLocaleDateString())+' · '+count()*20+'/100 completion points</p>'+qs.map((list,j)=>'<section><h2>'+(j+1)+' · '+titles[j]+' — '+(done(j)?'Complete · 20/20':d[j+'skip']?'Skipped · 0/20':'Incomplete · 0/20')+'</h2>'+(j===4?table(true):j===1&&d['1draw']?'<img style="width:360px;max-width:100%" src="'+d['1draw']+'">':j===2?'<p>Water dip '+(d['2plain']?'observed':'missing')+' · Spore dip '+(d['2powder']?'observed':'missing')+'</p>':'')+checks[j].map(([q],k)=>'<div>'+q+' — '+esc(d[j+'c'+k]||'—')+'</div>').join('')+list.map((q,k)=>'<p><b>'+q+'</b><br><span style="white-space:pre-wrap">'+esc(d[j+'q'+k]||'No response')+'</span></p>').join('')+'</section>').join('')

@@ -72,7 +72,7 @@ qfields.forEach((q,i)=>{
  if(answer.length===expected.length&&expected.every(v=>answer.includes(v))){mastered.add(i);q.dataset.result='correct';feedback.textContent='Correct! '+explanation;check.disabled=true;q.querySelectorAll('input').forEach(input=>input.disabled=true);}
  else{q.dataset.result='incorrect';feedback.textContent='Not quite. '+explanation+' Try again.';}
  $('gh-quiz-score').textContent=mastered.size+' of '+qfields.length+' questions mastered';
- if(mastered.size===qfields.length)$('certificate-region').hidden=false;
+ if(mastered.size===qfields.length){$('certificate-region').hidden=false;window.ZLStudentComplete?.({certificate:true,score:100});}
  });q.addEventListener('change',()=>{if(!mastered.has(i)){delete q.dataset.result;feedback.hidden=true;}});
 });
 const eligible=()=>records.size===5&&mastered.size===qfields.length;

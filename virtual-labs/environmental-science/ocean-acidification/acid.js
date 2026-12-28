@@ -41,7 +41,7 @@ quiz.addEventListener('submit',e=>{
   if(correct)score++;f.dataset.result=correct?'correct':'incorrect';
   const note=f.querySelector('.cycle-feedback');note.textContent=(correct?'Correct! ':'Not quite. Correct choice: '+options[answer]+'. ')+why;note.hidden=false;
  });
- passed=score===fields.length;by('acid-score').textContent=score+' of '+fields.length+' correct. '+(passed?'Virtual lab complete! Your certificate is unlocked.':'Review the explanations and try again.');
+ passed=score===fields.length;if(passed){window.ZLStudentComplete?.({certificate:true,score:100});}by('acid-score').textContent=score+' of '+fields.length+' correct. '+(passed?'Virtual lab complete! Your certificate is unlocked.':'Review the explanations and try again.');
  region.hidden=!passed;cert.hidden=true;by('acid-cert-actions').hidden=true;
  if(passed){by('acid-name').focus();region.scrollIntoView({block:'start',behavior:'instant'});}
 });

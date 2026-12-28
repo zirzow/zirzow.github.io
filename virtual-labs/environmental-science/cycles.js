@@ -130,7 +130,7 @@ form.addEventListener('submit',e=>{
  });
  quizPassed=quizScore===fields.length;
  score.textContent='You answered '+quizScore+' of '+fields.length+' correctly. '+(quizPassed?'Lab complete! Your certificate is unlocked.':'Review the explanations and try again.');
- certRegion.hidden=!quizPassed;certificate.hidden=true;by('cycle-cert-actions').hidden=true;
+ if(quizPassed){window.ZLStudentComplete?.({certificate:true,score:100});}certRegion.hidden=!quizPassed;certificate.hidden=true;by('cycle-cert-actions').hidden=true;
  if(quizPassed){by('cycle-name').focus();certRegion.scrollIntoView({block:'start',behavior:'instant'});}
 });
 let issuedName='',issuedDate='';

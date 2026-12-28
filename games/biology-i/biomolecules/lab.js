@@ -82,7 +82,7 @@ function updateCertificateName(){
  const mark=name+" · "+score+"/800 · "+id+" · ZIRZOW LAB · ";document.querySelectorAll("[data-cert-watermark]").forEach(e=>e.textContent=mark.repeat(12));
 }
 
-function finish(){clearInterval(timerId);run++;$("summary").textContent="Four assays complete, three unknowns identified! "+score+" of 800 points earned.";$("certScore").textContent=score+" / 800 points";certIssued=new Date().toISOString();certNonce=Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();$("certDate").textContent=new Date(certIssued).toLocaleString();updateCertificateName();showPanel("finish");$("finishTitle").focus({preventScroll:true});stars(true)}
+function finish(){window.ZLStudentComplete?.({certificate:true,score:Math.round(score/800*100)});clearInterval(timerId);run++;$("summary").textContent="Four assays complete, three unknowns identified! "+score+" of 800 points earned.";$("certScore").textContent=score+" / 800 points";certIssued=new Date().toISOString();certNonce=Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();$("certDate").textContent=new Date(certIssued).toLocaleString();updateCertificateName();showPanel("finish");$("finishTitle").focus({preventScroll:true});stars(true)}
 
 function progressOne(){
  if(fastStep||busy||$("finish").hidden===false)return;

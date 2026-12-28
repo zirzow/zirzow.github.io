@@ -263,7 +263,7 @@ function update(){
 }
 function finish(){
  let a=todo();if(a){if(a[0]==='viewer')view(L[4][step].slice(2).some((_,p)=>!D.seen[L[4][step][0]+'-'+p])?step:missingView());$(a[0]).scrollIntoView({block:'center'});return}
- if(!D.done){D.done=true;D.skip=false;if(score()===100)store.date=new Date().toLocaleDateString();celebrate()}
+ if(!D.done){D.done=true;D.skip=false;if(score()===100){store.date=new Date().toLocaleDateString();window.ZLStudentComplete?.({certificate:true,score:100});}celebrate()}
  go(i+1)
 }
 function celebrate(){
