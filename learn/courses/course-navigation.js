@@ -31,7 +31,7 @@
  if (!location.pathname.startsWith('/learn/biology-i/')) return;
  const menu=document.querySelector('.zl-course-menu');
  if (!menu) return;
- const outlines=[["What makes something alive?","Naming and classifying life","From questions to experiments","Darwin’s orchid and the limits of evidence"],["Atoms and chemical bonds","Water and the chemistry of living systems","Acids, bases, pH and buffers","The four major classes of biomolecules"],["Cells as the fundamental units of life","Organelles and the division of cellular labor","Energy organelles, support and origins","Cell size and microscopy"],["The fluid mosaic model","Passive transport and concentration gradients","Osmosis and tonicity","Active and bulk transport"],["Metabolism, energy and thermodynamics","ATP and energy coupling","Enzymes: catalysts and activation energy","Regulation, inhibition and environmental conditions"],["Cellular respiration: extracting energy from food","Oxidative phosphorylation and fermentation","Photosynthesis: capturing light energy","Energy transformations in ecosystems"],["Cell signaling and responses","The cell cycle and its checkpoints","Mitosis: producing genetically similar daughter cells","Meiosis: reduction and genetic variation"],["Genes, alleles and Mendelian inheritance","Probability and Punnett squares","Dihybrid crosses, independent assortment and linkage","Beyond simple dominance: interpreting complex traits"],["DNA structure and replication","Transcription and RNA processing","Translation and the genetic code","Mutation and gene regulation"],["Amplifying and detecting DNA","Separating molecules by size","Sequencing, genomics and gene editing","Applications and ethical reasoning"],["Variation and natural selection","Mechanisms of evolutionary change","The Hardy–Weinberg baseline","Evolutionary evidence and shared ancestry"]];
+ const outlines=[["What makes something alive?","Naming and classifying life","From questions to experiments","Darwin’s orchid and the limits of evidence"],["Elements, atoms and isotopes","Electrons and chemical bonds","Why water behaves differently","Acids, bases and buffers","The four classes of biomolecules","Chemistry in action · Ant defenses"],["Cells as the fundamental units of life","Organelles and the division of cellular labor","Energy organelles, support and origins","Cell size and microscopy"],["The fluid mosaic model","Passive transport and concentration gradients","Osmosis and tonicity","Active and bulk transport"],["Metabolism, energy and thermodynamics","ATP and energy coupling","Enzymes: catalysts and activation energy","Regulation, inhibition and environmental conditions"],["Cellular respiration: extracting energy from food","Oxidative phosphorylation and fermentation","Photosynthesis: capturing light energy","Energy transformations in ecosystems"],["Cell signaling and responses","The cell cycle and its checkpoints","Mitosis: producing genetically similar daughter cells","Meiosis: reduction and genetic variation"],["Genes, alleles and Mendelian inheritance","Probability and Punnett squares","Dihybrid crosses, independent assortment and linkage","Beyond simple dominance: interpreting complex traits"],["DNA structure and replication","Transcription and RNA processing","Translation and the genetic code","Mutation and gene regulation"],["Amplifying and detecting DNA","Separating molecules by size","Sequencing, genomics and gene editing","Applications and ethical reasoning"],["Variation and natural selection","Mechanisms of evolutionary change","The Hardy–Weinberg baseline","Evolutionary evidence and shared ancestry"]];
  const css=document.createElement('style');
  css.textContent=`
  .zl-course-menu .bio-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center}
@@ -64,14 +64,14 @@
   toggle.onclick=()=>expand(list.hidden);
   link.before(row,list);row.append(link,toggle);expand(active);
   const items=outlines[n-1].map((label,i)=>['section-'+(i+1),n+'.'+(i+1),label]);
-  if(n===1)items.push(['check','Quiz','Chapter 1 assessment']);
+  if(n<=2)items.push(['check','Quiz','Chapter '+n+' assessment']);
   items.forEach(([id,num,title],i)=>{
    const li=document.createElement('li'), a=document.createElement('a'), number=document.createElement('b'), name=document.createElement('span');
    number.textContent=num;name.textContent=title;a.append(number,name);li.append(a);list.append(li);
    const url=link.pathname+'#'+id;
    a.href=url;
    if(!active)return;
-   if(n===1&&steps){
+   if(n<=2&&steps){
     const step=steps.children[i];
     function sync(){
      const locked=steps.closest('[hidden]')!==null||step.disabled;
