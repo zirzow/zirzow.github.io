@@ -67,15 +67,51 @@ checks.forEach(([title,opts,right,why],i)=>{
  };sections[i].append(box)
 });
 $('listen01').onclick=()=>{const b=document.querySelector('.zirzow-reader-start');if(b){b.click();if(!b.dataset.linked)new MutationObserver(()=>$('listen01').textContent=b.textContent==='Read aloud'?'Read section aloud':b.textContent).observe(b,{childList:true,subtree:true,characterData:true});b.dataset.linked='1';$('listen01').textContent=b.textContent;}else warn('Read aloud unavailable. Try your device’s screen reader.')};
+const notes=[[1,"For side length s, surface area divided by volume is 6s²/s³ = 6/s. Doubling s gives 3/s. The cube has half as much surface for each unit of volume.","Surface area grows fourfold, but volume grows eightfold. The denominator grows faster.",null,"The ratio would stay constant only if area and volume grew by the same factor."],[2,"A nuclear envelope separates nuclear chromosomes from the cytoplasm in eukaryotes. Bacterial DNA occupies a region called the nucleoid without that envelope.","Many bacteria have walls, as do plants and fungi. A wall alone cannot distinguish these groups.","Both cell types need ribosomes to make proteins. Their presence alone cannot identify the cell type.",null],[3,"An ion interacts favorably with polar water molecules. Moving a charge into the fatty acid tails costs energy, which explains why ion channels provide a polar path across the membrane.",null,"Water orients around charged particles and stabilizes them. The difficulty arises when an ion leaves that environment.","Surface carbohydrates can help cells recognize one another. The ion still faces the hydrophobic core even where carbohydrates are absent."],[4,"A typical secreted protein enters the rough ER as it is made. Transport vesicles carry it to the Golgi for processing and sorting. A secretory vesicle then fuses with the cell membrane.","The Golgi receives cargo from the ER. Sending it through the nucleus and mitochondria would not deliver it to the cell surface.",null,"Lysosomes digest material and chloroplasts perform photosynthesis. Neither provides the usual starting point for secretion."],[6,"Desmosomes connect intermediate filaments across neighboring cells through adhesion proteins. They distribute pulling forces, so a defect can weaken a tissue even when ion transport works.","Ribosomes make many proteins. The specific clue is that cells lose their mechanical attachment under tension.","Gap junctions let ions and small molecules pass between cells. Look for the junction specialized for resisting a pulling force.",null]];
+const review=document.createElement('div');
+$('result01').after(review);
+const fields=[...form.querySelectorAll('fieldset')];
+const style=document.createElement('style');
+style.textContent='#result01{scroll-margin-top:100px;font-weight:700}.attempt-card{border:1px solid var(--az-edge,#ccdbe2);border-left:5px solid #148578;border-radius:12px;padding:16px;margin:14px 0;overflow-wrap:anywhere}.attempt-card.missed{border-left-color:#ce592b}.attempt-card p{margin:.55rem 0}.attempt-card button{min-height:44px;cursor:pointer;font:inherit;font-weight:bold;padding:6px 12px;border-radius:12px;background:#075c56;color:white;border:none}';
+document.head.append(style);
+function explain(values){
+ review.replaceChildren();
+ const missed=[];
+ const cards=fields.map((field,i)=>{
+  const [section,why,...errors]=notes[i];
+  const correct=errors.indexOf(null),wrong=values[i]!==correct;
+  if(wrong)missed.push(i+1);
+  const card=document.createElement('article');
+  card.className='attempt-card'+(wrong?' missed':'');
+  const add=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;card.append(el);return el};
+  const labels=[...field.querySelectorAll('label')].map(l=>l.textContent.trim());
+  add('strong','Question '+(i+1)+(wrong?' · Incorrect':' · Correct'));
+  add('p',field.querySelector('legend').textContent.replace(/^\d+\.\s*/,''));
+  add('p','Your answer — '+labels[values[i]]);
+  if(wrong){
+   add('p',errors[values[i]]);
+   add('b','Correct answer — '+labels[correct]);
+  }
+  add('p',why);
+  if(wrong){
+   const link=add('button','Review section '+sections[section-1].querySelector('.bio-sec').textContent);
+   link.type='button';link.onclick=()=>go(section-1);
+  }
+  return {wrong,card};
+ });
+ $('result01').append(' '+(missed.length?'Missed '+(missed.length===1?'question ':'questions ')+missed.join(', ')+'.':'All five answers are correct.'));
+ review.append(...cards.sort((a,b)=>Number(b.wrong)-Number(a.wrong)).map(x=>x.card));
+}
+form.addEventListener('change',()=>{review.replaceChildren();$('result01').textContent='Submit again to check your updated answers.'});
 form.onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{const values=[...new FormData(form).values()].map(Number);if(values.length!==5)throw Error();
- await sync('grade',values);if(state.score==null)throw Error();
- $('result01').textContent=state.score/20+' of 5 · '+state.score+'%. '+(pass()?'Chapter 4 is unlocked.':'You need 4 of 5. Review any section and retry.');
- update();if(pass())window.ZLStudentComplete({score:state.best});$('result01').focus()
- }catch{warn('Score not saved. Check your connection and submit again.')}finally{busy=false}
+ form.inert=true;await sync('grade',values);if(state.score==null)throw Error();
+ $('result01').textContent=state.score/20+' of 5 · '+state.score+'%. '+(state.score>=80?'Chapter 4 is unlocked.':pass()?'Your earlier passing score keeps Chapter 4 unlocked.':'You need 4 of 5. Review any section and retry.');
+ form.inert=false;explain(values);update();if(pass())window.ZLStudentComplete({score:state.best});$('result01').focus()
+ }catch{warn('Score not saved. Check your connection and submit again.')}finally{form.inert=false;busy=false}
 };
-form.onreset=()=>{$('result01').textContent=''};
+form.onreset=()=>{review.replaceChildren();$('result01').textContent=''};
 $('scope01').textContent=client?'Progress linked to your account.':'Guest progress stays in this browser.';
 $('trail').hidden=false;warn('');
 let requested=sections.findIndex(s=>'#'+s.id===location.hash);
