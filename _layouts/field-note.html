@@ -1,6 +1,6 @@
 {% assign illustrated_cover = site.data.journal_illustrated_covers[page.url] %}
 {% assign journal_hero_image = page.hero_image | default: page.tile_image | default: illustrated_cover.image %}
-{% assign journal_hero_alt = page.image_alt | default: page.tile_image_alt | default: illustrated_cover.alt %}
+{% assign journal_hero_alt = page.hero_image_alt | default: page.image_alt | default: page.tile_image_alt | default: illustrated_cover.alt %}
 {% unless page.hero_image %}{% assign journal_hero_alt = page.tile_image_alt | default: illustrated_cover.alt | default: page.image_alt %}{% endunless %}
 {% if page.url == '/studio-notes/winter-wonderland/' or page.url == '/studio-notes/christmas-spirit/' %}
   {% assign journal_hero_image = page.tile_image | default: page.image %}
