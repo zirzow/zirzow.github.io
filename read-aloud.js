@@ -25,7 +25,7 @@
   document.body.append(panel);
 
   const blocks = 'h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,caption,td,th,summary,label,legend,button,blockquote,pre';
-  const excluded = '[hidden],[inert],[aria-hidden="true"],script,style,template,noscript,svg,dialog:not([open]),[data-zirzow-reader],.sr-only,.visually-hidden,.az-skip';
+  const excluded = '.zl-listen,[hidden],[inert],[aria-hidden="true"],script,style,template,noscript,svg,dialog:not([open]),[data-zirzow-reader],.sr-only,.visually-hidden,.az-skip';
   let state = 'idle';
   let items = [];
   let index = 0;
@@ -44,8 +44,8 @@
     return style.visibility === 'visible' && style.opacity !== '0' && element.getClientRects().length > 0;
   }
 
-  function collect() {
-    const root = document.querySelector('[data-reading-now]') || document.querySelector('main,[role="main"],#main-content') || document.body;
+  function collect(section) {
+    const root = section || document.querySelector('[data-reading-now]') || document.querySelector('main,[role="main"],#main-content') || document.body;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const chunks = [];
     const visibility = new Map();
@@ -95,8 +95,8 @@
     choose.textContent = active ? 'Cancel' : 'Start from…';
   }
 
-  function startReading(point, requirePoint = false) {
-    const chunks = collect();
+  function startReading(point, requirePoint = false, section = null) {
+    const chunks = collect(section);
     const start = locate(chunks, point);
     if (requirePoint && !start) {
       announce('Click a word in the page text to start reading there.', true);
@@ -124,7 +124,46 @@
     status.textContent = message;
   }
 
+  const players = [];
+  function refreshPlayers() {
+    for (const {root,button,label,end} of players) {
+      const active = state !== 'idle' && root()?.contains(items[index]?.element || null);
+      const playing = active && state === 'reading';
+      const title = playing ? 'Pause' : active ? 'Resume' : 'Play';
+      button.querySelector('path').setAttribute('d',playing ? 'M4 3h4v14H4z M12 3h4v14h-4z' : 'M5 2L18 10L5 18Z');
+      label.textContent = title;
+      button.setAttribute('aria-label', title + ' section aloud');
+      end.hidden = !active;
+    }
+  }
+  function addPlayer(target,root,after) {
+    const bar=document.createElement('div');
+    bar.className='zl-listen';
+    bar.innerHTML='<button type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg><span>Play</span></button><span>Listen to this section</span><button type="button" hidden>Stop</button>';
+    const [button,end]=bar.querySelectorAll('button');
+    const label=button.querySelector('span');
+    players.push({root,button,label,end});
+    button.onclick=()=>{
+      const section=root();
+      if(!section||!supported){primary.click();return}
+      window.getSelection()?.removeAllRanges();
+      if(state!=='idle'&&section.contains(items[index]?.element||null))primary.click();
+      else startReading(null,false,section);
+    };
+    end.onclick=()=>{finish('Reading stopped.');button.focus()};
+    if(after)target.after(bar);else target.prepend(bar);
+  }
+  if(location.pathname.startsWith('/learn/biology-i/chapter-')){
+    const style=document.createElement('style');
+    style.textContent='.zl-listen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;font-size:.9rem;color:var(--az-muted);font-weight:600}.zl-listen button{cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 18px;border-radius:24px;background:#08675b;color:white;border:1px solid transparent;font:700 1rem system-ui}.zl-listen button:hover{background:#064e47}.zl-listen button:focus-visible{outline:3px solid var(--az-accent);outline-offset:3px}.zl-listen button:last-child{background:var(--az-card);color:var(--az-ink);border-color:var(--az-edge);padding-inline:13px}.zl-listen button[hidden]{display:none!important}@media print{.zl-listen{display:none!important}}';
+    document.head.append(style);
+    const trail=document.getElementById('trail');
+    if(trail)addPlayer(trail,()=>document.querySelector('[data-reading-now]'),true);
+    else document.querySelectorAll('.bio-reading[id^="section-"]').forEach(section=>addPlayer(section,()=>section,false));
+    refreshPlayers();
+  }
   function controls() {
+    refreshPlayers();
     primary.textContent = state === 'reading' ? 'Pause' : state === 'paused' ? 'Resume' : 'Read aloud';
     choose.hidden = speed.hidden = voiceMenu.hidden = stop.hidden = state === 'idle';
   }
