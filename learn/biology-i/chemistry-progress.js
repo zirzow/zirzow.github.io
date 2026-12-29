@@ -65,15 +65,51 @@ checks.forEach(([title,opts,right,why],i)=>{
  };sections[i].append(box)
 });
 $('listen01').onclick=()=>{const b=document.querySelector('.zirzow-reader-start');if(b){b.click();if(!b.dataset.linked)new MutationObserver(()=>$('listen01').textContent=b.textContent==='Read aloud'?'Read section aloud':b.textContent).observe(b,{childList:true,subtree:true,characterData:true});b.dataset.linked='1';$('listen01').textContent=b.textContent;}else warn('Read aloud unavailable. Try your device’s screen reader.')};
+const notes=[[1,"Mass number counts protons plus neutrons. Subtract the eight protons from 18 to get ten neutrons. Neutrality tells you the electron count.","Eight is the proton count. Matching it with eight neutrons would give oxygen-16.","Eighteen counts both kinds of particles in the nucleus. Counting all 18 as neutrons would count the protons twice when you add them back.",null],[3,"Oxygen draws shared electrons closer. Because the two O–H bonds meet at an angle, their pulls do not cancel. Water has a partially negative end and a partially positive end.","Partial charges describe an uneven distribution within a molecule. The whole water molecule remains electrically neutral.",null,"Equal sharing would remove the bond dipoles. Even two equal polar bonds pointing in opposite directions would cancel."],[4,"Each unit decrease in pH multiplies hydrogen ion activity by ten. From 8 to 7 to 6 to 5, the ratio is 10 × 10 × 10 = 1,000.",null,"Three counts the steps on a logarithmic scale. Each step represents a tenfold change.","Multiplying three steps by ten treats the changes as additive. Each factor of ten applies to the previous result."],[5,"Hydrolysis consumes water as the linkage breaks. One fragment gains H and the other gains OH, producing two smaller sugars.","Dehydration synthesis forms a linkage and releases water. Check which side of the reaction contains water.","Electron transfer describes oxidation and reduction. The clue here is that water supplies parts to the two products.",null],[5,"Low pH can change charges at the active site and interfere with binding or catalysis. An activity measurement alone cannot distinguish that effect from a change in folding.","Loss of function can occur while the peptide backbone remains intact. Even unfolding need not break peptide bonds.",null,"Changing the charge on a side chain leaves the order of amino acids unchanged."]];
+const review=document.createElement('div');
+$('result01').after(review);
+const fields=[...form.querySelectorAll('fieldset')];
+const style=document.createElement('style');
+style.textContent='#result01{scroll-margin-top:100px;font-weight:700}.attempt-card{border:1px solid var(--az-edge,#ccdbe2);border-left:5px solid #148578;border-radius:12px;padding:16px;margin:14px 0;overflow-wrap:anywhere}.attempt-card.missed{border-left-color:#ce592b}.attempt-card p{margin:.55rem 0}.attempt-card button{min-height:44px;cursor:pointer;font:inherit;font-weight:bold;padding:6px 12px;border-radius:12px;background:#075c56;color:white;border:none}';
+document.head.append(style);
+function explain(values){
+ review.replaceChildren();
+ const missed=[];
+ const cards=fields.map((field,i)=>{
+  const [section,why,...errors]=notes[i];
+  const correct=errors.indexOf(null),wrong=values[i]!==correct;
+  if(wrong)missed.push(i+1);
+  const card=document.createElement('article');
+  card.className='attempt-card'+(wrong?' missed':'');
+  const add=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;card.append(el);return el};
+  const labels=[...field.querySelectorAll('label')].map(l=>l.textContent.trim());
+  add('strong','Question '+(i+1)+(wrong?' · Incorrect':' · Correct'));
+  add('p',field.querySelector('legend').textContent.replace(/^\d+\.\s*/,''));
+  add('p','Your answer — '+labels[values[i]]);
+  if(wrong){
+   add('p',errors[values[i]]);
+   add('b','Correct answer — '+labels[correct]);
+  }
+  add('p',why);
+  if(wrong){
+   const link=add('button','Review section '+sections[section-1].querySelector('.bio-sec').textContent);
+   link.type='button';link.onclick=()=>go(section-1);
+  }
+  return {wrong,card};
+ });
+ $('result01').append(' '+(missed.length?'Missed '+(missed.length===1?'question ':'questions ')+missed.join(', ')+'.':'All five answers are correct.'));
+ review.append(...cards.sort((a,b)=>Number(b.wrong)-Number(a.wrong)).map(x=>x.card));
+}
+form.addEventListener('change',()=>{review.replaceChildren();$('result01').textContent='Submit again to check your updated answers.'});
 form.onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{const values=[...new FormData(form).values()].map(Number);if(values.length!==5)throw Error();
- await sync('grade',values);if(state.score==null)throw Error();
- $('result01').textContent=state.score/20+' of 5 · '+state.score+'%. '+(pass()?'Chapter 3 is unlocked.':'You need 4 of 5. Review any section and retry.');
- update();if(pass())window.ZLStudentComplete({score:state.best});$('result01').focus()
- }catch{warn('Score not saved. Check your connection and submit again.')}finally{busy=false}
+ form.inert=true;await sync('grade',values);if(state.score==null)throw Error();
+ $('result01').textContent=state.score/20+' of 5 · '+state.score+'%. '+(state.score>=80?'Chapter 3 is unlocked.':pass()?'Your earlier passing score keeps Chapter 3 unlocked.':'You need 4 of 5. Review any section and retry.');
+ form.inert=false;explain(values);update();if(pass())window.ZLStudentComplete({score:state.best});$('result01').focus()
+ }catch{warn('Score not saved. Check your connection and submit again.')}finally{form.inert=false;busy=false}
 };
-form.onreset=()=>{$('result01').textContent=''};
+form.onreset=()=>{review.replaceChildren();$('result01').textContent=''};
 $('scope01').textContent=client?'Progress linked to your account.':'Guest progress stays in this browser.';
 $('trail').hidden=false;warn('');
 let requested=sections.findIndex(s=>'#'+s.id===location.hash);
