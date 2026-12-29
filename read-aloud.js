@@ -45,7 +45,7 @@
   }
 
   function collect() {
-    const root = document.querySelector('main,[role="main"],#main-content') || document.body;
+    const root = document.querySelector('[data-reading-now]') || document.querySelector('main,[role="main"],#main-content') || document.body;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const chunks = [];
     const visibility = new Map();
