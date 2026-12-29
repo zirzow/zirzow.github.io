@@ -31,6 +31,33 @@
   let index = 0;
   let offset = 0;
   let rate = 1;
+  const biology = location.pathname.startsWith('/learn/biology-i/chapter-');
+  const rates = [0.5,0.75,1,1.25,1.5,1.75,2];
+  const menus = [];
+  function rateMenu() {
+    const menu=document.createElement('select');
+    menu.className='zl-rate';
+    menu.setAttribute('aria-label','Reading speed');
+    for (const value of rates) menu.add(new Option(value+'×',String(value)));
+    menu.value=String(rate);
+    menus.push(menu);
+    menu.onchange=()=>{
+      rate=Number(menu.value);
+      menus.forEach(other=>other.value=menu.value);
+      try { localStorage.setItem('zl-reading-rate',menu.value) } catch {}
+      applyPlaybackPreference();
+    };
+    return menu;
+  }
+  if (biology) {
+    try {
+      const saved=Number(localStorage.getItem('zl-reading-rate'));
+      if(rates.includes(saved)) rate=saved;
+    } catch {}
+    const floating=rateMenu();
+    floating.hidden=true;
+    speed.replaceWith(floating);
+  }
   let voices = new Map();
   let cursor = 0;
   let utterance = null;
@@ -58,7 +85,7 @@
       const element = parent.closest(blocks) || parent;
       for (const word of node.data.matchAll(/\S+/g)) {
         const text = word[0];
-        if (!chunk || chunk.element !== element || chunk.text.length + 1 + text.length > 220) {
+        if (!chunk || chunk.element !== element || (!biology && chunk.text.length + 1 + text.length > 220)) {
           chunk = { element, text:'', words:[] };
           chunks.push(chunk);
         }
@@ -67,13 +94,30 @@
         chunk.text += text;
       }
     }
-    return chunks;
+    if (!biology) return chunks;
+    const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('en',{granularity:'sentence'}) : null;
+    const result=[];
+    for (const block of chunks) {
+      const ranges=segmenter ? segmenter.segment(block.text) : block.text.matchAll(/.+?(?:[.!?]+(?=\s|$)|$)\s*/g);
+      let i=0;
+      for(const part of ranges){
+        const start=part.index, end=start+(part.segment ?? part[0]).length;
+        const words=[];
+        while(i<block.words.length && block.words[i].offset<end){
+          const w=block.words[i++];
+          words.push({...w,offset:w.offset-start});
+        }
+        if(words.length) result.push({element:block.element,words,text:block.text.slice(start,end).trimEnd()});
+      }
+    }
+    return result;
   }
 
   function selectedPoint() {
     const selection = window.getSelection();
     if (!selection?.rangeCount || selection.isCollapsed) return null;
     const range = selection.getRangeAt(0);
+    if (range===selectionRange) return null;
     if (range.startContainer.nodeType === Node.TEXT_NODE) {
       return { node:range.startContainer, offset:range.startOffset };
     }
@@ -142,6 +186,9 @@
     bar.innerHTML='<button type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg><span>Play</span></button><span>Listen to this section</span><button type="button" hidden>Stop</button>';
     const [button,end]=bar.querySelectorAll('button');
     const label=button.querySelector('span');
+    const caption=bar.children[1];
+    caption.textContent='Speed';
+    caption.after(rateMenu());
     players.push({root,button,label,end});
     button.onclick=()=>{
       const section=root();
@@ -153,9 +200,10 @@
     end.onclick=()=>{finish('Reading stopped.');button.focus()};
     if(after)target.after(bar);else target.prepend(bar);
   }
-  if(location.pathname.startsWith('/learn/biology-i/chapter-')){
+  if(biology){
     const style=document.createElement('style');
     style.textContent='.zl-listen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;font-size:.9rem;color:var(--az-muted);font-weight:600}.zl-listen button{cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 18px;border-radius:24px;background:#08675b;color:white;border:1px solid transparent;font:700 1rem system-ui}.zl-listen button:hover{background:#064e47}.zl-listen button:focus-visible{outline:3px solid var(--az-accent);outline-offset:3px}.zl-listen button:last-child{background:var(--az-card);color:var(--az-ink);border-color:var(--az-edge);padding-inline:13px}.zl-listen button[hidden]{display:none!important}@media print{.zl-listen{display:none!important}}';
+    style.textContent+='@media screen{::highlight(zl-sentence){background-color:#ffe183;color:#142d3a}}.zl-rate{width:auto;min-height:44px;font:600 16px system-ui;border:1px solid #7297a7;background:white;color:#14374b;border-radius:12px;padding:4px 8px;cursor:pointer}.zl-listen{gap:8px}.zl-listen button{padding-inline:12px}.zl-rate:focus-visible{outline:3px solid #e69f22;outline-offset:2px}@media(max-width:440px){.zl-listen>span{display:none}.zl-listen button{padding-inline:9px}}';
     document.head.append(style);
     const trail=document.getElementById('trail');
     if(trail)addPlayer(trail,()=>document.querySelector('[data-reading-now]'),true);
@@ -163,12 +211,33 @@
     refreshPlayers();
   }
   function controls() {
+    if(biology) menus[0].hidden=state==="idle";
     refreshPlayers();
     primary.textContent = state === 'reading' ? 'Pause' : state === 'paused' ? 'Resume' : 'Read aloud';
     choose.hidden = speed.hidden = voiceMenu.hidden = stop.hidden = state === 'idle';
   }
 
+  let selectionRange;
   function mark(element) {
+    if(biology){
+      const registry=window.CSS?.highlights;
+      registry?.delete('zl-sentence');
+      const sel=window.getSelection();
+      if(selectionRange && sel?.rangeCount && sel.getRangeAt(0)===selectionRange) sel.removeAllRanges();
+      selectionRange=null;
+      if(!element)return;
+      const words=items[index].words;
+      const range=document.createRange();
+      range.setStart(words[0].node,words[0].start);
+      const last=words[words.length-1];
+      range.setEnd(last.node,last.end);
+      if(registry && window.Highlight) registry.set('zl-sentence',new Highlight(range));
+      else if(sel && !sel.rangeCount){sel.addRange(range);selectionRange=range}
+      const rect=range.getBoundingClientRect();
+      if(rect.top<80 || rect.bottom>innerHeight-panel.offsetHeight-28)
+        window.scrollBy({top:rect.top-Math.max(85,(innerHeight-panel.offsetHeight-rect.height)/2),behavior:'instant'});
+      return;
+    }
     if (highlighted === element) return;
     highlighted?.classList.remove('zirzow-reader-current');
     highlighted = element;
