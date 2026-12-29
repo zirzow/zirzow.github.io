@@ -25,3 +25,73 @@
   });
   if (links.length) { current(); window.addEventListener('hashchange', current); }
 })();
+
+/* General Biology I chapter outlines. Keep chapter links separate from disclosure controls. */
+(() => {
+ if (!location.pathname.startsWith('/learn/biology-i/')) return;
+ const menu=document.querySelector('.zl-course-menu');
+ if (!menu) return;
+ const outlines=[["What makes something alive?","Naming and classifying life","From questions to experiments","Darwin’s orchid and the limits of evidence"],["Atoms and chemical bonds","Water and the chemistry of living systems","Acids, bases, pH and buffers","The four major classes of biomolecules"],["Cells as the fundamental units of life","Organelles and the division of cellular labor","Energy organelles, support and origins","Cell size and microscopy"],["The fluid mosaic model","Passive transport and concentration gradients","Osmosis and tonicity","Active and bulk transport"],["Metabolism, energy and thermodynamics","ATP and energy coupling","Enzymes: catalysts and activation energy","Regulation, inhibition and environmental conditions"],["Cellular respiration: extracting energy from food","Oxidative phosphorylation and fermentation","Photosynthesis: capturing light energy","Energy transformations in ecosystems"],["Cell signaling and responses","The cell cycle and its checkpoints","Mitosis: producing genetically similar daughter cells","Meiosis: reduction and genetic variation"],["Genes, alleles and Mendelian inheritance","Probability and Punnett squares","Dihybrid crosses, independent assortment and linkage","Beyond simple dominance: interpreting complex traits"],["DNA structure and replication","Transcription and RNA processing","Translation and the genetic code","Mutation and gene regulation"],["Amplifying and detecting DNA","Separating molecules by size","Sequencing, genomics and gene editing","Applications and ethical reasoning"],["Variation and natural selection","Mechanisms of evolutionary change","The Hardy–Weinberg baseline","Evolutionary evidence and shared ancestry"]];
+ const css=document.createElement('style');
+ css.textContent=`
+ .zl-course-menu .bio-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center}
+ .zl-course-menu .bio-row:has([aria-current=page]){background:var(--az-soft);border-radius:8px}
+ .bio-row button{display:grid;place-items:center;min-height:42px;border:0;background:transparent;color:var(--az-accent);cursor:pointer;border-radius:8px}
+ .bio-row button:hover{background:var(--az-soft)}
+ .bio-row button:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+ .bio-row button[aria-expanded=true]:after{transform:rotate(45deg)}
+ .zl-course-menu nav .bio-outline{margin:3px 0 9px 17px;border-left:2px solid var(--az-edge);padding-left:5px}
+ .zl-course-menu nav .bio-outline[hidden]{display:none!important}
+ .zl-course-menu nav .bio-outline a{align-items:baseline;font-size:.82rem;gap:7px;line-height:1.4;padding:8px 6px}
+ .bio-outline b{color:var(--az-accent);font-size:.76rem;white-space:nowrap}
+ .bio-outline a[aria-disabled=true]{color:var(--az-muted);cursor:default;font-weight:400}
+ .bio-outline a[aria-disabled=true]::after{content:"";flex:none;width:10px;height:12px;background:currentColor;clip-path:polygon(0 40%,15% 40%,15% 15%,30% 0,70% 0,85% 15%,85% 40%,69% 40%,69% 21%,58% 14%,42% 14%,31% 21%,31% 40%,100% 40%,100% 100%,0 100%);margin-left:auto}
+ @media(max-width:850px){.zl-course-menu .bio-row{grid-template-columns:minmax(0,1fr) 44px}.bio-row button,.zl-course-menu nav .bio-outline a{min-height:44px}}
+ `;
+ document.head.append(css);
+ const path=location.pathname.replace(/index\.html$/,'');
+ const steps=document.getElementById('stepNav');
+ menu.querySelectorAll('a.zl-chapter-link').forEach(link=>{
+  const m=link.pathname.match(/\/chapter-(\d+)\/$/);
+  if(!m)return;
+  const n=Number(m[1]), active=path===link.pathname;
+  if(!outlines[n-1])return;
+  const row=document.createElement('div'), list=document.createElement('ol'), toggle=document.createElement('button');
+  row.className='bio-row';list.className='bio-outline';list.id='bio-outline-'+n;
+  toggle.type='button';toggle.setAttribute('aria-controls',list.id);
+  toggle.setAttribute('aria-label','Chapter '+n+' sections');
+  function expand(open){list.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+  toggle.onclick=()=>expand(list.hidden);
+  link.before(row,list);row.append(link,toggle);expand(active);
+  const items=outlines[n-1].map((label,i)=>['section-'+(i+1),n+'.'+(i+1),label]);
+  if(n===1)items.push(['check','Quiz','Chapter 1 assessment']);
+  items.forEach(([id,num,title],i)=>{
+   const li=document.createElement('li'), a=document.createElement('a'), number=document.createElement('b'), name=document.createElement('span');
+   number.textContent=num;name.textContent=title;a.append(number,name);li.append(a);list.append(li);
+   const url=link.pathname+'#'+id;
+   a.href=url;
+   if(!active)return;
+   if(n===1&&steps){
+    const step=steps.children[i];
+    function sync(){
+     const locked=steps.closest('[hidden]')!==null||step.disabled;
+     if(locked){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Complete the preceding section first'}
+     else{a.href=url;a.removeAttribute('aria-disabled');a.removeAttribute('title')}
+     if(step.getAttribute('aria-current')==='step')a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+    }
+    new MutationObserver(sync).observe(step,{attributes:true});
+    new MutationObserver(sync).observe(document.getElementById('trail'),{attributes:true,attributeFilter:['hidden']});
+    sync();
+    a.onclick=e=>{e.preventDefault();if(a.hasAttribute('href'))step.click();else e.stopPropagation()};
+   }else{
+    const mark=()=>{if((location.hash||'#section-1')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')};
+    mark();window.addEventListener('hashchange',mark);
+   }
+  });
+  if(active){
+   const nav=menu.querySelector('nav');
+   const reveal=()=>{if(menu.open&&row.getBoundingClientRect().bottom>nav.getBoundingClientRect().bottom)nav.scrollTop+=row.getBoundingClientRect().top-nav.getBoundingClientRect().top-12};
+   menu.addEventListener('toggle',reveal);requestAnimationFrame(reveal);
+  }
+ });
+})();
