@@ -66,15 +66,52 @@ checks.forEach(([title,opts,right,why],i)=>{
  };sections[i].append(box)
 });
 $('listen01').onclick=()=>{const b=document.querySelector('.zirzow-reader-start');if(b){b.click();if(!b.dataset.linked)new MutationObserver(()=>$('listen01').textContent=b.textContent==='Read aloud'?'Read section aloud':b.textContent).observe(b,{childList:true,subtree:true,characterData:true});b.dataset.linked='1';$('listen01').textContent=b.textContent;}else warn('Read aloud unavailable. Try your device’s screen reader.')};
+const notes=[[3,"Compare the fraction choosing darkness with the fraction expected by chance. Equal temperature and humidity help isolate light as the factor being tested.","Interesting is a personal judgment. What behavior could two observers count?",null,"This broad claim could be challenged with a counterexample, but it leaves the behavior and conditions unspecified."],[3,"The dependent variable is the outcome you record. Divide the number choosing darkness by the total number tested to report a proportion.",null,"Light is what the investigator varies. The beetles’ response to that change is the outcome.","A constant temperature is a control. It helps rule out a second explanation for the beetles’ choices."],[3,"If the dark side is always warmer, a preference for warmth and a preference for darkness predict the same result. Match temperatures to separate them.","There is still one measured response, the beetles’ choice. Two conditions vary together.","You can observe a choice even when its cause is uncertain.",null],[3,"Independent observations reduce random sampling error. A consistent bias, such as always putting darkness on the left when beetles favor that side, can persist even in a large sample.",null,"Removing randomization can tie a side preference to a treatment. It does not add independent observations.","Changing two factors together makes it harder to identify which factor caused a response."],[1,"Track a population across generations. A shift in how common an inherited variant is provides evidence of evolution, even if no individual changes during its lifetime.","Pore closure is a response to water stress within one plant. It tells us nothing about variant frequencies in later generations.",null,"Growth changes one seedling. To demonstrate evolution, compare inherited traits across generations."]];
+const review=document.createElement('div');
+$('result01').after(review);
+const fields=[...form.querySelectorAll('fieldset')];
+const style=document.createElement('style');
+style.textContent='#result01{scroll-margin-top:100px;font-weight:700}.attempt-card{border:1px solid var(--az-edge,#ccdbe2);border-left:5px solid #148578;border-radius:12px;padding:16px;margin:14px 0;overflow-wrap:anywhere}.attempt-card.missed{border-left-color:#ce592b}.attempt-card p{margin:.55rem 0}.attempt-card button{min-height:44px;cursor:pointer;font:inherit;font-weight:bold;padding:6px 12px;border-radius:12px;background:#075c56;color:white;border:none}';
+document.head.append(style);
+function explain(values){
+ review.replaceChildren();
+ const missed=[];
+ const cards=fields.map((field,i)=>{
+  const [section,why,...errors]=notes[i];
+  const correct=errors.indexOf(null),wrong=values[i]!==correct;
+  if(wrong)missed.push(i+1);
+  const card=document.createElement('article');
+  card.className='attempt-card'+(wrong?' missed':'');
+  const add=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;card.append(el);return el};
+  const labels=[...field.querySelectorAll('label')].map(l=>l.textContent.trim());
+  add('strong','Question '+(i+1)+(wrong?' · Incorrect':' · Correct'));
+  add('p',field.querySelector('legend').textContent.replace(/^\d+\.\s*/,''));
+  add('p','Your answer — '+labels[values[i]]);
+  if(wrong){
+   add('p',errors[values[i]]);
+   add('b','Correct answer — '+labels[correct]);
+  }
+  add('p',why);
+  if(wrong){
+   const link=add('button','Review section '+sections[section-1].querySelector('.bio-sec').textContent);
+   link.type='button';link.onclick=()=>go(section-1);
+  }
+  return {wrong,card};
+ });
+ $('result01').append(' '+(missed.length?'Missed '+(missed.length===1?'question ':'questions ')+missed.join(', ')+'.':'All five answers are correct.'));
+ review.append(...cards.sort((a,b)=>Number(b.wrong)-Number(a.wrong)).map(x=>x.card));
+}
+form.addEventListener('change',()=>{review.replaceChildren();$('result01').textContent='Submit again to check your updated answers.'});
+fields[0].querySelector('legend').textContent='1. Which hypothesis gives the clearest testable prediction for the beetle choice chamber?';
 form.onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{const values=[...new FormData(form).values()].map(Number);if(values.length!==5)throw Error();
- await sync('grade',values);if(state.score==null)throw Error();
- $('result01').textContent=state.score/20+' of 5 · '+state.score+'%. '+(pass()?'Chapter 2 is unlocked.':'You need 4 of 5. Review any section and retry.');
- update();if(pass())window.ZLStudentComplete({score:state.best});$('result01').focus()
- }catch{warn('Score not saved. Check your connection and submit again.')}finally{busy=false}
+ form.inert=true;await sync('grade',values);if(state.score==null)throw Error();
+ $('result01').textContent=state.score/20+' of 5 · '+state.score+'%. '+(state.score>=80?'Chapter 2 is unlocked.':pass()?'Your earlier passing score keeps Chapter 2 unlocked.':'You need 4 of 5. Review any section and retry.');
+ form.inert=false;explain(values);update();if(pass())window.ZLStudentComplete({score:state.best});$('result01').focus()
+ }catch{warn('Score not saved. Check your connection and submit again.')}finally{form.inert=false;busy=false}
 };
-form.onreset=()=>{$('result01').textContent=''};
+form.onreset=()=>{review.replaceChildren();$('result01').textContent=''};
 $('scope01').textContent=client?'Progress linked to your account.':'Guest progress stays in this browser.';
 $('trail').hidden=false;warn('');
 let requested=sections.findIndex(s=>'#'+s.id===location.hash);
