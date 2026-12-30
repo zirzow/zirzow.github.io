@@ -14,7 +14,7 @@ let assets=new Set;for(let el of [e,...e.querySelectorAll('*')]){
 if(el.offsetWidth<w*.4||el.offsetHeight<70)continue;
 if(el.tagName=='IMG'){if(!el.naturalWidth)status.push("img");assets.add(el.currentSrc||el.src)}
 for(let k of [null,'::before','::after']){let c=f.contentWindow.getComputedStyle(el,k);if(k&&c.content=='none')continue;
-for(let m of c.backgroundImage.matchAll(/url\\("([^"]+)"\\)/g))assets.add(m[1])}}
+for(let m of c.backgroundImage.matchAll(/url\("([^"]+)"\)/g))assets.add(m[1])}}
 if(!assets.size)status.push("noart");
 for(let u of assets){if(seen.has(u))status.push("same-"+seen.get(u));else seen.set(u,i+first)}
 if(e.hasAttribute('data-panorama')&&w<761&&hr.top-rect.top<140)status.push("crop");
