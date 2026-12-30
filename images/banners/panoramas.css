@@ -1,7 +1,8 @@
 @media screen {
-body [data-panorama]{position:relative;isolation:isolate;overflow:hidden;background:#092838 linear-gradient(90deg,#061f30f7 0%,#072b3ce8 34%,#052239ba 55%,#04223919 83%),var(--scene-art) 76% center/cover no-repeat!important;color:white}
+body [data-panorama]{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#061f30f7 0%,#072b3ce8 34%,#052239d6 55%,#04223938 83%),#092838 var(--scene-art) 76% center/cover no-repeat!important;color:white}
 body [data-panorama]::before,body [data-panorama]::after{content:none!important}
 body [data-panorama] > img,body [data-panorama] > .env-landscape-art{display:none!important}
+body [data-panorama] :is(h1,p,.az-kicker){text-shadow:0 1px 4px #031c2e}
 body [data-panorama] h1{overflow-wrap:anywhere;text-wrap:balance}
 body [data-panorama] canvas{opacity:.42}
 }
