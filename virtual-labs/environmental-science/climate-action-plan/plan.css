@@ -1,0 +1,100 @@
+.cap{--pine:#0c4943;--cream:#f4f3ea;--ink:#142f32;--line:#c7d9d2;--leaf:#e5f1e9;background:var(--cream);color:var(--ink);font:17px/1.67 system-ui,sans-serif}
+.cap *{box-sizing:border-box;min-width:0}
+.cap a{color:#07594f;text-underline-offset:4px}
+.cap .coast{background:linear-gradient(90deg,#052523f7,#062724c9 35%,transparent 78%),#052523 url(banner.webp) 72% center/cover;color:white}
+.cap .coast .az-wrap{padding-block:clamp(55px,6vw,108px)}
+.cap .coast a{color:white}
+.cap .coast h1{font:600 clamp(50px,7vw,94px)/1 Georgia,serif;color:#fff;letter-spacing:-.045em}
+.cap .coast p{max-width:36ch;font-size:1.2rem}
+.cap .ey,.cap .coast p.ey{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#216559;margin:12px 0}
+.cap .coast p.ey{color:#f1d69e;max-width:none;margin-top:34px}
+.cap .body{max-width:1080px;margin:auto;padding:20px 24px 60px}
+.cap nav,.cap .actions,.cap #tabs{display:flex;flex-wrap:wrap;gap:8px}
+.cap nav a{padding:8px 14px;background:#dce9df;border-radius:50px;font-weight:650;text-decoration:none;font-size:.95rem}
+.cap .meta{font-weight:700;margin-bottom:0}
+.cap #save{font-size:.9rem;margin:4px 0}
+.cap :is(article,section){margin:24px 0;border-radius:22px;background:white;padding:clamp(22px,4vw,56px);box-shadow:0 4px 16px #032a1d09;scroll-margin-top:14px}
+.cap article{padding-inline:clamp(26px,8vw,100px)}
+.cap .body h2,.cap #paper h2{font:600 clamp(32px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-.033em;color:#103f3a}
+.cap .body h3,.cap #paper h3{font:600 clamp(24px,3vw,31px)/1.2 Georgia,serif;color:#143f3c;margin:1.35em 0 .55em}
+.cap .body h4{font-size:1.22rem;line-height:1.28;margin:6px 0}
+.cap .lead{font:1.42rem/1.48 Georgia,serif}
+.cap sup a{text-decoration:none;font-weight:700;margin-right:3px}
+.cap .call,.cap .example,.cap details{background:#edf5ef;border-radius:15px;padding:20px;margin:22px 0}
+.cap .example{background:#fff5da;border-left:5px solid #d9a446}
+.cap :is(.call,.example,details)>:first-child{margin-top:0}
+.cap :is(.call,.example,details)>:last-child{margin-bottom:0}
+.cap .math{font-variant-numeric:tabular-nums;font-weight:750;color:#164d42}
+.cap .cases,.cap .duo,.cap .thirds,.cap #projects,.cap #inventory{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cap .thirds{grid-template-columns:repeat(3,1fr)}
+.cap .cases>div,.cap .thirds>div,.cap #inventory>div,.cap #projects label,.cap .plan{border:1px solid var(--line);padding:18px;border-radius:15px;background:#f9fbf8}
+.cap :is(.cases,.thirds,#inventory) p{margin:7px 0;font-size:1rem}
+.cap .cases p.ey{font-size:.75rem}
+.cap summary{font-weight:750;cursor:pointer}
+.cap button,.cap .cta{cursor:pointer;background:var(--pine);border:1px solid var(--pine);color:white;display:inline-block;padding:12px 18px;min-height:46px;border-radius:10px;margin:4px 0;text-decoration:none;font:700 1rem/1.28 system-ui;max-width:100%}
+.cap .coast .cta{background:#ffda93;color:#102e28}
+.cap button.light,.cap button[aria-pressed=false]{background:#fff;color:var(--pine)}
+.cap button:disabled{opacity:.5;cursor:default}
+.cap button:hover,.cap .cta:hover{filter:brightness(1.12)}
+.cap :focus-visible{outline:3px solid #da8427;outline-offset:3px}
+.cap label{display:block;font-weight:650;margin:14px 0}
+.cap input,.cap textarea,.cap select{font:1rem/1.45 system-ui;accent-color:var(--pine);color:var(--ink);background:white}
+.cap input:not([type=radio],[type=checkbox]),.cap textarea,.cap select{width:100%;border-radius:9px;border:1px solid #70928a;padding:10px;min-height:46px;margin:6px 0;display:block}
+.cap textarea{min-height:120px;resize:vertical}
+.cap .panel{position:sticky;top:0;background:#f7faf6;z-index:3;padding:12px;border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 15px #143b3514;margin:16px 0}
+.cap #live{font-size:.95rem;font-weight:650;margin-top:6px}
+.cap #projects label,.cap fieldset label{cursor:pointer;font-weight:400;margin:0}
+.cap #projects label:has(:checked),.cap fieldset label:has(:checked){background:var(--leaf);box-shadow:inset 0 0 0 2px var(--pine)}
+.cap #projects label{scroll-margin-top:160px}
+.cap #projects :is(small,b){display:block;margin-top:8px}
+.cap small{font-size:.9rem}
+.cap input:is([type=radio],[type=checkbox]){width:20px;height:20px;vertical-align:middle;margin:0 9px 0 0}
+.cap .track{height:21px;background:#e7ede8;border-radius:4px;position:relative;margin:4px 0 13px}
+.cap .track i{height:100%;display:block;background:#177566;border-radius:4px}
+.cap .track:after{content:"";position:absolute;left:49.0566%;top:-3px;bottom:-3px;border-left:3px dashed #692e15}
+.cap .barline{display:flex;justify-content:space-between;gap:8px;font-size:.94rem}
+.cap .plan h3{margin-top:0}
+.cap fieldset{border:0;border-top:1px solid var(--line);padding:0;margin:22px 0}
+.cap legend{font-weight:700;padding:0 10px 0 0}
+.cap fieldset label{padding:10px;background:#f2f5ef;border-radius:10px;margin-top:6px}
+.cap #cert{padding:35px 12px;border:6px double var(--pine);text-align:center;overflow-wrap:anywhere}
+.cap li{margin:9px 0}
+.cap #sources li:target{background:#fff1bf}
+.cap .warn{color:#85371b}
+.cap .good{color:#07584a}
+@media(max-width:760px){
+.cap .coast{background:linear-gradient(transparent 58%,#052523) top/100% 51vw no-repeat,#052523 url(banner.webp) 83% top/auto 51vw no-repeat}
+.cap .coast .az-wrap{padding:51vw 22px 34px}
+.cap .coast p.ey{margin-top:16px}
+.cap .body{padding:14px 9px}
+.cap :is(section,article){padding:17px;border-radius:15px}
+.cap .cases,.cap .thirds,.cap .duo,.cap #inventory,.cap #projects{grid-template-columns:100%}
+.cap nav{display:grid;grid-template-columns:1fr 1fr}
+.cap nav a{font-size:.86rem;padding:8px;text-align:center}
+.cap .panel{padding:8px}
+.cap #tabs{gap:4px}
+.cap #tabs button{font-size:.83rem;padding:8px}
+.cap #live{font-size:.83rem;line-height:1.4}
+.cap .call,.cap .example,.cap details{padding:14px}
+.cap ul,.cap ol{padding-left:21px}
+.cap .lead{font-size:1.23rem}
+}
+@media(max-height:470px){.cap .panel{position:static}}
+#paper{overflow-wrap:anywhere;white-space:pre-line}
+@media print{
+body[data-cap]>*:not(.cap),body[data-cap] .cap>*:not(.body,#paper),body[data-cap="report"] .cap .body,body[data-cap="certificate"] .cap .body>*:not(#memo),body[data-cap="certificate"] #memo>*:not(#cert),body[data-cap] .cap button{display:none!important}
+body[data-cap] .cap{background:white;font-size:11pt;color:black}
+body[data-cap] .cap .body,body[data-cap] #memo{padding:0;margin:0;box-shadow:none}
+body[data-cap] #paper h3{break-after:avoid;font-size:16pt}
+body[data-cap] #paper p{orphans:3;widows:3}
+body[data-cap] #paper{display:none}
+body[data-cap="report"] #paper{display:block}
+}
+
+/* The plan has its own browser draft; retain the shared learning status and portal link. */
+aside[aria-label="My learning"] > [role="note"]{display:none!important}
+.cap .duo>.call{margin:0}
+.cap .duo>.call p{font-size:1rem}
+.cap #sources li{scroll-margin-top:40px}
+.cap #sources li a{overflow-wrap:anywhere}
+@media(max-width:760px){.cap .coast .az-wrap{padding-bottom:24px}.cap .coast p{font-size:1.05rem}}
