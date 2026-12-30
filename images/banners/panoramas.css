@@ -1,0 +1,42 @@
+@media screen {
+body [data-panorama]{position:relative;isolation:isolate;overflow:hidden;background:#092838 linear-gradient(90deg,#061f30f7 0%,#072b3ce8 34%,#052239ba 55%,#04223919 83%),var(--scene-art) 76% center/cover no-repeat!important;color:white}
+body [data-panorama]::before,body [data-panorama]::after{content:none!important}
+body [data-panorama] > img,body [data-panorama] > .env-landscape-art{display:none!important}
+body [data-panorama] h1{overflow-wrap:anywhere;text-wrap:balance}
+body [data-panorama] canvas{opacity:.42}
+}
+@media screen and (max-width:760px){
+body [data-panorama]{--strip:clamp(148px,39vw,300px);box-sizing:border-box;min-height:0!important;height:auto!important;background:#092838!important;padding-top:calc(var(--strip) + 10px)!important}
+body [data-panorama]::before{content:""!important;position:absolute!important;inset:0 0 auto!important;width:100%!important;height:var(--strip)!important;background:linear-gradient(transparent 64%,#092838),var(--scene-art) 87% center/cover no-repeat!important;z-index:-1;pointer-events:none;transform:none!important;opacity:1!important;animation:none!important}
+body [data-panorama] > .az-wrap{padding-top:8px!important;padding-bottom:28px;min-width:0}
+body [data-panorama] h1{font-size:clamp(1.96rem,8.3vw,3.1rem)!important;line-height:1.08!important;max-width:100%}
+body [data-panorama] canvas{height:var(--strip)!important}
+}
+[data-panorama="buoy"]{--scene-art:url("/images/banners/buoy.webp")}
+[data-panorama="field-notes"]{--scene-art:url("/images/banners/field-notes.webp")}
+[data-panorama="planting"]{--scene-art:url("/images/banners/planting.webp")}
+[data-panorama="lab-glass"]{--scene-art:url("/images/banners/lab-glass.webp")}
+[data-panorama="plant-cells"]{--scene-art:url("/images/banners/plant-cells.webp")}
+[data-panorama="heron"]{--scene-art:url("/images/banners/heron.webp")}
+[data-panorama="agar"]{--scene-art:url("/images/banners/agar.webp")}
+[data-panorama="course-books"]{--scene-art:url("/images/banners/course-books.webp")}
+[data-panorama="classroom"]{--scene-art:url("/images/banners/classroom.webp")}
+[data-panorama="worksheet"]{--scene-art:url("/images/banners/worksheet.webp")}
+[data-panorama="sampling"]{--scene-art:url("/images/banners/sampling.webp")}
+[data-panorama="families"]{--scene-art:url("/images/banners/families.webp")}
+[data-panorama="pedestrians"]{--scene-art:url("/images/banners/pedestrians.webp")}
+[data-panorama="tomatoes"]{--scene-art:url("/images/banners/tomatoes.webp")}
+[data-panorama="soil-profile"]{--scene-art:url("/images/banners/soil-profile.webp")}
+[data-panorama="orbit"]{--scene-art:url("/images/banners/orbit.webp")}
+[data-panorama="ice"]{--scene-art:url("/images/banners/ice.webp")}
+[data-panorama="rainforest"]{--scene-art:url("/images/banners/rainforest.webp")}
+[data-panorama="skyline"]{--scene-art:url("/images/banners/skyline.webp")}
+[data-panorama="snail"]{--scene-art:url("/images/banners/snail.webp")}
+[data-panorama="monarch"]{--scene-art:url("/images/banners/monarch.webp")}
+[data-panorama="bacteria"]{--scene-art:url("/images/banners/bacteria.webp")}
+[data-panorama="junction"]{--scene-art:url("https://upload.wikimedia.org/wikipedia/commons/d/da/Desmosome_-_epithelial_cell_from_mammalian_lung_tissue_-_TEM.jpg")}
+[data-panorama="skills"]{--scene-art:url("/images/banners/skills.webp")}
+[data-panorama="posters"]{--scene-art:url("/images/banners/posters.webp")}
+[data-panorama="presentations"]{--scene-art:url("/images/banners/presentations.webp")}
+[data-panorama="slides"]{--scene-art:url("/images/banners/slides.webp")}
+[data-panorama="watershed"]{--scene-art:url("/images/banners/watershed.webp")}

@@ -60,7 +60,7 @@ The remaining WebP files in this directory are AI-generated decorative illustrat
 Page and source file inventory
 caloosa-riders.html — /images/athletics/caloosa-riders-group.webp
 calusa-waterkeeper-water-map.html — /images/water/journal/cape-coral-canalwatch.webp
-calusa-waterkeeper.html — /assets/bunche-beach/paddle-0766.webp
+calusa-waterkeeper.html — /images/banners/patrol.webp
 cwk-ranger-field-notes.html — /images/banners/field-notes.webp
 diving.html — /images/banners/diving.webp
 drone-aerodynamics.html — /images/banners/aerodynamics.webp
@@ -98,9 +98,41 @@ search.html — /images/banners/search.webp
 studio-notes/index.html — /images/art/studio-notes/flamingos-in-the-starry-night.webp
 utilities/3d-builder.html — /images/banners/model-builder.webp
 utilities/image-studio.html — /images/banners/image-studio.webp
-utilities/index.html — /learn/toolbox/assets/digital-workbench.webp
+utilities/index.html — /images/banners/instruments.webp
 utilities/science-traveler.html — /images/banners/traveler.webp
 utilities/scientific-calculator.html — /images/banners/calculator.webp
 utilities/scientific-data-studio.html — /images/banners/data-studio.webp
 utilities/trail-finder.html — /images/banners/trail-finder.webp
 water-research.html — /images/banners/rainfall.webp
+
+Decorative panoramas generated for Zirzow Lab, except General Biology I (Louisa Howard, public domain TEM, see Chapter 3). About uses shell-study.webp for sharing only.
+water-current-conditions.html — /images/banners/buoy.webp
+research.html — /images/banners/field-notes.webp
+support.html — /images/banners/planting.webp
+virtual-labs/index.html — /images/banners/lab-glass.webp
+virtual-labs/biology-i/index.html — /images/banners/plant-cells.webp
+virtual-labs/biology-ii/index.html — /images/banners/heron.webp
+virtual-labs/microbiology/index.html — /images/banners/agar.webp
+learn/courses/index.html — /images/banners/course-books.webp
+learn/educators/index.html — /images/banners/classroom.webp
+learn/educators/resource-studio/index.html — /images/banners/worksheet.webp
+virtual-labs/environmental-science/index.html — /images/banners/sampling.webp
+learn/environmental-science/population-food-soil/population-foundations/index.html — /images/banners/families.webp
+learn/environmental-science/population-food-soil/population-dynamics/index.html — /images/banners/pedestrians.webp
+learn/environmental-science/population-food-soil/food-and-farming/index.html — /images/banners/tomatoes.webp
+learn/environmental-science/population-food-soil/soil-systems/index.html — /images/banners/soil-profile.webp
+learn/environmental-science/earth-systems/index.html — /images/banners/orbit.webp
+learn/environmental-science/feedback-loops/index.html — /images/banners/ice.webp
+learn/environmental-science/global-cycles-quiz/index.html — /images/banners/rainforest.webp
+learn/environmental-science/population-dynamics-quiz/index.html — /images/banners/skyline.webp
+research/mollusk-observations/index.html — /images/banners/snail.webp
+learn/biology-ii/index.html — /images/banners/monarch.webp
+learn/microbiology/index.html — /images/banners/bacteria.webp
+learn/biology-i/index.html — https://upload.wikimedia.org/wikipedia/commons/d/da/Desmosome_-_epithelial_cell_from_mammalian_lung_tissue_-_TEM.jpg
+learn/tutorials/index.html — /images/banners/skills.webp
+learn/tutorials/research-posters/index.html — /images/banners/posters.webp
+learn/tutorials/science-presentations/index.html — /images/banners/presentations.webp
+games/microbiology/smear-prep/index.html — /images/banners/slides.webp
+calusa-waterkeeper.html — /images/banners/patrol.webp
+learn/environmental-science/water-resources/index.html — /images/banners/watershed.webp
+utilities/index.html — /images/banners/instruments.webp
