@@ -2,66 +2,46 @@ Zirzow Lab banner credits
 
 General Biology I and related science pages
 Public-domain and CC0 figures, displayed as decorative crops. Full context and citations appear with the relevant chapter figures.
-
 bio-0.webp — Santiago Ramón y Cajal
 https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg
-
 bio-1.webp — Berkshire Community College Bioscience Image Library (CC0)
 https://commons.wikimedia.org/wiki/File:Stoma_and_guard_cells_in_succulent_xerophyte_leaf_(35229490736).jpg
-
 bio-2.webp — Ben Mills
 https://commons.wikimedia.org/wiki/File:Beta-D-glucose-3D-balls.png
-
 bio-3.webp — Janice Haney Carr
 https://commons.wikimedia.org/wiki/File:Escherichia_coli_electron_microscopy.jpg
-
 bio-4.webp — Louisa Howard
 https://commons.wikimedia.org/wiki/File:Mitochondria_-_TEM.jpg
-
 bio-5.webp — Appleton’s Guide to Mexico
 https://commons.wikimedia.org/wiki/File:AGTM_D190_The_pineapple_plant.png
-
 bio-6.webp — Elise Smith, USFWS
 https://commons.wikimedia.org/wiki/File:Lotus_flower_nelumbo_nucifera.jpg
-
 bio-7.webp — NHLBI
 https://commons.wikimedia.org/wiki/File:Sickle_cells_illustration.jpg
-
 bio-8.webp — Berkshire Community College Bioscience Image Library (CC0)
 https://commons.wikimedia.org/wiki/File:Mitotic_Stages_in_Apical_Meristem_of_Allium_Root_Tip_%2837385546586%29.jpg
-
 bio-9.webp — NHGRI
 https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png
-
 bio-10.webp — Mariana Ruiz, LadyofHats
 https://commons.wikimedia.org/wiki/File:Mendels_peas.png
-
 bio-11.webp — NHGRI
 https://www.genome.gov/genetics-glossary/DNA-Fingerprinting
-
 bio-12.webp — Berkshire Community College Bioscience Image Library (CC0)
 https://commons.wikimedia.org/wiki/File:Nucleus_of_living_onion_epidermis_cell_(34062338520).jpg
-
-
 bio-14.webp — Berkshire Community College Bioscience Image Library (CC0)
 https://commons.wikimedia.org/wiki/File:Aquatic_Monocot_Root_Elodea_%2835171859074%29.jpg
-
 bio-15.webp — Louisa Howard
 https://commons.wikimedia.org/wiki/File:Pancreatic_acinar_cells_-_TEM.jpg
-
 bio-16.webp — CDC, Evangeline Sowers and Janice Haney Carr
 https://commons.wikimedia.org/wiki/File:Ecoli_dividing.jpg
-
 bio-17.webp — Darryl Leja, NHGRI
 https://commons.wikimedia.org/wiki/File:DNA_base-pair_diagram.jpg
-
 The remaining WebP files in this directory are AI-generated decorative illustrations. They are not field observations, instructional diagrams or research data.
-
 Page and source file inventory
 caloosa-riders.html — /images/athletics/caloosa-riders-group.webp
 calusa-waterkeeper-water-map.html — /images/water/journal/cape-coral-canalwatch.webp
 calusa-waterkeeper.html — /images/banners/patrol.webp
-cwk-ranger-field-notes.html — /images/banners/field-notes.webp
+cwk-ranger-field-notes.html — /images/banners/ranger-notes.webp
 diving.html — /images/banners/diving.webp
 drone-aerodynamics.html — /images/banners/aerodynamics.webp
 drone-anatomy.html — /images/banners/drone-anatomy.webp
@@ -104,7 +84,6 @@ utilities/scientific-calculator.html — /images/banners/calculator.webp
 utilities/scientific-data-studio.html — /images/banners/data-studio.webp
 utilities/trail-finder.html — /images/banners/trail-finder.webp
 water-research.html — /images/banners/rainfall.webp
-
 Decorative panoramas generated for Zirzow Lab, except General Biology I (Louisa Howard, public domain TEM, see Chapter 3). About uses shell-study.webp for sharing only.
 water-current-conditions.html — /images/banners/buoy.webp
 research.html — /images/banners/field-notes.webp
@@ -133,6 +112,5 @@ learn/tutorials/index.html — /images/banners/skills.webp
 learn/tutorials/research-posters/index.html — /images/banners/posters.webp
 learn/tutorials/science-presentations/index.html — /images/banners/presentations.webp
 games/microbiology/smear-prep/index.html — /images/banners/slides.webp
-calusa-waterkeeper.html — /images/banners/patrol.webp
 learn/environmental-science/water-resources/index.html — /images/banners/watershed.webp
-utilities/index.html — /images/banners/instruments.webp
+Pesticide Treadmill — /images/banners/potato-beetle.webp (generated decorative illustration)

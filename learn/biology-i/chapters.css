@@ -86,3 +86,6 @@
 .bio-stop-codon{background:#f5cec5;color:#682a28;border-color:#d89082}
 .bio-muted-codon{opacity:.6}
 @media(max-width:480px){.bio-pathway-row{flex-direction:column;gap:5px}.bio-pathway-node{flex:0 0 auto;min-height:45px}.bio-pathway-arrow{transform:rotate(90deg)}.bio-punnett>div{min-height:58px}.bio-codon{min-width:36px;font-size:.82rem;padding:5px}.bio-seq-output{padding:10px}}
+
+/* Keep prerequisite notices readable before the chapter is opened. */
+#gate h1{font-size:clamp(1.65rem,6.7vw,2.6rem);line-height:1.12;overflow-wrap:anywhere;text-wrap:balance}
