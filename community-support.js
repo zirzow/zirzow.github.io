@@ -40,8 +40,7 @@
     e.preventDefault();const topic=document.getElementById('zl-topic').value;if(!topic)return;
     location.href='/subscribe.html?interest=friends&topic='+encodeURIComponent(topic);
   });
-  async function share(status){
-    const url='https://zirzowlab.org/';
+  async function share(status,url='https://zirzowlab.org/'){
     if(navigator.share){try{await navigator.share({title:'Zirzow Lab',text:'Free science learning and research tools',url});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(url);status.textContent=' Link copied.';}catch(e){status.textContent=' Share this link: '+url;}
   }
@@ -55,10 +54,10 @@
   const aside=node('aside',null,'zl-context');aside.setAttribute('aria-label','Help keep science accessible');
   const text=isLab?'Keep discovering. Share this free activity with another learner.':isTool?'Found this tool helpful? Share it with another curious mind.':'Enjoyed this story? Share it with someone who loves science.';
   aside.append(node('p',text));
-  const link=node('a','Explore ways to support free science');link.href='/support.html';
+  const link=node('a','Tip Amanda on Ko-fi ↗');link.href='https://ko-fi.com/zirzow';link.target='_blank';link.rel='noopener noreferrer';
   const dismiss=node('button','Not now');dismiss.type='button';dismiss.setAttribute('aria-label','Dismiss this optional support invitation');
   dismiss.addEventListener('click',()=>{aside.remove();try{sessionStorage.setItem('zl-context-dismissed','1')}catch(e){}});
-  aside.append(link,dismiss);
+  const shareBtn=node('button','Share this page');shareBtn.type='button';const notice=node('span','');notice.style.overflowWrap='anywhere';notice.setAttribute('role','status');shareBtn.addEventListener('click',()=>share(notice,location.origin+location.pathname));aside.append(link,shareBtn,dismiss,notice);
   try{if(sessionStorage.getItem('zl-context-dismissed'))return}catch(e){}
   // End of content, never inside a canvas, dialog, form, or printed certificate.
   main.after(aside);
