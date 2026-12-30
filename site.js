@@ -424,7 +424,7 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
 
 
 /* Community impact: only lightweight, inline support elements. */
-(()=>{const p=location.pathname;if(!document.querySelector('[data-zl-count]')&&p!=='/support.html'&&!/^\/(?:games|virtual-labs|utilities|journal|posts|field-notes|studio-notes|blog)\/.+/.test(p))return;if(!document.querySelector('link[href^="/community-support.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/community-support.css?v=1';document.head.append(css)}const script=document.createElement('script');script.src='/community-support.js?v=1';document.head.append(script)})();
+(()=>{const p=location.pathname;if(!document.querySelector('[data-zl-count]')&&p!=='/support.html'&&!/^\/(?:games|virtual-labs|utilities|journal|posts|field-notes|studio-notes|blog)\/.+/.test(p))return;if(!document.querySelector('link[href^="/community-support.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/community-support.css?v=1';document.head.append(css)}const script=document.createElement('script');script.src='/community-support.js?v=2';document.head.append(script)})();
 
 
 /* Optional student learning tracker (does not grant educator privileges). */
