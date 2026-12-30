@@ -114,3 +114,5 @@ learn/tutorials/science-presentations/index.html — /images/banners/presentatio
 games/microbiology/smear-prep/index.html — /images/banners/slides.webp
 learn/environmental-science/water-resources/index.html — /images/banners/watershed.webp
 Pesticide Treadmill — /images/banners/potato-beetle.webp (generated decorative illustration)
+
+Subscribe — /images/banners/journal-books.webp (generated decorative illustration of books and a shell)
