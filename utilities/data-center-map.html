@@ -21,7 +21,7 @@ aside{padding:18px;overflow:auto;scrollbar-width:thin}h2{font-size:17px}#search{
 <footer><p><strong>Screening map · December 30, 2026.</strong> This curated Florida sample is incomplete. Facilities may serve many workloads. A listing does not establish AI use, local water demand, habitat loss or permitting status.</p>
 <details open><summary>How to interpret the map</summary><p>Blue circles mark operator-listed locations using Census address matches. Orange diamonds show general areas from proposal records. Fort Meade uses a community reference point and Project Tango uses the neighboring power plant as a landmark. Neither identifies a parcel. Source links open in each site card. Check local records for changes, withdrawals and approvals.</p>
 <p>Compare satellite imagery with each layer separately. A watershed boundary shows where runoff drains. It cannot establish a facility’s water source or discharge destination. Look for habitat connections beyond the ring. Zoom in for finer boundaries. Missing features or blank tiles do not establish that land is unprotected or dry.</p></details>
-<details><summary>Layer sources &amp; map key</summary><div id="sources"></div><p>Near listed sites, wetland snapshots captured December 30, 2026 cover only the area inside the dotted teal square. Original survey dates vary. Outside those areas the map requests live federal tiles. Wetlands follow the federal inventory colors, including green marshes and forested wetlands, blue lakes and purple river channels. Map boundaries are generalized and may be outdated. Confirm wetlands through field delineation and consult appropriate agencies before making land-use decisions.</p>
+<details><summary>Layer sources &amp; map key</summary><div id="sources"></div><p>Local watershed views use a December 30, 2026 snapshot of USGS HUC-8 boundaries. Wider views request USGS data directly. Near listed sites, wetland snapshots captured December 30, 2026 cover only the area inside the dotted teal square. Original survey dates vary. Outside those areas the map requests live federal tiles. Wetlands follow the federal inventory colors, including green marshes and forested wetlands, blue lakes and purple river channels. Map boundaries are generalized and may be outdated. Confirm wetlands through field delineation and consult appropriate agencies before making land-use decisions.</p>
 <p>Base maps Esri World Topographic Map and World Imagery, USGS, NOAA and OpenStreetMap contributors. Address matching by the <a href="https://geocoding.geo.census.gov/">U.S. Census Bureau</a>. Map requests share the displayed area with third-party map services.</p></details></footer>
 </main><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -113,7 +113,8 @@ async function refresh(i){
  drawn[i]=img.addTo(m);return
  }
  let p=new URLSearchParams({f:'geojson',where:'1=1',outFields:fields,geometry:bounds.toBBoxString(),geometryType:'esriGeometryEnvelope',inSR:4326,outSR:4326,maxAllowableOffset:360/(256*2**z),geometryPrecision:6,spatialRel:'esriSpatialRelIntersects'});
- let res=await fetch(url+'/query?'+p,{signal:ctrl.signal}),data=await res.json();
+ let localBasin=i===2&&sites.some(s=>L.latLngBounds([s[2]-.28,s[3]-.34],[s[2]+.28,s[3]+.34]).contains(bounds));
+ let res=await fetch(localBasin?'/utilities/atlas/basins.json':url+'/query?'+p,{signal:ctrl.signal}),data=await res.json();
  if(token!==revision[i])return;
  if(!Array.isArray(data.features))throw Error('No data');
  let partial=data.properties?.exceededTransferLimit||data.exceededTransferLimit||data.features.length>=2000;
@@ -121,7 +122,7 @@ async function refresh(i){
  drawn[i]=L.geoJSON(data,{pane,interactive:true,style:{color,weight:i===2?2:i===0&&z<9?.35:1,fillOpacity:i===2?.025:i===1?.35:.21,dashArray:i===2?'7 4':null},onEachFeature(f,l){
  let p=f.properties,box=document.createElement('div');box.textContent=name+' · '+(p.MANAME||p.Legend||[p.name,p.huc8].join(' '));l.bindPopup(box)
  }}).addTo(m);
- status.textContent=partial?'Partial':data.features.length?'Loaded':'No records';
+ status.textContent=partial?'Partial':localBasin?'Site snapshot':data.features.length?'Loaded':'No records';
  }catch(e){if(token===revision[i]){status.textContent='Retry';errors.add(name);alerts()}}finally{clearTimeout(timer)}
 }
 let timer;function update(){clearTimeout(timer);timer=setTimeout(()=>layers.forEach((_,i)=>refresh(i)),270)}
