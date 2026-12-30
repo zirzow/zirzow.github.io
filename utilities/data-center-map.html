@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Center Environmental Impact Map · Florida | Zirzow Lab</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f2;color:#153d39;font:15px/1.48 system-ui,sans-serif}a{color:#006554;text-underline-offset:3px}button,input,select{font:inherit;color:inherit}button,select,label{cursor:pointer}button,select,input[type=search]{background:white;border:1px solid #c9d9d2;border-radius:9px;padding:9px 12px}button:hover,button[aria-pressed=true]{background:#e1f2e9}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d27415}nav{display:flex;align-items:center;gap:22px;background:#103d39;padding:13px 4vw}nav a{color:#fff;text-decoration:none;font-size:14px}nav a:first-child{font:bold 22px Georgia;margin-right:auto}main{width:94%;max-width:1600px;margin:22px auto}h1,h2,p{margin:0}h1{font:normal clamp(29px,3vw,48px)/1.1 Georgia;letter-spacing:-.03em;margin:4px 0 8px}small,.k{font-size:11px;letter-spacing:.14em;color:#28765e;text-transform:uppercase;font-weight:800}header p,footer,p.hint{color:#486761}.frame{display:grid;grid-template-columns:326px 1fr;box-shadow:0 8px 28px #11393211;border:1px solid #c9d9d2;border-radius:18px;overflow:hidden;margin:18px 0;background:white;height:clamp(620px,73vh,950px)}
+aside{padding:18px;overflow:auto;scrollbar-width:thin}h2{font-size:17px}#search{width:100%;margin:10px 0}.filters,.top{display:flex;gap:8px;align-items:center;justify-content:space-between}.filters label{border:1px solid #d9e3de;border-radius:8px;padding:9px 5px;flex:1;font-size:13px}label{display:flex;align-items:center;gap:7px;min-height:40px}input[type=checkbox]{width:17px;height:17px;accent-color:#126b55;margin:0}.dot,.swatch{display:inline-block;height:12px;width:12px;border-radius:100%;background:#11529b;flex:none}.prop{border-radius:2px;transform:rotate(45deg);background:#cc550b}.swatch{border-radius:3px;width:16px;height:14px}#layers label{border-bottom:1px solid #edf0eb;font-weight:600;font-size:14px;flex-wrap:wrap;padding:8px 0}#layers span{font-size:12px;font-weight:500;margin-left:auto;color:#546760}section{margin:16px 0}.hint,footer{font-size:13px}.place{display:flex;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid #dde6dd;gap:12px;padding:10px}.place span{flex:1}.place b{display:block;font-size:14px}.place em{font:13px system-ui;color:#53716b}.view{position:relative;isolation:isolate;min-width:0;background:#dbeff2}#map{height:100%;width:100%;background:#dbeff2}.tools{position:absolute;z-index:500;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 62px)}.tools button,.tools select{box-shadow:0 2px 9px #15393b1c;font-size:13px;font-weight:650;min-height:39px;padding:7px 10px}.leaflet-popup-content{font:14px/1.42 system-ui;color:#133c38;margin:16px 20px}.leaflet-popup-content p{margin:6px 0}.leaflet-popup-content a{color:#075f4c}.leaflet-popup-content b{display:block;font-size:17px}.pin{display:grid;place-items:center}.pin i{height:19px;width:19px;border:3px solid white;box-shadow:0 0 0 1px #0b332864,0 2px 6px #10283366}.pin .prop{height:21px;width:21px}.leaflet-control-attribution{font-size:10px!important}.leaflet-container a.leaflet-popup-close-button{font-size:22px;width:30px;height:30px}#warning{position:absolute;bottom:35px;left:10px;right:10px;z-index:500;background:#fff2d5;color:#663700;padding:7px;border-radius:6px;font-size:13px}summary{cursor:pointer;font-weight:700;font-size:15px}details{padding:12px 0;border-top:1px solid #ccdbd4}footer p{max-width:94ch;margin:8px 0}#focus{display:none}.frame:fullscreen{height:100%;width:100%;margin:0;border:0;border-radius:0}
+@media(max-width:800px){main{margin:14px auto;width:95%}nav{gap:12px}nav a{font-size:12px}header p{font-size:14px}.frame{display:flex;flex-direction:column;height:auto;margin:12px 0}.view{order:-1;height:55svh;min-height:360px}aside{padding:13px;overflow:visible}.tools button,.tools select{font-size:12px;padding:6px}#expand{display:none}#focus{display:inline-block}#list{max-height:295px;overflow:auto}.leaflet-popup-content{font-size:13px}.filters label{justify-content:center}.leaflet-control-scale{display:none}}
+</style></head><body>
+<nav><a href="/">Zirzow Lab</a><a href="/utilities/">Utilities</a><a href="/learn/environmental-science/">Environmental Science</a></nav>
+<main><header><div class="k">Florida &nbsp; / &nbsp; Environmental atlas</div><h1>Data centers &amp; living landscapes</h1><p>Explore seven existing facilities and two proposals. Select a site to see the surrounding landscape and trace its source.</p></header>
+<div class="frame" id="frame"><aside id="controls">
+<h2>Data centers</h2><div style="height:8px"></div>
+<div class="filters"><label><input type="checkbox" id="existing" checked><i class="dot"></i>Existing · 7</label><label><input type="checkbox" id="proposed" checked><i class="dot prop"></i>Proposed · 2</label></div>
+<section><div class="top"><h2>Environmental layers</h2><button id="clear" style="padding:4px 9px;font-size:13px">Clear</button></div>
+<div id="layers" aria-live="polite"></div>
+<p class="hint" style="margin-top:8px">Select a site for local detail. Wetland snapshots end at the dotted teal border. The dashed circle is a reference distance, not an impact boundary.</p></section>
+<div class="top"><h2>Site directory</h2><span id="count" class="hint" aria-live="polite"></span></div>
+<input type="search" id="search" aria-label="Filter sites by name or location" placeholder="Search city, site or county">
+<div id="list"></div></aside>
+<div class="view" id="view"><div id="map" aria-label="Interactive Florida data center map"></div><div class="tools"><button id="home">↖ All sites</button><select id="radius" aria-label="Reference radius"><option value="0">No ring</option><option>1 mi</option><option selected>3 mi</option><option>5 mi</option><option>10 mi</option></select><button id="base" aria-pressed="false">Satellite</button><button id="expand">Full screen</button><button id="focus">Layers ↓</button></div><div id="warning" hidden role="status"></div></div></div>
+<footer><p><strong>Screening map · December 30, 2026.</strong> This curated Florida sample is incomplete. Facilities may serve many workloads. A listing does not establish AI use, local water demand, habitat loss or permitting status.</p>
+<details open><summary>How to interpret the map</summary><p>Blue circles mark operator-listed locations using Census address matches. Orange diamonds show general areas from proposal records. Fort Meade uses a community reference point and Project Tango uses the neighboring power plant as a landmark. Neither identifies a parcel. Source links open in each site card. Check local records for changes, withdrawals and approvals.</p>
+<p>Compare satellite imagery with each layer separately. A watershed boundary shows where runoff drains. It cannot establish a facility’s water source or discharge destination. Look for habitat connections beyond the ring. Zoom in for finer boundaries. Missing features or blank tiles do not establish that land is unprotected or dry.</p></details>
+<details><summary>Layer sources &amp; map key</summary><div id="sources"></div><p>Near listed sites, wetland snapshots captured December 30, 2026 cover only the area inside the dotted teal square. Original survey dates vary. Outside those areas the map requests live federal tiles. Wetlands follow the federal inventory colors, including green marshes and forested wetlands, blue lakes and purple river channels. Map boundaries are generalized and may be outdated. Confirm wetlands through field delineation and consult appropriate agencies before making land-use decisions.</p>
+<p>Base maps Esri World Topographic Map and World Imagery, USGS, NOAA and OpenStreetMap contributors. Address matching by the <a href="https://geocoding.geo.census.gov/">U.S. Census Bureau</a>. Map requests share the displayed area with third-party map services.</p></details></footer>
+</main><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id),eq='https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/miami-data-centers/',jax='https://cologix.com/data-centers/jacksonville/';
+const sites=[
+['Fort Meade project','Fort Meade · Polk',27.752,-81.802,'Highway 17 North area. Community marker only.','https://cms2.revize.com/revize/fortmeadefl/Notice%20for%20Public%20Hearing%20-%2004-07-26%20P%20%20Z.pdf?t=202603301850330',1],
+['Project Tango','Loxahatchee · Palm Beach',26.6986,-80.3747,'Southern Boulevard. Marker at nearby West County Energy Center.','https://www.centralparkcommercecenter.com/',1],
+['Equinix MI3','Boca Raton · Palm Beach',26.3902,-80.10866,'4680 Conference Way S',eq+'mi3'],
+['Cologix JAX1','Jacksonville · Duval',30.33128,-81.66259,'421 W Church St',jax],
+['Cologix JAX2','Jacksonville · Duval',30.27422,-81.614,'4800 Spring Park Rd',jax],
+['Cologix LAK1','Lakeland · Polk',28.07896,-81.97469,'2850 Interstate Dr','https://cologix.com/data-centers/lakeland/lak1/'],
+['Equinix MI1','Miami · Miami-Dade',25.78275,-80.19306,'50 NE 9th St',eq+'mi1'],
+['CoreSite OR1','Orlando · Orange',28.42662,-81.42267,'9701 S John Young Pkwy','https://www.coresite.com/data-center/or1-orlando-fl'],
+['Hivelocity TPA1','Tampa · Hillsborough',28.02023,-82.5241,'8010 Woodland Center Blvd','https://www.hivelocity.net/products/colocation/tampa-1~/']];
+const root='https://services.arcgis.com/9Jk4Zl9KofTtvg3x/arcgis/rest/services/',wet='https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer';
+const layers=[
+['Wildlife corridor','#85822a',root+'FL_Wildlife_Corridor_2021/FeatureServer/0','Legend',5,'Florida Wildlife Corridor · 2021 priority areas'],
+['Protected lands','#14835a',root+'FL_Conservation_Lands_web/FeatureServer/9','MANAME',9,'Florida Conservation Lands · FNAI managed areas'],
+['Watersheds','#6151b4','https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4','name,huc8',9,'USGS Watershed Boundary Dataset · HUC-8 subbasins'],
+['Wetlands','#359cb6',wet,'',12,'USFWS National Wetlands Inventory']];
+function link(u,name){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>'}
+$('sources').innerHTML=layers.map(d=>'<p>'+link(d[2],d[5])+'</p>').join('')+'<p>'+link('https://www.fws.gov/program/national-wetlands-inventory/web-mapping-services','Wetland mapping guidance')+'</p>';
+document.querySelectorAll('footer a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+if(!window.L){$('map').textContent='Map library unavailable. Reload to retry.';throw Error('Leaflet unavailable')}
+const m=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:5,maxZoom:17,scrollWheelZoom:false,maxBounds:[[20,-94],[36,-73]]});
+L.control.zoom({position:'topright'}).addTo(m);L.control.scale({position:'bottomleft'}).addTo(m);
+const street=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri · USGS · NOAA · OpenStreetMap contributors'}).addTo(m),sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imagery © Esri & partners'});
+$('base').onclick=()=>{let on=m.hasLayer(street);m.removeLayer(on?street:sat);(on?sat:street).addTo(m);$('base').setAttribute('aria-pressed',on)};
+$('expand').hidden=!document.fullscreenEnabled;$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('frame').requestFullscreen();
+document.onfullscreenchange=()=>{$('expand').textContent=document.fullscreenElement?'Exit full screen':'Full screen';m.invalidateSize()};
+$('focus').onclick=()=>$('controls').scrollIntoView();
+new ResizeObserver(()=>m.invalidateSize()).observe($('map'));
+let chosen=null,ring,markers=L.layerGroup().addTo(m);
+function reset(){chosen=null;if(ring)m.removeLayer(ring);m.closePopup()}
+function overview(){reset();m.fitBounds([[24.4,-87.6],[31.05,-79.98]],{paddingTopLeft:[12,54],paddingBottomRight:[16,20]});if(innerWidth<801)m.fitBounds([[25.7,-82.6],[30.4,-80.05]],{paddingTopLeft:[8,52],paddingBottomRight:[8,25],maxZoom:6})}
+function circle(){if(ring)m.removeLayer(ring);let n=parseInt($('radius').value);if(chosen&&n)ring=L.circle(chosen.slice(2,4),{radius:n*1609.344,interactive:false,color:m.hasLayer(sat)?'white':'#143a49',weight:2,dashArray:'6 6',fill:false}).addTo(m)}
+$('radius').onchange=circle;$('base').addEventListener('click',circle);
+function select(s){
+ reset();chosen=s;let pt=s.slice(2,4);if(innerWidth<=800)$('view').scrollIntoView({block:'center'});
+ m.setView(pt,12,{animate:false});circle();update();
+ L.popup({maxWidth:235,autoPanPaddingTopLeft:[10,58],autoPanPaddingBottomRight:[10,12],offset:[0,-9]}).setLatLng(pt).setContent('<small>'+(s[6]?'Proposed · approximate area':'Existing · address match')+'</small><b>'+s[0]+'</b>'+s[1]+'<p>'+s[4]+'</p>'+link(s[5], 'Source')).openOn(m)
+}
+function render(){
+ reset();markers.clearLayers();$('list').replaceChildren();
+ let rows=sites.filter(s=>$(s[6]?'proposed':'existing').checked&&s.slice(0,5).join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()));
+ $('count').textContent=rows.length+' of '+sites.length;
+ if(!rows.length)$('list').textContent='No matches. Change the filters or clear the search.';
+ for(let s of rows){
+ let dot='<i class="dot '+(s[6]?'prop':'')+'"></i>',b=document.createElement('button');
+ b.className='place';b.innerHTML=dot+'<span><b>'+s[0]+'</b><em>'+s[1]+'</em></span>›';b.onclick=()=>select(s);$('list').append(b);
+ L.marker(s.slice(2,4),{title:s[0],icon:L.divIcon({html:dot,className:'pin',iconSize:[36,36]})}).addTo(markers).on('click',()=>select(s));
+ }}
+for(let id of ['existing','proposed','search'])$(id).oninput=()=>{render();overview()};
+$('home').onclick=()=>{$('search').value='';$('existing').checked=$('proposed').checked=true;render();overview()};
+const drawn=[],requests=[],revision=[],errors=new Set();
+function alerts(){
+ $('warning').hidden=!errors.size;$('warning').textContent=Array.from(errors).join(', ')+' incomplete or unavailable. Zoom in or toggle to retry.';
+}
+layers.forEach(([name,color,url,fields,min],i)=>{
+ m.createPane('zone'+i).style.zIndex=320+[10,20,0,30][i];
+ let row=document.createElement('label');row.innerHTML='<input type="checkbox" checked id="on'+i+'"><i class="swatch" style="background:'+color+'"></i>'+name+'<span id="state'+i+'"></span>';
+ $('layers').append(row);$('on'+i).onchange=()=>refresh(i);revision[i]=0;
+});
+async function refresh(i){
+ let [name,color,url,fields,min]=layers[i],status=$('state'+i),token=++revision[i],z=m.getZoom(),bounds=m.getBounds();
+ requests[i]?.abort();if(drawn[i])m.removeLayer(drawn[i]);drawn[i]=null;errors.delete(name);alerts();
+ if(!$('on'+i).checked){status.textContent='Off';return}
+ if(z<min){status.textContent='Zoom '+min+'+';return}
+ status.textContent='Loading…';
+ let ctrl=requests[i]=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+ try{
+ let pane='zone'+i;
+ if(i===3){
+ let crs=m.options.crs,pt=m.getCenter();
+ let idx=sites.findIndex(s=>m.distance(pt,s.slice(2,4))<9500);
+ if(chosen&&m.distance(pt,chosen.slice(2,4))<9500)idx=sites.indexOf(chosen);
+ if(idx>=0){
+ let center=crs.project(L.latLng(sites[idx].slice(2,4))),v=L.point(14500,14500);
+ let area=L.latLngBounds(crs.unproject(center.subtract(v)),crs.unproject(center.add(v)));
+ let photo=L.imageOverlay('/utilities/atlas/nwi-'+idx+'.png',area,{opacity:.7,pane});
+ let group=L.layerGroup([photo,L.rectangle(area,{pane,interactive:false,weight:1,dashArray:'3 5',color:'#1b7387',fill:false})]);
+ photo.on('load',()=>{if(token===revision[i])status.textContent='Site snapshot'}).on('error',()=>{if(token===revision[i]){errors.add(name);alerts();status.textContent='Retry'}});
+ drawn[i]=group.addTo(m);return
+ }
+ let size=m.getSize();
+ let p=new URLSearchParams({bbox:bounds.toBBoxString(),bboxSR:4326,imageSR:3857,size:size.x+','+size.y,format:'png32',transparent:true,f:'image'});
+ let img=L.imageOverlay(url+'/export?'+p,bounds,{opacity:.65,pane});
+ img.on('load',()=>{if(token===revision[i])status.textContent='Inventory'}).on('error',()=>{if(token===revision[i]){status.textContent='Retry';errors.add(name);alerts()}});
+ drawn[i]=img.addTo(m);return
+ }
+ let p=new URLSearchParams({f:'geojson',where:'1=1',outFields:fields,geometry:bounds.toBBoxString(),geometryType:'esriGeometryEnvelope',inSR:4326,outSR:4326,maxAllowableOffset:360/(256*2**z),geometryPrecision:6,spatialRel:'esriSpatialRelIntersects'});
+ let res=await fetch(url+'/query?'+p,{signal:ctrl.signal}),data=await res.json();
+ if(token!==revision[i])return;
+ if(!Array.isArray(data.features))throw Error('No data');
+ let partial=data.properties?.exceededTransferLimit||data.exceededTransferLimit||data.features.length>=2000;
+ if(partial){errors.add(name);alerts()}
+ drawn[i]=L.geoJSON(data,{pane,interactive:true,style:{color,weight:i===2?2:i===0&&z<9?.35:1,fillOpacity:i===2?.025:i===1?.35:.21,dashArray:i===2?'7 4':null},onEachFeature(f,l){
+ let p=f.properties,box=document.createElement('div');box.textContent=name+' · '+(p.MANAME||p.Legend||[p.name,p.huc8].join(' '));l.bindPopup(box)
+ }}).addTo(m);
+ status.textContent=partial?'Partial':data.features.length?'Loaded':'No records';
+ }catch(e){if(token===revision[i]){status.textContent='Retry';errors.add(name);alerts()}}finally{clearTimeout(timer)}
+}
+let timer;function update(){clearTimeout(timer);timer=setTimeout(()=>layers.forEach((_,i)=>refresh(i)),270)}
+$('clear').onclick=()=>{let on=layers.every((_,i)=>!$('on'+i).checked);layers.forEach((_,i)=>$('on'+i).checked=on);$('clear').textContent=on?'Clear':'Show all';update()};
+$('layers').addEventListener('change',()=>{$('clear').textContent=layers.some((_,i)=>$('on'+i).checked)?'Clear':'Show all'});
+for(let base of [street,sat]){
+ base.on('tileerror',()=>{if(m.hasLayer(base)){errors.add('Base map');alerts()}});
+ base.on('loading',()=>{errors.delete('Base map');alerts()});
+}
+render();overview();m.on('moveend',update);update();
+</script></body></html>
