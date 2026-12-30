@@ -50,28 +50,36 @@
  `;
  document.head.append(css);
  const path=location.pathname.replace(/index\.html$/,'');
+ const cc='/learn/biology-i/chapter-communication/';
+ const six=menu.querySelector('a[href="/learn/biology-i/chapter-06/"]');
+ if(six&&!menu.querySelector('a[href="'+cc+'"]')){
+ const li=document.createElement('li');
+ li.innerHTML='<a class="zl-chapter-link" href="'+cc+'"><span class="zl-num">CC</span><span>Cell Communication</span></a>';
+ six.closest('li').before(li);
+ }
+ const communication=["Who receives the message?","Choosing a receptor","Relays and second messengers","Amplification, specificity and shutoff","Across a synapse","Reading the response"];
  const steps=document.getElementById('stepNav');
  menu.querySelectorAll('a.zl-chapter-link').forEach(link=>{
-  const m=link.pathname.match(/\/chapter-(\d+)\/$/);
+  const special=link.pathname===cc;const m=special?[null,"0"]:link.pathname.match(/\/chapter-(\d+)\/$/);
   if(!m)return;
   if(Number(m[1])===4)link.lastElementChild.textContent="The energy of life";const n=Number(m[1]), active=path===link.pathname;
-  if(!outlines[n-1])return;
+  if(special&&active)link.setAttribute("aria-current","page");const outline=special?communication:outlines[n-1];if(!outline)return;
   const row=document.createElement('div'), list=document.createElement('ol'), toggle=document.createElement('button');
-  row.className='bio-row';list.className='bio-outline';list.id='bio-outline-'+n;
+  row.className='bio-row';list.className='bio-outline';list.id='bio-outline-'+(special?'cc':n);
   toggle.type='button';toggle.setAttribute('aria-controls',list.id);
-  toggle.setAttribute('aria-label','Chapter '+n+' sections');
+  toggle.setAttribute('aria-label',special?'Cell Communication sections':'Chapter '+n+' sections');
   function expand(open){list.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
   toggle.onclick=()=>expand(list.hidden);
   link.before(row,list);row.append(link,toggle);expand(active);
-  const items=outlines[n-1].map((label,i)=>['section-'+(i+1),n+'.'+(i+1),label]);
-  if(n<=4)items.push(['check','Quiz','Chapter '+n+' assessment']);
+  const items=outline.map((label,i)=>['section-'+(i+1),(special?'CC':n)+'.'+(i+1),label]);
+  if(n<=4||special)items.push(['check','Quiz',special?'Cell Communication quiz':'Chapter '+n+' assessment']);
   items.forEach(([id,num,title],i)=>{
    const li=document.createElement('li'), a=document.createElement('a'), number=document.createElement('b'), name=document.createElement('span');
    number.textContent=num;name.textContent=title;a.append(number,name);li.append(a);list.append(li);
    const url=link.pathname+'#'+id;
    a.href=url;
    if(!active)return;
-   if(n<=4&&steps&&steps.children[i]){
+   if((n<=4||special)&&steps&&steps.children[i]){
     const step=steps.children[i];
     function sync(){
      const locked=steps.closest('[hidden]')!==null||step.disabled;
