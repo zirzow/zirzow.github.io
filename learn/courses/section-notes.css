@@ -1,6 +1,9 @@
 
 .zn-toggle,.zn-btn{background:#086459;color:white!important;border:none;border-radius:12px;min-height:44px;padding:.65rem 1rem;font:700 1rem system-ui;cursor:pointer}
-.zn-toggle{position:fixed;right:12px;top:47%;z-index:1100;box-shadow:0 3px 15px #1236;border:2px solid white}
+button.zn-toggle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:1100;width:28px;min-width:0;height:60px;padding:0;border:0;border-radius:8px 0 0 8px;box-shadow:-1px 1px 4px #1232;font-size:0;display:flex;align-items:center;justify-content:center;gap:0}
+button.zn-toggle::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8M8 12h5'/%3E%3C/svg%3E")}
+button.zn-toggle:hover{background:#064e46}
+button.zn-toggle:focus-visible{outline:2px solid white;outline-offset:-4px}
 .zn-toggle[hidden],#zn-panel[hidden]{display:none!important}
 #zn-panel{position:fixed;z-index:1200;right:0;top:0;width:min(370px,100%);height:100vh;height:100dvh;background:#f4faf9;color:#123b41;padding:20px 18px max(18px,env(safe-area-inset-bottom));box-sizing:border-box;box-shadow:-6px 0 30px #1233;display:flex;flex-direction:column;gap:12px;overflow:auto;font:16px/1.45 system-ui}
 #zn-panel header{position:static;display:flex;align-items:center;justify-content:space-between;background:none;color:inherit;box-shadow:none;padding:0}
@@ -14,5 +17,5 @@
 #zn-list a{color:var(--sp-accent);font-weight:bold}
 #study-notes{scroll-margin-top:6rem;padding-top:1rem}
 @media(min-width:1150px){body.zn-open{margin-right:370px!important}}
-@media(max-width:850px){.zn-toggle{top:auto;bottom:calc(5.3rem + env(safe-area-inset-bottom));right:6px;font-size:.9rem;padding:8px}#zn-panel{height:75dvh;top:auto;bottom:0;border-radius:18px 0 0 0}}
+@media(max-width:850px){#zn-panel{height:75dvh;top:auto;bottom:0;border-radius:18px 0 0 0}}
 @media print{#zn-panel,.zn-toggle,#study-notes{display:none!important}body.zn-open{margin-right:0!important}}
