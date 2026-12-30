@@ -21,9 +21,9 @@ try{
  const user=await ZLStudent.init();
  if(user)client=await ZLStudent.client();
  else if(localStorage.getItem('zirzow-student-session-v1'))throw Error();
- const prior=client?await client.rpc('bio4_step',{action:'read'}):{data:JSON.parse(localStorage.getItem('zl.bio4.v1')||'{}')};
+ const prior=client?await client.rpc('bio5_step',{action:'read'}):{data:JSON.parse(localStorage.getItem('zl.bio5.v1')||'{}')};
  if(prior.error)throw prior.error;
- if(!(prior.data?.best>=80)){$('gate').querySelector('p').textContent='Earn 80% on Chapter 4 before continuing.';return}
+ if(!(prior.data?.best>=80)){$('gate').querySelector('p').textContent='Earn 80% on Chapter 5 before continuing.';return}
  await sync('read')
  if(first){$('gate').remove();$('main-content').hidden=false;window.dispatchEvent(new Event('resize'))}
 }catch{warn('Progress unavailable. Allow browser storage, check your connection and reload.');return}
