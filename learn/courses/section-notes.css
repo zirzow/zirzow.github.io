@@ -19,3 +19,5 @@ button.zn-toggle:focus-visible{outline:2px solid white;outline-offset:-4px}
 @media(min-width:1150px){body.zn-open{margin-right:370px!important}}
 @media(max-width:850px){#zn-panel{height:75dvh;top:auto;bottom:0;border-radius:18px 0 0 0}}
 @media print{#zn-panel,.zn-toggle,#study-notes{display:none!important}body.zn-open{margin-right:0!important}}
+
+@media screen and (max-width:1200px){body:has(>button.zn-toggle) #main-content{box-sizing:border-box;max-width:calc(100% - 16px);margin-right:16px}}
