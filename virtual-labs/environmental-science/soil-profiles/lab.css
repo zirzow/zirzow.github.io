@@ -1,0 +1,74 @@
+.soil{--pine:#134f43;--mint:#e5f4ea;--line:#b7cfc4;--ink:#183930;background:#f6f6ee;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+.soil *{box-sizing:border-box;min-width:0}
+.soil a{color:#09604f;text-underline-offset:4px}
+.soil .field{background:linear-gradient(90deg,#071e19f5 1%,#082419d9 37%,#071e1905 78%),#082419 url(banner.webp) 73% center/cover;color:white}
+.field .az-wrap{padding-block:clamp(45px,6vw,98px)}
+.soil .field a,.soil .field h1{color:white}
+.soil .field p{max-width:min(48ch,52%)}
+.soil .field h1{font:600 clamp(50px,6vw,88px)/1 Georgia,serif;letter-spacing:-.045em}
+.soil .tag{font-size:.77rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#35604f;margin:1rem 0 .65rem}
+.soil .field .tag{color:#f5d79d}
+.soil .wrap{max-width:1070px;margin:auto;padding:18px 24px 55px}
+.soil nav,.soil .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.soil nav a{padding:8px 15px;background:#e3ebdf;border-radius:40px;text-decoration:none;font-weight:700;font-size:.95rem}
+.soil progress{width:100%;accent-color:var(--pine)}
+.soil #progress{margin-bottom:0;font-weight:700}
+.soil .wrap>section{background:white;border:1px solid #d4dfd7;border-radius:24px;padding:clamp(18px,4vw,44px);margin-top:26px;scroll-margin:16px;box-shadow:0 7px 28px #28463308}
+.soil .wrap h2{font:600 clamp(30px,4vw,46px)/1.08 Georgia,serif;color:#143e33}
+.soil .wrap h3{color:#143e33;font-size:1.38rem}
+.soil .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,34px);align-items:start}
+.soil .note,.soil details{background:#eef5ef;border-radius:15px;padding:18px;margin:12px 0}
+.soil summary{cursor:pointer;font-weight:750}
+.soil button,.soil .go{border-radius:10px;padding:12px 18px;min-height:46px;background:var(--pine);border:1px solid var(--pine);color:white;cursor:pointer;display:inline-block;font:700 1rem/1.3 system-ui;text-decoration:none;max-width:100%;margin:3px 0}
+.soil .field .go{color:#17372c;background:#f7dca2}
+.soil button[aria-pressed=false],.soil .secondary{background:#fff;color:#124c40}
+.soil button:disabled{opacity:.55;cursor:default}
+.soil :is(button,a):hover{filter:brightness(1.13);text-decoration:underline}
+.soil :focus-visible{outline:3px solid #e6901e;outline-offset:3px}
+.soil input,.soil select{background:white;color:#183930;font:inherit;max-width:100%;accent-color:#136451}
+.soil input:not([type=radio]),.soil select{width:100%;min-height:44px;margin-bottom:10px;border:1px solid #6c8e80;border-radius:7px;padding:6px}
+.soil label{display:block;margin:10px 0 4px;font-weight:650}
+.soil output{float:right}
+.soil fieldset{border:0;border-top:1px solid var(--line);margin:24px 0;padding:0}
+.soil legend{font-weight:750;padding:0 10px 0 0}
+.soil fieldset label{background:#f2f5ee;border-radius:9px;padding:10px;cursor:pointer;font-weight:500}
+.soil fieldset label:has(:checked){background:#dfefe7;box-shadow:inset 0 0 0 2px #24614f}
+.soil input[type=radio]{width:18px;height:18px;vertical-align:middle;margin:0 10px 0 0}
+.soil #pit{position:relative;overflow:hidden;border-radius:16px;height:clamp(415px,52vw,560px);isolation:isolate;background:#4a3727}
+#earth,#layers{position:absolute;inset:0;width:100%;height:100%}
+.soil #layers button{position:absolute;width:100%;left:0;margin:0;border:0;border-radius:0;display:flex;align-items:center;justify-content:space-between;background:transparent;color:white;padding:0 14px;min-height:0}
+.soil #layers button span{background:#14241ddb;border-radius:8px;padding:5px 10px}
+.soil #layers button[aria-pressed=true],.soil #layers button:focus-visible{box-shadow:inset 0 0 0 4px #ffdb87;outline:none}
+#pit.rain:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#95f1ff 2px,transparent 4px) 48% 0/49px 75px;animation:fall 1s linear 4;opacity:.82}
+@keyframes fall{to{background-position:48% 75px}}
+@media(prefers-reduced-motion:reduce){#pit.rain:after{animation:none}}
+.soil #bar,.soil .charge{height:16px;border-radius:6px;margin:12px 0}
+.soil #triangle{width:100%;display:block}
+.soil #cert{text-align:center;background:#fffdf4;border:5px double #165244;padding:28px 14px;margin:20px 0;overflow-wrap:anywhere}
+.soil .feedback,.soil #answer,.soil #score{font-weight:650}
+.soil small{font-size:.87rem}
+@media(max-width:760px){
+.soil .split{grid-template-columns:100%;gap:10px}
+.soil .field{background:linear-gradient(transparent 55%,#082419) top/100% 46vw no-repeat,#082419 url(banner.webp) 92% top/auto 46vw no-repeat}
+.soil .field .az-wrap{padding:46vw 20px 28px}
+.soil .field p{max-width:none}
+.soil .field h1{font-size:clamp(39px,11vw,56px)}
+.soil .wrap{padding-inline:10px}
+.soil .wrap>section{padding:16px}
+.soil .note,.soil details{padding:12px}
+.soil nav{display:grid;grid-template-columns:1fr 1fr}
+.soil nav a{padding:8px;font-size:.86rem;text-align:center}
+.soil button{padding:10px 12px}
+.soil #texture .split>div:last-child{grid-row:1}
+.soil #triangle{max-height:340px}
+}
+@media print{body:has(#cert:not([hidden])) *{visibility:hidden}body .soil #cert:not([hidden]),body .soil #cert:not([hidden]) *{visibility:visible}body:has(#cert:not([hidden])) :is(header,footer,nav,.field,.wrap>:not(#review),#review>:not(#cert),#print){display:none!important}body:has(#cert:not([hidden])) .soil #review{border:0;box-shadow:none}body:has(#cert:not([hidden])) .soil{background:white}}
+
+.soil .field a:not(.go){text-underline-offset:4px}
+.soil #triangle text{letter-spacing:0}
+.soil #sites button,.soil #samples button{flex:1 1 auto}
+.soil .note h3{margin-top:6px}
+.soil #result,.soil #count{min-height:2em}
+.soil #pit button span{pointer-events:none}
+@media(max-width:480px){.soil .wrap ul{padding-left:20px}.soil .wrap{font-size:16px}.soil #triangle{margin:auto}.soil .field p{font-size:1rem}}
+@media print{body:has(#cert:not([hidden])) #main-content>.az-wrap,body:has(#cert:not([hidden])) #main-content>aside{display:none!important}}
