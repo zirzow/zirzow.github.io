@@ -31,7 +31,7 @@
  if (!location.pathname.startsWith('/learn/biology-i/')) return;
  const menu=document.querySelector('.zl-course-menu');
  if (!menu) return;
- const outlines=[["What makes something alive?","Naming and classifying life","From questions to experiments","Darwin’s orchid and the limits of evidence"],["Elements, atoms and isotopes","Electrons and chemical bonds","Why water behaves differently","Acids, bases and buffers","The four classes of biomolecules","Chemistry in action · Ant defenses"],["Cell theory, microscopy and size","Three domains and two cell plans","The fluid mosaic membrane","How organelles work together","The cytoskeleton and movement","Cell walls and junctions","Specialized cells and magnetic navigation"],["Where does the energy go?","Following electrons through redox reactions","How ATP powers cell work","Enzymes and feedback","Crossing a cell membrane","How an electric fish turns up its signal"],["Where does a tree get its carbon?","Why green leaves can use green light","Inside a chloroplast","From water to NADPH","Counting carbon in the Calvin cycle","Three ways to capture carbon"],["Cellular respiration: extracting energy from food","Oxidative phosphorylation and fermentation","Photosynthesis: capturing light energy","Energy transformations in ecosystems"],["Cell signaling and responses","The cell cycle and its checkpoints","Mitosis: producing genetically similar daughter cells","Meiosis: reduction and genetic variation"],["Genes, alleles and Mendelian inheritance","Probability and Punnett squares","Dihybrid crosses, independent assortment and linkage","Beyond simple dominance: interpreting complex traits"],["DNA structure and replication","Transcription and RNA processing","Translation and the genetic code","Mutation and gene regulation"],["Amplifying and detecting DNA","Separating molecules by size","Sequencing, genomics and gene editing","Applications and ethical reasoning"],["Variation and natural selection","Mechanisms of evolutionary change","The Hardy–Weinberg baseline","Evolutionary evidence and shared ancestry"]];
+ const outlines=[["What makes something alive?","Naming and classifying life","From questions to experiments","Darwin’s orchid and the limits of evidence"],["Elements, atoms and isotopes","Electrons and chemical bonds","Why water behaves differently","Acids, bases and buffers","The four classes of biomolecules","Chemistry in action · Ant defenses"],["Cell theory, microscopy and size","Three domains and two cell plans","The fluid mosaic membrane","How organelles work together","The cytoskeleton and movement","Cell walls and junctions","Specialized cells and magnetic navigation"],["Where does the energy go?","Following electrons through redox reactions","How ATP powers cell work","Enzymes and feedback","Crossing a cell membrane","How an electric fish turns up its signal"],["Where does a tree get its carbon?","Why green leaves can use green light","Inside a chloroplast","From water to NADPH","Counting carbon in the Calvin cycle","Three ways to capture carbon"],["Why do we breathe harder?","Follow the carbon and electrons","Inside a mitochondrion","Glycolysis pays back its investment","The Krebs cycle and electron transport","How many ATP per glucose?","Where other fuels enter","Fermentation and anaerobic respiration","Plants respire too","A warm room for a beetle"],["Cell signaling and responses","The cell cycle and its checkpoints","Mitosis: producing genetically similar daughter cells","Meiosis: reduction and genetic variation"],["Genes, alleles and Mendelian inheritance","Probability and Punnett squares","Dihybrid crosses, independent assortment and linkage","Beyond simple dominance: interpreting complex traits"],["DNA structure and replication","Transcription and RNA processing","Translation and the genetic code","Mutation and gene regulation"],["Amplifying and detecting DNA","Separating molecules by size","Sequencing, genomics and gene editing","Applications and ethical reasoning"],["Variation and natural selection","Mechanisms of evolutionary change","The Hardy–Weinberg baseline","Evolutionary evidence and shared ancestry"]];
  const css=document.createElement('style');
  css.textContent=`
  .zl-course-menu .bio-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center}
@@ -62,7 +62,7 @@
  menu.querySelectorAll('a.zl-chapter-link').forEach(link=>{
   const special=link.pathname===cc;const m=special?[null,"0"]:link.pathname.match(/\/chapter-(\d+)\/$/);
   if(!m)return;
-  if(Number(m[1])===5)link.lastElementChild.textContent="Photosynthesis";if(Number(m[1])===4)link.lastElementChild.textContent="The energy of life";const n=Number(m[1]), active=path===link.pathname;
+  if(Number(m[1])===6)link.lastElementChild.textContent="Cellular Respiration";if(Number(m[1])===5)link.lastElementChild.textContent="Photosynthesis";if(Number(m[1])===4)link.lastElementChild.textContent="The energy of life";const n=Number(m[1]), active=path===link.pathname;
   if(special&&active)link.setAttribute("aria-current","page");const outline=special?communication:outlines[n-1];if(!outline)return;
   const row=document.createElement('div'), list=document.createElement('ol'), toggle=document.createElement('button');
   row.className='bio-row';list.className='bio-outline';list.id='bio-outline-'+(special?'cc':n);
@@ -72,14 +72,14 @@
   toggle.onclick=()=>expand(list.hidden);
   link.before(row,list);row.append(link,toggle);expand(active);
   const items=outline.map((label,i)=>['section-'+(i+1),(special?'CC':n)+'.'+(i+1),label]);
-  if(n<=5||special)items.push(['check','Quiz',special?'Cell Communication quiz':'Chapter '+n+' assessment']);
+  if(n<=6||special)items.push(['check','Quiz',special?'Cell Communication quiz':'Chapter '+n+' assessment']);
   items.forEach(([id,num,title],i)=>{
    const li=document.createElement('li'), a=document.createElement('a'), number=document.createElement('b'), name=document.createElement('span');
    number.textContent=num;name.textContent=title;a.append(number,name);li.append(a);list.append(li);
    const url=link.pathname+'#'+id;
    a.href=url;
    if(!active)return;
-   if((n<=5||special)&&steps&&steps.children[i]){
+   if((n<=6||special)&&steps&&steps.children[i]){
     const step=steps.children[i];
     function sync(){
      const locked=steps.closest('[hidden]')!==null||step.disabled;
