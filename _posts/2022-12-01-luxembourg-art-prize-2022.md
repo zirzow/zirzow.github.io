@@ -7,6 +7,7 @@ author: "Zirzow Gallery"
 description: "The Pinacothèque recognized Amanda Zirzow’s participation in the 2022 Luxembourg Art Prize selection process."
 permalink: "/journal/awards-recognition/luxembourg-art-prize-2022/"
 tags: ["Luxembourg Art Prize", "Pinacothèque", "X-Ray Expressionism"]
+hero_image: "/images/journal/covers/awards-recognition/luxembourg-art-prize-2022.webp"
 image: "/images/journal/covers/awards-recognition/luxembourg-art-prize-2022.webp"
 image_alt: "Luxembourg Art Prize 2022 certificate acknowledging Amanda Zirzow’s participation."
 ---

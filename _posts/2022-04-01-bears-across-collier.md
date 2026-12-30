@@ -7,6 +7,7 @@ author: "Zirzow Gallery"
 description: "Bears Across Collier brought student craftsmanship, local artists, and wildlife conservation together through a collaborative project in 2022."
 permalink: "/journal/art-community/bears-across-collier/"
 tags: ["wildlife conservation", "Palmetto Ridge High School", "Cambier Park", "Naples"]
+hero_image: "/images/journal/covers/art-community/bears-across-collier.webp"
 image: /images/journal/covers/art-community/bears-across-collier.webp
 image_alt: "Bears Across Collier silent art auction flyer featuring a black bear."
 ---
