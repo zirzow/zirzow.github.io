@@ -60,10 +60,10 @@ const cases=[
 ['A boat survey','Can a pilot fly from a moving boat across a busy marina under the ordinary moving-vehicle provision?','No. Operating from a moving land or water vehicle requires a sparsely populated area and no transportation of another person’s property for compensation or hire. Operating from a moving aircraft is prohibited under the ordinary rule. Check §107.25 separately from rules on flight over moving vehicles.']
 ];
 function showStudy(){
-screen.innerHTML=heading('Your ground school','Start with the five knowledge areas or jump into a skill lab. Each lesson ends with a short check you can retry.')+
-box('<div class="row spread"><strong>'+countDone()+' of 5 units checked</strong><span>'+state.known.length+' / 60 cards known</span></div><progress aria-label="Study units complete" max="5" value="'+countDone()+'"></progress>'+note('Progress, marked cards and exams save in this browser on this device. No account required.')+(state.active?link('exam','Resume timed exam →'):'')+
+screen.innerHTML=heading('Your ground school','Work through 27 sections in five chapters. Answer each section check and score 80% on the chapter quiz to advance. Skill labs and exams are always open.')+
+box('<div class="row spread"><strong>'+countDone()+' of 5 chapters passed</strong><span>'+state.known.length+' / 60 cards known</span></div><progress aria-label="Study units complete" max="5" value="'+countDone()+'"></progress>'+note('Progress, marked cards and exams save in this browser on this device. No account required.')+(state.active?link('exam','Resume timed exam →'):'')+
 '<details><summary>How do I earn the certificate?</summary><p>For a first-time applicant, create an IACRA account to obtain an FAA Tracking Number, schedule UAG at an approved testing center and bring the required identification. After passing, apply in IACRA using Form 8710-13. Follow the FAA instructions for vetting and certificate issuance. Existing Part 61 pilots may qualify for a different path.</p>'+ref(0)+ref(15)+'</details>')+
-'<div class="grid">'+names.map((n,i)=>box(tag('0'+(i+1)+' · '+ranges[i]+'% of exam'+(state.passed.includes(i)?' · ✓ Passed':''))+'<h3>'+n+'</h3><p>'+intro[i][0]+'</p>'+link('lesson-'+i,'Study '+bank[i].length+' concepts →'))).join('')+box(tag('Final practice')+'<h3>Two full exam forms</h3><p>60 questions in 120 minutes. Review explanations for every answer after submission.</p>'+link('exam','Choose an exam →'))+'</div>';
+'<div class="grid">'+names.map((n,i)=>box(tag('0'+(i+1)+' · '+ranges[i]+'% of exam'+(state.passed.includes(i)?' · ✓ Passed':''))+'<h3>'+n+'</h3><p>'+intro[i][0]+'</p>'+link('lesson-'+i,(ready(i)?'Study '+groups[i].length+' sections →':'🔒 Pass chapter '+i+' first')))).join('')+box(tag('Final practice')+'<h3>Two full exam forms</h3><p>60 questions in 120 minutes. Review explanations for every answer after submission.</p>'+link('exam','Choose an exam →'))+'</div>';
 }
 function quizHTML(r,i=0){return '<div class="quizlet"><h3>'+r[0]+'</h3>'+shuffle([1,2,3]).map(x=>btn(r[x],'check:'+i+':'+x,'opt')).join('')+'<div role="status"></div></div>'}
 let checks=[],cleared=new Set();
@@ -74,13 +74,523 @@ const extensions=[
 ['Read the performance table','Suppose an illustrative table lists 26 minutes at zero payload, 21 minutes at 200 grams and 15 minutes at 400 grams in still air. A 400 gram sensor costs 11 minutes compared with the first configuration. A 20 minute route already exceeds that example before you allow for reserve.','Compare the actual aircraft, battery condition, temperature and weight with the manual’s test conditions. Calculate a moment by multiplying weight by distance from the reference datum. With consistent signed arms, total moment divided by total weight gives the center of gravity location.'],
 ['Traffic, workload and failure modes','A call of “November One Two Three Alpha Bravo, left base, runway two seven” identifies an aircraft on the leg before final. Expect a turn toward a westbound landing. ATIS supplies recorded terminal information. UNICOM can provide airport advisories. Neither substitutes for monitoring traffic visually.','Satellite navigation and the command link can fail separately. Lost positioning can compromise position hold or automated return even if the controller still works. Brief the manufacturer’s procedures and alternate landing sites. If a crew member says “it always works,” challenge that assumption before continuing.']
 ];
+const deepen={
+0:['Show your credentials','Carry your remote pilot certificate and identification when exercising privileges. Make required records available on request and allow FAA inspection or testing of the system and demonstration of compliance. False entries, fraudulent copies or altered records can lead to certificate suspension or revocation. Report a permanent mailing address change within 30 days to keep exercising privileges.'],
+1:['Separate three kinds of signals','A command link carries instructions. Remote ID broadcasts identification and location. Aircraft surveillance equipment has different rules. Under §§107.52–53, do not operate an ATC transponder or transmit ADS-B Out on a small drone unless the FAA specifically authorizes it. A traffic receiver cannot show every aircraft.'],
+2:['Check the actual configuration','For a model approved in multiple categories, use one category at a time and verify the current mode, attachments and label before launch. An older aircraft needs evidence of eligibility too. For Categories 2 and 3, verify that the accepted declaration covers your model and follow the applicant’s operating instructions. For civil twilight outside Alaska use the 30 minutes before sunrise and after sunset. Alaska uses the Air Almanac definition.'],
+3:['Flying from a moving platform','Distinguish the vehicle below the drone from the vehicle carrying the pilot. Under ordinary Part 107 rules, operating from a moving aircraft is prohibited. A moving boat or land vehicle requires a sparsely populated area and cannot be used to carry someone else’s property for compensation or hire. Paid carriage also requires careful review of §107.1, including the intrastate limits, and continued visual contact.'],
+4:['Keep the right records','For Category 4, track maintenance, preventive maintenance and alterations, including work description, completion date and the person performing the work. Retain those records for the period specified in §107.140. Keep current status records including life-limited components, inspections and applicable airworthiness directives and transfer them with the aircraft.'],
+5:['Decode airport data','Try a fictional airport line of 125 L 42. Read 125 feet MSL for field elevation, L for lighting and 42 for a longest runway of about 4,200 feet. Look up lighting restrictions and frequencies in the Chart Supplement. A circled C flags the common traffic advisory frequency. A large number near a tower symbol has a different meaning.'],
+9:['Request enough space','Consider a route across adjacent cells marked 100 and 50. A request for 90 feet over both includes a segment above the second value. Lower the route if safe, redraw it or request further coordination. Keep a copy of the authorization and brief the crew on all conditions.'],
+12:['Read additional weather products','A PIREP is a report from a pilot. Look for OV (location), TM (UTC time), FL (altitude in hundreds of feet), TB (turbulence) and IC (icing). A report high above you is a clue about the air mass, not a direct measurement at the launch site.'],
+15:['Estimate before using the performance chart','For a rough exercise, pressure altitude equals elevation plus 1,000 times the difference between 29.92 and the altimeter setting in inches. At 2,000 feet with 29.72, the result is about 2,200 feet. Standard temperature there is roughly 11°C. At 31°C, add about 120 feet per degree above standard for roughly 4,600 feet density altitude. This shortcut omits humidity.'],
+20:['Automation and control','A programmed grid is still a flight under your control. Brief how to pause the mission, regain manual control and respond to a navigation error. A second automated aircraft still counts toward the one-aircraft limit.'],
+23:['Who can service it?','Use a person with the skills, tools and instructions for the task. Routine work on a typical noncertificated drone does not generally require an FAA mechanic certificate. Observe any applicable airworthiness and Category 4 requirements. Before night flight test lighting, orientation cues and visibility of the controls.'],
+24:['Recognize overload early','Heat and dehydration can erode concentration. Rapid breathing during stress can cause lightheadedness and tingling. Transfer control to a qualified, briefed pilot if possible or land safely. Stop flying and seek appropriate help if symptoms persist. Rate each hazard by likelihood and severity, apply a control and reassess the remaining risk before launch.'],
+25:['Make sense of a call','“County traffic, Cessna Four Five Tango, left downwind two seven, County.” The first and last words identify the airport on a shared frequency. The middle tells you who is flying, the leg and the runway. At towered airports controllers sequence traffic. At non-towered fields expect position calls but keep searching for silent traffic. Watch for rotor wash and wake vortices that sink behind larger aircraft and drift with the wind.']
+};
+function extraDiagram(k,n){
+ const chain={1:['Standard ID','Module','FRIA','Pilot position','Launch point','Inside boundary'],3:['Public road','Closed site','Airspace','Follow traffic?','Notify occupants','Check approval'],9:['100 ft cell','Zero cell','Active TFR','Request first','Coordinate','Check exclusion'],12:['15Z','17Z','20Z','Prevailing','TEMPO storms','New FM group'],20:['Remote PIC','Controls','Observer','Commands','Flies drone','Scans sky'],22:['Signal weak','Link lost','Emergency','Recover early','Use briefed plan','Protect people'],23:['Battery','Controller','Motor','Supplies power','Varies speed','Turns rotor']}[k];
+ if(!chain)return '';
+ return '<path d="M60 65H340" stroke="#9de6da" stroke-width="3"/>'+[0,1,2].map(j=>'<g transform="translate('+(67+133*j)+' 65)" text-anchor="middle" font-size="13"><circle r="17" fill="'+(n===j?'#ffce73':'#9de6da')+'"/><text y="5" fill="#123944">'+(j+1)+'</text><text y="-31">'+chain[j]+'</text><text y="40">'+chain[j+3]+'</text></g>').join('')
+}
+const courseRows=[
+ [
+  "From first flight to certificate",
+  "0 1 2",
+  "Start with the purpose you had before takeoff. Photographing a wetland solely for fun differs from gathering the same images for a conservation group. Volunteer work can fall under Part 107. The aircraft is the drone. The system (sUAS) also includes its controller, communication links and other parts needed to fly it safely. The FAA regulates this shared airspace even above private land.~For the first-time pilot route, obtain an FAA Tracking Number through IACRA, book the Unmanned Aircraft General – Small (UAG) test and bring approved identification. After passing, submit Form 8710-13 in IACRA and wait for certificate issuance before acting as the remote pilot in command. Eligible non-student Part 61 certificate holders with a current flight review can use the FAA training and validation route.",
+  "Purpose:An unpaid shoreline survey supports research. Plan under Part 107 in this example.",
+  "Mass:52 lb aircraft plus a 3 lb sampler equals exactly 55 lb. The word “less” excludes this combination.",
+  "Recency:Training completed in April 2025 covers the rest of that month through April 30, 2027. Refresh before the next flight after that window.",
+  "Does an unpaid research flight automatically qualify as recreation?",
+  "No, consider the purpose",
+  "Yes, payment decides",
+  "The mission supports a project beyond personal enjoyment.",
+  "A 54 lb drone carries a 1 lb light. Is it below the weight limit?",
+  "No",
+  "Yes",
+  "Count the light. The total must be strictly below 55 lb."
+ ],
+ [
+  "Identity in the sky",
+  "3 4 5",
+  "Think of registration as the aircraft record and Remote ID as a radio broadcast during flight. Mark the outside with the registration number and carry proof, including a digital copy if preferred. A tiny drone used under Part 107 still requires registration. Check the FAA declaration of compliance for the model and record the correct Remote ID serial number.~A broadcast module adds weight and broadcasts takeoff location rather than live control station location. The pilot must see the aircraft throughout the flight. Check operation before launch. If required broadcasting fails aloft, land as soon as practicable.",
+  "Built in:Moving the pilot changes the control station position sent by a standard Remote ID system.",
+  "Add-on:Moving the pilot does not move the takeoff point reported by a module.",
+  "FRIA:A recognized identification area has a boundary. For the ordinary exception, keep both pilot and aircraft inside and maintain visual line of sight.",
+  "Which method transmits the launch point instead of control station position?",
+  "Broadcast module",
+  "Standard Remote ID",
+  "A module records the point where the flight began.",
+  "Does a 200 g mapping drone need Part 107 registration?",
+  "Yes",
+  "No",
+  "The light recreational exception does not apply."
+ ],
+ [
+  "Night and people below",
+  "6 7 8",
+  "A person holding a camera for a documentary is not automatically essential to safe flight. Draw the route and potential fall area before choosing a category. Consider rerouting around bystanders. Protection inside a stationary vehicle or beneath a covered structure must reasonably shield people from a falling aircraft.~Category 2 and 3 use FAA-accepted compliance declarations, labels, injury limits equivalent to 11 and 25 foot-pounds respectively, no exposed rotating parts that would cut skin and no safety defects. These are injury criteria, not a do-it-yourself kinetic energy test. Category 4 requires an airworthiness certificate, compliance with operating limitations and required maintenance. Sustained flight over an open-air assembly under 1, 2 or 4 also requires compliant standard or module Remote ID. Category 3 prohibits that assembly operation.",
+  "Dusk:During civil twilight use qualifying anti-collision lighting. At night check training, lighting, airspace and visual references.",
+  "Add guards:0.52 lb plus 0.05 lb of guards equals 0.57 lb. This exceeds the Category 1 limit even with protected rotors.",
+  "Crowd:A tightly packed concert audience cannot readily move away. Treat it as an open-air assembly and reroute if conditions are unmet.",
+  "Can Category 3 hover over an open-air concert assembly?",
+  "No",
+  "Yes, with Remote ID",
+  "Remote ID does not remove the Category 3 assembly prohibition.",
+  "Does a 0.54 lb drone with exposed blades that can cut qualify for Category 1?",
+  "No",
+  "Yes",
+  "Both mass and laceration requirements apply."
+ ],
+ [
+  "Roads and permissions",
+  "9",
+  "Sustained flight includes hovering, circling and repeated passes. A brief one-time transit incidental to a point-to-point flight differs from filming traffic by following cars. Categories 1–3 still require an eligible aircraft and compliance with the underlying category. Category 4 follows its approved limitations.~For Category 3 over people, use a closed or restricted site with everyone on site notified, or avoid sustained flight over anyone except participants or adequately sheltered people. Check moving vehicles separately. Review §§107.200–205 for waiver eligibility. Document the hazard, mitigation, limits and how the crew will maintain equivalent safety.",
+  "Road:Following a car on an open highway keeps the aircraft over its occupants. The brief-transit option fails.",
+  "Closed site:Check access control and notification of everyone in moving vehicles. A sign alone does not establish eligibility.",
+  "Airspace:Even a closed site under Class D surface airspace needs prior airspace authorization. This grants no exception to people rules.",
+  "Does an airspace authorization alone allow sustained tracking above public traffic?",
+  "No",
+  "Yes",
+  "Airspace access and vehicle exposure are independent decisions.",
+  "What FAA document permits an approved deviation from an eligible operating rule?",
+  "Waiver",
+  "Facility map",
+  "A waiver addresses a specific rule and conditions."
+ ],
+ [
+  "When a flight goes wrong",
+  "10 11",
+  "First protect people and call emergency services if needed. Once safe, preserve the log, time, location, aircraft details, contact information and estimates. The FAA reporting test has two independent branches. Check people even when the aircraft is undamaged, then check other property. Separately check NTSB notification rules under 49 CFR Part 830, which can require immediate action.~For damaged property use the lower of repair cost including labor and materials or fair market value in a total loss. Separate the drone itself from the property it hit. Keep records of how you determined the amount.",
+  "Fence:Repairs cost $480. The drone costs $900 to replace. No injury occurred. Drone cost does not count here.",
+  "Window:Repair costs $501 and the window is worth $850. The property trigger is met. Report within ten calendar days.",
+  "Person:A brief loss of consciousness triggers reporting even with no property loss. Do not wait for a repair estimate.",
+  "With no injury and exactly $500 qualifying damage, is the §107.9 threshold exceeded?",
+  "No",
+  "Yes",
+  "The property test requires more than $500.",
+  "How soon must a qualifying injury be reported to the FAA?",
+  "Within 10 calendar days",
+  "Within 30 working days",
+  "Count calendar days under §107.9."
+ ],
+ [
+  "Reading a sectional",
+  "7 8",
+  "A sectional is a map for visual flight. Begin at the figure number and area named in the question. Find the airport identifier, orient north upward and use the legend before interpreting adjacent numbers. Latitude measures north or south of the equator. Longitude measures east or west of Greenwich. In Florida, larger west longitude values move you left. One minute of latitude spans one nautical mile.~Blue airport symbols generally indicate towered airports and magenta indicates non-towered airports. Look for runway shapes, lighting and frequencies. A star above an obstacle indicates lighting. A large maximum elevation figure summarizes a chart quadrangle. It is neither the local terrain elevation nor a drone altitude limit.",
+  "Locate:Between 26°30′ N and 26°40′ N, halfway is 26°35′ N. Use minute ticks on the chart edge.",
+  "Read:An obstacle marked 812 (312) reaches 812 feet above mean sea level (MSL) and stands 312 feet above ground level (AGL).",
+  "Subtract:812 minus 312 gives 500 feet MSL for the base. A drone 150 feet above that base is at 650 feet MSL.",
+  "A tower reads 950 (250). What is the base elevation?",
+  "700 ft MSL",
+  "250 ft MSL",
+  "Subtract height above ground from top elevation.",
+  "Which coordinate changes as you move due north?",
+  "Latitude",
+  "Longitude",
+  "Latitude measures angular distance north or south."
+ ],
+ [
+  "Layers above the landscape",
+  "0 1 2 3 4",
+  "Imagine nested upside-down wedding cakes around busy airports. An outer layer can begin well above you. Trace your exact point horizontally first. Then convert the planned height to the same reference as the printed floor. SFC means surface. A fraction-like label gives ceiling above floor in hundreds of feet MSL. Class A normally starts at 18,000 feet MSL in the contiguous states, far above ordinary drone work.~Check the space underneath each shelf separately. Controlled airspace has air traffic control services under specified conditions. Uncontrolled airspace still has rules, hazards and other users.",
+  "Ground:Terrain is 950 feet MSL below a shelf marked 40 over 12. Its floor is 1,200 feet MSL.",
+  "Low:At 200 feet AGL the drone is at 1,150 feet MSL, below this shelf. Inspect the underlying airspace.",
+  "High:At 300 feet AGL it reaches 1,250 feet MSL. Inside this Class C shelf, obtain authorization before flight.",
+  "At 250 ft AGL over 950 ft terrain, are you at the 12 shelf floor?",
+  "Yes, exactly 1,200 MSL",
+  "No, only 250 MSL",
+  "Add terrain elevation and height above it.",
+  "Which floor is lower at the same site?",
+  "SFC",
+  "12",
+  "Surface starts at the ground where the 12 shelf is above terrain."
+ ],
+ [
+  "Surface boundaries",
+  "5 6",
+  "A dashed ring and a shaded band can both look magenta. Follow the line with your finger. Dashes identify a surface boundary. A vignette fades on one side and commonly identifies a transition to Class E beginning 700 feet AGL on the shaded side. Class E often begins at 1,200 feet AGL elsewhere. Verify exceptions on the chart.~A dashed blue Class D boundary commonly has a boxed ceiling in hundreds of feet MSL. A minus sign excludes the stated top. Check the Chart Supplement for part-time towers and what class applies after closing. Never infer Class G just because a radio is quiet.",
+  "Blue dashes:Inside an active Class D surface area at 80 feet AGL, obtain prior authorization.",
+  "Magenta dashes:Determine if this is Class E designated as a surface area for an airport under §107.41. Check the current FAA airspace map.",
+  "Faded edge:Where E starts at 700 AGL and G lies below, a 200 AGL operation remains in G. Still check restrictions.",
+  "Does a 700-foot Class E floor alone put a 120-foot AGL flight in E?",
+  "No",
+  "Yes",
+  "The flight stays below that floor.",
+  "Which symbol commonly indicates an active Class D surface area?",
+  "Dashed blue",
+  "Solid blue",
+  "Solid blue depicts Class B."
+ ],
+ [
+  "Special use and fast traffic",
+  "9",
+  "Read the letter, number, altitude limits, active times and controlling agency. A prohibited area protects sensitive locations. A restricted area may contain hazards such as firing or missiles. Obtain the required permission from the using or controlling agency before entering an applicable prohibited or restricted area. A warning area signals hazardous activity offshore.~A military operations area separates certain military activity from instrument traffic. An alert area flags unusual activity. Neither designation alone is a blanket drone clearance or automatic ban. Look for IR and VR military routes. Four digits mean no segment above 1,500 feet AGL. Three digits mean one or more segments higher, possibly with low segments too.",
+  "P-:Move the survey outside the protected area unless properly authorized.",
+  "R-:Check time, height and agency. Do not assume inactivity just because the sky looks empty.",
+  "VR1207:Plan for fast low traffic. Increase scanning and consider changing the time or location.",
+  "Which marking suggests a military route entirely at or below 1,500 AGL?",
+  "VR1207",
+  "VR207",
+  "Count the four digits after the letters.",
+  "Which chart designation signals a prohibited area?",
+  "P-",
+  "MOA",
+  "A military operations area has different operating considerations."
+ ],
+ [
+  "Planning an authorization",
+  "10 11",
+  "Plot the whole route including any automatic return climb. A UAS Facility Map cell indicates an altitude the FAA may be able to authorize without further analysis. LAANC means Low Altitude Authorization and Notification Capability. Use a participating provider at supported airports or follow FAA DroneZone procedures when needed. Read approval dates, boundaries, altitude and conditions.~A Notice to Air Missions or Airmen (NOTAM) communicates time-sensitive changes. Read Temporary Flight Restriction (TFR) text for effective UTC times, radius, altitude and exceptions. Wildfire response, VIP movement and major sporting events can close an otherwise familiar route. Respect emergency crews even without a posted restriction.",
+  "Cell 100:Plan 80 feet in controlled surface airspace. The map suggests a request height. Submit and await approval.",
+  "Cell 0:An automatic approval at a positive height is unavailable here. Seek further coordination or relocate.",
+  "New TFR:An overlapping active restriction excludes your flight. An earlier LAANC approval does not override it.",
+  "Does a grid marked 200 itself authorize a 90-foot flight?",
+  "No",
+  "Yes",
+  "The grid is planning information. Obtain the actual authorization.",
+  "Where should you check for temporary restrictions before launching?",
+  "Current TFRs and NOTAMs",
+  "An old sectional alone",
+  "Temporary restrictions can change after chart publication."
+ ],
+ [
+  "Weather reports from scratch",
+  "0 1 2",
+  "Start with a nearby station at the Aviation Weather Center. Read left to right. METAR KFMY 151753Z 24012G20KT 6SM -RA SCT020 BKN040 26/24 A2992 describes an observation, not a promise about your launch site. KFMY identifies the station. Z means UTC, the common clock used by pilots. Subtract four hours for Florida Eastern daylight time or five for Eastern standard time. Check for a date change.~Wind is named for where it comes from. A knot is one nautical mile per hour. SM means statute miles. A minus sign before RA means light rain, a plus means heavy, and no sign means moderate. A2992 is an altimeter setting of 29.92 inches of mercury.",
+  "Clock:151753Z is the 15th at 17:53 UTC, or 1:53 pm EDT.",
+  "Direction:240 means wind from the west-southwest, blowing toward 060 degrees true.",
+  "Gust:12G20KT means 12 knots with gusts to 20. Compare the peak and the return direction with aircraft limits.",
+  "What does 09008G16KT mean?",
+  "From the east, gusting to 16 knots",
+  "Toward the east at 16 knots steady",
+  "090 is the source direction. G introduces gust speed.",
+  "At 121500Z what day is it in UTC?",
+  "12th",
+  "15th",
+  "Read day first, followed by hours and minutes."
+ ],
+ [
+  "Ceilings, moisture and fog",
+  "3 4",
+  "Imagine dividing the sky into eight equal patches. FEW covers one or two, SCT three or four, BKN five through seven and OVC all eight. Multiply each layer number by 100 for feet above the station. Vertical visibility (VV) into an obscuration can also define a ceiling. A scattered layer can obstruct your route even though it is not a ceiling.~Air cooled to its dew point becomes saturated. Moist air cooling overnight over land can form radiation fog in light winds. Warm moist air crossing cooler water can form advection fog. Mist (BR), fog (FG) and haze (HZ) can hide an aircraft against the horizon. Verify conditions at the controls.",
+  "Sky:SCT008 BKN018 OVC035 has a ceiling at 1,800 feet. There are still clouds at 800 feet.",
+  "Spread:18/17 gives just 1°C difference. A little cooling could bring saturation. A narrow spread alone does not prove fog.",
+  "Clearance:At 400 feet under an 800-foot cloud only 400 feet remain. That fails the 500-foot vertical minimum.",
+  "Which layer sets the ceiling in FEW004 OVC012?",
+  "1,200 ft AGL",
+  "400 ft AGL",
+  "Only the overcast layer qualifies in this report.",
+  "What does BKN023 mean?",
+  "Broken at 2,300 feet",
+  "Broken at 230 feet",
+  "Cloud heights use hundreds of feet."
+ ],
+ [
+  "Forecast windows",
+  "5",
+  "A terminal aerodrome forecast (TAF) describes expected conditions within about five statute miles of the airport runway complex. Separate issue time from validity. In TAF KFMY 151120Z 1512/1612 the report was issued on day 15 at 11:20 UTC and covers noon UTC to noon the next day. Find your planned flight and return times inside that interval.~Read forward from the initial conditions. FM followed by day, hour and minute replaces the prevailing forecast. TEMPO modifies the listed elements temporarily within its interval. PROB30 indicates a 30 percent probability for the specified conditions. Read current observations, radar, pilot reports and advisories alongside forecasts.",
+  "15Z:FM151400 10008KT P6SM SCT030 applies. Visibility is greater than six statute miles.",
+  "17Z:TEMPO 1516/1519 2SM TSRA BKN008CB adds possible thunderstorms with rain, reduced visibility and cumulonimbus. Delay.",
+  "20Z:FM152000 18006KT P6SM SCT035 becomes prevailing. Confirm with new observations before reconsidering.",
+  "Does TEMPO 1516/1519 include day 15 at 18:30 UTC?",
+  "Yes",
+  "No",
+  "18:30 falls inside the 16–19 UTC window.",
+  "Which group begins a new prevailing forecast?",
+  "FM",
+  "TEMPO",
+  "Temporary conditions only modify the specified window."
+ ],
+ [
+  "How a storm grows",
+  "6 7",
+  "A rising parcel expands and cools. If it remains warmer than surrounding air, it keeps rising. Moisture, unstable air and a lifting trigger can produce thunderstorms. A front, slope or sea breeze can provide the lift. Stable air often favors wide layers of cloud, steady precipitation and poor visibility. Unstable air favors puffy clouds, showers and turbulence.~Condensing moisture releases heat and supports growth. Rain dragging air downward creates downdrafts. A concentrated downburst spreading across the ground can suddenly reverse a headwind. This rapid change in wind over a short distance is wind shear. Land well before the gust front reaches you.",
+  "Growing:Towering cumulus signals strong rising air. Reassess early and avoid launching near developing cells.",
+  "Mature:Rain, updrafts and downdrafts coexist. Lightning, hail and outflow can extend beyond visible rain.",
+  "Dissipating:Downdrafts dominate. The fading cloud can still produce gusts and lightning.",
+  "When are strong updrafts and downdrafts present together in the classic storm model?",
+  "Mature stage",
+  "Initial cumulus stage",
+  "Precipitation-driven descent develops alongside the rising current.",
+  "What does unstable air encourage?",
+  "Vertical growth",
+  "Suppression of rising air",
+  "Buoyant parcels continue upward."
+ ],
+ [
+  "Local winds and briefings",
+  "8",
+  "Sunlight heats land faster than water. Air over land rises and cooler marine air flows inland near the surface. At night land can cool faster and reverse the circulation. A roof, tree line or ridge forces wind around it. On the downwind side turbulent eddies can roll an aircraft even when the launch spot feels sheltered.~Compare nearby reports with winds aloft and a local windsock. Review radar timestamps, pilot reports (PIREPs), graphical AIRMETs for widespread hazards and SIGMETs for significant hazards including convective SIGMETs for dangerous convection. Look for cold soaked surfaces and visible moisture near freezing. Ice changes shape, adds mass and reduces thrust.",
+  "Morning:An offshore land breeze could push a drone over water. Check the return against that flow.",
+  "Afternoon:An onshore wind can make the outbound trip over water harder. Look inland for building clouds.",
+  "Behind a roof:The roof shelters your hands from wind. Expect a sudden change climbing above it and turbulence on its lee side.",
+  "Where would you anticipate eddies near a ridge?",
+  "Downwind of the crest",
+  "Only far upwind",
+  "Flow can break into turbulent swirls behind terrain.",
+  "Which way does a daytime sea breeze usually blow?",
+  "Water toward land",
+  "Land toward water",
+  "Warm rising air over land draws in cooler air."
+ ],
+ [
+  "Air density and lift",
+  "0",
+  "A wing deflects air to generate lift. A rotor blade is a rotating wing. A hovering aircraft must push air down hard enough to balance its weight. Thin air means less mass in the same volume. A rotor may need higher speed or blade pitch to produce the same thrust, leaving less reserve for climbing.~Pressure altitude is altitude relative to standard pressure. Density altitude adjusts it for nonstandard temperature and represents how high the air behaves in a standard atmosphere. Hot, high, humid conditions and lower pressure reduce density. Use manufacturer performance data for actual limits.",
+  "Baseline:At sea level on a cool day the aircraft hovers comfortably. Record power and battery trend.",
+  "Heat:At the same field on a hot afternoon density altitude rises. Expect less climb margin.",
+  "Elevation:Move to a high plateau with the same temperature. Lower pressure compounds the loss. Reduce load or postpone.",
+  "Which day generally gives more thrust margin at the same field and pressure?",
+  "Cool dry morning",
+  "Hot humid afternoon",
+  "Denser air lets the propeller accelerate more mass for the same volume.",
+  "What happens to density altitude as air warms at constant pressure?",
+  "It rises",
+  "It falls",
+  "Warmer air is less dense."
+ ],
+ [
+  "Payload and endurance",
+  "1",
+  "Weight acts downward. In a steady hover total rotor thrust balances weight. Add a mapping sensor and the motors must work harder. Endurance means time aloft. Range means distance covered. Wind changes the distance you can travel during the same battery time.~Use the correct model, battery, temperature and payload row. An advertised maximum under ideal conditions is a poor mission budget. Subtract a planned reserve, launch and landing time and transit in both directions before allocating time for images. The sample values below are fictional.",
+  "No sensor:26 minutes minus 6 reserve and 8 transit leaves 12 minutes for mapping if launch and landing are included in transit.",
+  "200 g:21 minutes minus the same 14 leaves 7 minutes. A ten-minute survey no longer fits.",
+  "400 g:15 minutes minus 14 leaves one minute. Split the work or reduce payload.",
+  "With 21 minutes total, 5 reserved and 10 in transit, how much remains?",
+  "6 minutes",
+  "11 minutes",
+  "Subtract both the reserve and the travel budget.",
+  "If 14 minutes are committed out of 26, what remains?",
+  "12 minutes",
+  "14 minutes",
+  "Subtract committed time before budgeting the survey."
+ ],
+ [
+  "Where weight sits",
+  "2",
+  "Balance a ruler on a pencil. Moving a small weight toward the end can tip the ruler even though the total weight stays constant. A reference point called the datum lets you measure each distance, or arm. Weight times arm is a moment. Add moments and divide by total weight to locate the center of gravity (CG).~Use consistent units and signed arms. An off-center sensor forces some motors to work harder. A forward CG can require more nose-up control on a fixed wing. An aft CG can reduce stability. Check the approved envelope and secure the load so the balance cannot shift.",
+  "Body:A 4 lb airframe centered 5 inches from the datum contributes 20 lb-in.",
+  "Camera:A 1 lb camera at 10 inches adds 10 lb-in. Total moment 30 divided by 5 lb gives 6 inches.",
+  "Move it:Shift the camera to 5 inches. Now 25 divided by 5 gives 5 inches. Same weight, different balance.",
+  "Double the arm at the same weight. What happens to that item’s moment?",
+  "It doubles",
+  "It stays constant",
+  "Moment is the product of arm and weight.",
+  "A 2 lb sensor sits 3 inches from the datum. Find its moment.",
+  "6 lb-in",
+  "5 lb-in",
+  "Multiply weight by arm."
+ ],
+ [
+  "Turns, loads and stalls",
+  "3 4",
+  "In straight level fixed-wing flight, lift balances weight and thrust balances drag. Roll tilts the wings, pitch moves the nose up or down and yaw swings it left or right. Banking tilts lift sideways. Holding altitude requires a larger total lift so the vertical part still balances weight.~Angle of attack is the angle between the wing chord and approaching airflow. Exceed the critical angle and airflow separates, sharply reducing lift. In a coordinated level turn load factor equals one divided by cosine of bank. Stall speed scales with the square root of load factor. Use this model for a fixed wing, not as a quadcopter speed limit.",
+  "Wings level:At 1 g a 4 lb airplane needs 4 lb of lift. Suppose it stalls at 20 knots.",
+  "45° bank:At about 1.41 g lift must reach 5.66 lb. Stall speed rises to about 24 knots.",
+  "60° bank:At 2 g lift reaches 8 lb. Multiply 20 by √2 to obtain about 28 knots, not 40.",
+  "At 60° in a coordinated level turn, how much lift does a 6 lb aircraft require?",
+  "12 lb",
+  "6 lb",
+  "The load factor is two because only half the tilted lift acts vertically.",
+  "What directly causes an aerodynamic stall?",
+  "Exceeding critical angle of attack",
+  "Crossing a universal minimum groundspeed",
+  "The wing responds to relative airflow."
+ ],
+ [
+  "Wind and the trip home",
+  "5",
+  "Airspeed measures movement through air. Groundspeed measures movement across the map. A tailwind can hide how long the return will take. For a direct headwind subtract wind from airspeed. A crosswind also needs a heading correction and reduces the speed available along the route.~For a classroom example use a 600-foot leg, constant airspeed of 30 feet per second and a wind along the route. Divide distance by groundspeed to find seconds. Keep visual contact and plan a reserve. If the headwind reaches airspeed there is no forward progress into wind.",
+  "Calm:600 ÷ 30 gives 20 seconds each way, 40 seconds total.",
+  "10 ft/s wind:Out with the wind takes 600 ÷ 40 = 15 seconds. Back takes 600 ÷ 20 = 30 seconds. Total 45.",
+  "20 ft/s wind:Out takes 12 seconds. Back takes 60. Total 72 seconds, nearly double the calm case.",
+  "At 30 ft/s airspeed into 25 ft/s wind, how long for 600 ft?",
+  "120 seconds",
+  "20 seconds",
+  "Only 5 feet per second remain over the ground. Divide 600 by 5.",
+  "Flying at 30 ft/s with a 10 ft/s tailwind gives what groundspeed?",
+  "40 ft/s",
+  "20 ft/s",
+  "Wind adds to speed on the outbound leg here."
+ ],
+ [
+  "Who controls the flight?",
+  "0 1 2 3 20",
+  "Name the remote pilot in command (PIC) before launch. The person manipulating the controls might be a student. The PIC remains responsible and must be able to take direct control immediately when supervising. A visual observer (VO) helps detect traffic and hazards. Practice a control transfer with a clear offer, acceptance and confirmation.~Visual line of sight (VLOS) means enough unaided vision, with corrective lenses permitted, to know position, attitude, altitude, direction and hazards. A screen, first-person goggles or a relay of observers cannot substitute for the required capability. Arrange the crew so everyone required can see the aircraft.",
+  "Assign:Lee is PIC, Sam flies under direct supervision, Jo scans the southern approach. Agree on an immediate takeover method.",
+  "Call:Jo calls “Helicopter south, low, moving north.” Lee acknowledges, takes control and clears the route.",
+  "Reset:A tree will block the next leg. Land and reposition before the aircraft disappears.",
+  "Can an observer beyond a hill replace the PIC’s required ability to see the aircraft?",
+  "No",
+  "Yes",
+  "The observer supplements the crew’s scan. Terrain cannot block the required visual capability.",
+  "Who retains final responsibility when a student manipulates the controls?",
+  "Remote PIC",
+  "Camera operator",
+  "Supervision does not transfer command."
+ ],
+ [
+  "The operating envelope",
+  "4 5 6 7 8",
+  "Start with the ground directly beneath the aircraft. A controller that shows height above takeoff can mislead you over a drop. A flight 300 feet above a cliff launch point becomes 500 feet AGL if the ground drops 200 feet. Descend before crossing or change course.~Apply every limit together. The structure provision allows height within a 400-foot horizontal radius of a structure up to 400 feet above its immediate uppermost limit. A lower airspace approval still governs. Measure flight visibility from the control station. A distant weather report alone cannot establish it.",
+  "Tower:A 180-foot tower on level ground gives a theoretical 580-foot ceiling within the radius, before other limits.",
+  "Cloud:With a cloud directly above at 800 AGL, the 500-foot gap lowers the ceiling to 300 AGL. Also maintain lateral separation.",
+  "Approval:An authorization limits you to 150 AGL. Use that lower limit and yield if traffic approaches.",
+  "Which limit governs with a 150-foot approval and a 300-foot cloud-based limit?",
+  "150 feet",
+  "300 feet",
+  "All applicable limits must be met together.",
+  "Which cloud clearance is horizontal?",
+  "2,000 ft",
+  "500 ft",
+  "500 feet is the minimum distance below."
+ ],
+ [
+  "Briefing and emergencies",
+  "9 10 11",
+  "Walk the site. Identify wires, birds, people, alternate landing spots and the route an automatic return would take. Check control links, available power, GPS position, home point, payload security and crew communications. Verify airspace, weather and any applicable local launch restrictions. Brief everyone directly involved on hazards, roles and contingency calls.~Know the difference between a weak command link and unreliable position data. An automatic return may climb into an obstacle or rely on navigation that has failed. Consult the model manual before arming. Set a turn-back point and a safe early landing option.",
+  "Weak signal:Stop extending range. While control remains, return or land using the planned safe route.",
+  "Link lost:Track the aircraft visually, clear the expected recovery area and follow the model’s lost-link procedure.",
+  "Immediate threat:Protect people first. Deviate from a rule only as necessary for an in-flight emergency. Document the decision.",
+  "Is automatic return always safe beneath a bridge?",
+  "No, it may climb into the deck",
+  "Yes, GPS guarantees clearance",
+  "Check the programmed initial climb and all obstacles along the route.",
+  "When should you verify lost-link behavior?",
+  "Before launch",
+  "After the first disconnect",
+  "The programmed behavior determines your safe route."
+ ],
+ [
+  "Hardware and maintenance",
+  "12 13",
+  "The battery feeds a power distribution system. Electronic speed controllers vary motor speed to adjust thrust. A cracked propeller can produce vibration, upset sensors and fail under load. Inspect hubs, arms, fasteners, antennas and wires with power isolated. Use manufacturer instructions for service intervals, compatible replacements and post-repair checks.~A damaged lithium pack may heat rapidly and ignite. Stop using swollen or damaged packs. Follow manufacturer and local safety guidance for isolation and disposal. Keep people away from smoke or fire and contact emergency services. Carry only secure permitted loads. Part 107 prohibits hazardous material carriage and hazardous drops.",
+  "Before:Compare each blade with a sound blade. A nick or crack warrants grounding and inspection.",
+  "After:Log hard landings, unusual heat and error messages with flight hours and battery identification.",
+  "Release:Correct defects, confirm attachment and controls, then conduct appropriate checks in a clear area before returning to service.",
+  "Should a cracked blade be cleared because the motor starts normally?",
+  "No",
+  "Yes",
+  "An unloaded motor test cannot demonstrate structural integrity under flight loads.",
+  "What should you do with a swollen battery?",
+  "Remove it from service",
+  "Test it on a short flight",
+  "Swelling indicates possible internal damage."
+ ],
+ [
+  "Pilot fitness and judgment",
+  "14 15",
+  "Run IMSAFE aloud. Check illness, medication, stress, alcohol, fatigue and emotion. Do not serve while impaired. The alcohol rules include eight hours after drinking, a blood alcohol concentration below 0.04 percent and freedom from influence. Time alone never proves fitness. A medication can degrade reactions even if legally available.~Use crew resource management to invite concerns and share workload. For PAVE, consider pilot, aircraft, environment and external pressures. A grant deadline is external pressure. Recognize resignation, impulsivity, invulnerability, showing off and resistance to rules. Replace each with a deliberate action.",
+  "Pressure:“We promised this photo today.” Name the pressure and offer a ground photograph.",
+  "Impulse:“Just launch before the rain.” Pause and compare conditions to the team’s stop criteria.",
+  "Resignation:“Nothing I can do.” Identify a safe action such as landing early or cancelling.",
+  "Which PAVE element covers a client demanding immediate launch?",
+  "External pressures",
+  "Aircraft",
+  "The deadline affects judgment independently of aircraft condition.",
+  "Can a pilot fly while impaired ten hours after drinking?",
+  "No",
+  "Yes",
+  "The time rule alone is insufficient."
+ ],
+ [
+  "Listening at an airport",
+  "16 17 18",
+  "A runway is named for the direction you face using it. Runway 09 points roughly east, so aircraft on final approach arrive from the west. The opposite end is 27. Parallel runways add left, center or right. A standard pattern uses left turns unless otherwise indicated. Follow departure, crosswind, downwind, base and final in order.~Listen for the airport, aircraft identification, position and intentions. A common traffic advisory frequency helps pilots coordinate. Routine Part 107 operations do not require transmitting. Silence does not mean empty airspace. Avoid interfering with airport, heliport and seaplane operations. Red signs with white text indicate mandatory instructions, black with yellow identifies location and yellow with black gives directions.",
+  "Downwind 27:Traffic flies east, parallel to the runway. In a left pattern it is south of the runway.",
+  "Left base 27:Traffic turns north toward the extended runway centerline east of the airport.",
+  "Final 27:Traffic turns west to land. Keep clear of the eastern approach and expect go-arounds.",
+  "Where is an airplane on short final for runway 09 relative to the runway?",
+  "West of the threshold",
+  "East of the threshold",
+  "The landing direction is east, so the airplane approaches from the west.",
+  "What heading does runway 18 approximate?",
+  "180° magnetic",
+  "018° magnetic",
+  "Multiply the runway number by ten."
+ ],
+ [
+  "Seeing and avoiding at night",
+  "19",
+  "In dim light, rods away from the center of your retina become especially useful. Allow roughly 30 minutes for dark adaptation and protect it from bright screens. Scan in small overlapping sectors with brief pauses. Look slightly to the side of a faint target. A fixed point of light may seem to drift when stared at, an illusion called autokinesis.~A line of shoreline lights can imitate a horizon. Featureless water removes distance cues. An approaching aircraft can remain at the same bearing while growing larger. Use reliable references, coordinate with your observer and keep a clear landing area. Lights visible at long range do not establish that you can judge attitude and direction.",
+  "Before sunset:Walk the route, locate wires and choose illuminated landing references without glare.",
+  "After dark:Dim the display and compare the aircraft with several fixed landmarks. Cross-check apparent motion.",
+  "Uncertain orientation:Stop the mission and recover safely while control and visual references remain.",
+  "Does seeing a blinking light alone establish VLOS?",
+  "No",
+  "Yes",
+  "You also need to assess position, attitude, direction and nearby hazards.",
+  "What can reduce a false impression that a fixed light is moving?",
+  "Scan and compare landmarks",
+  "Stare longer at that light",
+  "Autokinesis is associated with prolonged fixation."
+ ]
+];
+const groups=names.map((_,i)=>courseRows.slice(i*5,i===4?27:i*5+5));
+const gallery={5:['plains'],6:[2,'norfolk'],7:['plains'],8:[3,4,5,6,7,8],9:['norfolk'],10:[9],11:[10],13:[12],14:[11],18:[13,14,15],24:[19,20],25:[16],26:[18]};
+const captions=['','','Compare the surface cores and elevated shelves.','Find the P designation inside the prohibited area.','Trace the R boundary around restricted airspace.','Warning area offshore.','Military operations area and its identification.','An alert area flags unusual aerial activity.','Follow a military training route across the sectional.','Match weather descriptors with precipitation codes.','Compare sky cover in eighths.','Look for disturbed airflow downwind of the peaks.','Follow the changing air currents as a thunderstorm matures.','A tilted lift vector has a smaller vertical component.','Read upward from bank angle to find load factor.','Compare stall speeds as load increases.','Practice speaking a registration letter by letter.','','Break the sky into overlapping scan areas.','Follow the risk management cycle.','Compare the five hazardous attitudes.'];
+function photos(k,id){return (gallery[k]||[]).map((f,i)=>{
+ const chart=typeof f==='string',src=(chart?f:'art/f'+f)+'.webp',caption=chart?(f==='norfolk'?'Norfolk · trace the magenta Class C shelves.':'Locate airport symbols and compare obstacle elevations on the plains chart.'):captions[f];
+ return '<figure><a target="_blank" rel="noopener" href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+caption+'"></a><figcaption>Figure '+id+String.fromCharCode(97+i)+' · '+caption+' Open image to enlarge. '+ref(chart?9:10)+'</figcaption></figure>'
+}).join('')}
+function diagram(k,n){
+ const bar=(labels,values,unit)=>labels.map((v,i)=>'<text x="12" y="'+(30+i*42)+'">'+v+'</text><rect x="132" y="'+(16+i*42)+'" width="'+(175*values[i]/Math.max(...values))+'" height="17" rx="4" fill="'+(i===n?'#ffc560':'#62cec6')+'"/><text x="316" y="'+(30+i*42)+'">'+values[i]+unit+'</text>').join('');
+ const bars={0:[['Drone','Camera','Combined'],[52,3,55],' lb'],2:[['Aircraft','Guards','Combined'],[.52,.05,.57],' lb'],4:[['Fence','Threshold','Window'],[480,500,501],' USD'],6:[['Ground','Low','High'],[950,1150,1250],' ft'],11:[['Scattered','Broken','Overcast'],[800,1800,3500],' ft'],16:[['0 g','200 g','400 g'],[12,7,1],' min'],17:[['Body','Added','Moved'],[5,6,5],' in'],18:[['Level','45°','60°'],[4,5.66,8],' lb'],19:[['Calm','10 ft/s','20 ft/s'],[40,45,72],' s'],21:[['Structure','Cloud','Approval'],[580,300,150],' ft']};
+ let d=bars[k]?bar(...bars[k]):'';
+ if(k===25)d='<path d="M108 43H290" stroke="#8196a1" stroke-width="28"/><text x="115" y="48">09</text><text x="257" y="48">27</text><path d="M60 108H362V43H300" stroke="#ffcd71" stroke-width="4" fill="none"/><text x="90" y="100">Downwind →</text><text x="300" y="86">Base ↑</text><text x="290" y="30">← Final</text><circle cx="'+[220,362,320][n]+'" cy="'+[108,72,43][n]+'" r="7" fill="white"/>';
+ if(k===15)d=[0,1,2].map(i=>'<g transform="translate('+(i*130+12)+' 12)">'+Array.from({length:24-i*7},(_,j)=>'<circle cx="'+(9+j%6*16)+'" cy="'+(10+Math.floor(j/6)*16)+'" r="4" fill="'+(i===n?'#ffd17c':'#7fddd6')+'"/>').join('')+'<text x="0" y="96">'+['Cool','Hot','Hot + high'][i]+'</text></g>').join('');
+ if(!d)d=extraDiagram(k,n);if(!d)return '';
+ return '<svg viewBox="0 0 400 135" aria-hidden="true" style="font:15px system-ui;background:#103844;border-radius:12px;width:100%" fill="white">'+d+'</svg><div class="note">Zirzow Lab · '+courseRows[k][0]+({16:' · Survey time remaining',17:' · Center of gravity from datum',18:' · Required lift',19:' · Round-trip time',25:' · North up'}[k]||'')+'</div>'
+}
+const ready=u=>u===0||state.passed.includes(u-1)||state.passed.includes(u),done=(u,i)=>state.passed.includes(u)||state.drills['read'+u+'.'+i];
 function lesson(){
- const g=bank[unit],desc=intro[unit];cleared.clear();checks=[g[0],g[Math.floor(g.length/2)],g.at(-1)].map(r=>[r[2].replace(/^@. /,''),...r.slice(3,6),r[1]]);
- screen.innerHTML='<div class="lesson">'+tag('Unit 0'+(unit+1)+' / 05')+heading(names[unit],desc[1])+tip('<strong>'+desc[0]+'</strong><br>'+desc[2])+g.map((r,i)=>'<h3>'+(unit+1)+'.'+(i+1)+' '+r[0]+'</h3><p>'+r[1]+'</p>').join('')+
- '<h3>'+extensions[unit][0]+'</h3><p>'+extensions[unit][1]+'</p><p>'+extensions[unit][2]+'</p>'+(unit===1?link('charts','Try the chart lab'):unit===2?link('wx','Decode a weather report'):'')+
- '<br><br>'+box(tag('Field decision')+'<h3>'+cases[unit][0]+'</h3><p>'+cases[unit][1]+'</p><details><summary>See the reasoning</summary>'+cases[unit][2]+'</details>')+'<details><summary>Official reading for this unit</summary>'+sourceGroups[unit].map(ref).join('')+'</details><br>'+
- heading('Check your understanding','Answer all three correctly to mark this unit complete. Retry any question.')+checks.map((r,i)=>box(quizHTML(r,i))).join('')+
- '<div id="done" role="status"></div>'+row(link('study','Course overview')+link(unit===4?'exam':'lesson-'+(unit+1),unit===4?'Try an exam →':'Next unit →'))+'</div>';
+ const u=unit,group=groups[u],num=u+1,base='lesson-'+u+'-',req=location.hash.split('-')[2],first=group.findIndex((_,j)=>!done(u,j)),max=first<0?group.length:first,
+ i=Math.min(max,req==='quiz'?group.length:req&&+req>=1?Math.floor(+req)-1:req?0:state.passed.includes(u)?0:max),quiz=i===group.length,k=u*5+i,r=group[i],id=num+'.'+(i+1),next=base+(i+1===group.length?'quiz':i+2);
+ const jump=(j,t)=>'<a '+(j<=max?'href="#'+base+(j===group.length?'quiz':j+1)+'"':'aria-disabled="true"')+(i===j?' aria-current="step"':'')+'>'+t+'</a>';
+ const side='<aside><details id="outline" '+(innerWidth>800?'open':'')+'><summary>Course navigation</summary><a href="/learn/courses/">All courses</a><a href="#study">Part 107 overview</a>'+names.map((name,j)=>'<a href="#lesson-'+j+'"><b>0'+(j+1)+' · '+name+'</b> '+(state.passed.includes(j)?'✓':ready(j)?'':'🔒')+'</a>'+(u===j&&ready(u)?group.map((s,l)=>jump(l,num+'.'+(l+1)+' '+s[0])).join('')+jump(group.length,'Chapter quiz'):'')).join('')+'</details></aside>';
+ const title='<header class="sky">'+tag('Part 107 · Chapter 0'+num)+'<h1>'+names[u]+'</h1></header>';
+ if(!ready(u)){screen.innerHTML=title+box('Complete the preceding chapter quiz with 80% to unlock this chapter. '+link('lesson-'+names.findIndex((_,j)=>!state.passed.includes(j)),'Continue studying'));return}
+ const memo=(key,label)=>'<label>'+label+'<textarea rows="4" data-memo="'+key+'"></textarea></label>';
+ const tools='<div class="row"><button id="sheet">Optional worksheet</button><button id="notetab" aria-label="Section notes">✎ Notes</button></div><dialog id="journal"><form method="dialog"><button>Close</button></form><h2></h2><p>Autosaved in this browser on this device.</p><div></div></dialog>';
+ const caseStudy=cases[u],extra=extensions[u];
+ const content=quiz?'<h2>Chapter '+num+' quiz</h2><p>Score at least 80% to continue. You can review and retry.</p><form id="gradeLesson">'+group.map((s,j)=>'<fieldset><legend>'+(j+1)+'. '+s[6]+'</legend>'+shuffle([7,8]).map(x=>'<label><input required type="radio" name="q'+j+'" value="'+x+'"> '+s[x]+'</label>').join('')+'<div></div></fieldset>').join('')+'<button>Grade quiz</button></form><div id="score" role="status"></div>':
+ '<article data-reading-now>'+(i===0?'<div class="why"><h2>Big picture · Why we care</h2><strong>'+intro[u][0]+'</strong><p>'+intro[u][1]+'</p>'+intro[u][2]+'</div>':'')+
+ '<h2><small>'+id+'</small> '+r[0]+'</h2><p>'+r[2].split('~')[0]+'</p>'+photos(k,id)+'<p>'+r[2].split('~')[1]+'</p>'+
+ r[1].split(' ').map(a=>'<h3>'+bank[u][a][0]+'</h3><p>'+bank[u][a][1]+'</p>').join('')+
+ (deepen[k]?'<h3>'+deepen[k][0]+'</h3><p>'+deepen[k][1]+'</p>':'')+(i===group.length-1?'<h3>'+extra[0]+'</h3><p>'+extra[1]+'</p><p>'+extra[2]+'</p>':'')+'</article>'+
+ '<section class="why">'+tag('Worked example · Select each step')+'<div id="plot"></div><div class="row">'+r.slice(3,6).map((t,j)=>'<button data-scene="'+j+'">'+t.split(':')[0]+'</button>').join('')+'</div><div id="outcome" role="status"></div></section>'+
+ (u===1?link('charts','Explore the charts'):u===2?link('wx','Practice decoding'):'')+
+ (i===group.length-1?'<details><summary>Field decision · '+caseStudy[0]+'</summary><p>'+caseStudy[1]+'</p>'+caseStudy[2]+'</details>':'')+
+ '<section class="why">'+tag('Check your understanding')+'<h3>'+r[10]+'</h3>'+shuffle([11,12]).map(x=>'<button class="opt" data-pick="'+x+'">'+r[x]+'</button>').join('')+'<p role="status" id="why"></p><div id="forward" '+(done(u,i)?'':'hidden')+'>'+link(next,i+1===group.length?'Chapter quiz →':'Next section →')+'</div></section>';
+ screen.innerHTML=title+'<div class="school">'+side+'<div class="box reading">'+tag('Chapter '+num+' · '+max+' of '+group.length+' sections complete')+'<progress aria-label="Chapter progress" value="'+max+'" max="'+group.length+'"></progress><nav class="steps">'+group.map((_,j)=>jump(j,num+'.'+(j+1))).join('')+jump(group.length,'Quiz')+'</nav>'+tools+'<details><summary>Learning goals & official resources</summary><p>Explain each decision in your own words and apply it to a new flight.</p>'+group.map(s=>'<div>• '+s[10]+'</div>').join('')+[1,...sourceGroups[u],...(u===0?[0,15]:[])].map(ref).join('')+'</details>'+content+'</div></div>';
+ const journal=$('journal');
+ function write(sheet){
+ journal.querySelector('h2').textContent=sheet?'Chapter '+num+' worksheet':'Notes · '+(quiz?'Quiz '+num:id);
+ journal.querySelector('div').innerHTML=sheet?group.map((s,j)=>memo('sheet'+u+'.'+j,s[10]+' Explain your reasoning.')).join(''):memo('notes'+u+'.'+i,'What would you check before flying?');
+ journal.querySelectorAll('textarea').forEach(t=>{const key=t.dataset.memo;t.value=state.drills[key]||'';t.oninput=()=>{state.drills[key]=t.value;save()}});journal.showModal()
+ }
+ $('sheet').onclick=()=>write(true);$('notetab').onclick=()=>write(false);
+ if(quiz){
+ $('gradeLesson').onsubmit=e=>{
+ e.preventDefault();const f=e.target,fd=new FormData(f);let correct=0;
+ group.forEach((s,j)=>{let ok=fd.get('q'+j)==='7';correct+=+ok;f.querySelectorAll('fieldset div')[j].innerHTML=(ok?'✓ Correct. ':'Review '+jump(j,num+'.'+(j+1))+'. ')+s[9]});
+ const pass=correct/group.length>=.8;
+ if(pass){if(!state.passed.includes(u))state.passed.push(u);save();const a=screen.querySelector('aside a[href="#lesson-'+num+'"]');if(a)a.innerHTML=a.innerHTML.replace('🔒','')}
+ $('score').innerHTML='<h3>'+correct+' / '+group.length+' · '+Math.round(100*correct/group.length)+'%</h3>'+(pass?link(u===4?'exam':'lesson-'+num,u===4?'Practice exams →':'Next chapter →'):'Review the explanations above and try again.');
+ $('score').scrollIntoView({block:'center'})
+ };return}
+ function scene(n){
+ $('plot').innerHTML=diagram(k,n);$('outcome').textContent=r[3+n].slice(r[3+n].indexOf(':')+1);
+ screen.querySelectorAll('[data-scene]').forEach((b,j)=>{b.setAttribute('aria-pressed',j===n);b.onclick=()=>scene(j)})
+ }scene(0);
+ screen.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ let ok=b.dataset.pick==='11';$('why').textContent=(ok?'Correct. ':'Try again. ')+r[13];
+ if(ok&&!done(u,i)){state.drills['read'+u+'.'+i]=true;save();$('forward').hidden=false;
+ screen.querySelector('progress').value=i+1;screen.querySelector('.reading .eyebrow').textContent='Chapter '+num+' · '+(i+1)+' of '+group.length+' sections complete';
+ for(const nav of screen.querySelectorAll('#outline,.steps')){const a=nav.querySelector('[aria-disabled]');if(a){a.href='#'+next;a.removeAttribute('aria-disabled')}}}
+ })
 }
 function check(i,x,b){
  const area=b.parentElement,ok=x===1;
@@ -181,7 +691,7 @@ function tick(){let a=state.active;if(!a)return;if(Date.now()>=a.end)grade(true)
 function topScreen(){screen.focus({preventScroll:true});screen.scrollIntoView({block:'start'})}
 function dock(){const p=document.querySelector('[data-zirzow-reader]');if(p){$('listen').append(p);monitor.disconnect()}}
 const monitor=new MutationObserver(dock);monitor.observe(document.body,{childList:true});dock();
-function render(){
+function render(){screen.toggleAttribute("data-reading-now",!location.hash.startsWith("#lesson-"));
  let stop=document.querySelector('.zirzow-reader-stop');if(stop&&!stop.hidden)stop.click();
  let [id,idx]=location.hash.slice(1).split('-');page=Object.hasOwn(tabs,id)||id==='lesson'?id:'study';
  $('mast').hidden=page!=='study';$('tabs').innerHTML=Object.entries(tabs).map(([k,n])=>'<a href="#'+k+'" '+(k===(page==='lesson'?'study':page)?'aria-current="page"':'')+'>'+n+(k==='exam'&&state.active?' •':'')+'</a>').join('');

@@ -44,10 +44,28 @@
 #pilot #listen .zirzow-reader button{font-size:.85rem;padding:8px}
 #pilot .map{touch-action:pan-x pan-y pinch-zoom}
 @media(max-width:650px){.az-site .az-header .az-nav{padding:9px 12px;gap:3px 10px}.az-site .az-nav .az-brand{flex-basis:auto;font-size:20px}.az-site .az-nav nav{gap:0 5px}.az-site .az-nav nav a{font-size:13px;padding:3px 5px;min-height:36px}#pilot{padding-top:10px}#pilot .mast{margin-top:8px}#pilot .mast img{right:0}#pilot .tabs{margin:10px 0 14px}#pilot .map{height:clamp(220px,38dvh,375px)}}
-</style></head>
+#pilot .sky{background:linear-gradient(100deg,#06273cf5,#075652a8),url(quad.svg) center 45%/cover;border-radius:22px;padding:clamp(20px,4vw,48px);margin:12px 0 22px}
+#pilot .sky .eyebrow{color:#aff3df}#pilot .sky h1{font:700 clamp(2rem,4vw,3.5rem)/1.1 Georgia;max-width:none}
+.school{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+#pilot .school aside details{margin:0;background:var(--az-card);border:1px solid var(--line);padding:15px;border-radius:16px}
+.school aside a,.steps a{display:block;padding:9px;border-radius:8px;text-decoration:none;font-size:.9rem}
+.steps{display:flex;gap:5px;flex-wrap:wrap}.steps a{border:1px solid var(--line)}
+#pilot .school [aria-current],#pilot .school button[aria-pressed=true]{background:#086762;color:white}
+.school [aria-disabled]{opacity:.65}
+#pilot .reading h2{font:700 clamp(1.6rem,3vw,2.35rem)/1.17 Georgia;margin:20px 0}
+.reading small{background:#bdeede;color:#09483e;padding:3px 8px;border-radius:9px;font:700 1.2rem system-ui}
+#pilot .reading h3{margin:20px 0 7px;font-size:1.18rem}
+#pilot .reading p{line-height:1.75;font-size:1.06rem}
+.reading figure{margin:20px 0}.reading figure img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:12px}
+.reading figcaption{font-size:.9rem;padding:10px 0}
+.reading .why,.reading fieldset{background:color-mix(in srgb,#50c5a3 10%,transparent);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,24px);margin:22px 0;min-width:0}
+#pilot .why h2{margin-top:0;font-size:1.55rem}.school label{display:block;padding:10px 0;cursor:pointer}.school legend{font-weight:bold}
+.school dialog{width:min(92vw,610px);background:var(--az-card);color:inherit;border:none;border-radius:16px;padding:22px;max-height:80dvh}.school dialog::backdrop{background:#041d2cbc}.school textarea{display:block;width:100%;font:inherit;padding:10px;border-radius:10px;margin:10px 0;box-sizing:border-box}
+@media(min-width:1300px){#pilot #notetab{position:fixed;right:0;top:45%;writing-mode:vertical-rl;z-index:5}}
+@media(max-width:800px){.school{grid-template-columns:100%;gap:12px}#pilot .school .reading{padding:14px}.steps a{padding:7px}}</style></head>
 <body class="az-site"><a class="az-skip" href="#screen">Skip to course</a><header class="az-header"></header><main id="pilot">
 <a class="crumb" href="/learn/courses/">← All courses</a>
 <div class="mast" id="mast"><img alt="" src="quad.svg"><div class="eyebrow" id="flight">UAG &nbsp; / &nbsp; Remote pilot</div><h1>Part 107 Drone Pilot Certification Prep</h1><p>Plan a coastal survey, read an airspace boundary and make the call when weather changes. Build the skills tested on the FAA knowledge exam.</p><a class="cta" href="#lesson-0">Start studying →</a></div>
 <nav class="tabs" aria-label="Study tools" id="tabs"></nav><div id="listen"></div><p id="storage" role="status" hidden></p><div id="screen" data-reading-now tabindex="-1"></div>
 <div class="note disclaimer">Independent study aid from Zirzow Lab. Only the FAA issues a Remote Pilot Certificate. Historical charts and simulated weather are for practice only. For flight decisions, check current regulations, charts, restrictions, weather and authorizations. <a href="#sources">Official resources ↗</a></div>
-</main><div data-shared-footer><footer class="az-footer">Zirzow Lab</footer></div><script src="study.js"></script></body></html>
+</main><div data-shared-footer><footer class="az-footer">Zirzow Lab</footer></div><script src="study.js?v=ground27"></script></body></html>
