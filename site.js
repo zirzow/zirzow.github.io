@@ -272,11 +272,12 @@ document.querySelectorAll('[data-shared-footer]').forEach(async host => {
     ['General Biology I', '/learn/biology-i/', /^\/learn\/biology-i\//],
     ['General Biology II', '/learn/biology-ii/', /^\/learn\/biology-ii\//],
     ['Microbiology', '/learn/microbiology/', /^\/learn\/microbiology\//],
-    ['Introduction to Environmental Science', '/learn/environmental-science/', /^\/learn\/environmental-science\//]
+    ['Introduction to Environmental Science', '/learn/environmental-science/', /^\/learn\/environmental-science\//],
+    ['Part 107 Drone Pilot Certification Prep', '/learn/part-107/', /^\/learn\/part-107\//]
   ];
   const learnPages = [
     ['My learning (Student Portal)', '/learn/students/', /^\/learn\/students\//],
-    ['Courses', '/learn/courses/', /^\/learn\/(?:courses|biology-i|biology-ii|microbiology|environmental-science)\//],
+    ['Courses', '/learn/courses/', /^\/learn\/(?:courses|biology-i|biology-ii|microbiology|environmental-science|part-107)\//],
     ['Virtual Labs', '/virtual-labs/', /^\/virtual-labs\//],
     ['Biology Games', '/games.html', /^\/games\//],
     ['Study Resources', '/learn.html#study-resources', /^\/(?:biology-i{1,2}|microbiology)-vocab\.html$/],
