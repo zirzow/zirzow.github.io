@@ -35,7 +35,60 @@
 #soil-orders .opits output{display:block;font-weight:bold;color:#174939;text-align:center}
 @media(max-width:820px){#soil-orders .omap{grid-template-columns:repeat(3,1fr)}#soil-orders .og{grid-template-columns:1fr}}
 @media(max-width:520px){#soil-orders .opits>div{padding:3px}#soil-orders .opits output{font-size:14px}#soil-orders .opits select{padding:2px;font-size:14px}#soil-orders .omap button{font-size:13px}#soil-orders .omap{gap:4px}}
-</style>
+#soil-orders .omap span{height:34px}
+#soil-orders .omap{margin:10px 0;gap:5px}
+#soil-orders .omap button{margin:0}
+#soil-orders .oprobe{margin:0;padding:5px 10px;line-height:1.25}
+#soil-orders .oprobe label,#soil-orders .opits label{margin:0}
+#soil-orders #orderDepth{margin:0;min-height:36px;padding:0}
+#soil-orders .opits{margin:5px auto;max-width:710px;gap:6px}
+#soil-orders .opits>div{padding:5px;display:flex;flex-direction:column;align-items:center}
+#soil-orders .opits select{margin:0;min-height:40px;font-size:16px;width:100%;padding:2px}
+#soil-orders .opits svg{height:clamp(150px,42vh,380px);height:clamp(150px,42svh,380px);width:100%}
+#soil-orders .opits output{float:none;font-size:15px;line-height:1.24;margin:0;min-height:2.55em}
+#soil-orders #pitL,#soil-orders #pitR{width:100%}
+#soil-orders .opits label{font-size:14px}
+#soil-orders #orderPrompt{font-size:14px;display:block}
+#soil-orders #compareBench{scroll-margin-top:78px;max-width:760px;margin:8px auto}
+#soil-orders .otools{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#soil-orders .otools button{font-size:14px;min-height:40px;padding:6px 10px}
+#soil-orders #compareDialog{width:min(800px,100vw);max-width:100vw;max-height:100dvh;overscroll-behavior:contain;padding:6px;border:0;background:white;color:#143e33;border-radius:14px}
+#compareDialog::backdrop{background:#071e19d9}
+body:has(#compareDialog[open]){overflow:hidden}
+#soil-orders #compareDialog #compareBench{margin:0 auto}
+#soil-orders .opairs button{margin:0;min-height:40px}
+#soil-orders .og .oc p{margin:8px 0}
+#soil-orders .og .oc{font-size:16px;line-height:1.45}
+.soil #pit{height:clamp(360px,55svh,500px)}
+@media(max-width:760px){
+.soil .wrap>section{padding:12px;margin-top:12px}
+.soil .wrap h2{font-size:29px;margin:10px 0}
+.soil .wrap p{margin:10px 0;line-height:1.48}
+.soil .wrap{padding:8px}
+#soil-orders .omap span{height:24px;margin-bottom:4px}
+#soil-orders .omap button{font-size:13px;letter-spacing:-.3px}
+#soil-orders .opairs button{font-size:14px;padding:6px 8px;flex:auto}
+#soil-orders .opits svg{height:min(53vw,36svh)}
+#soil-orders .opits output{font-size:14px;min-height:3.8em}
+#soil-orders .opits label{position:absolute;clip-path:inset(50%)}
+#soil-orders .oprobe{padding:6px}
+#soil-orders .opits>div{padding:4px}
+#soil-orders .otools{font-size:15px}
+#soil-orders .opits select{letter-spacing:-.4px}
+.soil #pit{height:clamp(360px,46svh,410px)}
+.soil #observation :is(p,h3){margin:3px 0}
+.soil #triangle{max-height:min(37svh,295px)}
+.soil #texture .split{gap:2px}
+.soil #samples button{font-size:14px;padding:6px;min-height:40px}
+}
+@media(max-height:500px) and (min-width:500px){
+#soil-orders #compareBench{display:grid;grid-template-columns:32% 68%;align-items:center}
+#soil-orders .otools{flex-wrap:wrap}
+#soil-orders .opits{grid-column:2;grid-row:1/3;width:100%}
+#soil-orders .opits svg{height:47svh}
+#soil-orders .opits label{position:absolute;clip-path:inset(50%)}
+#soil-orders .opits output{min-height:0}
+}</style>
 <p class="tag">Start here · Southwest Florida</p>
 <h2 id="why-soil">Why should we care about soil?</h2>
 <p><b>Imagine an afternoon downpour over a pine flatwood and a sandy ridge.</b> An hour later, water still stands among the pines, while the ridge looks dry. Both sites have sandy soil. Where did the rain go?</p>
@@ -49,12 +102,12 @@
 <hr><p class="tag">Optional field guide · 12 real soil series</p>
 <h2 id="order-heading" style="scroll-margin-top:100px">Explore the 12 USDA soil orders</h2>
 <p><b>Texture</b> tells you the proportions of sand, silt and clay in one sample. A <b>soil order</b> groups soils by features of the whole profile and its environment. A <b>series</b> is more specific. Myakka belongs to the Spodosols and Candler to the Entisols.</p>
-<p>Choose a tile to change the left pit. Move the gold line to sample both pits at the same depth. Use the layer descriptions and drainage evidence to explain your prediction.</p>
+<p><a href="#compareBench">Jump to the paired profiles ↓</a> Choose a tile to change the left pit. Move the gold line to sample both pits at the same depth. Use the layer descriptions and drainage evidence to explain your prediction.</p>
 <div id="orderTiles" class="omap"></div>
 <div class="opairs"><button type="button" data-pits="2,11">Florida sands</button><button type="button" data-pits="1,8">Two dark surfaces</button><button type="button" data-pits="7,9">Clay &amp; bases</button><button type="button" data-pits="3,4">Hawaiian soils</button><button type="button" data-pits="10,11">Early development</button></div>
-<div class="oprobe"><label for="orderDepth"><b>Sample both pits at <span id="orderCM">55</span> cm</b></label><input id="orderDepth" type="range" min="0" max="149" value="55" step="1"><span id="orderPrompt"></span></div>
+<div id="benchHome"><div id="compareBench"><div class="otools"><strong>Compare soils</strong><button type="button" id="toggleBench">Focus view ⤢</button></div><div class="oprobe"><label for="orderDepth"><b>Sample both pits at <span id="orderCM">55</span> cm</b></label><input id="orderDepth" type="range" min="0" max="149" value="55" step="1"><span id="orderPrompt"></span></div>
 <div class="opits"><div><label for="orderL">Left pit</label><select id="orderL"></select><div id="pitL"></div><output id="readL"></output></div><div><label for="orderR">Right pit</label><select id="orderR"></select><div id="pitR"></div><output id="readR"></output></div></div>
-<p class="osmall">Both illustrations show the upper 150 cm. The gold line marks your sample. Boundaries come from USDA representative profiles, rounded to centimeters where converted from inches. Similar layers are grouped. Colors, roots, cracks and grains are illustrative. Individual sites vary.</p>
+</div></div><dialog id="compareDialog" aria-label="Compare soil profiles"></dialog><p class="osmall">Both illustrations show the upper 150 cm. The gold line marks your sample. Boundaries come from USDA representative profiles, rounded to centimeters where converted from inches. Similar layers are grouped. Colors, roots, cracks and grains are illustrative. Individual sites vary.</p>
 <div class="og"><div id="caseL" class="oc"></div><div id="caseR" class="oc"></div></div>
 <details><summary>How does USDA classify a soil?</summary><p>The six levels progress from order to suborder, great group, subgroup, family and series. The tiles follow the USDA identification key. Soil scientists check the criteria in sequence and stop at the first order that fits. The numbers tell you which to check first. They have no bearing on age or fertility.</p><p>Color can suggest where organic matter or minerals have accumulated. Confirming an order may also require laboratory tests, climate records or measurements of how long the ground stays wet or frozen.</p></details>
 <details><summary>Read the horizon symbols and chemistry</summary><p><b>O</b> indicates organic material. <b>A</b> is a mineral surface or near-surface layer. <b>E</b> has lost materials through leaching. <b>B</b> shows alteration or accumulation. <b>C</b> is less altered material and <b>R</b> is bedrock.</p><p>Lowercase letters add clues. <b>h</b> marks accumulated organic matter, <b>t</b> silicate clay, <b>w</b> color or structure development, <b>k</b> carbonates, <b>ss</b> sliding faces and <b>f</b> frozen material. A leading number such as 2 signals a change in parent material.</p><p>Base saturation describes the fraction of exchange capacity occupied by calcium, magnesium, potassium and sodium. Imagine 20 units of exchange capacity and 12 units occupied by these bases. That gives 60%. Use the depth and method specified in the key. Surface pH alone cannot substitute for that test.</p></details>
@@ -68,7 +121,7 @@ let opts=rows.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join(''
 $('orderTiles').innerHTML=rows.map(([name],i)=>'<button type="button" data-order="'+i+'"><span style="background:linear-gradient('+layers(i).map(([,d,c],j,a)=>'#'+c+' '+(j?a[j-1][1]/1.5:0)+'% '+d/1.5+'%').join(',')+')"></span>'+(i+1)+' · '+name+'</button>').join('')
 $('orderArea').innerHTML=rows.map(([n,,,p])=>'<div>'+n+' · ≈ '+p+'%<div style="background:#316957;height:6px;margin-bottom:9px;width:'+p/17*100+'%"></div></div>').join('')
 function pit(i,side){
-let seed=i+101,r=()=>((seed=seed*16807%2147483647)/2147483647),a=layers(i),y=0,s='<svg viewBox="0 0 250 333" role="img" aria-label="'+rows[i][1]+' profile in centimeters. Layer depths follow below."><defs><linearGradient id="shade'+side+'"><stop stop-opacity=".26"/><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".18"/></linearGradient></defs><g transform="translate(47 16)">'
+let seed=i+101,r=()=>((seed=seed*16807%2147483647)/2147483647),a=layers(i),y=0,s='<svg viewBox="0 0 250 333" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+rows[i][1]+' profile in centimeters. Layer depths follow below."><defs><linearGradient id="shade'+side+'"><stop stop-opacity=".26"/><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".18"/></linearGradient></defs><g transform="translate(47 16)">'
 for(let [h,d,c] of a){s+='<rect width="200" y="'+y+'" height="'+(2*d-y)+'" fill="#'+c+'"/>';y=2*d}
 for(let k=0;k<670;k++){let x=4+r()*191,z=3+r()*293,b=r()*2.2+.45;s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+z.toFixed(1)+'" rx="'+b.toFixed(1)+'" ry="'+(b*.64).toFixed(1)+'" fill="'+(r()>.48?'#ffdfa1':'#130701')+'" opacity=".25"/>'}
 for(let k=0;k<15;k++){let x=r()*197;s+='<path d="M'+x+' 0q-10 12 0 22t'+(r()*33-17)+' '+r()*47+'" stroke="#efca87" opacity=".55" fill="none"/>'}
@@ -93,8 +146,12 @@ $('orderPrompt').textContent=({'2,11':'Try 55 cm. Which sand has a dark accumula
 sample()}
 for(let side of ids){$('order'+side).innerHTML=opts;$('order'+side).onchange=draw}
 function pair(a,b){$('orderL').value=a;$('orderR').value=b;draw()}
-document.querySelectorAll('#orderTiles button').forEach(b=>b.onclick=()=>pair(b.dataset.order,idx('R')))
-document.querySelectorAll('[data-pits]').forEach(b=>b.onclick=()=>pair(...b.dataset.pits.split(',')))
+document.querySelectorAll('#orderTiles button').forEach(b=>b.onclick=()=>{pair(b.dataset.order,idx('R'));reveal()})
+document.querySelectorAll('[data-pits]').forEach(b=>b.onclick=()=>{pair(...b.dataset.pits.split(','));reveal()})
+const bench=$('compareBench'),dlg=$('compareDialog'),toggle=$('toggleBench')
+function reveal(){bench.scrollIntoView({block:'center',behavior:'instant'})}
+toggle.onclick=()=>{if(dlg.open){dlg.close();return}dlg.append(bench);toggle.textContent='Close ×';dlg.showModal()}
+dlg.onclose=()=>{$('benchHome').append(bench);toggle.textContent='Focus view ⤢';toggle.focus({preventScroll:true});reveal()}
 $('orderDepth').oninput=sample;pair(2,11)
 let cases=[5,1,9,0,11,7,3,8,10,4,2,6],k=0,done=new Set()
 $('orderGuess').innerHTML='<option value="">Choose an order</option>'+opts
