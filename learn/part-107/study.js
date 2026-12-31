@@ -26,7 +26,9 @@ const refs=[
 ['FAA · IACRA application portal','https://iacra.faa.gov/'],
 ['FAA · NOTAM Search','https://notams.aim.faa.gov/notamSearch/'],
 ['FAA · Pilot’s Handbook of Aeronautical Knowledge (2023) · FAA-H-8083-25C','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf'],
-['FAA · October 2025 handbook addendum (MOSAIC)','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/PHAK_Addendum_(MOSAIC).pdf']
+['FAA · October 2025 handbook addendum (MOSAIC)','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/PHAK_Addendum_(MOSAIC).pdf'],
+['FAA · Airplane Flying Handbook (2021) · FAA-H-8083-3C','https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf'],
+['FAA · Airplane Flying Handbook · 2025 MOSAIC addendum','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/AFH_Addendum_(MOSAIC).pdf']
 ],ref=i=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+refs[i][1]+'">'+refs[i][0]+' ↗</a>',sourceGroups=[[3,4,5,6,13,14],[3,7,8,9,12,16],[10,11,3],[10,4],[3,4,10]];
 const intro=[
 ['Who can fly the mission?','A nonprofit asks you to map shoreline erosion for a report. The purpose of the flight matters even if nobody pays you. A project serving the organization generally falls outside the strictly recreational exception. Before choosing a launch point, identify the pilot, the aircraft and the applicable rules.','Weigh the camera, guards and aircraft together. Check registration and Remote ID separately. Then ask whether your route crosses anyone or continues after dark. A single yes can change the plan.'],
@@ -89,10 +91,157 @@ const readings=[["25","1-10","Choosing a source","Compare a handbook, an advisor
 ["355","14-21","Airport traffic","Start with the wind indicators in Figure 14-37 and continue into the traffic pattern discussion. Where should you look for a plane on final for runway 27?","Look east of the runway for traffic approaching toward the west. Check for other traffic as well, including aircraft flying a different pattern.","9"],
 ["445","17-23","Vision in low light","Use Figure 17-18 to plan a scan. Why can a faint target be harder to see when you stare straight at it?","The center of vision is less sensitive in dim light. Look slightly to the side and scan in overlapping sectors. Recover safely if you lose reliable visual cues.","6"]];
 const historic='<p><strong>Reading note · p. 15-11</strong> The <a target="_blank" rel="noopener noreferrer" href="'+refs[17][1]+'#page=386">UAS paragraph on PDF page 386</a> still describes Part 107 as forthcoming in 2016. That statement is outdated. Use '+ref(3)+' for the rules in effect today.</p>';
-const bookIntro=()=>box(tag('Start here · Your FAA reading companion')+'<h3>Pilot’s Handbook of Aeronautical Knowledge</h3><p>The FAA’s 2023 handbook (FAA-H-8083-25C, or PHAK) explains how pilots think, how aircraft fly and how to read the sky. Start with the risk diagram on page 2-4. Imagine wind picking up during a shoreline survey. What could go wrong, and what would make you land?</p>'+bookLink(4)+'<p>Each section pairs a short reading with a drone scenario. Use the printed page number if your PDF viewer opens at the cover. Many examples involve crewed aircraft. For drone rules, use current Part 107 and Part 89. The FAA also publishes a 2025 MOSAIC addendum covering changes affecting sport pilots and aircraft certification.</p>'+ref(17)+ref(18)+historic+ref(13));
+const bookIntro=()=>box(tag('Start here · Your FAA reading companion')+'<h3>Pilot’s Handbook of Aeronautical Knowledge</h3><p>The FAA’s 2023 handbook (FAA-H-8083-25C, or PHAK) explains how pilots think, how aircraft fly and how to read the sky. Start with the risk diagram on page 2-4. Imagine wind picking up during a shoreline survey. What could go wrong, and what would make you land?</p>'+bookLink(4)+'<p>Each section pairs a short reading with a drone scenario. Use the printed page number if your PDF viewer opens at the cover. Many examples involve crewed aircraft. For drone rules, use current Part 107 and Part 89. The FAA also publishes a 2025 MOSAIC addendum covering changes affecting sport pilots and aircraft certification.</p>'+ref(17)+ref(18)+historic+ref(13)+'<h3>Airplane Flying Handbook</h3><p>What might an airplane do next? Use this second FAA handbook to see a flight from the cockpit. Start with Figure 8-1 on page 8-2. Trace the turn onto final, then picture where a drone survey could cross that path. The examples below use airplane maneuvers to explain shared hazards. Follow your drone’s own manual for operating and emergency procedures.</p>'+ref(19)+ref(20));
 function bookLink(k){
  const [pdf,printed,title]=readings[k];
  return '<a class="ref phak" target="_blank" rel="noopener noreferrer" href="'+refs[17][1]+'#page='+pdf+'">FAA PHAK · p. '+printed+' (PDF '+pdf+') · '+title+' ↗</a>'
+}
+const airplaneLessons={
+ "2": [
+  "220",
+  "11-3",
+  "Twilight vision",
+  "The sun has set and you can see the drone’s light. Which other visual cues do you need?",
+  "Check whether you can judge direction, attitude and nearby hazards. Night vision changes gradually. Meeting a lighting requirement alone does not prove you can maintain visual contact."
+ ],
+ "3": [
+  "108",
+  "5-3",
+  "Task saturation",
+  "A client wants a live video feed while you direct a roadside survey. Which task can wait?",
+  "Pause the camera work. Recheck people and vehicle exposure before proceeding. Reducing workload helps you notice when the route no longer meets the plan."
+ ],
+ "4": [
+  "351",
+  "18-2",
+  "Protecting people",
+  "A failing drone might reach the launch pad by crossing a crowd. Why might a pilot be tempted to attempt it?",
+  "The desire to save the aircraft can distort judgment. Prioritize people and use the safest available recovery area. Assess reporting obligations afterward."
+ ],
+ "5": [
+  "167",
+  "8-3",
+  "Traffic pattern indicators",
+  "You identify an airport on a sectional. Can you assume every airplane will turn left?",
+  "No. Compare Figure 8-2 with the published airport information. Right traffic may be specified. Keep the drone clear of both expected and unexpected traffic."
+ ],
+ "7": [
+  "165",
+  "8-1",
+  "Traffic without a tower",
+  "You hear no transmissions at a nearby non-towered airport. Does that tell you the approach is clear?",
+  "No. The traffic pattern helps you predict where to look. Maintain a visual scan and avoid interfering with airport operations regardless of tower status."
+ ],
+ "9": [
+  "181",
+  "9-10",
+  "A landing can change",
+  "An airplane on short final starts climbing again. Does your authorization reserve a corridor for the drone?",
+  "No. A go-around can bring a climbing airplane along the runway and beyond it. Yield and recover safely. Keep departure paths in mind when planning."
+ ],
+ "13": [
+  "107",
+  "5-2",
+  "Unexpected loss of control",
+  "A cell is building beyond the far edge of your survey. Why consider ending the flight before rain arrives?",
+  "Wind shear can change the airflow abruptly. Leave recovery time before outflow reaches the site. The airplane examples explain the hazard, while the aircraft manual governs your drone’s limits."
+ ],
+ "14": [
+  "149",
+  "7-3",
+  "Wind drift over a shoreline",
+  "In Figure 7-1, compare the direction the airplane points with its path. What could happen on a flight parallel to the beach?",
+  "An onshore crosswind can push the ground track toward beachgoers. Check the actual track against a fixed landmark and leave a buffer."
+ ],
+ "15": [
+  "133",
+  "6-1",
+  "Hot-day takeoff",
+  "Why might a crewed airplane use more runway on a hot day? Which part of that lesson applies to a quadcopter?",
+  "Thin air reduces performance. A quadcopter needs no runway, but may have less thrust margin for a climb. Use its own performance data."
+ ],
+ "16": [
+  "103",
+  "4-17",
+  "Changing the mission",
+  "If a hot afternoon and heavy sensor leave little climb margin, what choices can you make before launch?",
+  "Reduce the load, wait for cooler conditions or postpone. Recheck the new configuration and flight budget instead of transferring an airplane performance chart to the drone."
+ ],
+ "17": [
+  "41",
+  "2-4",
+  "Configuration records",
+  "You replace the original camera with a heavier one. What should change in your planning records?",
+  "Record the installed payload, its location and the new total weight. Check balance and attachment against manufacturer limits. An old calculation describes the old configuration."
+ ],
+ "18": [
+  "35",
+  "1-14",
+  "Angle of attack",
+  "Look at Figure 1-15. Can a fixed-wing aircraft stall while its nose points down?",
+  "Yes. The critical angle is measured relative to the approaching airflow. Nose position relative to the horizon alone cannot tell you whether a wing is stalled."
+ ],
+ "19": [
+  "150",
+  "7-4",
+  "Turning in wind",
+  "Study Figure 7-2. Why might a constant turn fail to stay centered over a survey marker?",
+  "Wind carries the aircraft across the ground during the turn. Check the downwind edge of the planned route and the return leg before flying a circular survey."
+ ],
+ "20": [
+  "32",
+  "1-11",
+  "Divide the scan",
+  "Use Figure 1-11 to divide the sky between a pilot and observer. What happens at their shared boundary?",
+  "Overlap the scan sectors and agree on a traffic call and acknowledgment. The observer’s assistance leaves the remote pilot responsible for the flight."
+ ],
+ "21": [
+  "168",
+  "8-4",
+  "Base to final",
+  "An airplane is turning from base toward final. Is staying below 400 feet enough to avoid a conflict?",
+  "No. Landing aircraft routinely fly low. Keep clear of the approach and yield well before your paths could meet."
+ ],
+ "22": [
+  "350",
+  "18-1",
+  "Early landing decisions",
+  "The aircraft still responds, but the battery is dropping unusually quickly. When should you consider an alternate landing area?",
+  "Act while you still have options. Compare the nearest safe recovery site with the route home, follow the drone’s emergency guidance and protect people first."
+ ],
+ "23": [
+  "39",
+  "2-2",
+  "Visual inspection",
+  "Use Figure 2-2 as a starting point. What would you inspect on a drone instead of following an airplane walkaround exactly?",
+  "With power isolated, inspect arms, propellers, motor mounts and payload attachments. Check battery condition and follow the model-specific checklist before arming."
+ ],
+ "24": [
+  "36",
+  "1-15",
+  "Checklist discipline",
+  "A phone call interrupts your preflight checks. How can you avoid skipping a step?",
+  "Return to a known checkpoint or restart the sequence. Use the written checklist to verify critical items before launch."
+ ],
+ "25": [
+  "166",
+  "8-2",
+  "Trace a traffic pattern",
+  "Follow Figure 8-1 with your finger. After a left downwind call for runway 27, where would you expect the airplane to turn next?",
+  "Expect a left turn north onto base east of the airport, then west onto final. Use that prediction to direct your scan, never as a guarantee."
+ ],
+ "26": [
+  "222",
+  "11-5",
+  "A dark shoreline",
+  "Read about the featureless terrain illusion. Why can lights across open water give a misleading sense of distance?",
+  "Dark water removes surface detail and depth cues. Establish visible references before dusk and recover early if you cannot judge the drone’s position reliably."
+ ]
+};
+function airplaneLesson(k){
+ if(!airplaneLessons[k])return '';
+ const [pdf,page,title,prompt,reason]=airplaneLessons[k];
+ return '<section class="why airplane">'+tag('Airplane Flying Handbook · FAA-H-8083-3C')+'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+refs[19][1]+'#page='+pdf+'">'+title+' · p. '+page+' (PDF '+pdf+') ↗</a><p>'+prompt+'</p><details><summary>What this means for a drone pilot</summary><p>'+reason+'</p></details></section>'
 }
 function bookCard(k){
  const [,,title,prompt,explain,source]=readings[k];
@@ -612,7 +761,7 @@ function lesson(){
  '<article data-reading-now>'+(i===0?'<div class="why"><h2>Big picture · Why we care</h2><strong>'+intro[u][0]+'</strong><p>'+intro[u][1]+'</p>'+intro[u][2]+'</div>':'')+
  '<h2><small>'+id+'</small> '+r[0]+'</h2><p>'+r[2].split('~')[0]+'</p>'+photos(k,id)+'<p>'+r[2].split('~')[1]+'</p>'+
  r[1].split(' ').map(a=>'<h3>'+bank[u][a][0]+'</h3><p>'+bank[u][a][1]+'</p>').join('')+
- (deepen[k]?'<h3>'+deepen[k][0]+'</h3><p>'+deepen[k][1]+'</p>':'')+(i===group.length-1?'<h3>'+extra[0]+'</h3><p>'+extra[1]+'</p><p>'+extra[2]+'</p>':'')+bookCard(k)+'</article>'+
+ (deepen[k]?'<h3>'+deepen[k][0]+'</h3><p>'+deepen[k][1]+'</p>':'')+(i===group.length-1?'<h3>'+extra[0]+'</h3><p>'+extra[1]+'</p><p>'+extra[2]+'</p>':'')+bookCard(k)+airplaneLesson(k)+'</article>'+
  '<section class="why">'+tag('Worked example · Select each step')+'<div id="plot"></div><div class="row">'+r.slice(3,6).map((t,j)=>'<button data-scene="'+j+'">'+t.split(':')[0]+'</button>').join('')+'</div><div id="outcome" role="status"></div></section>'+
  (u===1?link('charts','Explore the charts'):u===2?link('wx','Practice decoding'):'')+
  (i===group.length-1?'<details><summary>Field decision · '+caseStudy[0]+'</summary><p>'+caseStudy[1]+'</p>'+caseStudy[2]+'</details>':'')+
