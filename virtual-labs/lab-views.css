@@ -159,3 +159,12 @@ body[data-zlab] #game[data-zl-focus] .live-mini canvas{height:7svh}
 body[data-zlab] #gameScreen[data-zl-focus] .question-head{display:flex;align-items:center;justify-content:space-between;margin:0;gap:4px}
 body[data-zlab] #gameScreen[data-zl-focus] .question-head :is(#missionLabel,#multiplier,.timer-state){display:none}
 body[data-zlab] #gameScreen[data-zl-focus] .question-clock{padding:2px 6px;font-size:14px}
+
+body[data-zlab="beetle-behavior"] #app[data-zl-focus] .spec{margin-right:24px}
+@media(min-width:801px){
+body[data-zlab="electric-eel"] #game[data-zl-focus] .play-stage{max-width:min(100%,110svh);display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%)}
+body[data-zlab="electric-eel"] #game[data-zl-focus] .live-mini canvas{height:9svh}
+body[data-zlab="electric-eel"] #game[data-zl-focus] .command{display:grid;grid-template-columns:42% 1fr;gap:4px 12px;padding:6px 12px}
+body[data-zlab="electric-eel"] #game[data-zl-focus] .channel-command{grid-row:1/3;grid-column:1}
+body[data-zlab="electric-eel"] #game[data-zl-focus] .command .feedback{grid-column:1/-1;padding:4px;min-height:0;margin:0}
+}
