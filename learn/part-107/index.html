@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 107 Drone Pilot Certification Prep | Zirzow Lab</title><meta name="description" content="Prepare for the FAA UAG exam with five study units, interactive sectional charts, METAR and TAF practice, flashcards and two timed practice tests."><link rel="canonical" href="https://zirzowlab.org/learn/part-107/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js?v=course-hubs-1"></script>
+<style>
+#pilot{--ink:var(--az-ink);--ocean:#086762;--gold:#ffd781;--line:var(--az-edge);max-width:1180px;margin:auto;padding:20px clamp(12px,3vw,36px) 60px;overflow-wrap:anywhere}
+#pilot [hidden]{display:none!important}#pilot :is(h1,h2,h3,p){margin:0 0 .7em}#pilot :is(h1,h2,h3){line-height:1.15;letter-spacing:-.032em;text-wrap:balance}#pilot h2{font-size:clamp(1.6rem,4vw,2.35rem)}#pilot h3{font-size:1.24rem}
+#pilot :is(button,select,.cta){min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--az-card);color:var(--ink);font:600 .95rem/1.35 system-ui;padding:10px 15px;cursor:pointer;max-width:100%;text-decoration:none}
+#pilot :is(button,.cta):hover{border-color:#33978b;box-shadow:0 3px 9px #022a3320}#pilot :disabled{opacity:.5;cursor:default}#pilot :focus-visible{outline:3px solid #df891f;outline-offset:3px}
+#pilot :is(.primary,.cta){background:var(--ocean);border-color:transparent;color:white}#pilot .chosen{border-color:#1c988a;background:var(--az-soft);box-shadow:inset 4px 0 #1c988a}
+#pilot .mast{position:relative;isolation:isolate;overflow:hidden;background:#062f38;color:#fff;border-radius:24px;padding:clamp(22px,4vw,54px);margin-top:15px}
+.mast:before{content:'';position:absolute;inset:0;z-index:-2;background:url('norfolk.webp') center 40%/cover;opacity:.21;filter:grayscale(1)}
+.mast:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#042c38 5%,#052f39ed 39%,transparent 92%)}
+.mast img{width:43%;position:absolute;right:1%;top:0;height:100%;object-fit:contain;z-index:0;pointer-events:none}
+#pilot h1{color:white;font-size:clamp(2rem,5vw,4rem);max-width:16ch;margin:.22em 0}.mast p{color:#d1eceb;max-width:55%}
+#pilot .eyebrow{font:bold .77rem/1.55 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--az-accent);margin-bottom:.65rem}.mast .eyebrow#flight{color:var(--gold)}
+#pilot .mast .cta{background:var(--gold);color:#122e34;display:inline-block}
+#pilot .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+#pilot .tabs a{flex:auto;color:inherit;text-align:center;text-decoration:none;min-height:44px;font-weight:650;padding:10px 9px;font-size:.95rem;line-height:1.5;border-radius:10px}
+#pilot .tabs [aria-current]{color:white;background:#075d5d}
+#pilot .box{background:var(--az-card);border:1px solid var(--line);padding:clamp(15px,2.4vw,27px);border-radius:18px;margin-bottom:16px;min-width:0}
+#pilot .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#pilot .grid>.box{margin:0;display:flex;flex-direction:column;align-items:flex-start}
+#pilot .grid>.box .cta{margin-top:auto}
+#pilot .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:.65rem 0}
+#pilot .spread{justify-content:space-between}
+#pilot small,#pilot .note{font-size:.88rem;color:var(--az-muted);line-height:1.5}
+#pilot .tip{border-left:4px solid #26a898;padding:14px;background:#33ac9911;margin:16px 0;border-radius:0 12px 12px 0}
+#pilot progress{width:100%;accent-color:#108473;height:10px}#pilot details{border-bottom:1px solid var(--line);padding:8px 0}#pilot summary{cursor:pointer;padding:9px 0;font-weight:650}
+#pilot .lesson{max-width:80ch;margin:auto}#pilot .opt{display:block;margin:9px 0;width:100%;text-align:left;padding:14px;font-size:1rem}
+#pilot .map{width:100%;height:clamp(250px,46dvh,475px);overflow:auto;overscroll-behavior:contain;border-radius:14px;background:#12373f;position:relative;scrollbar-color:#639c97 #15373e}
+#pilot .sheet{position:relative;transform-origin:0 0}#pilot .sheet img{width:100%;height:auto;display:block;max-width:none}
+#pilot .pin{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:90px;height:80px;border-radius:50%;border:3px solid #ee5e15;box-shadow:0 0 0 2px white,0 0 0 5000px #001b321f}
+#pilot .token{font:bold 1.05rem ui-monospace,monospace;letter-spacing:.02em}
+#pilot .flash{background:linear-gradient(135deg,#093444,#0c5857);color:white;width:100%;border:0;min-height:235px;border-radius:20px;padding:26px;font-size:clamp(1.2rem,3vw,1.65rem);text-align:left;line-height:1.5}
+#pilot .flash span{display:block;color:var(--gold);font:600 .85rem monospace;margin-bottom:16px}
+#pilot .clock{font:700 1.15rem monospace}#pilot .jump{padding:7px;width:45px}#pilot .flag{border-bottom:4px solid #e59825}
+#pilot #screen{scroll-margin-top:16px;outline:none}#pilot .good{color:#07876e}#pilot .meter{padding:16px 0}
+#pilot .ref{display:block;padding:9px 0}#pilot .crumb{font-size:.9rem}#pilot .disclaimer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:740px){#pilot .grid{grid-template-columns:1fr}#pilot .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}#pilot .tabs a{font-size:.87rem;padding:10px 2px}#pilot .mast p{max-width:100%;font-size:.96rem}#pilot .mast img{width:125px;right:-7px;height:105px;top:3px}#pilot .mast h1{font-size:1.95rem;max-width:72%}#flight{max-width:65%}#pilot .row{gap:7px}#pilot button{padding:10px 11px}#pilot .box{padding:14px}#pilot .sheet img{max-width:none}#pilot .pin{width:70px;height:66px}#pilot .token{font-size:.96rem}#pilot .mast:after{background:#042e38ab}#pilot select{font-size:16px}}
+@media(max-width:380px){#pilot .mast img{width:88px}#pilot .mast h1{font-size:1.65rem}#pilot .box{padding:11px}}
+#pilot .mast>:not(img){position:relative;z-index:1}
+#pilot #listen .zirzow-reader{position:relative;inset:auto;width:fit-content;flex-wrap:wrap;max-width:100%;margin:0 0 14px;box-shadow:none;z-index:1}
+#pilot #listen .zirzow-reader-status{position:static;width:auto;max-width:100%}
+#pilot #listen .zirzow-reader button{font-size:.85rem;padding:8px}
+#pilot .map{touch-action:pan-x pan-y pinch-zoom}
+@media(max-width:650px){.az-site .az-header .az-nav{padding:9px 12px;gap:3px 10px}.az-site .az-nav .az-brand{flex-basis:auto;font-size:20px}.az-site .az-nav nav{gap:0 5px}.az-site .az-nav nav a{font-size:13px;padding:3px 5px;min-height:36px}#pilot{padding-top:10px}#pilot .mast{margin-top:8px}#pilot .mast img{right:0}#pilot .tabs{margin:10px 0 14px}#pilot .map{height:clamp(220px,38dvh,375px)}}
+</style></head>
+<body class="az-site"><a class="az-skip" href="#screen">Skip to course</a><header class="az-header"></header><main id="pilot">
+<a class="crumb" href="/learn/courses/">← All courses</a>
+<div class="mast" id="mast"><img alt="" src="quad.svg"><div class="eyebrow" id="flight">UAG &nbsp; / &nbsp; Remote pilot</div><h1>Part 107 Drone Pilot Certification Prep</h1><p>Plan a coastal survey, read an airspace boundary and make the call when weather changes. Build the skills tested on the FAA knowledge exam.</p><a class="cta" href="#lesson-0">Start studying →</a></div>
+<nav class="tabs" aria-label="Study tools" id="tabs"></nav><div id="listen"></div><p id="storage" role="status" hidden></p><div id="screen" data-reading-now tabindex="-1"></div>
+<div class="note disclaimer">Independent study aid from Zirzow Lab. Only the FAA issues a Remote Pilot Certificate. Historical charts and simulated weather are for practice only. For flight decisions, check current regulations, charts, restrictions, weather and authorizations. <a href="#sources">Official resources ↗</a></div>
+</main><div data-shared-footer><footer class="az-footer">Zirzow Lab</footer></div><script src="study.js"></script></body></html>
