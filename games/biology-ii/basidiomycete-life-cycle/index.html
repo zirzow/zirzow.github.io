@@ -57,15 +57,18 @@
     .network-count { color:var(--muted); }
   </style>
 <script defer src="/game-share.js?v=2"></script>
+<link rel="stylesheet" href="/virtual-labs/lab-views.css?v=1"><script defer src="/virtual-labs/lab-views.js?v=1"></script>
 </head>
-  <body>
+  <body data-zlab="basidiomycete-life-cycle">
     <header class="topbar">
       <a class="brand" href="/index.html">Zirzow Lab</a>
       <nav aria-label="Game navigation">
         <a href="/learn.html">Learn</a><a href="/games.html">Games</a>
       </nav>
     </header>
-    <main>
+    <div id="zl-context" role="region" aria-label="Why should we care?"><div><div class="zl-topic">Mushroom life cycle</div><strong>Why should we care?</strong> Why can mushrooms appear overnight in a place where a fungus has been growing for months?<p>The mycelium can persist out of sight. In many mushroom-forming fungi, compatible hyphae fuse their cytoplasm while paired nuclei remain separate. Nuclear fusion and meiosis later occur in specialized cells called basidia, producing haploid spores.</p><details><summary>Make a prediction</summary><p>Track the number of nuclei and chromosome sets separately. At which point do two separate haploid nuclei become one diploid nucleus?</p></details></div></div>
+<div id="zl-dock" data-views="Life cycle|#game;Field guide|.field-guide" hidden><button type="button" id="zl-back">Background ↑</button><select id="zl-sections" aria-label="Choose a lab view"></select><button type="button" id="zl-focus">Focus view</button></div>
+<main>
       <section class="hero" aria-labelledby="game-title">
         <img
           class="hero-image"

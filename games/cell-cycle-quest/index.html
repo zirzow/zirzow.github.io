@@ -51,14 +51,17 @@ html[data-paused] *,html[data-paused] *:before,html[data-paused] *:after{animati
 @media(max-width:700px){.hero{grid-template-columns:1fr}.orb{width:96px}.tally{grid-template-columns:repeat(2,1fr)}header{gap:6px}}
 </style>
 <meta name="description" content="Practice cell cycle and cell division concepts in a free interactive biology learning game."><link rel="canonical" href="https://zirzowlab.org/games/cell-cycle-quest/"><meta property="og:type" content="website"><meta property="og:site_name" content="Zirzow Lab"><meta property="og:title" content="Cell Cycle Quest | Amanda Zirzow"><meta property="og:url" content="https://zirzowlab.org/games/cell-cycle-quest/"><meta property="og:description" content="Practice cell cycle and cell division concepts in a free interactive biology learning game."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Cell Cycle Quest | Amanda Zirzow"><meta name="twitter:description" content="Practice cell cycle and cell division concepts in a free interactive biology learning game."><script defer src="/game-share.js?v=2"></script>
-<link rel="stylesheet" href="/images/banners/scenes.css?v=1"></head>
-<body>
+<link rel="stylesheet" href="/images/banners/scenes.css?v=1"><link rel="stylesheet" href="/virtual-labs/lab-views.css?v=1"><script defer src="/virtual-labs/lab-views.js?v=1"></script>
+</head>
+<body data-zlab="cell-cycle-quest">
 <div id="confetti" aria-hidden="true"></div>
 <header>
   <a href="../../games.html">ZIRZOW. / Learning lab</a>
   <button id="theme">Light mode</button>
   <button id="motion">Pause animations</button>
 </header>
+<div id="zl-context" role="region" aria-label="Why should we care?"><div><div class="zl-topic">Cell Cycle Quest</div><strong>Why should we care?</strong> How can a single photograph of a growing root help us estimate how long cells spend dividing?<p>During interphase a cell grows and copies DNA. During mitosis, condensed chromosomes become visible, align, separate and form two nuclei. In an asynchronously cycling population, the fraction seen in each stage can approximate its share of the cycle under steady conditions.</p><details><summary>Make a prediction</summary><p>Use chromosome position to classify cells. Compare the training diagrams with the real root tip, and explain how choosing only conspicuous cells could bias a count.</p></details></div></div>
+<div id="zl-dock" data-views="Cell and choices|#game;Training guide|#setup;Next round|#transition;Report|#results" hidden><button type="button" id="zl-back">Background ↑</button><select id="zl-sections" aria-label="Choose a lab view"></select><button type="button" id="zl-focus">Focus view</button></div>
 <main>
   <section class="panel hero scene-inset scene-grid scene-plate" data-zl-banner="38" style="--landscape:url(/images/banners/bio-12.webp)">
     <div>

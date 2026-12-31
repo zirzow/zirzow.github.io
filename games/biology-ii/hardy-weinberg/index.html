@@ -48,8 +48,11 @@
 .hwstar{position:fixed;pointer-events:none;z-index:90000;font-size:28px}
 @media(max-width:740px){#hw .split{display:block}#hw header{background-position:65% center;padding-top:155px;box-shadow:inset 0 -270px 110px -100px #031326}#hw nav button{font-size:13px;padding:6px}#hw .board button{font-size:20px}}
 @media print{body>*:not(#hw),#hw .screen,#hw button{display:none!important}body.az-site,#hw{background:white;color:#132739;font:11pt system-ui;--az-card:white;--az-soft:white;--az-muted:#334455;--az-edge:#abc}#hw section{padding:10px}#hw table,#hw figure,#hw .cert{break-inside:avoid}#hw .wide{overflow:visible}#hw td,#hw th{font-size:10pt;padding:4px}#hw h3{break-after:avoid}}
-</style></head>
-<body class="az-site"><a class="az-skip" href="#hw">Skip to lab</a><header class="az-header"></header>
+</style><link rel="stylesheet" href="/virtual-labs/lab-views.css?v=1"><script defer src="/virtual-labs/lab-views.js?v=1"></script>
+</head>
+<body data-zlab="hardy-weinberg" class="az-site"><a class="az-skip" href="#hw">Skip to lab</a><header class="az-header"></header>
+<div id="zl-context" role="region" aria-label="Why should we care?"><div><div class="zl-topic">Hardy–Weinberg principle</div><strong>Why should we care?</strong> A storm leaves just a few survivors. Could an allele disappear even if it had no effect on survival?<p>Allele frequencies describe copies of a gene in a population. For two alleles with frequencies p and q, random union of gametes predicts genotype proportions p², 2pq and q². A small group of survivors may carry an unrepresentative sample of the original alleles.</p><details><summary>Make a prediction</summary><p>Compare allele frequencies before and after a bottleneck. Repeat the comparison and explain why chance can give different outcomes.</p></details></div></div>
+<div id="zl-dock" data-views="Model|#work .split;Current activity|#work" hidden><button type="button" id="zl-back">Background ↑</button><select id="zl-sections" aria-label="Choose a lab view"></select><button type="button" id="zl-focus">Focus view</button></div>
 <main id="hw"><div class="screen">
 <div class="row"><a href="/games.html">← Learning Arcade</a><span class="az-kicker">General Biology II · Evolution</span><small id="saved" style="margin-left:auto"></small></div>
 <header id="banner"><b style="color:#ace5ff">POPULATION GENETICS</b><h1>Hardy-Weinberg<br>Principle</h1><p>Can a rare allele disappear by chance? Start with twelve moths, build a gene pool and follow five survivors through a population crash.</p><button class="hot" onclick="go(1)">Build a Punnett square →</button></header>

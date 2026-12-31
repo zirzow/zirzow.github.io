@@ -1,0 +1,161 @@
+/* Shared lab introduction and responsive work areas. */
+body[data-zlab] #zl-context,body[data-zlab] #zl-dock,body[data-zlab] #zl-exit{box-sizing:border-box;font:16px/1.48 system-ui,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+#zl-context{position:relative;background:#eaf5f1;color:#123940;border-block:1px solid #bbd9d0;scroll-margin-top:12px}
+#zl-context>div{max-width:1040px;padding:18px clamp(14px,4vw,36px);margin:auto}
+#zl-context .zl-topic{font:750 13px/1.25 system-ui;color:#08655d;letter-spacing:.09em;text-transform:uppercase;margin:0 0 7px}
+body[data-zlab] #zl-context p{color:inherit;font:inherit;margin:6px 0;text-align:left;max-width:95ch}
+body[data-zlab] #zl-context details{background:none;padding:0;border:none;color:inherit;box-shadow:none;margin:0}
+body[data-zlab] #zl-context summary{color:#07574f;cursor:pointer;font:700 15px/1.4 system-ui;padding:5px 0}
+#zl-dock:not([hidden]){display:flex;position:sticky;top:0;align-items:center;justify-content:center;z-index:150;gap:8px;background:#123a40;color:white;padding:5px 10px;box-shadow:0 2px 8px #08242c26}
+#zl-dock[hidden],#zl-menu{display:none}
+body[data-zlab] #zl-dock :is(select,button),body[data-zlab] #zl-exit,body[data-zlab] #zl-menu{box-sizing:border-box;border:1px solid #b4d4cd;border-radius:8px;background:#f7fcfa;color:#133f42;font:650 15px/1.25 system-ui;padding:7px 10px;min-height:40px;height:auto;width:auto;margin:0;box-shadow:none;cursor:pointer;text-transform:none;letter-spacing:normal}
+body[data-zlab] #zl-dock select{width:min(45%,300px);min-width:0;font-size:16px;padding-inline:5px}
+body[data-zlab] #zl-dock #zl-back{background:transparent;color:white;border:0}
+body[data-zlab] #zl-dock #zl-focus{color:#133635;background:#ffdd93;border-color:#ffdd93}
+body[data-zlab] :is(#zl-dock,#zl-context) :focus-visible,body[data-zlab] #zl-exit:focus-visible{outline:3px solid #e89732;outline-offset:1px}
+body[data-zlab] :is([id],section){scroll-margin-block-start:58px}
+html.zl-immersive,html.zl-immersive body{overflow:hidden!important}
+html.zl-immersive body[data-zlab] [data-zl-focus]:popover-open{position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box!important;width:min(98vw,1100px)!important;height:fit-content!important;min-height:0!important;max-height:calc(100dvh - 62px)!important;max-width:100vw!important;top:50px!important;overflow:auto!important;overscroll-behavior:contain;border-radius:12px!important;box-shadow:0 12px 80px #041e2980;isolation:isolate;transform:none!important}
+[data-zl-focus]::backdrop{background:#071d2cf5}
+body[data-zlab] #zl-exit:popover-open{position:fixed;inset:5px 0 auto;margin:auto;width:fit-content;padding:8px 18px}
+body[data-zlab] #zl-exit::backdrop{background:none}
+body[data-zlab] :is(#trail,#tabs,#steps,#nav){scrollbar-width:thin}
+body[data-zlab] #station #bench #plate{max-width:min(100%,52svh);margin-inline:auto}
+body[data-zlab] #station #viewer :is(.row,.tools3){gap:5px;margin-block:6px}
+body[data-zlab] #station #viewer :is(h3,p){margin-block:5px}
+body[data-zlab] #station #bench #scene{max-height:50svh}
+body[data-zlab] #work #pic img{max-height:48svh;object-fit:contain}
+body[data-zlab] #station :is(.panel,.cols),body[data-zlab] #work .panel{min-width:0}
+body[data-zlab] #station :is(select,textarea),body[data-zlab] #work :is(select,textarea){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+body[data-zlab] #station #viewer .plate iframe{max-height:52svh}
+body[data-zlab] #station #bench #viewer{min-height:0}
+body[data-zlab] #station .cols{align-items:start}
+body[data-zlab] #station #bench{top:60px}
+body[data-zlab] #board .lab-layout{align-items:start}
+body[data-zlab] .lab-layout .station #bench #equipment{padding:6px;min-height:0}
+body[data-zlab] .lab-layout .station #bench .well{width:min(100%,50px)}
+body[data-zlab] .lab-layout .station #bench .porcelain{gap:4px;padding:6px}
+body[data-zlab] #board :is(.bench-tray,.tray){padding:7px}
+body[data-zlab] #board #tools{gap:5px}
+body[data-zlab] #board #tools button{min-width:0;overflow-wrap:anywhere}
+body[data-zlab="cell-cycle-quest"] #game #photo{width:min(100%,47svh);margin:auto}
+body[data-zlab="cell-cycle-quest"] #game .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,45%),1fr));gap:5px;margin-block:6px}
+body[data-zlab="cell-cycle-quest"] #choices button{min-height:42px;padding:5px;font-size:15px}
+body[data-zlab="cell-cycle-quest"] #game .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-block:6px}
+body[data-zlab="cell-cycle-quest"] #game .stat{padding:5px;overflow-wrap:anywhere}
+body[data-zlab="cell-cycle-quest"] #game .stat *{font-size:14px;line-height:1.25}
+body[data-zlab="cell-cycle-quest"] #game #question{font-size:clamp(19px,3vw,25px);margin:3px 0}
+body[data-zlab="electric-eel"] #game .play-stage{max-width:min(100%,137svh);margin:auto}
+body[data-zlab="electric-eel"] #game .hud{padding:7px 9px;gap:6px}
+body[data-zlab="electric-eel"] #game .command{padding:7px;gap:5px}
+body[data-zlab="electric-eel"] #game .hud button{min-height:36px}
+body[data-zlab="electric-eel"] #game #membrane{min-width:0;width:100%}
+body[data-zlab="electric-eel"] #game .mobile-membrane-hint{display:none}
+body[data-zlab="blood-signals"] #dispatch-board #dispatch-patient{padding:10px}
+body[data-zlab="blood-signals"] #dispatch-board #dispatch-patient .patient-portrait{height:clamp(100px,22svh,200px)}
+body[data-zlab] :is(.gq-grid,.sp-compare,.sp-workbench,.gq-card,.gq-prep-scene,.scope-layout,.gq-grid>*,.sp-compare>*,.gq-smear-preview){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-zlab] :is(.sp-compare,.sp-hero,.sp-preview-steps,.gq-card){overflow-wrap:anywhere}
+body[data-zlab] .scope-layout :is(canvas,svg){max-width:100%}
+body[data-zlab="foraging"] .bench .tray-stage{max-height:50svh}
+body[data-zlab="mercury-trail"] #play :is(h2,h3,p){margin-block:6px}
+body[data-zlab="mercury-trail"] #play .spec{height:min(150px,22svh)}
+@media(max-width:800px){
+body[data-zlab] #zl-menu{display:inline-block}
+body[data-zlab] .az-header .az-nav{gap:5px;padding:7px 10px}
+body[data-zlab] .az-header .az-nav .az-brand{flex:1 0 auto}
+body[data-zlab] .az-header .az-nav nav.zl-nav:not(.zl-expanded){display:none}
+body[data-zlab] #zl-dock{gap:4px;padding:4px}
+body[data-zlab] #zl-dock button{font-size:13px;padding:6px;flex:none}
+body[data-zlab] #zl-dock select{flex:1;max-width:240px}
+body[data-zlab] #zl-context>div{padding:12px 14px}
+body[data-zlab] #zl-context{font-size:15px;line-height:1.42}
+body[data-zlab] :is(#trail,#steps,#tabs){display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;gap:5px;padding:4px 0;box-sizing:border-box;scroll-snap-type:x proximity}
+body[data-zlab] :is(#trail,#steps,#tabs) button{flex:none;width:auto;max-width:180px;min-height:44px;font-size:14px;padding:5px 9px;scroll-snap-align:start}
+body[data-zlab] #station :is(.panel,#bench,#viewer,#simulation),body[data-zlab] #work .panel{padding:9px}
+body[data-zlab] #station #viewer button{font-size:14px;min-height:38px;padding:6px 8px}
+body[data-zlab] #station #viewer .plate,body[data-zlab] #station #viewer #plate{max-width:min(100%,43svh);margin-inline:auto}
+body[data-zlab] #station #viewer .plate:has(iframe){height:38svh;min-height:175px}
+body[data-zlab] #station #viewer #readout{font-size:14px;line-height:1.35;padding:6px}
+body[data-zlab] #station #bench .row{margin-block:5px;gap:5px}
+body[data-zlab] :is(#station,#work,#app) :is(p,h2,h3){margin-block:8px}
+body[data-zlab] #game:is(.lab-panel,.micro-panel),body[data-zlab] #board .workstation,body[data-zlab] #board .station{padding:8px}
+body[data-zlab] #board :is(.lab-layout,.micro-layout){gap:8px}
+body[data-zlab] #board #tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body[data-zlab] #board #tools button{width:100%;min-height:44px;height:auto;padding:4px;font-size:13px;line-height:1.16}
+body[data-zlab] #board #tools button :is(img,svg){max-height:40px;object-fit:contain}
+body[data-zlab] #board #bench #scene{min-height:190px}
+body[data-zlab] #board :is(.step,.step-guide,#instruction,#feedback){font-size:15px;line-height:1.3;padding:6px;margin-block:5px}
+body[data-zlab] #board :is(.stage-head,.stage-heading,.task-heading) h2{font-size:21px}
+body[data-zlab] #dispatch-board #dispatch-wells{gap:5px}
+body[data-zlab] #dispatch-board #dispatch-wells .assay{padding:6px}
+body[data-zlab] #dispatch-patient .patient-portrait{max-height:90px;object-fit:contain}
+body[data-zlab="electric-eel"] #game .live-mini canvas{height:clamp(48px,8.5svh,78px)}
+body[data-zlab="electric-eel"] #game :is(.live-inset,.live-mini){padding:4px;gap:3px}
+body[data-zlab="electric-eel"] #game .command .action-row{gap:5px}
+body[data-zlab="electric-eel"] #game .command .channel-command{gap:4px}
+body[data-zlab="electric-eel"] #game .hud{font-size:13px}
+body[data-zlab="electric-eel"] #game #overlay{padding:6px}
+body[data-zlab="cell-cycle-quest"] #game{padding:8px}
+body[data-zlab="cell-cycle-quest"] #game #photo{width:min(100%,37svh)}
+body[data-zlab="cell-cycle-quest"] #game #specimen{margin:4px 0;font-size:15px}
+body[data-zlab="cell-cycle-quest"] #game #scanHelp{margin:4px 0;font-size:14px}
+body[data-zlab] :is(#questionCard,#puzzle,#gameScreen,#lessonScreen){min-width:0;padding:10px;box-sizing:border-box}
+body[data-zlab] :is(#questionCard,#puzzle) :is(svg,canvas,img){max-width:100%;height:auto}
+body[data-zlab] :is(#questionTitle,#questionText){font-size:21px;line-height:1.18;margin-block:7px}
+body[data-zlab] .sp-compare{display:grid;grid-template-columns:minmax(0,1fr)}
+body[data-zlab] .sp-preview-steps{display:flex;overflow-x:auto}
+body[data-zlab] .sp-preview-steps button{flex:0 0 auto}
+body[data-zlab] .gq-card{padding:10px}
+body[data-zlab] .gq-grid .gq-prep-scene{gap:4px;padding:5px}
+body[data-zlab] :is(.gq-tray,.sp-tray){padding:6px}
+body[data-zlab] :is(.gq-tray,.sp-tray) button{min-width:0;padding:5px;font-size:14px}
+body[data-zlab] .gq-env-pair{grid-template-columns:minmax(0,1fr)}
+body[data-zlab] #play .layout{gap:6px}
+body[data-zlab] #play .paper{padding:6px}
+body[data-zlab] #play .spec{height:clamp(85px,15svh,130px)}
+body[data-zlab] #play .choice{padding:7px;min-height:42px}
+}
+@media print{#zl-context,#zl-dock,#zl-exit,#zl-menu{display:none!important}}
+body[data-zlab="electric-eel"] #game[data-zl-focus] :is(.dashboard,.advanced-lab){display:none!important}
+#game[data-zl-focus] .play-stage{max-width:min(100%,79svh);margin:auto}
+body[data-zlab="cell-cycle-quest"] #game[data-zl-focus] :is(.stats,.progress,#tally,#tallyTitle,#badges,#modeLabel){display:none}
+body[data-zlab] #game[data-zl-focus] #photo{width:min(100%,34svh);margin:auto}
+body[data-zlab] #work [data-zl-focus] #pic img{max-height:34svh}
+body[data-zlab] #work [data-zl-focus] .guide{font:15px/1.35 system-ui;padding:6px;margin:6px 0}
+body[data-zlab] #gameScreen[data-zl-focus] .actions{gap:4px;display:flex;flex-wrap:wrap}
+body[data-zlab] #gameScreen[data-zl-focus] .actions button{width:auto;flex:1 1 40%;padding:6px;font-size:14px;min-height:38px}
+@media(max-width:800px){
+body[data-zlab] [data-zl-focus] :is(.row,.actions) button{padding:5px 7px;font-size:14px;min-height:38px}
+body[data-zlab] [data-zl-focus] :is(h2,h3,.guide,.row,.actions){margin-block:4px}
+body[data-zlab] #game[data-zl-focus] .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px}
+body[data-zlab] #game[data-zl-focus] .hud>*{grid-column:auto;min-width:0}
+body[data-zlab] #game[data-zl-focus] .hud :is(span,strong){font-size:12px;line-height:1.15}
+body[data-zlab] #game[data-zl-focus] .hud small,body[data-zlab] #game[data-zl-focus] :is(.live-inset-footer,.range-labels){display:none}
+body[data-zlab] #game[data-zl-focus] #pause{grid-column:1/-1;min-height:32px;padding:3px}
+body[data-zlab] #game[data-zl-focus] .command{padding:3px;gap:2px}
+body[data-zlab] #game[data-zl-focus] :is(.quick-scan,.feedback){min-height:0;padding:2px;margin:0;font-size:13px;line-height:1.2}
+body[data-zlab] #game[data-zl-focus] .command .action-row button{min-height:38px;padding:4px}
+body[data-zlab] #game[data-zl-focus] .live-inset-head button{min-height:30px;padding:3px}
+body[data-zlab] #game[data-zl-focus] #scanHelp{font-size:14px;line-height:1.2}
+body[data-zlab] #game[data-zl-focus] #choices button{padding:5px;min-height:38px}
+body[data-zlab] #game[data-zl-focus] #choices{gap:5px;margin:4px 0}
+body[data-zlab] #viewer[data-zl-focus] .eyebrow{display:none}
+body[data-zlab] #bench[data-zl-focus] #equipment{min-height:0;height:auto}
+}
+:where([data-zl-focus]:popover-open){color:var(--zl-ink);background-color:var(--zl-paper,revert)}
+body[data-zlab] [data-zl-focus]:popover-open{color:var(--zl-ink)!important}
+body[data-zlab] #gameScreen[data-zl-focus] :is(.quest-progress-hero,.timer-explainer,.topProgress,.question-head){display:none}
+body[data-zlab] #gameScreen[data-zl-focus] #questionCard{padding:4px;margin:0}
+body[data-zlab] #gameScreen[data-zl-focus] #answerArea{gap:4px;margin-block:5px}
+body[data-zlab] #gameScreen[data-zl-focus] #answerArea button{padding-block:6px;min-height:40px}
+body[data-zlab] #game[data-zl-focus] #question{margin:0;font-size:18px}
+body[data-zlab="beetle-behavior"] #app[data-zl-focus]{padding:12px}
+body[data-zlab="beetle-behavior"] #app[data-zl-focus] .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,415px),1fr))}
+@media(max-width:800px){
+body[data-zlab="electric-eel"] #game[data-zl-focus] .play-stage{width:min(100%,49svh)}
+body[data-zlab="electric-eel"] #game[data-zl-focus] .channel-command{padding:3px;gap:0}
+body[data-zlab] #game[data-zl-focus] .live-mini canvas{height:7svh}
+}
+body[data-zlab] #gameScreen[data-zl-focus] .question-head{display:flex;align-items:center;justify-content:space-between;margin:0;gap:4px}
+body[data-zlab] #gameScreen[data-zl-focus] .question-head :is(#missionLabel,#multiplier,.timer-state){display:none}
+body[data-zlab] #gameScreen[data-zl-focus] .question-clock{padding:2px 6px;font-size:14px}

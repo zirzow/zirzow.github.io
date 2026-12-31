@@ -97,8 +97,9 @@ nav{display:flex;gap:4px;overflow:auto;border-bottom:1px solid var(--line);margi
 @media print{main,.card,details{background:white!important;color:#152832!important;width:100%;padding:0;border:0}nav,button,.screen,textarea,select,input,.tabs{display:none!important}.printonly{display:block}p,small,b,th,strong,.chart,label,.tag,.gold{color:#152832!important}.wide{overflow:visible}table,svg,.answer,.cert{break-inside:avoid}td,th{font-size:10px;padding:4px}.cert{break-before:page;print-color-adjust:exact}.cols{display:block}.chart{max-height:245px}h2{font-size:23px}h3{margin-top:16px}.card{margin:8px 0}.answer{margin-bottom:12px}:scope{font-size:12px}}
 
 }
-</style><link rel="stylesheet" href="/images/banners/openers.css"></head>
-<body class="az-site" id="top">
+</style><link rel="stylesheet" href="/images/banners/openers.css"><link rel="stylesheet" href="/virtual-labs/lab-views.css?v=1"><script defer src="/virtual-labs/lab-views.js?v=1"></script>
+</head>
+<body data-zlab="foraging" class="az-site" id="top">
 <a class="az-skip" href="#main-content">Skip to content</a>
 <header class="az-header">
   <div class="az-nav">
@@ -106,6 +107,8 @@ nav{display:flex;gap:4px;overflow:auto;border-bottom:1px solid var(--line);margi
     <nav aria-label="Main navigation"><a href="/games.html">Learning Arcade</a></nav>
   </div>
 </header>
+<div id="zl-context" role="region" aria-label="Why should we care?"><div><div class="zl-topic">Foraging</div><strong>Why should we care?</strong> When a habitat changes, does a specialist or a generalist have a better chance of finding enough food?<p>Foraging success depends on the food available, time spent searching and the effort needed to handle each item. A specialist can be efficient with one resource. A generalist may retain options as the mix changes.</p><details><summary>Make a prediction</summary><p>Compare catches over equal time intervals. Predict when a change in food availability could reverse the advantage.</p></details></div></div>
+<div id="zl-dock" data-views="Food patch|#app .bench;Team|#team;Activity|#app" hidden><button type="button" id="zl-back">Background ↑</button><select id="zl-sections" aria-label="Choose a lab view"></select><button type="button" id="zl-focus">Focus view</button></div>
 <main id="main-content" class="foraging-lab">
   <div class="row lab-context">
     <a href="/games.html">← Learning Arcade</a>

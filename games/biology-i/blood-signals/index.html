@@ -159,10 +159,13 @@ html[data-az-motion-paused] .binding-drift { animation:none; }
 html[data-az-motion-paused] :is(.binding-clump-cell,.binding-arrival){animation:none}
 @media(prefers-reduced-motion:reduce){.binding-clump-cell,.binding-arrival{animation:none}}
 </style><script defer src="/game-share.js?v=2"></script>
+<link rel="stylesheet" href="/virtual-labs/lab-views.css?v=1"><script defer src="/virtual-labs/lab-views.js?v=1"></script>
 </head>
-<body class="az-site">
+<body data-zlab="blood-signals" class="az-site">
 <a class="az-skip" href="#main-content">Skip to content</a>
 <header class="az-header"><div class="az-nav"><a class="az-brand" href="/">ZIRZOW<span>.</span></a><div class="blood-mode-switch"><span aria-hidden="true">Light / Dark</span><button class="az-theme" type="button">Color theme</button></div><nav aria-label="Main navigation"><a href="/learn.html">Learn</a><a href="/games.html">Games</a></nav></div></header>
+<div id="zl-context" role="region" aria-label="Why should we care?"><div><div class="zl-topic">Blood Signals</div><strong>Why should we care?</strong> Why can two people with the same ABO blood type pass different alleles to their children?<p>Red cells can display A and B antigens. In a typing test, an antibody that recognizes its target can cause visible clumping. The A and B alleles are codominant, and the usual O allele produces neither antigen. Rh status adds a separate observation.</p><details><summary>Make a prediction</summary><p>Predict which reactions distinguish type A from type AB. Then list the possible ABO genotypes behind a type A result. The game simplifies clinical compatibility.</p></details></div></div>
+<div id="zl-dock" data-views="Blood typing|#dispatch-typing;Blood bank|#dispatch-stock;Patient|#dispatch-patient;Atlas|#atlas;Shift|#dispatch-opening" hidden><button type="button" id="zl-back">Background ↑</button><select id="zl-sections" aria-label="Choose a lab view"></select><button type="button" id="zl-focus">Focus view</button></div>
 <main id="main-content" class="blood-lab">
   <section class="blood-hero">
     <div class="blood-wrap">
