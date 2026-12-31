@@ -61,11 +61,27 @@
 .reading .why,.reading fieldset{background:color-mix(in srgb,#50c5a3 10%,transparent);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,24px);margin:22px 0;min-width:0}
 #pilot .why h2{margin-top:0;font-size:1.55rem}.school label{display:block;padding:10px 0;cursor:pointer}.school legend{font-weight:bold}
 .school dialog{width:min(92vw,610px);background:var(--az-card);color:inherit;border:none;border-radius:16px;padding:22px;max-height:80dvh}.school dialog::backdrop{background:#041d2cbc}.school textarea{display:block;width:100%;font:inherit;padding:10px;border-radius:10px;margin:10px 0;box-sizing:border-box}
-@media(min-width:1300px){#pilot #notetab{position:fixed;right:0;top:45%;writing-mode:vertical-rl;z-index:5}}
-@media(max-width:800px){.school{grid-template-columns:100%;gap:12px}#pilot .school .reading{padding:14px}.steps a{padding:7px}}</style></head>
+@media(min-width:1300px){#pilot #notetab{position:fixed;right:0;top:45%;transform:translateX(50%) rotate(90deg) translateY(50%);transform-origin:center;z-index:5}}
+@media(max-width:800px){.school{grid-template-columns:100%;gap:12px}#pilot .school .reading{padding:14px}.steps a{padding:7px}}#pilot .handfig{margin:20px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#pilot .handfig button{display:block;width:100%;padding:0;border:0;background:white;color:#075451;cursor:zoom-in}
+#pilot .handfig button img{width:100%;height:auto;max-height:500px;object-fit:contain;border-radius:0}
+.handfig button span{display:block;padding:10px;background:#e2f5ef}
+#pilot .handfig figcaption{padding:14px;font-size:1rem;line-height:1.55}
+.handfig figcaption a,.routes a{display:block;font-size:.92rem;padding:9px 0}
+#pilot #figureView{width:min(95vw,1200px);max-width:95vw;max-height:94dvh;padding:8px;border:0;border-radius:16px;background:white;box-sizing:border-box}
+#figureView::backdrop{background:#041727dc}.zoomTools{display:flex;justify-content:center;gap:5px;padding-bottom:6px}
+#pilot .zoomTools button{padding:6px 10px;min-width:44px;background:#075451;color:white}
+#figureView .pan{overflow:auto;max-height:calc(90dvh - 80px);overscroll-behavior:contain}
+#pilot .pan img{max-width:none;height:auto;object-fit:contain;display:block}
+.acsHead{background:linear-gradient(120deg,#071835,#10465a);padding:clamp(10px,3vw,28px);border-radius:16px;color:white;margin-bottom:16px;text-align:center}
+#pilot .acsHead h2{color:white;font:700 clamp(1.4rem,3vw,2rem) Georgia;margin:4px 0 18px}
+.letters{display:grid;grid-template-columns:1fr 1.25fr 1fr;font-size:clamp(.72rem,3vw,1.05rem)}
+.letters b{display:grid;place-items:center;border:1px solid #9decdc;border-radius:50%;width:clamp(46px,10vw,84px);aspect-ratio:1;margin:auto auto 8px;color:#9decdc;font:700 clamp(25px,6vw,42px) Georgia}
+#pilot .routes a{border-bottom:1px solid var(--line);text-decoration:none}#pilot .routes strong{display:block;text-decoration:underline}
+</style></head>
 <body class="az-site"><a class="az-skip" href="#screen">Skip to course</a><header class="az-header"></header><main id="pilot">
 <a class="crumb" href="/learn/courses/">← All courses</a>
 <div class="mast" id="mast"><img alt="" src="quad.svg"><div class="eyebrow" id="flight">UAG &nbsp; / &nbsp; Remote pilot</div><h1>Part 107 Drone Pilot Certification Prep</h1><p>Plan a coastal survey, read an airspace boundary and make the call when weather changes. Build the skills tested on the FAA knowledge exam.</p><a class="cta" href="#lesson-0">Start studying →</a></div>
 <nav class="tabs" aria-label="Study tools" id="tabs"></nav><div id="listen"></div><p id="storage" role="status" hidden></p><div id="screen" data-reading-now tabindex="-1"></div>
 <div class="note disclaimer">Independent study aid from Zirzow Lab. Only the FAA issues a Remote Pilot Certificate. Historical charts and simulated weather are for practice only. For flight decisions, check current regulations, charts, restrictions, weather and authorizations. <a href="#sources">Official resources ↗</a></div>
-</main><div data-shared-footer><footer class="az-footer">Zirzow Lab</footer></div><script src="study.js?v=afh3c"></script></body></html>
+</main><div data-shared-footer><footer class="az-footer">Zirzow Lab</footer></div><script src="study.js?v=handfig1"></script></body></html>
