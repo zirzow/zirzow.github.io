@@ -24,7 +24,9 @@ const refs=[
 ['14 CFR Part 89 · Remote identification','https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89'],
 ['FAA · Register a drone','https://www.faa.gov/uas/getting_started/register_drone'],
 ['FAA · IACRA application portal','https://iacra.faa.gov/'],
-['FAA · NOTAM Search','https://notams.aim.faa.gov/notamSearch/']
+['FAA · NOTAM Search','https://notams.aim.faa.gov/notamSearch/'],
+['FAA · Pilot’s Handbook of Aeronautical Knowledge (2023) · FAA-H-8083-25C','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf'],
+['FAA · October 2025 handbook addendum (MOSAIC)','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/PHAK_Addendum_(MOSAIC).pdf']
 ],ref=i=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+refs[i][1]+'">'+refs[i][0]+' ↗</a>',sourceGroups=[[3,4,5,6,13,14],[3,7,8,9,12,16],[10,11,3],[10,4],[3,4,10]];
 const intro=[
 ['Who can fly the mission?','A nonprofit asks you to map shoreline erosion for a report. The purpose of the flight matters even if nobody pays you. A project serving the organization generally falls outside the strictly recreational exception. Before choosing a launch point, identify the pilot, the aircraft and the applicable rules.','Weigh the camera, guards and aircraft together. Check registration and Remote ID separately. Then ask whether your route crosses anyone or continues after dark. A single yes can change the plan.'],
@@ -59,8 +61,50 @@ const cases=[
 ['Mapping the far bank','A survey requires a 2 NM outbound leg and a 2 NM return at 15 kt airspeed. Wind along the route is 5 kt. You have 20 minutes of usable endurance before reserve. How much time remains for imaging?','At 20 kt the outbound leg takes 6 minutes. At 10 kt the return takes 12. That leaves just 2 minutes before accounting for takeoff, positioning and landing. Shorten the route or divide the work.'],
 ['A boat survey','Can a pilot fly from a moving boat across a busy marina under the ordinary moving-vehicle provision?','No. Operating from a moving land or water vehicle requires a sparsely populated area and no transportation of another person’s property for compensation or hire. Operating from a moving aircraft is prohibited under the ordinary rule. Check §107.25 separately from rules on flight over moving vehicles.']
 ];
+const readings=[["25","1-10","Choosing a source","Compare a handbook, an advisory circular and a regulation. Which would you check to decide whether a flight is legal?","Use the handbook to understand a concept and the current regulation to check the requirement. For remote pilot certification follow the FAA’s drone-specific pathway.","0"],
+["360","14-26","Aircraft identification","Compare the ADS-B traffic discussion with Remote ID. Can a nearby Remote ID broadcast tell you every aircraft on a collision course?","No. The systems serve different purposes. The traffic display can omit aircraft, and Remote ID helps identify drones. Keep scanning visually.","5"],
+["445","17-23","Scanning at night","Study Figure 17-18. Imagine a dim drone over dark water. How would you change your scan if the light seemed to drift?","Look slightly off center and compare the light against several references. Then evaluate night lighting and permission to fly over people separately.","6"],
+["47","2-8","External pressure","Read through the PAVE checklist in Figure 2-7 on page 2-10. Which pressure could tempt a crew to follow a car through traffic?","The need to deliver a continuous shot can distort judgment. Plan a replacement shot, then check the specific vehicle rules before filming.","3"],
+["43","2-4","Risk versus outcome","Use Figure 2-3 to identify a hazard after a hard landing. Does avoiding injury mean the same flight is safe to repeat?","No. Inspect for damage and address the cause. Evaluate the actual event separately under §107.9, even if the crew rates future risk as low.","3"],
+["389","16-2","Sectional chart legend","In Figure 16-1, find the legend before looking at the map. Which key would you use to distinguish an airport from an isolated obstacle?","Compare the airport and obstruction symbols first. Only then interpret the numbers beside the symbol. Practice on the FAA testing chart in the chart lab.","8"],
+["377","15-2","Airspace in profile","In Figure 15-1, trace a vertical line from a point under an outer shelf. Why might a nearby airport and your launch point have different rules?","The shelf can leave another airspace class beneath it. Identify the class at your actual height, then apply §107.41.","3"],
+["378","15-3","Where controlled airspace starts","Compare the Class D and E descriptions with the profile one page earlier. Does every Class E area extend to the surface?","No. Find the floor first. For drone authorization, distinguish surface airspace designated for an airport from elevated Class E.","7"],
+["380","15-5","Busy military airspace","Compare Figure 15-5 with Figure 15-7 on the following page. Which drawing identifies a route rather than an area?","Figure 15-7 shows military training routes. Scan beyond the chart line and consider whether a different survey time would reduce the risk.","8"],
+["381","15-6","Temporary restrictions","Read the TFR discussion. If a new restriction appears after you obtain an authorization, what must you compare?","Compare the effective times, geographic boundary, altitude and exceptions with the whole flight. Obtain the current notice before making the decision.","12"],
+["316","13-6","Read a METAR","Cover the handbook explanation and locate the station, UTC time, wind and visibility. Which two digits tell you the day?","The first two digits of the time group identify the UTC day. Use Figure 13-5 on the next page to interpret weather codes.","11"],
+["299","12-15","Fog after a clear night","In Figure 12-21, consider what happens as the ground cools. How could a nearby station report good visibility while your launch site disappears in mist?","Local cooling can bring the air just above the ground to saturation. Moisture and temperature can differ over short distances. Check the actual launch and recovery area.","11"],
+["319","13-9","Time in a TAF","Find the issue time and validity interval. Which one tells you whether the forecast covers tomorrow’s return flight?","The validity interval. Move through the change groups in order and check whether temporary conditions overlap the return.","11"],
+["307","12-23","Thunderstorm development","Trace the arrows in Figure 12-28. Which stage shows air moving both up and down, and why does that matter outside the rain?","During the mature stage, descending air can spread outward along the ground. A gust front may reach the drone before the rain does.","11"],
+["293","12-9","A coastal flight","Compare the two panels in Figure 12-13. For a drone returning from offshore, which near-surface flow creates a headwind?","An offshore land breeze opposes the trip toward shore. Check actual observations because a larger weather system can overwhelm the local circulation.","11"],
+["260","11-4","Density altitude","Keep the field elevation fixed and raise the temperature. What changes for the aircraft?","Lower density makes the aircraft perform as though it were at a higher altitude. Check the manufacturer’s data for the available thrust and payload margin.","4"],
+["246","10-2","Payload and balance","In Figure 10-1 compare lateral and longitudinal imbalance. Can removing a sensor improve endurance but worsen balance?","Yes. Removing mass reduces the lift required but can move the balance point away from the permitted range. Recheck both limits.","4"],
+["250","10-6","The lever principle","Use Figures 10-2 and 10-3 to predict the effect of moving a camera twice as far from the datum on the same side.","Its moment doubles while its weight stays constant. Recalculate total moment divided by total weight to locate the new balance point.","4"],
+["131","5-34","Bank angle and load","Start with Figure 5-52, then follow the graph in Figure 5-54 on the next page. Why does a steeper level turn raise a fixed-wing aircraft’s stall speed?","Tilting lift reduces its vertical component. Maintaining altitude requires more lift and a higher load factor. A wing can reach its critical angle at a higher speed.","10"],
+["396","16-9","Air motion and ground track","Compare Figures 16-13 and 16-14. What changes when the wind shifts from directly behind the drone to its side?","A crosswind pushes the ground track sideways. Correcting the heading uses part of the available airspeed, so recalculate the time home.","4"],
+["62","2-23","Crew resources","Read the resource and workload discussion. If the pilot is absorbed in camera settings, who is watching the approach path?","Brief a specific scan assignment and an immediate warning call. The pilot in command retains responsibility even when tasks are shared.","3"],
+["208","8-6","Altitude references","Read the types of altitude. A display shows height relative to the launch point. What happens to clearance if the terrain rises?","Clearance shrinks at a constant displayed height. Compare height with the ground directly below and keep chart elevations on a common reference.","3"],
+["70","2-31","Monitoring automation","Read the automation cautions. When would a correctly programmed return route become dangerous?","An unexpected obstacle or a changed recovery point can invalidate the original plan. Brief the failure response and know when to intervene.","4"],
+["81","3-10","Hidden damage","Read the discussion of composite materials. A drone arm looks intact after a hard impact. Is appearance enough to clear it?","Impact damage can extend beneath the surface. Follow the model’s inspection instructions and resolve any uncertainty before flight.","4"],
+["44","2-5","Hazardous attitudes","Use Figure 2-4 to name the attitude behind “I have flown in worse weather dozens of times, so it cannot happen to me.”","Invulnerability. Replace the assumption with an objective wind limit and invite the observer to challenge the launch decision.","10"],
+["355","14-21","Airport traffic","Start with the wind indicators in Figure 14-37 and continue into the traffic pattern discussion. Where should you look for a plane on final for runway 27?","Look east of the runway for traffic approaching toward the west. Check for other traffic as well, including aircraft flying a different pattern.","9"],
+["445","17-23","Vision in low light","Use Figure 17-18 to plan a scan. Why can a faint target be harder to see when you stare straight at it?","The center of vision is less sensitive in dim light. Look slightly to the side and scan in overlapping sectors. Recover safely if you lose reliable visual cues.","6"]];
+const bookIntro=()=>box(tag('Start here · Your FAA reading companion')+'<h3>Pilot’s Handbook of Aeronautical Knowledge</h3><p>The FAA’s 2023 handbook (FAA-H-8083-25C, or PHAK) explains how pilots think, how aircraft fly and how to read the sky. Start with the risk diagram on page 2-4. Imagine wind picking up during a shoreline survey. What could go wrong, and what would make you land?</p>'+bookLink(4)+'<p>Each section pairs a short reading with a drone scenario. Use the printed page number if your PDF viewer opens at the cover. Many examples involve crewed aircraft. For drone rules, use current Part 107 and Part 89. The FAA also publishes a 2025 MOSAIC addendum covering changes affecting sport pilots and aircraft certification.</p>'+ref(17)+ref(18)+ref(3)+ref(13));
+function bookLink(k){
+ const [pdf,printed,title]=readings[k];
+ return '<a class="ref phak" target="_blank" rel="noopener noreferrer" href="'+refs[17][1]+'#page='+pdf+'">FAA PHAK · p. '+printed+' (PDF '+pdf+') · '+title+' ↗</a>'
+}
+function bookCard(k){
+ const [,,title,prompt,explain,source]=readings[k];
+ return '<section class="why book">'+tag('FAA reading · Pilot’s Handbook of Aeronautical Knowledge')+bookLink(k)+'<p>'+prompt+'</p><details><summary>Apply it to a drone flight</summary><p>'+explain+'</p>'+ref(source)+'</details></section>'
+}
+function cardBook(id){
+ const g=byGroup(id),j=bank[g].indexOf(flat[id]);
+ return bookLink(g*5+groups[g].findIndex(s=>s[1].split(' ').includes(String(j))))
+}
+
+
 function showStudy(){
-screen.innerHTML=heading('Your ground school','Work through 27 sections in five chapters. Answer each section check and score 80% on the chapter quiz to advance. Skill labs and exams are always open.')+
+screen.innerHTML=heading('Your ground school','Work through 27 sections in five chapters. Answer each section check and score 80% on the chapter quiz to advance. Skill labs and exams are always open.')+bookIntro()+
 box('<div class="row spread"><strong>'+countDone()+' of 5 chapters passed</strong><span>'+state.known.length+' / 60 cards known</span></div><progress aria-label="Study units complete" max="5" value="'+countDone()+'"></progress>'+note('Progress, marked cards and exams save in this browser on this device. No account required.')+(state.active?link('exam','Resume timed exam →'):'')+
 '<details><summary>How do I earn the certificate?</summary><p>For a first-time applicant, create an IACRA account to obtain an FAA Tracking Number, schedule UAG at an approved testing center and bring the required identification. After passing, apply in IACRA using Form 8710-13. Follow the FAA instructions for vetting and certificate issuance. Existing Part 61 pilots may qualify for a different path.</p>'+ref(0)+ref(15)+'</details>')+
 '<div class="grid">'+names.map((n,i)=>box(tag('0'+(i+1)+' · '+ranges[i]+'% of exam'+(state.passed.includes(i)?' · ✓ Passed':''))+'<h3>'+n+'</h3><p>'+intro[i][0]+'</p>'+link('lesson-'+i,(ready(i)?'Study '+groups[i].length+' sections →':'🔒 Pass chapter '+i+' first')))).join('')+box(tag('Final practice')+'<h3>Two full exam forms</h3><p>60 questions in 120 minutes. Review explanations for every answer after submission.</p>'+link('exam','Choose an exam →'))+'</div>';
@@ -567,7 +611,7 @@ function lesson(){
  '<article data-reading-now>'+(i===0?'<div class="why"><h2>Big picture · Why we care</h2><strong>'+intro[u][0]+'</strong><p>'+intro[u][1]+'</p>'+intro[u][2]+'</div>':'')+
  '<h2><small>'+id+'</small> '+r[0]+'</h2><p>'+r[2].split('~')[0]+'</p>'+photos(k,id)+'<p>'+r[2].split('~')[1]+'</p>'+
  r[1].split(' ').map(a=>'<h3>'+bank[u][a][0]+'</h3><p>'+bank[u][a][1]+'</p>').join('')+
- (deepen[k]?'<h3>'+deepen[k][0]+'</h3><p>'+deepen[k][1]+'</p>':'')+(i===group.length-1?'<h3>'+extra[0]+'</h3><p>'+extra[1]+'</p><p>'+extra[2]+'</p>':'')+'</article>'+
+ (deepen[k]?'<h3>'+deepen[k][0]+'</h3><p>'+deepen[k][1]+'</p>':'')+(i===group.length-1?'<h3>'+extra[0]+'</h3><p>'+extra[1]+'</p><p>'+extra[2]+'</p>':'')+bookCard(k)+'</article>'+
  '<section class="why">'+tag('Worked example · Select each step')+'<div id="plot"></div><div class="row">'+r.slice(3,6).map((t,j)=>'<button data-scene="'+j+'">'+t.split(':')[0]+'</button>').join('')+'</div><div id="outcome" role="status"></div></section>'+
  (u===1?link('charts','Explore the charts'):u===2?link('wx','Practice decoding'):'')+
  (i===group.length-1?'<details><summary>Field decision · '+caseStudy[0]+'</summary><p>'+caseStudy[1]+'</p>'+caseStudy[2]+'</details>':'')+
@@ -631,14 +675,14 @@ function initMap(){
 }
 function charts(){
  checks=[spots[place].slice(4)];
- screen.innerHTML=heading('Sectional chart lab','Find the circled feature and use the printed symbols to answer. Select a target to move between two FAA chart excerpts.')+
+ screen.innerHTML=heading('Sectional chart lab','Find the circled feature and use the printed symbols to answer. Select a target to move between two FAA chart excerpts.')+bookLink(5)+bookLink(6)+
  box('<div class="row spread"><label>Chart target <select id="spot">'+spots.map((r,i)=>'<option value="'+i+'" '+(i===place?'selected':'')+'>'+ (i+1)+' · '+r[3]+'</option>').join('')+'</select></label><strong id="skill">'+skillCount()+'</strong></div>'+mapHTML(place)+quizHTML(checks[0])+row(btn('Next target →','target','primary'))+
  '<details><summary>Chart key and image credits</summary><p>Solid blue outlines Class B, solid magenta outlines Class C, dashed blue identifies Class D and dashed magenta indicates Class E starting at the surface. Read ceilings above floors in hundreds of feet MSL. For obstacles, parentheses mark height AGL.</p><p>FAA Flight Standards Service, 2018 testing supplement. Figures 20 and 24 were cropped for study and Figure 24 rotated upright. The course banner uses a detail of Figure 20.</p>'+ref(9)+ref(8)+'</details>');
  $('spot').onchange=e=>{place=+e.target.value;charts()};initMap()
 }
 function decode(){
  const r=weather[wx],parts=r[1].split(';').map(v=>v.split('|'));checks=[r.slice(2)];
- screen.innerHTML=heading('Weather decoder','Select any code group to reveal its meaning. These are fictional training reports, never current observations or forecasts.')+
+ screen.innerHTML=heading('Weather decoder','Select any code group to reveal its meaning. These are fictional training reports, never current observations or forecasts.')+bookLink(weather[wx][1].startsWith('TAF')?12:10)+
  box('<div class="row spread"><select id="report" aria-label="Weather exercise">'+weather.map((a,i)=>'<option value="'+i+'" '+(wx===i?'selected':'')+'>'+a[0]+'</option>').join('')+'</select><strong id="skill">'+skillCount()+'</strong></div>'+row(parts.map((e,i)=>btn(e[0],'token:'+i,'token')).join(''))+
  '<div class="tip" id="meaning" aria-live="polite">Choose a token above, or reveal the full translation.</div>'+btn('Translate all','translate')+'<hr>'+quizHTML(checks[0])+row(btn('Next report →','weather','primary'))+ref(11));
  $('report').onchange=e=>{wx=+e.target.value;decode()}
@@ -650,7 +694,7 @@ function cards(){
  const id=deck[ci],v=flat[id];
  screen.innerHTML=heading('Flashcards','Recall the rule or explain the concept aloud before turning the card over.')+
  box('<div class="row spread"><select aria-label="Choose flashcard deck" id="filter">'+[['all','All topics'],['review','Still learning'],...names.map((n,i)=>[String(i),n])].map(([k,n])=>'<option value="'+k+'" '+(filter===k?'selected':'')+'>'+n+'</option>').join('')+'</select><strong>'+state.known.length+' / 60 known</strong></div>'+
- (v?tag(names[byGroup(id)]+' · '+(ci+1)+' / '+deck.length)+(state.known.includes(id)?'<p>✓ Known</p>':'')+btn('<span>'+(face?v[0]:'Tap to reveal')+'</span>'+(face?v[1]:v[0]),'flip','flash')+row(btn('← Previous','prev')+btn('Still learning','learn')+btn('I know this','know','primary')+btn('Next →','next')+btn('Shuffle','mix')):'<p>All caught up. Select all topics to review again.</p>'));
+ (v?tag(names[byGroup(id)]+' · '+(ci+1)+' / '+deck.length)+(state.known.includes(id)?'<p>✓ Known</p>':'')+btn('<span>'+(face?v[0]:'Tap to reveal')+'</span>'+(face?v[1]:v[0]),'flip','flash')+row(btn('← Previous','prev')+btn('Still learning','learn')+btn('I know this','know','primary')+btn('Next →','next')+btn('Shuffle','mix'))+(face?cardBook(id):''):'<p>All caught up. Select all topics to review again.</p>'));
  $('filter').onchange=e=>{filter=e.target.value;chooseDeck()}
 }
 function formatTime(a){const s=Math.max(0,Math.ceil((a.end-Date.now())/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
@@ -693,7 +737,7 @@ function results(){
  const a=review;
  screen.innerHTML=heading((a.score>=42?'Passed':'Keep studying')+' · '+a.score+' / 60',Math.round(a.score/60*100)+'% on practice form '+(a.form?'B':'A')+(a.expired?' · Time expired':'')+' · Practice only')+
  box(names.map((n,g)=>{const ids=a.ids.map((id,i)=>byGroup(id)===g?i:-1).filter(i=>i>=0);return '<div class="row spread"><a href="#lesson-'+g+'">'+n+'</a><b>'+ids.filter(i=>a.answers[i]===0).length+' / '+ids.length+'</b></div>'}).join('')+btn('Return to exams','return','primary'))+
- '<h3>Answer review</h3>'+a.ids.map((_,i)=>{let r=item(a,i);return '<details><summary>'+(a.answers[i]===0?'✓':'Review')+' · '+(i+1)+' · '+r.q+'</summary><p>Your response: '+(r.options[a.answers[i]]||'Unanswered')+'</p><strong>Correct: '+r.options[0]+'</strong><p>'+r.why+'</p>'+(r.spot!==null?'<a href="#charts-'+r.spot+'">Revisit this figure →</a>':'')+ref(sourceGroups[r.group][0])+'</details>'}).join('')
+ '<h3>Answer review</h3>'+a.ids.map((_,i)=>{let r=item(a,i);return '<details><summary>'+(a.answers[i]===0?'✓':'Review')+' · '+(i+1)+' · '+r.q+'</summary><p>Your response: '+(r.options[a.answers[i]]||'Unanswered')+'</p><strong>Correct: '+r.options[0]+'</strong><p>'+r.why+'</p>'+(r.spot!==null?'<a href="#charts-'+r.spot+'">Revisit this figure →</a>':'')+ref(sourceGroups[r.group][0])+cardBook(a.ids[i])+'</details>'}).join('')
 }
 function tick(){let a=state.active;if(!a)return;if(Date.now()>=a.end)grade(true);else if($('clock'))$('clock').textContent=formatTime(a)}
 function topScreen(){screen.focus({preventScroll:true});screen.scrollIntoView({block:'start'})}
