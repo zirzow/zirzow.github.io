@@ -97,12 +97,13 @@ document.querySelectorAll('[data-zippy]').forEach(root=>{
  const pause=root.querySelector('[data-zippy-pause]');
  const isPaused=()=>localPause||reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');
  function draw(){render(ctx,time,mode,time<waveUntil,counting)}
+ function describe(){const name={coral:'coral-red',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, a '+name+' octopus with eight tapering arms, paired sucker rows, two golden eyes with horizontal pupils and a rounded mantle.'+(counting?' All eight arms are numbered.':''));}
  function tick(now){frame=0;if(!visible||document.hidden||isPaused())return;if(last)time+=Math.min(.05,(now-last)/1000);last=now;draw();frame=requestAnimationFrame(tick)}
  function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw();if(pause){pause.textContent=isPaused()?'Play animation':'Pause animation';pause.setAttribute('aria-pressed',String(isPaused()));pause.disabled=reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');}if(visible&&!document.hidden&&!isPaused())frame=requestAnimationFrame(tick);}
  pause?.addEventListener('click',()=>{localPause=!localPause;sync()});
- root.querySelectorAll('[data-zippy-color]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.zippyColor;root.querySelectorAll('[data-zippy-color]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));draw()}));
+ root.querySelectorAll('[data-zippy-color]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.zippyColor;root.querySelectorAll('[data-zippy-color]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));describe();draw()}));
  root.querySelector('[data-zippy-wave]')?.addEventListener('click',()=>{waveUntil=time+3;if(isPaused()){render(ctx,time,mode,true,counting)}else{draw()}});
- root.querySelector('[data-zippy-count]')?.addEventListener('click',e=>{counting=!counting;e.currentTarget.setAttribute('aria-pressed',String(counting));draw()});
+ root.querySelector('[data-zippy-count]')?.addEventListener('click',e=>{counting=!counting;e.currentTarget.setAttribute('aria-pressed',String(counting));describe();draw()});
  root.querySelector('[data-zippy-fact]')?.addEventListener('click',()=>{fact=(fact+1)%facts.length;root.querySelector('[data-zippy-fact-title]').textContent=facts[fact][0];root.querySelector('[data-zippy-fact-text]').textContent=facts[fact][1]});
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'0px'}).observe(root);
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});
