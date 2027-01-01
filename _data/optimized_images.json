@@ -47,17 +47,13 @@
     "large": "/images/optimized/a681bbfe4fe1-960.webp",
     "small": "/images/optimized/a681bbfe4fe1-480.webp"
   },
+  "/images/art/studio-notes/wildlife/dancing-with-the-stars.webp": {
+    "large": "/images/optimized/2e998096bb80-960.webp",
+    "small": "/images/optimized/2e998096bb80-480.webp"
+  },
   "/images/art/studio-notes/winter-wonderland.webp": {
     "large": "/images/optimized/22e0886d14de-960.webp",
     "small": "/images/optimized/22e0886d14de-480.webp"
-  },
-  "/images/field-notes/fort-myers-beach-open-water.webp": {
-    "large": "/images/optimized/884cfdcd6330-960.webp",
-    "small": "/images/optimized/884cfdcd6330-480.webp"
-  },
-  "/images/journal/covers/art-community/bears-across-collier.webp": {
-    "large": "/images/optimized/9a1ba953466d-960.webp",
-    "small": "/images/optimized/9a1ba953466d-480.webp"
   },
   "/images/journal/covers/art-community/fort-myers-art-walk.webp": {
     "large": "/images/optimized/72748a870247-960.webp",
@@ -115,45 +111,89 @@
     "large": "/images/optimized/b7f74d9e1661-960.webp",
     "small": "/images/optimized/b7f74d9e1661-480.webp"
   },
-  "/images/journal/covers/public-art/burrowing-owls-public-art.webp": {
-    "large": "/images/optimized/c211b2fb4068-960.webp",
-    "small": "/images/optimized/c211b2fb4068-480.webp"
-  },
   "/images/journal/covers/public-art/edison-mall-starry-night-planter.webp": {
     "large": "/images/optimized/60cf7b83a157-960.webp",
     "small": "/images/optimized/60cf7b83a157-480.webp"
-  },
-  "/images/journal/covers/science-outreach/sanibel-lighthouse.webp": {
-    "large": "/images/optimized/5260a0fd9c4b-960.webp",
-    "small": "/images/optimized/5260a0fd9c4b-480.webp"
   },
   "/images/journal/esa-4dee/colonies.webp": {
     "large": "/images/optimized/32365b752b30-960.webp",
     "small": "/images/optimized/32365b752b30-480.webp"
   },
-  "/images/journal/gulf-invisible-neighborhoods/social.webp": {
-    "large": "/images/optimized/20fcb16bf7a8-960.webp",
-    "small": "/images/optimized/20fcb16bf7a8-480.webp"
+  "/images/journal/photographs/agency-0.webp": {
+    "large": "/images/optimized/19159ba8626e-960.webp",
+    "small": "/images/optimized/19159ba8626e-480.webp"
   },
-  "/images/journal/loggerhead-magnetic-map/social.webp": {
-    "large": "/images/optimized/e82bb0aa0dd6-960.webp",
-    "small": "/images/optimized/e82bb0aa0dd6-480.webp"
+  "/images/journal/photographs/agency-12.webp": {
+    "large": "/images/optimized/41be7d41aa7d-960.webp",
+    "small": "/images/optimized/41be7d41aa7d-480.webp"
+  },
+  "/images/journal/photographs/agency-13.webp": {
+    "large": "/images/optimized/b17d094be627-960.webp",
+    "small": "/images/optimized/b17d094be627-480.webp"
+  },
+  "/images/journal/photographs/agency-15.webp": {
+    "large": "/images/optimized/d8a0d3b70a9f-960.webp",
+    "small": "/images/optimized/d8a0d3b70a9f-480.webp"
+  },
+  "/images/journal/photographs/agency-17.webp": {
+    "large": "/images/optimized/124de8cc78dd-960.webp",
+    "small": "/images/optimized/124de8cc78dd-480.webp"
+  },
+  "/images/journal/photographs/agency-18.webp": {
+    "large": "/images/optimized/3b4cf57f7a95-960.webp",
+    "small": "/images/optimized/3b4cf57f7a95-480.webp"
+  },
+  "/images/journal/photographs/agency-19.webp": {
+    "large": "/images/optimized/50f624d332f1-960.webp",
+    "small": "/images/optimized/50f624d332f1-480.webp"
+  },
+  "/images/journal/photographs/agency-20.webp": {
+    "large": "/images/optimized/e324668248d0-960.webp",
+    "small": "/images/optimized/e324668248d0-480.webp"
+  },
+  "/images/journal/photographs/agency-21.webp": {
+    "large": "/images/optimized/fca9ec8c621d-960.webp",
+    "small": "/images/optimized/fca9ec8c621d-480.webp"
+  },
+  "/images/journal/photographs/agency-22.webp": {
+    "large": "/images/optimized/68b71bcb9686-960.webp",
+    "small": "/images/optimized/68b71bcb9686-480.webp"
+  },
+  "/images/journal/photographs/agency-24.webp": {
+    "large": "/images/optimized/f4ab415c5821-960.webp",
+    "small": "/images/optimized/f4ab415c5821-480.webp"
+  },
+  "/images/journal/photographs/agency-25.webp": {
+    "large": "/images/optimized/ae1fe7b72524-960.webp",
+    "small": "/images/optimized/ae1fe7b72524-480.webp"
+  },
+  "/images/journal/photographs/agency-26.webp": {
+    "large": "/images/optimized/598c400bfa25-960.webp",
+    "small": "/images/optimized/598c400bfa25-480.webp"
+  },
+  "/images/journal/photographs/agency-27.webp": {
+    "large": "/images/optimized/faeaa44f0a1f-960.webp",
+    "small": "/images/optimized/faeaa44f0a1f-480.webp"
+  },
+  "/images/journal/photographs/agency-29.webp": {
+    "large": "/images/optimized/59566e30f6c2-960.webp",
+    "small": "/images/optimized/59566e30f6c2-480.webp"
+  },
+  "/images/journal/photographs/agency-8.webp": {
+    "large": "/images/optimized/b798b4752769-960.webp",
+    "small": "/images/optimized/b798b4752769-480.webp"
+  },
+  "/images/journal/photographs/agency-9.webp": {
+    "large": "/images/optimized/3fb2aebf901d-960.webp",
+    "small": "/images/optimized/3fb2aebf901d-480.webp"
   },
   "/images/journal/the-beach-beneath-your-feet/social.jpg": {
     "large": "/images/optimized/b8ced9b53466-960.webp",
     "small": "/images/optimized/b8ced9b53466-480.webp"
   },
-  "/images/journal/the-clownfish-backup-plan/social.webp": {
-    "large": "/images/optimized/5a9d0f6ad643-960.webp",
-    "small": "/images/optimized/5a9d0f6ad643-480.webp"
-  },
   "/images/journal/the-forest-between-florida-and-the-storm/social.jpg": {
     "large": "/images/optimized/ad0f4d0fb972-960.webp",
     "small": "/images/optimized/ad0f4d0fb972-480.webp"
-  },
-  "/images/journal/the-invisible-skin-of-a-coral/social.webp": {
-    "large": "/images/optimized/2f918955b729-960.webp",
-    "small": "/images/optimized/2f918955b729-480.webp"
   },
   "/images/journal/the-oceans-microscopic-pickpocket/social.jpg": {
     "large": "/images/optimized/5c5b1d8257f1-960.webp",
@@ -162,13 +202,5 @@
   "/images/journal/the-secret-warm-waters-of-floridas-manatees/social.jpg": {
     "large": "/images/optimized/f4c28a26f596-960.webp",
     "small": "/images/optimized/f4c28a26f596-480.webp"
-  },
-  "/images/journal/when-wildfire-ash-falls-into-the-ocean/social.webp": {
-    "large": "/images/optimized/5cb1b11c0d47-960.webp",
-    "small": "/images/optimized/5cb1b11c0d47-480.webp"
-  },
-  "/images/water/estuary-banner.webp": {
-    "large": "/images/optimized/1b56d761cf83-960.webp",
-    "small": "/images/optimized/1b56d761cf83-480.webp"
   }
 }
