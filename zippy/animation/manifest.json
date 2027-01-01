@@ -1,6 +1,6 @@
 {
   "hero": {
-    "file": "soft/hero.webp",
+    "file": "tucked/hero.webp",
     "w": 640,
     "h": 480,
     "cols": 1,
@@ -9,44 +9,44 @@
   },
   "tips": [
     [
-      139,
-      175
+      140,
+      174
     ],
     [
-      88,
-      286
+      86,
+      284
     ],
     [
-      139,
-      368
+      135,
+      371
     ],
     [
-      199,
-      428
+      202,
+      429
     ],
     [
       363,
-      400
+      402
     ],
     [
-      500,
-      388
+      508,
+      384
     ],
     [
-      530,
-      239
+      528,
+      242
     ],
     [
-      455,
+      452,
       84
     ]
   ],
   "siphon": [
-    247,
-    241
+    208,
+    203
   ],
   "idle": {
-    "file": "soft/idle.webp",
+    "file": "tucked/idle.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -54,7 +54,7 @@
     "ms": 100
   },
   "wave": {
-    "file": "soft/wave.webp",
+    "file": "tucked/wave.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -62,7 +62,7 @@
     "ms": 100
   },
   "swim": {
-    "file": "soft/swim.webp",
+    "file": "tucked/swim.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -70,7 +70,7 @@
     "ms": 100
   },
   "curious": {
-    "file": "soft/curious.webp",
+    "file": "tucked/curious.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -78,7 +78,7 @@
     "ms": 130
   },
   "celebrate": {
-    "file": "soft/celebrate.webp",
+    "file": "tucked/celebrate.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -86,7 +86,7 @@
     "ms": 130
   },
   "rest": {
-    "file": "soft/rest.webp",
+    "file": "tucked/rest.webp",
     "w": 400,
     "h": 300,
     "cols": 4,

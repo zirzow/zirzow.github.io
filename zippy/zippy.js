@@ -84,7 +84,7 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
   ocean(ctx);drawCel(ctx,p,n,mode);if(label)anatomy(ctx,label);
   canvas.dataset.zippyFrame=String(n);canvas.dataset.zippyScene=p;
  }
- function describe(){const color={coral:'pink-and-lavender',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, '+color+' octopus with eight arms and a visible siphon under the head.'+(label==='arms'?' All eight arms are numbered.':label==='siphon'?' The siphon is circled and labeled.':''));}
+ function describe(){const color={coral:'pink-and-lavender',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, '+color+' octopus with eight arms and a small, tucked-away siphon beneath the mantle.'+(label==='arms'?' All eight arms are numbered.':label==='siphon'?' The siphon is circled and labeled.':''));}
  function setLabel(value){label=value;armButton?.setAttribute('aria-pressed',String(label==='arms'));siphonButton?.setAttribute('aria-pressed',String(label==='siphon'));describe();draw(true);}
  function tick(now){frame=0;if(!visible||document.hidden||isPaused())return;if(last)time+=Math.min(.15,(now-last)/1000);last=now;draw();frame=requestAnimationFrame(tick);}
  function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw(true);if(pause){pause.textContent=isPaused()?'Play animation':'Pause animation';pause.setAttribute('aria-pressed',String(isPaused()));pause.disabled=reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');}if(visible&&!document.hidden&&!isPaused())frame=requestAnimationFrame(tick);}
@@ -99,5 +99,5 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'0px'}).observe(root);
  reduced.addEventListener('change',sync);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});document.addEventListener('visibilitychange',sync);describe();sync();
  });}
-fetch(assets+'manifest.json?v=6').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero')}).then(ok=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
+fetch(assets+'manifest.json?v=7').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero')}).then(ok=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
 })();
