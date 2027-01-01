@@ -1,4 +1,4 @@
-/* Zippy v8: original illustrated cels, discrete stop-motion playback, no mesh or image warping. */
+/* Zippy v9: original illustrated cels, discrete stop-motion playback, no mesh or image warping. */
 (() => {
 'use strict';
 const W=640,H=480,TAU=Math.PI*2;
@@ -70,16 +70,24 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  const pause=root.querySelector('[data-zippy-pause]'),select=root.querySelector('[data-zippy-pose]'),armButton=root.querySelector('[data-zippy-count]'),siphonButton=root.querySelector('[data-zippy-siphon]');
  const isPaused=()=>localPause||reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');
  const available=sequences.filter(p=>manifest[p]);
+ // Each auto scene runs for an integer number of complete hand-drawn loops.
+ const duration=p=>manifest[p].count*manifest[p].ms/1000;
+ const span=p=>duration(p)*Math.max(2,Math.round(5/duration(p)));
+ const cycle=available.reduce((total,p)=>total+span(p),0);
  function desired(){
-  if(label==='siphon')return images.profile?'profile':'hero';
-  if(label||choice==='hero'||!available.length)return 'hero';
-  if(time<overrideUntil)return manifest.wave?'wave':'hero';
-  return choice==='auto'?available[Math.floor((time-start)/5)%available.length]:manifest[choice]?choice:'hero';
+  if(label==='siphon')return ['profile',0];
+  if(label||reduced.matches||!available.length)return ['hero',0];
+  if(time<overrideUntil)return ['wave',time-start];
+  if(choice==='hero')return ['hero',0];
+  const elapsed=Math.max(0,time-start);
+  if(choice!=='auto')return [manifest[choice]?choice:'hero',elapsed];
+  let phase=cycle?elapsed%cycle:0;
+  for(const p of available){if(phase<span(p))return [p,phase];phase-=span(p);}
+  return ['hero',0];
  }
  function draw(force=false){
-  const target=desired();if(!images[target]&&!jobs[target]){load(target).then(ok=>{if(ok)draw(true)});}
+  const [target,seconds]=desired();if(!images[target]&&!jobs[target]){load(target).then(ok=>{if(ok)draw(true)});}
   const p=images[target]?target:'hero',def=manifest[p];
-  const seconds=choice==='auto'&&time>=overrideUntil?(time-start)%5:time-start;
   let n=label||p==='hero'||reduced.matches?0:Math.floor(Math.max(0,seconds)*1000/def.ms)%def.count;
   let key=p+':'+n+':'+mode+':'+label;if(!force&&key===previousKey)return;previousKey=key;
   ocean(ctx);drawCel(ctx,p,n,mode);if(label==='arms'||(label==='siphon'&&p==='profile'))anatomy(ctx,label);
@@ -87,12 +95,12 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  }
  function describe(){const color={coral:'pink-and-lavender',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, '+color+' octopus with eight arms and a funnel on the ventral surface of the head.'+(label==='arms'?' All eight arms are numbered.':label==='siphon'?' Lateral anatomy view: the ventral funnel tip is circled and labeled.':''));}
  function setLabel(value){label=value;armButton?.setAttribute('aria-pressed',String(label==='arms'));siphonButton?.setAttribute('aria-pressed',String(label==='siphon'));describe();draw(true);}
- function tick(now){frame=0;if(!visible||document.hidden||isPaused())return;if(last)time+=Math.min(.15,(now-last)/1000);last=now;draw();frame=requestAnimationFrame(tick);}
+ function tick(now){frame=0;if(!visible||document.hidden||isPaused())return;if(last&&!label)time+=Math.min(.15,(now-last)/1000);last=now;if(overrideUntil>=0&&time>=overrideUntil){start=overrideUntil;overrideUntil=-1;}draw();frame=requestAnimationFrame(tick);}
  function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw(true);if(pause){pause.textContent=isPaused()?'Play animation':'Pause animation';pause.setAttribute('aria-pressed',String(isPaused()));pause.disabled=reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');}if(visible&&!document.hidden&&!isPaused())frame=requestAnimationFrame(tick);}
  pause?.addEventListener('click',()=>{localPause=!localPause;sync()});
  root.querySelectorAll('[data-zippy-color]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.zippyColor;root.querySelectorAll('[data-zippy-color]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));describe();draw(true)}));
  select?.addEventListener('change',()=>{choice=select.value;overrideUntil=-1;start=time;setLabel(null);});
- root.querySelector('[data-zippy-wave]')?.addEventListener('click',()=>{overrideUntil=time+4;start=time;setLabel(null);});
+ root.querySelector('[data-zippy-wave]')?.addEventListener('click',()=>{start=time;overrideUntil=time+duration('wave')*2;setLabel(null);});
  armButton?.addEventListener('click',()=>setLabel(label==='arms'?null:'arms'));
  siphonButton?.addEventListener('click',()=>{setLabel(label==='siphon'?null:'siphon');if(label==='siphon'){fact=4;root.querySelector('[data-zippy-fact-title]').textContent=facts[4][0];root.querySelector('[data-zippy-fact-text]').textContent=facts[4][1];}});
  root.querySelector('[data-zippy-fact]')?.addEventListener('click',()=>{fact=(fact+1)%facts.length;root.querySelector('[data-zippy-fact-title]').textContent=facts[fact][0];root.querySelector('[data-zippy-fact-text]').textContent=facts[fact][1]});
@@ -100,5 +108,5 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'0px'}).observe(root);
  reduced.addEventListener('change',sync);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});document.addEventListener('visibilitychange',sync);describe();sync();
  });}
-fetch(assets+'manifest.json?v=8').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return Promise.all([load('hero'),load('profile')])}).then(([ok])=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
+fetch(assets+'manifest.json?v=9').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return Promise.all([load('hero'),load('profile')])}).then(([ok])=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
 })();

@@ -46,52 +46,52 @@
     274
   ],
   "idle": {
-    "file": "ventral/idle.webp",
-    "w": 400,
-    "h": 300,
+    "file": "consistent/idle.webp",
+    "w": 480,
+    "h": 360,
     "cols": 4,
     "count": 12,
-    "ms": 100
+    "ms": 110
   },
   "wave": {
-    "file": "ventral/wave.webp",
-    "w": 400,
-    "h": 300,
+    "file": "consistent/wave.webp",
+    "w": 480,
+    "h": 360,
     "cols": 4,
     "count": 12,
-    "ms": 100
+    "ms": 110
   },
   "swim": {
-    "file": "ventral/swim.webp",
-    "w": 400,
-    "h": 300,
+    "file": "consistent/swim.webp",
+    "w": 480,
+    "h": 360,
     "cols": 4,
     "count": 12,
-    "ms": 100
+    "ms": 110
   },
   "curious": {
-    "file": "ventral/curious.webp",
-    "w": 400,
-    "h": 300,
+    "file": "consistent/curious.webp",
+    "w": 480,
+    "h": 360,
     "cols": 4,
     "count": 10,
-    "ms": 130
+    "ms": 110
   },
   "celebrate": {
-    "file": "ventral/celebrate.webp",
-    "w": 400,
-    "h": 300,
+    "file": "consistent/celebrate.webp",
+    "w": 480,
+    "h": 360,
     "cols": 4,
     "count": 10,
-    "ms": 130
+    "ms": 110
   },
   "rest": {
-    "file": "tucked/rest.webp",
-    "w": 400,
-    "h": 300,
+    "file": "consistent/rest.webp",
+    "w": 480,
+    "h": 360,
     "cols": 4,
     "count": 10,
-    "ms": 130
+    "ms": 145
   },
   "profile": {
     "file": "ventral/profile.webp",

@@ -10,3 +10,8 @@
 - Guerra, Á. (2019). Functional Anatomy: Macroscopic Anatomy and Post-mortem Examination. https://link.springer.com/chapter/10.1007/978-3-030-11330-8_3
 - Smithsonian Ocean. Octopus Shows Off Its Funnel (real common octopus photograph). https://ocean.si.edu/ocean-life/invertebrates/octopus-shows-its-funnel
 - FAO. Diagram of basic octopus features, lateral view. https://www.fao.org/4/r7066e/r7066e30.pdf#page=2
+
+## Animation continuity
+- Use the canonical ventral/hero.webp portrait as the master for every frontal sequence; the ventral/profile.webp illustration determines lateral anatomy. Keep lavender speckling, pink arms, horizontal pupils, and eye-to-mantle proportions stable.
+- Retain each of the eight arm identities and tips across the motion. Allow realistic overlap in side views only; no visible disappearing or duplicated arms. Keep the entire mantle and all arm tips inside the safe area.
+- Use a common canvas and consistent scale. Complete whole illustrated loops before automatic transitions. No mesh warp, stretching, or interpolated image distortion.
