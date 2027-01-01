@@ -4,12 +4,16 @@ title: "Manatee Park in the Starry Night"
 description: "Explore Amanda Zirzow’s split-level painting of Manatee Park and learn why Florida manatees seek warm water in winter."
 date: 2022-01-16 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/manatee-park-in-the-starry-night.webp
-image: /images/art/studio-notes/manatee-park-in-the-starry-night.webp
-image_alt: "Two manatees swim below the moonlit shore at Manatee Park."
-hero_caption: Painting by Amanda C. Zirzow
 tags: ["Florida manatee","Manatee Park","Fort Myers","warm-water refuge","seagrass"]
 permalink: /studio-notes/manatee-park-in-the-starry-night/
+image: "/images/art/studio-notes/manatee-park-in-the-starry-night.webp"
+image_alt: "Two manatees swim below the moonlit shore at Manatee Park."
+hero_image: "/images/art/studio-notes/manatee-park-in-the-starry-night.webp"
+hero_image_alt: "Two manatees swim below the moonlit shore at Manatee Park."
+tile_image: "/images/art/studio-notes/manatee-park-in-the-starry-night.webp"
+tile_image_alt: "Two manatees swim below the moonlit shore at Manatee Park."
+hero_caption: "Manatee Park in the Starry Night · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/manatee-park-in-the-starry-night.webp"
 ---
 At Manatee Park in Fort Myers, visitors can look for Florida manatees when the animals gather in warm water. Amanda Zirzow’s painting lets you see the park in two ways at once. A crescent moon hangs over the buildings, and below a narrow stripe of surface light, two manatees fill the water.
 

@@ -8,10 +8,14 @@ description: "Amanda Zirzow’s Burrowing Owls in the Starry Night became part o
 permalink: "/journal/public-art/burrowing-owls-public-art/"
 next_read: "/studio-notes/burrowing-owls-in-the-starry-night/"
 tags: ["burrowing owl", "Cape Coral", "utility box art", "starry night"]
+image: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
+image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
 hero_image: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
-hero_image_alt: "Burrowing Owls in the Starry Night by Amanda Zirzow."
-image: /images/journal/covers/public-art/burrowing-owls-public-art.webp
-image_alt: "Flyer for the April 15, 2022 Cape Coral Utility Box Art Unveiling, with the burrowing owl artwork at right."
+hero_image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
+tile_image: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
+tile_image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
+hero_caption: "Related artwork • Burrowing Owls in the Starry Night · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
 ---
 
 In April 2022, Cape Coral used ordinary utility cabinets as a place to show local art. A reproduction of Amanda Zirzow’s *Burrowing Owls in the Starry Night* was one of the works selected for the downtown project. Fifteen artists contributed imagery to the streetscape.

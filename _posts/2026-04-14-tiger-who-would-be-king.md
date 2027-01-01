@@ -10,6 +10,11 @@ tags: ["Dreamscaping", "Octagon Wildlife Sanctuary", "Alliance for the Arts", "w
 image: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"
 image_alt: "A tiger reaches toward a gold crown in a landscape populated by other animals."
 hero_image: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"
+hero_image_alt: "A tiger reaches toward a gold crown in a landscape populated by other animals."
+tile_image: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"
+tile_image_alt: "A tiger reaches toward a gold crown in a landscape populated by other animals."
+hero_caption: "The Tiger Who Would Be King: Amanda Zirzow in Dreamscaping · © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/exhibitions/tiger-who-would-be-king.webp"
 ---
 
 *Dreamscaping* was an exhibition at the Alliance for the Arts in Fort Myers that explored what happens when artists loosen their grip on everyday reality. Amanda C. Zirzow’s *The Tiger Who Would Be King* placed a recognizable animal in an imagined scene. The exhibition ran May 1–30, 2026.

@@ -7,9 +7,14 @@ author: "Zirzow Gallery"
 description: "Amanda Zirzow’s Primavera Eterna was selected for the 36th Annual All Florida Exhibition at the Alliance for the Arts, held March 4–26, 2022."
 permalink: "/journal/exhibitions/primavera-eterna/"
 tags: ["X-Ray Expressionism", "skeletal anatomy", "Sandro Botticelli", "Alliance for the Arts"]
-image: /images/journal/covers/exhibitions/primavera-eterna.webp
+image: "/images/journal/covers/exhibitions/primavera-eterna.webp"
 image_alt: "Detail of Primavera Eterna showing a woman beside colorful skeletal figures."
-hero_image: /images/journal/covers/exhibitions/primavera-eterna.webp
+hero_image: "/images/journal/covers/exhibitions/primavera-eterna.webp"
+hero_image_alt: "Detail of Primavera Eterna showing a woman beside colorful skeletal figures."
+tile_image: "/images/journal/covers/exhibitions/primavera-eterna.webp"
+tile_image_alt: "Detail of Primavera Eterna showing a woman beside colorful skeletal figures."
+hero_caption: "Amanda Zirzow’s Primavera Eterna Selected for the All Florida Exhibition · © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/exhibitions/primavera-eterna.webp"
 ---
 
 Amanda Zirzow’s *Primavera Eterna* reimagines a group of figures from Sandro Botticelli’s *Primavera*, a painting also known as *Spring*. In March 2022, the Alliance for the Arts included Amanda’s interpretation in its 36th Annual All Florida Exhibition, which ran March 4–26.

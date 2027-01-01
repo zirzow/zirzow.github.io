@@ -4,12 +4,16 @@ title: "A Flower for My Lovebird"
 description: "Two lovebirds share a flowering branch in Amanda Zirzow’s painting, with a closer look at parrot bills and perching feet."
 date: 2022-02-20 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/a-flower-for-my-lovebird.webp
-image: /images/art/studio-notes/a-flower-for-my-lovebird.webp
-image_alt: "Two green lovebirds perch among red flowers against a turquoise background."
-hero_caption: Painting by Amanda C. Zirzow
 tags: ["lovebirds","parrots","bird anatomy","perching feet","floral painting"]
 permalink: /studio-notes/a-flower-for-my-lovebird/
+image: "/images/art/studio-notes/a-flower-for-my-lovebird.webp"
+image_alt: "Two green lovebirds perch among red flowers against a turquoise background."
+hero_image: "/images/art/studio-notes/a-flower-for-my-lovebird.webp"
+hero_image_alt: "Two green lovebirds perch among red flowers against a turquoise background."
+tile_image: "/images/art/studio-notes/a-flower-for-my-lovebird.webp"
+tile_image_alt: "Two green lovebirds perch among red flowers against a turquoise background."
+hero_caption: "A Flower for My Lovebird · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/a-flower-for-my-lovebird.webp"
 ---
 Lovebirds are small parrots, and the way they grip a perch is part of the story in Amanda Zirzow’s *A Flower for My Lovebird*. One bird stretches toward a red bloom while the other settles lower on the branch. The flower hangs in the space between them, framed by cooler turquoise strokes.
 

@@ -7,10 +7,15 @@ author: "Zirzow Gallery"
 description: "Amanda Zirzow’s Badfish was selected for the 2021 Natural Selections: Painting Annual Exhibition at Rookery Bay Environmental Learning Center."
 permalink: "/journal/exhibitions/badfish-rookery-bay/"
 next_read: "/studio-notes/lionfish-commission/"
-image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
-hero_image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
-image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
 tags: ["lionfish", "invasive species", "X-Ray Expressionism", "Rookery Bay", "marine wildlife"]
+image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
+hero_image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+hero_image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
+tile_image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+tile_image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
+hero_caption: "Badfish at Rookery Bay: Amanda Zirzow Explores Beauty and Ecological Disruption · © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
 ---
 
 At the 2021 Natural Selections exhibition at Rookery Bay Environmental Learning Center, visitors encountered paintings inspired by Florida’s plants and animals. Amanda Zirzow’s *Badfish* approached the subject through an invasive lionfish. Its showy fins and exposed skeleton ask viewers to sit with a tension between the fish’s appearance and its impact on local marine life.

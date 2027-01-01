@@ -3,12 +3,18 @@ layout: field-note
 title: "Who Watches Cape Coral’s Canals? Meet the Canalwatch Volunteers"
 date: "2026-12-06 00:00:00 -0500"
 category: Water Quality Explained
-tile_image: /images/water/journal/cape-coral-canalwatch.webp
-tile_image_alt: "A volunteer holds a water sample bottle beside a residential canal"
 author: Amanda Zirzow
 description: "Meet Cape Coral’s Canalwatch volunteers, explore water-quality monitoring stations, and find details for a free Cape Coral Friends of Wildlife talk."
 permalink: /journal/water-quality-explained/cape-coral-canalwatch/
 tags: [Cape Coral, Canalwatch, citizen science, water quality]
+image: "/images/journal/photographs/agency-22.webp"
+image_alt: "Florida canal comparison"
+hero_image: "/images/journal/photographs/agency-22.webp"
+hero_image_alt: "Florida canal comparison"
+tile_image: "/images/journal/photographs/agency-22.webp"
+tile_image_alt: "Florida canal comparison"
+hero_caption: "Florida canal comparison • Faka Union Canal from above · USGS · Public domain"
+banner_source: "https://www.usgs.gov/media/images/aerial-view-faka-union-canal-florida"
 ---
 
 If you’ve ever stood beside a Cape Coral canal and wondered what a sample could tell you about the water, there’s a group of local volunteers who take that question literally. Through the City of Cape Coral’s **Canalwatch Volunteer Program**, residents collect water samples and record conditions at local monitoring sites. The program began in 1995, and the City’s laboratory analyzes samples collected through the program. [CHNEP Water Atlas program profile](https://chnep.wateratlas.usf.edu/programs/canalwatch/)

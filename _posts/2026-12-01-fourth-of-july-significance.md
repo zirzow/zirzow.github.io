@@ -10,6 +10,11 @@ tags: ["Independence Day", "Declaration of Independence", "bald eagle", "Old Glo
 image: "/images/journal/covers/holidays/fourth-of-july-significance.webp"
 image_alt: "A painted bald eagle with spread wings beside a God Bless America panel."
 hero_image: "/images/journal/covers/holidays/fourth-of-july-significance.webp"
+hero_image_alt: "A painted bald eagle with spread wings beside a God Bless America panel."
+tile_image: "/images/journal/covers/holidays/fourth-of-july-significance.webp"
+tile_image_alt: "A painted bald eagle with spread wings beside a God Bless America panel."
+hero_caption: "Why the Fourth of July Matters: Independence and Old Glory · © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/holidays/fourth-of-july-significance.webp"
 ---
 
 Independence Day commemorates the adoption of the Declaration of Independence, the statement explaining why the American colonies were breaking with Great Britain. Congress voted for independence on July 2, 1776, adopted the Declaration on July 4, and began signing the parchment copy on August 2. Those are three different moments in the story the holiday remembers.

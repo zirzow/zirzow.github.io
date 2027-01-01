@@ -6,10 +6,15 @@ category: "Art & Community"
 author: "Zirzow Gallery"
 description: "For the 2021 Arts for ACT Gala, Amanda Zirzow transformed a mannequin into Girl Before a Mirror, a contemporary response to Pablo Picasso’s well-known composition."
 permalink: "/journal/art-community/girl-before-a-mirror/"
-image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
-hero_image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
-image_alt: "Colorfully painted mannequin standing beside a worktable in the studio"
 tags: ["Pablo Picasso", "painted mannequin", "Arts for ACT Gallery", "painting process"]
+image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
+image_alt: "Colorfully painted mannequin standing beside a worktable in the studio"
+hero_image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
+hero_image_alt: "Colorfully painted mannequin standing beside a worktable in the studio"
+tile_image: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
+tile_image_alt: "Colorfully painted mannequin standing beside a worktable in the studio"
+hero_caption: "Zirzow Gallery archive · Photographer unlisted · Rights retained by creator"
+banner_source: "/images/journal/covers/art-community/girl-before-a-mirror.webp"
 ---
 
 For the 2021 Arts for ACT Gala, an auction that supported Abuse Counseling and Treatment, Amanda Zirzow turned a mannequin into a painted figure called *Girl Before a Mirror*. It was her response to Pablo Picasso’s painting of a woman and her reflection, carried from a flat canvas onto a figure that could be viewed from more than one side.

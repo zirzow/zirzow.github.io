@@ -4,13 +4,17 @@ title: "Burrowing Owls in the Starry Night"
 description: "Three Florida burrowing owls perch beneath a painted moon in Amanda Zirzow’s tribute to Cape Coral wildlife."
 date: 2021-01-17 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/burrowing-owls-in-the-starry-night.webp
-image: /images/art/studio-notes/burrowing-owls-in-the-starry-night.webp
-image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
-hero_caption: Painting by Amanda C. Zirzow
 tags: ["burrowing owl","Cape Coral","Florida wildlife","urban habitat","burrows"]
 permalink: /studio-notes/burrowing-owls-in-the-starry-night/
 next_read: "/journal/public-art/burrowing-owls-public-art/"
+image: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
+image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
+hero_image: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
+hero_image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
+tile_image: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
+tile_image_alt: "Three burrowing owls perch in front of a bridge under a starry sky."
+hero_caption: "Burrowing Owls in the Starry Night · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/burrowing-owls-in-the-starry-night.webp"
 ---
 In *Burrowing Owls in the Starry Night*, Amanda Zirzow places three ground-dwelling birds beside a bridge in Cape Coral, Florida. One owl meets your gaze, one tips its head, and one turns away. Their yellow eyes echo the moon and stars, while the bridge makes this wildlife scene unmistakably part of a city.
 

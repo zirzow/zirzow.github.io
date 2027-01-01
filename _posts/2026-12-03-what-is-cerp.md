@@ -3,15 +3,19 @@ layout: field-note
 title: "What Is CERP? Restoring the Flow of the Everglades"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
-tile_image: /images/water/journal/what-is-cerp.webp
-tile_image_alt: "A winding slough through Everglades sawgrass"
 author: Amanda Zirzow
 description: "Explore the Comprehensive Everglades Restoration Plan and compare historic, managed and planned water flow across South Florida using interactive geographic maps."
 permalink: /journal/water-quality-explained/what-is-cerp/
-image: /images/water/estuary-banner.webp
-image_alt: "Southwest Florida estuary landscape"
 tags: [CERP, Everglades, Lake Okeechobee, Caloosahatchee, water quality, restoration, hydrology]
 next_read: /journal/water-quality-explained/what-is-a-tmdl/
+image: "/images/journal/photographs/agency-18.webp"
+image_alt: "Water sampling in Shark River Slough, Everglades National Park"
+hero_image: "/images/journal/photographs/agency-18.webp"
+hero_image_alt: "Water sampling in Shark River Slough, Everglades National Park"
+tile_image: "/images/journal/photographs/agency-18.webp"
+tile_image_alt: "Water sampling in Shark River Slough, Everglades National Park"
+hero_caption: "Water sampling in Shark River Slough, Everglades National Park · M3 Research Laboratory, USGS · Public domain"
+banner_source: "https://www.usgs.gov/media/images/water-quality-and-mercury-sampling-shark-river-slough-everglades-national-park-florida"
 ---
 
 The Everglades is not simply a wetland at the southern end of Florida. It is part of an interconnected hydrological system extending from the Kissimmee basin through Lake Okeechobee and the wetlands to Florida Bay. The movement of water connects inland landscapes, coastal estuaries, wildlife habitats and human communities.

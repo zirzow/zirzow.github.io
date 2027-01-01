@@ -7,9 +7,14 @@ author: "Zirzow Gallery"
 description: "Battle of the Arts brought local artists and audiences together at Bell Tower Shops in 2021 for an evening built around live creativity and community support."
 permalink: "/journal/live-painting/battle-of-the-arts/"
 tags: ["live painting", "Bell Tower Shops", "Fort Myers"]
-image: /images/journal/covers/live-painting/battle-of-the-arts.webp
+image: "/images/journal/covers/live-painting/battle-of-the-arts.webp"
 image_alt: "Battle of the Arts participants display their paintings outdoors."
-hero_image: /images/journal/covers/live-painting/battle-of-the-arts.webp
+hero_image: "/images/journal/covers/live-painting/battle-of-the-arts.webp"
+hero_image_alt: "Battle of the Arts participants display their paintings outdoors."
+tile_image: "/images/journal/covers/live-painting/battle-of-the-arts.webp"
+tile_image_alt: "Battle of the Arts participants display their paintings outdoors."
+hero_caption: "Zirzow Gallery archive · Photographer unlisted · Rights retained by creator"
+banner_source: "/images/journal/covers/live-painting/battle-of-the-arts.webp"
 ---
 
 At Battle of the Arts, the audience sees paintings made in real time and helps choose a People’s Choice winner. Amanda Zirzow took part in the 2021 event at Bell Tower Shops in Fort Myers, where watching artists work and raising money for community organizations were both part of the evening.

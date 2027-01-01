@@ -8,6 +8,14 @@ description: "Amanda Zirzow’s first solo exhibition at Arts for ACT Gallery br
 permalink: "/journal/exhibitions/starry-night-in-may-retrospective/"
 next_read: "/journal/exhibitions/starry-night-in-may-announcement/"
 tags: ["A Starry Night in May", "Arts for ACT Gallery", "solo exhibition", "Fort Myers"]
+image: "/images/art/studio-notes/the-hermit-crab-in-the-starry-night.webp"
+image_alt: "A hermit crab at the water’s edge below the Sanibel Lighthouse and a crescent moon."
+hero_image: "/images/art/studio-notes/the-hermit-crab-in-the-starry-night.webp"
+hero_image_alt: "A hermit crab at the water’s edge below the Sanibel Lighthouse and a crescent moon."
+tile_image: "/images/art/studio-notes/the-hermit-crab-in-the-starry-night.webp"
+tile_image_alt: "A hermit crab at the water’s edge below the Sanibel Lighthouse and a crescent moon."
+hero_caption: "Related artwork • The Hermit Crab in the Starry Night · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/the-hermit-crab-in-the-starry-night.webp"
 ---
 
 In May 2021, Arts for ACT Gallery in downtown Fort Myers devoted an exhibition to Amanda Zirzow’s work for the first time. *A Starry Night in May* brought together 23 original paintings. Eighteen went into private collections. The show gave her wildlife paintings, imagined night skies, and newer experiments a place to be seen together.

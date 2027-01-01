@@ -10,6 +10,11 @@ tags: ["X-Ray Expressionism", "Sidney & Berne Davis Art Center", "Fort Myers", "
 image: "/images/journal/covers/exhibitions/eternity-exhibition.webp"
 image_alt: "Two decorated skeletons embrace among flowers, a moth and a bird."
 hero_image: "/images/journal/covers/exhibitions/eternity-exhibition.webp"
+hero_image_alt: "Two decorated skeletons embrace among flowers, a moth and a bird."
+tile_image: "/images/journal/covers/exhibitions/eternity-exhibition.webp"
+tile_image_alt: "Two decorated skeletons embrace among flowers, a moth and a bird."
+hero_caption: "Eternity: Amanda Zirzow’s Solo Exhibition of X-Ray Expressionism · © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/exhibitions/eternity-exhibition.webp"
 ---
 
 *Eternity* was a solo exhibition about life, mortality, and emotion, told through paintings that make the skeleton part of the scene. More than 20 of Amanda Zirzow’s original works came together at the Sidney & Berne Davis Art Center in downtown Fort Myers from October 7 to 17, 2022.

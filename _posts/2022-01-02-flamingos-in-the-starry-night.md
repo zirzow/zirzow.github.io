@@ -4,12 +4,16 @@ title: "Flamingos in the Starry Night"
 description: "Look closely at the pink feathers, curved bills, and shallow-water feeding of American flamingos in a moonlit painting."
 date: 2022-01-02 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/flamingos-in-the-starry-night.webp
-image: /images/art/studio-notes/flamingos-in-the-starry-night.webp
-image_alt: "Two pink flamingos stand in blue water under a crescent moon."
-hero_caption: Painting by Amanda C. Zirzow
 tags: ["American flamingo","Florida birds","carotenoids","filter feeding","wetlands"]
 permalink: /studio-notes/flamingos-in-the-starry-night/
+image: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
+image_alt: "Two pink flamingos stand in blue water under a crescent moon."
+hero_image: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
+hero_image_alt: "Two pink flamingos stand in blue water under a crescent moon."
+tile_image: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
+tile_image_alt: "Two pink flamingos stand in blue water under a crescent moon."
+hero_caption: "Flamingos in the Starry Night · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
 ---
 In *Flamingos in the Starry Night*, Amanda Zirzow uses the birds’ familiar pink color to draw you toward the details that make them recognizable even in silhouette. Their necks make long, bright curves across the cool water. Dark flight feathers punctuate the pink wings, and the crescent moon echoes the shapes above their bills.
 

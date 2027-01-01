@@ -6,12 +6,16 @@ category: Science & Outreach
 author: Amanda Zirzow
 description: "What does a Shell Ambassador do? Amanda Zirzow shares how she helps Sanibel beachgoers identify their finds and learn about the animals that made them."
 permalink: /journal/science-outreach/shell-ambassador/
-hero_video: /images/journal/shell-ambassador/sanibel-hero.mp4
-hero_video_poster: /images/journal/shell-ambassador/sanibel-hero.webp
-image: /images/journal/covers/science-outreach/sanibel-lighthouse.webp
-image_alt: "Aerial view of Sanibel Lighthouse, the beach, and the surrounding blue water."
 tags: ["Shell Ambassador", "Sanibel Island", "shell identification", "mollusks", "coastal ecology", "science education"]
 next_read: /collaborations/esa-4dee-microbial-diversity/
+image: "/images/journal/photographs/agency-27.webp"
+image_alt: "Dune shoreline, Ten Thousand Islands National Wildlife Refuge"
+hero_image: "/images/journal/photographs/agency-27.webp"
+hero_image_alt: "Dune shoreline, Ten Thousand Islands National Wildlife Refuge"
+tile_image: "/images/journal/photographs/agency-27.webp"
+tile_image_alt: "Dune shoreline, Ten Thousand Islands National Wildlife Refuge"
+hero_caption: "Dune shoreline, Ten Thousand Islands National Wildlife Refuge · Steve Hillebrand, USFWS · Public domain"
+banner_source: "https://www.fws.gov/media/beach-dune-shore-line"
 ---
 
 <style>

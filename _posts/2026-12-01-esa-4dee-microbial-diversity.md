@@ -7,10 +7,14 @@ category: Science & Outreach
 tags: [ESA, 4DEE, ecology education, microbiology, microbial diversity, faculty mentoring, QUBES]
 permalink: /collaborations/esa-4dee-microbial-diversity/
 next_read: /journal/science-outreach/shell-ambassador/
-image: /images/journal/esa-4dee/colonies.webp
-hero_image: /images/journal/esa-4dee/colonies.webp
+image: "/images/journal/esa-4dee/colonies.webp"
 image_alt: "Close-up of a Petri dish with pale colonies of different sizes, shapes, and textures."
-hero_caption: "Amanda C. Zirzow · Florida SouthWestern State College"
+hero_image: "/images/journal/esa-4dee/colonies.webp"
+hero_image_alt: "Close-up of a Petri dish with pale colonies of different sizes, shapes, and textures."
+tile_image: "/images/journal/esa-4dee/colonies.webp"
+tile_image_alt: "Close-up of a Petri dish with pale colonies of different sizes, shapes, and textures."
+hero_caption: "Microbial colonies · Amanda C. Zirzow, Florida SouthWestern State College"
+banner_source: "/images/journal/esa-4dee/colonies.webp"
 ---
 
 In my biology and microbiology classes at Florida SouthWestern State College, students observe organisms in the lab. How can they connect those observations to the ecological systems the organisms live in? The Ecological Society of America’s Four-Dimensional Ecology Education framework, or 4DEE, offers a way to bring those ideas together. A plate with smooth, wrinkled, tiny, and spreading colonies can start the conversation. What can we tell from their appearance, and what would take more evidence to explain?

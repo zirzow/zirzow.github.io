@@ -7,6 +7,14 @@ author: "Zirzow Gallery"
 description: "Zirzow Gallery opened a space at The Franklin Shops in downtown Fort Myers, featuring original paintings, prints, and gifts."
 permalink: "/journal/gallery-milestones/franklin-shops/"
 tags: ["Fort Myers", "First Street", "mural", "starry night"]
+image: "/images/art/studio-notes/to-get-to-the-other-side.webp"
+image_alt: "A rooster stands outside the Arcade Theatre beneath a swirling blue night sky."
+hero_image: "/images/art/studio-notes/to-get-to-the-other-side.webp"
+hero_image_alt: "A rooster stands outside the Arcade Theatre beneath a swirling blue night sky."
+tile_image: "/images/art/studio-notes/to-get-to-the-other-side.webp"
+tile_image_alt: "A rooster stands outside the Arcade Theatre beneath a swirling blue night sky."
+hero_caption: "Related artwork • To Get to the Other Side · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/to-get-to-the-other-side.webp"
 ---
 
 In March 2022, Zirzow Gallery opened a space upstairs at The Franklin Shops, a shared retail venue on First Street in downtown Fort Myers. For people who had only seen Amanda Zirzow’s paintings online, the space offered a chance to see their color, texture, and scale in person.

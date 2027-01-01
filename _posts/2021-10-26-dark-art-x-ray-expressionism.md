@@ -7,6 +7,14 @@ author: "Zirzow Gallery"
 description: "The Dark Art exhibitions at the Sidney & Berne Davis Art Center helped shape Amanda Zirzow’s approach to painting anatomy and symbolism."
 permalink: "/journal/exhibitions/dark-art-x-ray-expressionism/"
 tags: ["X-Ray Expressionism", "skeletal anatomy", "Sidney & Berne Davis Art Center", "Syzygy Collaborative Art Project"]
+image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
+hero_image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+hero_image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
+tile_image: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
+tile_image_alt: "Badfish by Amanda Zirzow, with a skeletal lionfish surrounded by reef fish"
+hero_caption: "Related artwork • Badfish at Rookery Bay: Amanda Zirzow Explores Beauty and Ecological Disruption · © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/exhibitions/badfish-rookery-bay.webp"
 ---
 
 In Amanda Zirzow’s X-Ray Expressionism paintings, bones are visible and color helps set the mood. The Dark Art exhibitions at the Sidney & Berne Davis Art Center in Fort Myers gave her a setting to explore what that combination could say about the body, emotion, and transformation.

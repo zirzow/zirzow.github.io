@@ -7,9 +7,14 @@ author: "Zirzow Gallery"
 description: "On May 1, 2021, Amanda Zirzow participated in The Canvas Project at Edison Mall, painting a large planter near the Center Court Fountain."
 permalink: "/journal/public-art/edison-mall-starry-night-planter/"
 tags: ["starry night", "live painting", "Edison Mall", "The Canvas Project", "Fort Myers"]
-image: /images/journal/covers/public-art/edison-mall-starry-night-planter.webp
+image: "/images/journal/covers/public-art/edison-mall-starry-night-planter.webp"
 image_alt: "A brush applies paint to the blue Starry Night planter at Edison Mall."
-hero_image: /images/journal/covers/public-art/edison-mall-starry-night-planter.webp
+hero_image: "/images/journal/covers/public-art/edison-mall-starry-night-planter.webp"
+hero_image_alt: "A brush applies paint to the blue Starry Night planter at Edison Mall."
+tile_image: "/images/journal/covers/public-art/edison-mall-starry-night-planter.webp"
+tile_image_alt: "A brush applies paint to the blue Starry Night planter at Edison Mall."
+hero_caption: "Zirzow Gallery archive · Photographer unlisted · Rights retained by creator"
+banner_source: "/images/journal/covers/public-art/edison-mall-starry-night-planter.webp"
 ---
 
 On May 1, 2021, Amanda Zirzow set up to paint beside the Center Court Fountain at Edison Mall in Fort Myers. Her canvas was a large planter. The live session was part of The Canvas Project, which gave shoppers a chance to see an everyday object become a piece of art.

@@ -4,12 +4,16 @@ title: "Dancing with the Stars"
 description: "Two wading birds spread their wings over a painted wetland, offering a close look at silhouette, posture, and movement."
 date: 2022-01-30 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/dancing-with-the-stars.webp
-image: /images/art/studio-notes/dancing-with-the-stars.webp
-image_alt: "Two wading birds spread their wings beside water under a swirling night sky."
-hero_caption: Painting by Amanda C. Zirzow
 tags: ["wading birds","herons","wetland wildlife","wings","movement in painting"]
 permalink: /studio-notes/dancing-with-the-stars/
+image: "/images/art/studio-notes/dancing-with-the-stars.webp"
+image_alt: "Two wading birds spread their wings beside water under a swirling night sky."
+hero_image: "/images/art/studio-notes/dancing-with-the-stars.webp"
+hero_image_alt: "Two wading birds spread their wings beside water under a swirling night sky."
+tile_image: "/images/art/studio-notes/dancing-with-the-stars.webp"
+tile_image_alt: "Two wading birds spread their wings beside water under a swirling night sky."
+hero_caption: "Dancing with the Stars · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/dancing-with-the-stars.webp"
 ---
 In Amanda Zirzow’s *Dancing with the Stars*, two wading birds turn the edge of a wetland into something like a dance floor. One wing rises in a broad fan while the other stretches across the picture. The matching poses leave a pocket of open sky between their bills.
 

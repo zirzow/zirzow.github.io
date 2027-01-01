@@ -4,13 +4,17 @@ title: "Lionfish"
 description: "Get a head-on view of a lionfish in Amanda Zirzow’s reef painting, from its fan-shaped fins to its venomous spines."
 date: 2022-02-13 12:00:00 -0500
 category: Studio Notes
-hero_image: /images/art/studio-notes/lionfish-commission.webp
-image: /images/art/studio-notes/lionfish-commission.webp
-image_alt: "A lionfish facing forward with its striped fins spread above a rocky reef."
-hero_caption: Painting by Amanda C. Zirzow
 tags: ["lionfish","invasive species","Florida reefs","fin rays","marine art"]
 permalink: /studio-notes/lionfish-commission/
 next_read: "/journal/exhibitions/badfish-rookery-bay/"
+image: "/images/art/studio-notes/lionfish-commission.webp"
+image_alt: "A lionfish facing forward with its striped fins spread above a rocky reef."
+hero_image: "/images/art/studio-notes/lionfish-commission.webp"
+hero_image_alt: "A lionfish facing forward with its striped fins spread above a rocky reef."
+tile_image: "/images/art/studio-notes/lionfish-commission.webp"
+tile_image_alt: "A lionfish facing forward with its striped fins spread above a rocky reef."
+hero_caption: "Lionfish · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/lionfish-commission.webp"
 ---
 For this commissioned painting, Amanda Zirzow chose to show a lionfish head-on. The viewpoint puts the fish’s fanlike fins and upright spines in full view, features worth looking at separately when you encounter a lionfish in Florida’s reef waters. The two sides are almost symmetrical, with small differences that keep the pose from feeling rigid.
 

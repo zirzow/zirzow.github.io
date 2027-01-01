@@ -3,15 +3,19 @@ layout: field-note
 title: "What Is a TMDL? The Science Behind Water Pollution Limits"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
-tile_image: /images/water/journal/what-is-a-tmdl.webp
-tile_image_alt: "Stormwater flowing from an outfall into a creek"
 author: Amanda Zirzow
 description: "Who determines how much pollution a waterbody can receive? Explore pollutant loading, Florida water quality criteria, their scientific foundations and the Caloosahatchee Estuary nitrogen TMDL."
 permalink: /journal/water-quality-explained/what-is-a-tmdl/
-image: /images/water/estuary-banner.webp
-image_alt: "Southwest Florida estuary landscape"
 tags: [TMDL, BMAP, WBID, water quality, watershed restoration, Caloosahatchee, nutrients, toxicology]
 next_read: /journal/water-quality-explained/what-is-a-bmap/
+image: "/images/journal/photographs/agency-19.webp"
+image_alt: "Water sampling at St. Marks National Wildlife Refuge"
+hero_image: "/images/journal/photographs/agency-19.webp"
+hero_image_alt: "Water sampling at St. Marks National Wildlife Refuge"
+tile_image: "/images/journal/photographs/agency-19.webp"
+tile_image_alt: "Water sampling at St. Marks National Wildlife Refuge"
+hero_caption: "Water sampling at St. Marks National Wildlife Refuge · Lori Lewis, USGS · Public domain"
+banner_source: "https://www.usgs.gov/media/images/usgs-water-quality-sampling-st-marks-national-wildlife-refuge"
 ---
 
 How much pollution can a river, lake or estuary receive before its ecological health begins to deteriorate? Who determines how much is acceptable, and what scientific research supports those decisions?

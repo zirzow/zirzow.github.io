@@ -7,9 +7,14 @@ author: "Zirzow Gallery"
 description: "Bears Across Collier brought student craftsmanship, local artists, and wildlife conservation together through a collaborative project in 2022."
 permalink: "/journal/art-community/bears-across-collier/"
 tags: ["wildlife conservation", "Palmetto Ridge High School", "Cambier Park", "Naples"]
-hero_image: "/images/journal/covers/art-community/bears-across-collier.webp"
-image: /images/journal/covers/art-community/bears-across-collier.webp
-image_alt: "Bears Across Collier silent art auction flyer featuring a black bear."
+image: "/images/journal/photographs/agency-21.webp"
+image_alt: "Florida black bear and cub"
+hero_image: "/images/journal/photographs/agency-21.webp"
+hero_image_alt: "Florida black bear and cub"
+tile_image: "/images/journal/photographs/agency-21.webp"
+tile_image_alt: "Florida black bear and cub"
+hero_caption: "Florida black bear and cub · FWC via USFWS · Public domain"
+banner_source: "https://www.fws.gov/media/florida-black-bear-0"
 ---
 
 Bears Across Collier began with wooden bear forms built by high school students. Local artists turned them into individual works for a 2022 exhibition and auction in Naples, tying the work of the classroom and studio to Florida wildlife conservation.

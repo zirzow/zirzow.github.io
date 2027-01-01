@@ -7,6 +7,14 @@ author: "Zirzow Gallery"
 description: "Amanda Zirzow’s Something Wild exhibition at DAAS Co-Op connected wildlife painting with biology, biodiversity, and conservation."
 permalink: "/journal/exhibitions/something-wild/"
 tags: ["wildlife conservation", "Biosphere 2", "Alliance for the Arts", "DAAS Co-Op"]
+image: "/images/journal/photographs/agency-9.webp"
+image_alt: "Alligator in the Florida Everglades"
+hero_image: "/images/journal/photographs/agency-9.webp"
+hero_image_alt: "Alligator in the Florida Everglades"
+tile_image: "/images/journal/photographs/agency-9.webp"
+tile_image_alt: "Alligator in the Florida Everglades"
+hero_caption: "Alligator in the Florida Everglades · Cynthia L. Cunningham, USGS · Public domain"
+banner_source: "https://www.usgs.gov/media/images/florida-everglades"
 ---
 
 In June 2024, Amanda Zirzow brought together her interests in wildlife, biology, and expressive painting for *Something Wild* at DAAS Co-Op Art Gallery & Gifts. The exhibition, on the Alliance for the Arts campus in Fort Myers, gave visitors a place to talk about the animals behind the paintings and the environments they depend on.

@@ -3,15 +3,19 @@ layout: field-note
 title: "What Is a BMAP? Understanding Florida's Water Quality Restoration Plans"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
-tile_image: /images/water/journal/what-is-a-bmap.webp
-tile_image_alt: "An aerial view of vegetated stormwater treatment ponds"
 author: Amanda Zirzow
 description: "Learn how impaired waters, TMDLs and Basin Management Action Plans fit together, and explore Florida DEP's interactive restoration map."
 permalink: /journal/water-quality-explained/what-is-a-bmap/
-image: /images/water/estuary-banner.webp
-image_alt: "Southwest Florida estuary landscape"
 tags: [BMAP, TMDL, WBID, water quality, watershed restoration, Caloosahatchee]
 next_read: /journal/water-quality-explained/what-is-a-tmdl/
+image: "/images/journal/photographs/agency-25.webp"
+image_alt: "Algal bloom on Lake Okeechobee, 2016"
+hero_image: "/images/journal/photographs/agency-25.webp"
+hero_image_alt: "Algal bloom on Lake Okeechobee, 2016"
+tile_image: "/images/journal/photographs/agency-25.webp"
+tile_image_alt: "Algal bloom on Lake Okeechobee, 2016"
+hero_caption: "Algal bloom on Lake Okeechobee, 2016 · USGS · Public domain"
+banner_source: "https://www.usgs.gov/media/images/algal-bloom-lake-okeechobee-florida-2016"
 ---
 
 When you hear that a river or estuary is part of a BMAP, what does that actually mean? Florida's water restoration terminology can seem complicated, but each term describes a different part of the process of identifying and addressing pollution.

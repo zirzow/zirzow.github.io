@@ -3,15 +3,19 @@ layout: field-note
 title: "From Water Sample to Glowing Wells: How Scientists Test for Fecal Bacteria"
 date: "2026-12-03 00:00:00 -0500"
 category: Water Quality Explained
-tile_image: /images/water/journal/from-water-sample-to-glowing-wells.webp
-tile_image_alt: "Blue fluorescent test wells under ultraviolet light"
 author: Amanda Zirzow
 description: "A visual guide for citizen scientists and Calusa Waterkeeper Rangers to Colilert, Enterolert, Quanti-Tray/2000, MPN, CFU and EPA recreational water screening values."
 permalink: /journal/water-quality-explained/from-water-sample-to-glowing-wells/
-image: /images/water/glowing-wells.svg
-image_alt: "Illustration of fluorescent bacterial test wells beside a water sample"
 tags: [citizen science, Calusa Waterkeeper, microbiology, E. coli, enterococci, MPN, Colilert, Enterolert, water quality]
 next_read: /journal/water-quality-explained/what-is-a-tmdl/
+image: "/images/journal/photographs/agency-24.webp"
+image_alt: "Preparing a sample for enterococci testing, Michigan"
+hero_image: "/images/journal/photographs/agency-24.webp"
+hero_image_alt: "Preparing a sample for enterococci testing, Michigan"
+tile_image: "/images/journal/photographs/agency-24.webp"
+tile_image_alt: "Preparing a sample for enterococci testing, Michigan"
+hero_caption: "Preparing a sample for enterococci testing, Michigan · USGS Environmental Health Program · Public domain"
+banner_source: "https://www.usgs.gov/media/images/preparing-a-water-sample-enterococci-testing"
 ---
 
 Imagine standing beside a beautiful, clear Southwest Florida waterway. Would you know whether it contains fecal bacteria just by looking? No. Microorganisms are too small to see, and clear water is not necessarily microbiologically safe.

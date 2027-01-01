@@ -8,6 +8,14 @@ description: "A Starry Night in May marked Amanda Zirzow’s first solo exhibiti
 permalink: "/journal/exhibitions/starry-night-in-may-announcement/"
 next_read: "/journal/exhibitions/starry-night-in-may-retrospective/"
 tags: ["A Starry Night in May", "Arts for ACT Gallery", "solo exhibition", "Fort Myers"]
+image: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
+image_alt: "Two pink flamingos stand in blue water under a crescent moon."
+hero_image: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
+hero_image_alt: "Two pink flamingos stand in blue water under a crescent moon."
+tile_image: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
+tile_image_alt: "Two pink flamingos stand in blue water under a crescent moon."
+hero_caption: "Related artwork • Flamingos in the Starry Night · © Amanda C. Zirzow"
+banner_source: "/images/art/studio-notes/flamingos-in-the-starry-night.webp"
 ---
 
 *A Starry Night in May* was Amanda Zirzow’s first exhibition devoted entirely to her work. Announced for May 2021 at Arts for ACT Gallery in downtown Fort Myers, it brought together Florida wildlife and imagined skies inspired by Vincent van Gogh. The exhibition connected subjects Amanda knew from life with a way of painting the night she wanted to make her own.

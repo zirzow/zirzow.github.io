@@ -7,9 +7,14 @@ author: "Zirzow Gallery"
 description: "Amanda Zirzow received a Biafarin promotional badge in April 2026. The badge features Two Tuna in the Water World 2026 exhibition."
 permalink: "/journal/awards-recognition/biafarin-recognition/"
 tags: ["Biafarin", "Two Tuna", "Water World 2026", "marine wildlife"]
-hero_image: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
 image: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
 image_alt: "Water World 2026 artwork badge featuring Amanda Zirzow’s acrylic painting Two Tuna."
+hero_image: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
+hero_image_alt: "Water World 2026 artwork badge featuring Amanda Zirzow’s acrylic painting Two Tuna."
+tile_image: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
+tile_image_alt: "Water World 2026 artwork badge featuring Amanda Zirzow’s acrylic painting Two Tuna."
+hero_caption: "Water World badge by Biafarin · Two Tuna © Amanda C. Zirzow"
+banner_source: "/images/journal/covers/awards-recognition/biafarin-recognition.webp"
 ---
 
 Biafarin is an international platform that helps artists share their work with audiences beyond their local galleries. In April 2026, Amanda C. Zirzow received a promotional artwork badge through the platform featuring her painting *Two Tuna* for Water World 2026.
