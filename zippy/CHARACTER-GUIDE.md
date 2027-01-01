@@ -15,3 +15,5 @@
 - Use the canonical ventral/hero.webp portrait as the master for every frontal sequence; the ventral/profile.webp illustration determines lateral anatomy. Keep lavender speckling, pink arms, horizontal pupils, and eye-to-mantle proportions stable.
 - Retain each of the eight arm identities and tips across the motion. Allow realistic overlap in side views only; no visible disappearing or duplicated arms. Keep the entire mantle and all arm tips inside the safe area.
 - Use a common canvas and consistent scale. Complete whole illustrated loops before automatic transitions. No mesh warp, stretching, or interpolated image distortion.
+
+- All three mascot placements share one versioned player and the same set of movements. Finish each complete stop-motion loop before rotating poses. Brief eased cross-dissolves between poses maintain continuity without stretching, warping, or inventing extra arm motion. Anatomy diagrams remain still and have no transition.

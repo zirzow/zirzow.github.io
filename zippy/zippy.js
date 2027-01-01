@@ -1,4 +1,4 @@
-/* Zippy v10: original illustrated cels, discrete stop-motion playback, no mesh or image warping. */
+/* Zippy v11: original illustrated cels, discrete stop-motion playback, no mesh or image warping. */
 (() => {
 'use strict';
 const W=640,H=480,TAU=Math.PI*2;
@@ -21,7 +21,7 @@ function load(name){
   if(!def){resolve(false);return;}
   img.decoding='async';img.onload=()=>{images[name]=img;resolve(true)};
   img.onerror=()=>{failures[name]=(failures[name]||0)+1;resolve(false);};
-  img.src=assets+def.file+'?v=10'+(failures[name]?'&retry='+failures[name]:'');
+  img.src=assets+def.file+'?v=11'+(failures[name]?'&retry='+failures[name]:'');
  });return jobs[name];
 }
 function recolor(name,mode){
@@ -68,8 +68,8 @@ function anatomy(c,kind){
 }
 function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  const canvas=root.querySelector('canvas'),ctx=canvas?.getContext('2d');if(!ctx)return;
- let mode='coral',localPause=false,motionOptIn=false,visible=true,frame=0,last=0,time=0,label=null,fact=0,choice='auto',overrideUntil=-1,start=0,previousKey='',waiting=null,loadError=false;
- const pause=root.querySelector('[data-zippy-pause]'),select=root.querySelector('[data-zippy-pose]'),armButton=root.querySelector('[data-zippy-count]'),siphonButton=root.querySelector('[data-zippy-siphon]'),status=root.querySelector('[data-zippy-status]');
+ let mode='coral',localPause=false,motionOptIn=false,visible=true,frame=0,last=0,time=0,label=null,fact=0,choice='auto',overrideUntil=-1,start=0,previousKey='',waiting=null,loadError=false,failedTarget=null,transition=null,previousScene=null,previousLabel=null,transitionCanvas=null;
+ const pause=root.querySelector('[data-zippy-pause]'),select=root.querySelector('select[data-zippy-pose]'),armButton=root.querySelector('[data-zippy-count]'),siphonButton=root.querySelector('[data-zippy-siphon]'),status=root.querySelector('[data-zippy-status]');
  const globalPaused=()=>document.documentElement.hasAttribute('data-az-motion-paused');
  const isPaused=()=>localPause||globalPaused()||(reduced.matches&&!motionOptIn);
  const available=sequences.filter(p=>manifest[p]);
@@ -107,27 +107,46 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  }
  function ensure(target){
   if(images[target]||waiting===target)return;
-  waiting=target;loadError=false;controls();
+  waiting=target;loadError=false;failedTarget=null;controls();
   // Attach a repaint even if the asset is already being preloaded.
   load(target).then(ok=>{
    if(!ok&&(failures[target]||0)<2){delete jobs[target];return load(target);}
    return ok;
   }).then(ok=>{
    if(waiting!==target)return;
-   waiting=null;loadError=!ok;controls();draw(true);schedule();
+   waiting=null;loadError=!ok;failedTarget=ok?null:target;controls();draw(true);schedule();
   });
  }
  function draw(force=false){
   const [target,seconds]=desired();
+  if(failedTarget&&failedTarget!==target){failedTarget=null;loadError=false;controls();}
   if(!images[target]&&!loadError)ensure(target);
   const p=images[target]?target:images[canvas.dataset.zippyScene]?canvas.dataset.zippyScene:'hero',def=manifest[p];
   if(!def)return;
   let n=label||p==='hero'||p==='profile'?0:Math.floor(Math.max(0,seconds)*1000/def.ms)%def.count;
   if(p!==target)n=Number(canvas.dataset.zippyFrame)||0;
+  // Dissolve only between poses, never between cels within a stop-motion loop.
+  // A snapshot of the actual outgoing canvas avoids jumps even when visitors
+  // switch poses again before the preceding transition is finished.
+  const changing=previousScene!==null&&p!==previousScene&&p===target;
+  if(label||previousLabel||p==='profile'||reduced.matches)transition=null;
+  else if(changing&&!isPaused()){
+   if(!transitionCanvas){transitionCanvas=document.createElement('canvas');transitionCanvas.width=W;transitionCanvas.height=H;}
+   const tc=transitionCanvas.getContext('2d');tc.clearRect(0,0,W,H);tc.drawImage(canvas,0,0);
+   // Side-on swimming uses a slightly longer transition than frontal gestures.
+   transition={start:time,duration:(p==='swim'||previousScene==='swim') ? .32 : .22};
+  }
+  let blend=1;
+  if(transition){const t=Math.max(0,Math.min(1,(time-transition.start)/transition.duration));blend=t*t*(3-2*t);if(t===1)transition=null;}
   const key=p+':'+n+':'+mode+':'+label;
-  if(!force&&key===previousKey)return;
-  try{ocean(ctx);if(!drawCel(ctx,p,n,mode))return;if(label==='arms'&&p==='hero'||label==='siphon'&&p==='profile')anatomy(ctx,label);previousKey=key;
-   canvas.dataset.zippyFrame=String(n);canvas.dataset.zippyScene=p;canvas.dataset.zippyPose=choice;
+  if(!force&&key===previousKey&&!transition&&canvas.dataset.zippyTransition!=='blend')return;
+  try{
+   ocean(ctx);if(!drawCel(ctx,p,n,mode))return;
+   if(transition&&transitionCanvas){ctx.save();ctx.globalAlpha=1-blend;ctx.drawImage(transitionCanvas,0,0);ctx.restore();}
+   if(label==='arms'&&p==='hero'||label==='siphon'&&p==='profile')anatomy(ctx,label);
+   previousKey=key;previousScene=p;previousLabel=label;
+   canvas.dataset.zippyFrame=String(n);canvas.dataset.zippyScene=p;canvas.dataset.zippyCurrentPose=choice;
+   canvas.dataset.zippyTransition=transition?'blend':'steady';
   }catch(e){console.warn('Zippy drawing failed; will retry',e);}
  }
  function describe(){const color={coral:'pink-and-lavender',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, '+color+' octopus with eight arms and a funnel on the ventral surface of the head.'+(label==='arms'?' All eight arms are numbered.':label==='siphon'?' Lateral anatomy view: the ventral funnel tip is circled and labeled.':''));}
@@ -141,7 +160,7 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  }
  function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw(true);controls();schedule();}
  function restart(){
-  localPause=false;motionOptIn=true;loadError=false;waiting=null;
+  localPause=false;motionOptIn=true;loadError=false;failedTarget=null;waiting=null;
   for(const p of available)if(!images[p]&&failures[p]){delete jobs[p];failures[p]=0;}
   setLabel(null);sync();
  }
@@ -162,5 +181,5 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});
  document.addEventListener('visibilitychange',sync);window.addEventListener('pageshow',sync);describe();sync();
  });}
-fetch(assets+'manifest.json?v=10').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero')}).then(ok=>{if(ok){init();['profile',...sequences].filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
+fetch(assets+'manifest.json?v=11').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero').then(ok=>{if(ok)return true;delete jobs.hero;return load('hero');})}).then(ok=>{if(ok){init();['profile',...sequences].filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
 })();
