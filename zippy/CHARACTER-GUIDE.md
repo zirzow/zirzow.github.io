@@ -1,6 +1,12 @@
 # Zippy character standards
 - Original Zirzow Lab mascot: light lavender and blush pink with pearlescent texture, expressive eyes with horizontal pupils, eight flexible arms.
-- Keep the siphon anatomically present at the ventral mantle/head junction, tucked laterally behind an arm and angled away from the viewer. Its opening and rim should be soft and low-contrast. Never make it a face-centered, prominent tube or a focal point in illustrations.
-- Only point it out when a visitor actively chooses anatomy; swimming may show a little water leaving the concealed funnel.
+- A single funnel (siphon) is on the ventral surface of the head at the anterior mantle opening, not a fixed left or right cheek, not a dorsal structure or posterior mantle appendage. In octopodiforms most of the funnel is embedded in head tissues; only the apical tip is free. The opening can be redirected for locomotion.
+- For dorsal and front-three-quarter portraits the funnel should ordinarily be hidden by the head/arm crown. In a true lateral/ventrolateral view it may appear as a subtle pastel tip below the eye, at the mantle collar, pointing forward or turning for steering. Never depict it as a prominent nose/mouth, dark trumpet, or focus of the mascot. No incorrect flank placement.
+- Show the labeled anatomical side view only at the visitor's request. During jet propulsion, water leaves the ventral funnel while the mantle contracts; motion is opposite the jet.
 - Retain original, individually illustrated stop-motion cels rather than distorting a still.
 - Motto: Reach for Discovery!
+
+## Anatomy references
+- Guerra, Á. (2019). Functional Anatomy: Macroscopic Anatomy and Post-mortem Examination. https://link.springer.com/chapter/10.1007/978-3-030-11330-8_3
+- Smithsonian Ocean. Octopus Shows Off Its Funnel (real common octopus photograph). https://ocean.si.edu/ocean-life/invertebrates/octopus-shows-its-funnel
+- FAO. Diagram of basic octopus features, lateral view. https://www.fao.org/4/r7066e/r7066e30.pdf#page=2

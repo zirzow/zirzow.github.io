@@ -1,6 +1,6 @@
 {
   "hero": {
-    "file": "tucked/hero.webp",
+    "file": "ventral/hero.webp",
     "w": 640,
     "h": 480,
     "cols": 1,
@@ -9,44 +9,44 @@
   },
   "tips": [
     [
-      140,
-      174
-    ],
-    [
-      86,
-      284
-    ],
-    [
       135,
-      371
+      178
     ],
     [
-      202,
-      429
+      87,
+      286
     ],
     [
-      363,
-      402
+      136,
+      372
     ],
     [
-      508,
-      384
+      204,
+      428
     ],
     [
-      528,
-      242
+      355,
+      407
     ],
     [
-      452,
-      84
+      509,
+      386
+    ],
+    [
+      531,
+      240
+    ],
+    [
+      456,
+      85
     ]
   ],
   "siphon": [
-    208,
-    203
+    260,
+    274
   ],
   "idle": {
-    "file": "tucked/idle.webp",
+    "file": "ventral/idle.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -54,7 +54,7 @@
     "ms": 100
   },
   "wave": {
-    "file": "tucked/wave.webp",
+    "file": "ventral/wave.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -62,7 +62,7 @@
     "ms": 100
   },
   "swim": {
-    "file": "tucked/swim.webp",
+    "file": "ventral/swim.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -70,7 +70,7 @@
     "ms": 100
   },
   "curious": {
-    "file": "tucked/curious.webp",
+    "file": "ventral/curious.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -78,7 +78,7 @@
     "ms": 130
   },
   "celebrate": {
-    "file": "tucked/celebrate.webp",
+    "file": "ventral/celebrate.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -92,5 +92,13 @@
     "cols": 4,
     "count": 10,
     "ms": 130
+  },
+  "profile": {
+    "file": "ventral/profile.webp",
+    "w": 640,
+    "h": 480,
+    "cols": 1,
+    "count": 1,
+    "ms": 1000
   }
 }

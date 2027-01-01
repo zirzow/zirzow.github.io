@@ -1,4 +1,4 @@
-/* Zippy v5: original illustrated cels, discrete stop-motion playback, no mesh or image warping. */
+/* Zippy v8: original illustrated cels, discrete stop-motion playback, no mesh or image warping. */
 (() => {
 'use strict';
 const W=640,H=480,TAU=Math.PI*2;
@@ -12,7 +12,7 @@ const facts=[
  ['A living color palette','Pigment-bearing chromatophores change size under nervous control; other skin structures also affect appearance.'],
  ['Suckers are sensory organs','An octopus uses its suckers to grip and sense chemicals and touch.'],
  ['A remarkable mollusk','Octopuses are cephalopods, relatives of squid, cuttlefish, nautiluses, and other mollusks.'],
- ['The siphon (funnel)','A muscular tube beneath the head at the mantle opening directs water out of the mantle cavity. Octopuses use it for ventilation and jet propulsion, and can direct the funnel to steer.']
+ ['The siphon (funnel)','The funnel is on the underside of the head at the anterior mantle opening. Most of it is embedded in head tissue; the free tip directs water during ventilation and jet propulsion. It may be hidden in a front or dorsal view.']
 ];
 function load(name){
  if(jobs[name])return jobs[name];
@@ -58,7 +58,7 @@ function anatomy(c,kind){
   const [x,y]=manifest.siphon;
   c.lineWidth=2.5;c.strokeStyle='#fff0fc';c.fillStyle='#fff0fc';
   c.beginPath();c.arc(x,y,12,0,TAU);c.stroke();
-  const left=x<320, bx=left?16:W-167, by=Math.max(15,y-64);
+  const left=x<320, bx=left?16:W-167, by=Math.min(H-48,y+45);
   c.beginPath();c.moveTo(x+(left?-12:12),y);c.lineTo(left?bx+147:bx,by+20);c.stroke();
   c.fillStyle='#241c3e';c.fillRect(bx,by,151,39);c.strokeRect(bx,by,151,39);
   c.font='bold 19px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff0fc';c.fillText('Siphon (funnel)',bx+75.5,by+20);
@@ -71,6 +71,7 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  const isPaused=()=>localPause||reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');
  const available=sequences.filter(p=>manifest[p]);
  function desired(){
+  if(label==='siphon')return images.profile?'profile':'hero';
   if(label||choice==='hero'||!available.length)return 'hero';
   if(time<overrideUntil)return manifest.wave?'wave':'hero';
   return choice==='auto'?available[Math.floor((time-start)/5)%available.length]:manifest[choice]?choice:'hero';
@@ -81,10 +82,10 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
   const seconds=choice==='auto'&&time>=overrideUntil?(time-start)%5:time-start;
   let n=label||p==='hero'||reduced.matches?0:Math.floor(Math.max(0,seconds)*1000/def.ms)%def.count;
   let key=p+':'+n+':'+mode+':'+label;if(!force&&key===previousKey)return;previousKey=key;
-  ocean(ctx);drawCel(ctx,p,n,mode);if(label)anatomy(ctx,label);
+  ocean(ctx);drawCel(ctx,p,n,mode);if(label==='arms'||(label==='siphon'&&p==='profile'))anatomy(ctx,label);
   canvas.dataset.zippyFrame=String(n);canvas.dataset.zippyScene=p;
  }
- function describe(){const color={coral:'pink-and-lavender',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, '+color+' octopus with eight arms and a small, tucked-away siphon beneath the mantle.'+(label==='arms'?' All eight arms are numbered.':label==='siphon'?' The siphon is circled and labeled.':''));}
+ function describe(){const color={coral:'pink-and-lavender',reef:'algal-green',sand:'sand-colored'}[mode];canvas.setAttribute('aria-label','Zippy, '+color+' octopus with eight arms and a funnel on the ventral surface of the head.'+(label==='arms'?' All eight arms are numbered.':label==='siphon'?' Lateral anatomy view: the ventral funnel tip is circled and labeled.':''));}
  function setLabel(value){label=value;armButton?.setAttribute('aria-pressed',String(label==='arms'));siphonButton?.setAttribute('aria-pressed',String(label==='siphon'));describe();draw(true);}
  function tick(now){frame=0;if(!visible||document.hidden||isPaused())return;if(last)time+=Math.min(.15,(now-last)/1000);last=now;draw();frame=requestAnimationFrame(tick);}
  function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw(true);if(pause){pause.textContent=isPaused()?'Play animation':'Pause animation';pause.setAttribute('aria-pressed',String(isPaused()));pause.disabled=reduced.matches||document.documentElement.hasAttribute('data-az-motion-paused');}if(visible&&!document.hidden&&!isPaused())frame=requestAnimationFrame(tick);}
@@ -99,5 +100,5 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'0px'}).observe(root);
  reduced.addEventListener('change',sync);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});document.addEventListener('visibilitychange',sync);describe();sync();
  });}
-fetch(assets+'manifest.json?v=7').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero')}).then(ok=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
+fetch(assets+'manifest.json?v=8').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return Promise.all([load('hero'),load('profile')])}).then(([ok])=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
 })();
