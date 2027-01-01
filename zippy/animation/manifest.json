@@ -1,6 +1,6 @@
 {
   "hero": {
-    "file": "hero.webp",
+    "file": "soft/hero.webp",
     "w": 640,
     "h": 480,
     "cols": 1,
@@ -46,7 +46,7 @@
     241
   ],
   "idle": {
-    "file": "idle.webp",
+    "file": "soft/idle.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -54,7 +54,7 @@
     "ms": 100
   },
   "wave": {
-    "file": "wave.webp",
+    "file": "soft/wave.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -62,7 +62,7 @@
     "ms": 100
   },
   "swim": {
-    "file": "swim.webp",
+    "file": "soft/swim.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -70,7 +70,7 @@
     "ms": 100
   },
   "curious": {
-    "file": "curious.webp",
+    "file": "soft/curious.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -78,7 +78,7 @@
     "ms": 130
   },
   "celebrate": {
-    "file": "celebrate.webp",
+    "file": "soft/celebrate.webp",
     "w": 400,
     "h": 300,
     "cols": 4,
@@ -86,7 +86,7 @@
     "ms": 130
   },
   "rest": {
-    "file": "rest.webp",
+    "file": "soft/rest.webp",
     "w": 400,
     "h": 300,
     "cols": 4,

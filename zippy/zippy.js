@@ -99,5 +99,5 @@ function init(){document.querySelectorAll('[data-zippy]').forEach(root=>{
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'0px'}).observe(root);
  reduced.addEventListener('change',sync);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-az-motion-paused']});document.addEventListener('visibilitychange',sync);describe();sync();
  });}
-fetch(assets+'manifest.json?v=5').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero')}).then(ok=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
+fetch(assets+'manifest.json?v=6').then(r=>{if(!r.ok)throw Error('Zippy art unavailable');return r.json()}).then(m=>{manifest=m;return load('hero')}).then(ok=>{if(ok){init();sequences.filter(n=>manifest[n]).forEach(load);}}).catch(e=>console.warn(e));
 })();
