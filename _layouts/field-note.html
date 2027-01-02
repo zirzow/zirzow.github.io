@@ -1,6 +1,6 @@
 {% assign journal_hero_image = page.hero_image | default: page.tile_image | default: page.image %}
 {% assign journal_hero_alt = page.hero_image_alt | default: page.image_alt | default: page.tile_image_alt %}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.png"><title>{{ page.title | escape }} | Amanda Zirzow</title>{% assign canonical_url = page.url | relative_url | prepend: 'https://zirzowlab.org' %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-light.png?v=heart1" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-dark.png?v=heart1" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=heart1"><title>{{ page.title | escape }} | Amanda Zirzow</title>{% assign canonical_url = page.url | relative_url | prepend: 'https://zirzowlab.org' %}
 <link rel="canonical" href="{{ canonical_url | escape }}">
 {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}

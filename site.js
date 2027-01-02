@@ -1,3 +1,9 @@
+/* Consistent tab icons for shared pages and nested lessons. */
+(() => {
+  if (document.head.querySelector('link[href*="favicon-light.png"]')) return;
+  document.head.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link => link.remove());
+  document.head.insertAdjacentHTML('beforeend', '<link rel="icon" type="image/png" sizes="64x64" href="/favicon-light.png?v=heart1" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-dark.png?v=heart1" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=heart1">');
+})();
 /* External website links open a separate tab, including asynchronously added links. */
 (() => {
   const siteHosts = new Set(['zirzowlab.org', 'www.zirzowlab.org', 'zirzow.github.io', 'amandazirzow.com', 'www.amandazirzow.com']);
